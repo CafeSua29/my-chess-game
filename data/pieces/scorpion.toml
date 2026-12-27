@@ -1,0 +1,21 @@
+# Moves like a king, and captures by hopping over a piece to the square right behind it, in any
+# direction (like a grasshopper).
+id = "scorpion"
+name = "Scorpion"
+symbol = "S"
+glyph = "Sj"
+value = 300
+family = "arcane"
+icon = "crab"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+max = 1

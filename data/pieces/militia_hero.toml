@@ -1,0 +1,17 @@
+# Cờ Tư Lệnh: what the Militia becomes once it threatens the enemy Commander or is left alone.
+# A hero: one step further, and in every direction.
+id = "militia_hero"
+name = "Dân quân anh hùng"
+name_en = "Heroic Militia"
+symbol = "L"
+value = 200
+family = "commander"
+icon = "militia_hero"
+tags = ["land", "foot"]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 2
+remote = "when_barred"

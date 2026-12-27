@@ -1,0 +1,14 @@
+id = "ambush"
+group = "special"
+order = 2
+title = "Mai phục"
+title_en = "Ambush"
+piece = "knight"
+variant = "ambush-fog"
+
+[[steps]]
+text = "Thay vì đi, một quân có thể mai phục: địch không thấy nó cho tới khi nó ra tay. Chọn Mã rồi bấm Mai phục."
+text_en = "Instead of moving, a piece can hide: the enemy does not see it until it strikes. Choose the knight, then Ambush."
+fen = "4k3/pppppppp/8/8/8/2N5/PPPPPPPP/4K3 w - - 0 1"
+goal = "play"
+solution = "c3c3*ambush"

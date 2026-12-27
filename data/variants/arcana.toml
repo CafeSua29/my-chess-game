@@ -1,0 +1,12 @@
+id = "arcana"
+name = "Huyền thuật"
+name_en = "Arcana"
+description = "Bộ quân lấy ý từ cờ Ultima, bàn 8x8 không sương. Hàng Tốt là Kẹp (P): đi như Xe nhưng chỉ ăn bằng cách kẹp quân địch vào quân mình. Rút lui (W) ăn quân đứng sau lưng khi đi ra xa nó; Bất động (I) làm quân địch đứng kề không đi được; Mê hoặc (E) thu phục quân nó ăn; Cai ngục (J) là Xe biết kẹp; Chim săn (H) đi 2 ô, ăn cả kiểu rút lui. Không có chiếu: bắt Vua đối thủ để thắng."
+description_en = "A set of pieces inspired by Ultima, on an 8x8 board without fog. The pawn row are Pincers (P): they move like rooks but only capture by sandwiching an enemy piece against a friendly one. The Withdrawer (W) captures the piece behind it by moving away; the Immobilizer (I) stops enemy pieces next to it from moving; the Enchanter (E) wins over the pieces it captures; the Jailer (J) is a rook that pinches; the Harrier (H) goes two squares and captures by withdrawing too. There is no check: capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["king", "pincer", "jailer", "harrier", "enchanter", "withdrawer", "immobilizer"]
+fog = false
+win = "capture_royal"
+max_plies = 300
+setup = ["jhewkehi", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "JHEWKEHI"]

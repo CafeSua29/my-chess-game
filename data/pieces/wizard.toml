@@ -1,0 +1,17 @@
+# Ferz plus camel (Omega chess).
+id = "wizard"
+name = "Wizard"
+symbol = "W"
+value = 380
+family = "fairy"
+icon = "wizard"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 3]]
+symmetry = "all8"

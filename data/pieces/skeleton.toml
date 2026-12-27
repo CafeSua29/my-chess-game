@@ -1,0 +1,14 @@
+# Steps one square straight.
+id = "skeleton"
+name = "Bộ xương"
+name_en = "Skeleton"
+symbol = "S"
+glyph = "Sl"
+value = 90
+family = "original"
+icon = "skull"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

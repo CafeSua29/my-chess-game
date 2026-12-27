@@ -1,0 +1,20 @@
+# Moves like a rook; captures by jumping over exactly one piece.
+id = "cannon"
+name = "Pháo (Cannon)"
+name_en = "Cannon"
+symbol = "C"
+glyph = "砲"
+value = 450
+family = "xiangqi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"

@@ -1,0 +1,14 @@
+# Jumps two squares orthogonally, then on like a bishop, away from where it started.
+id = "osprey"
+name = "Osprey"
+symbol = "O"
+glyph = "Os"
+value = 550
+family = "fairy"
+icon = "bird"
+
+[[moves]]
+kind = "bent"
+vectors = [[2, 0]]
+symmetry = "rotate4"
+turn = "diagonal"

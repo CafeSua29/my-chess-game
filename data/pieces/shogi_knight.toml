@@ -1,0 +1,14 @@
+# Only the two forward-most knight jumps.
+id = "shogi_knight"
+name = "Shogi Knight"
+symbol = "N"
+glyph = "桂"
+value = 130
+family = "shogi"
+promotes_to = ["gold"]
+promotes_in = "promotion_zone"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "mirror"

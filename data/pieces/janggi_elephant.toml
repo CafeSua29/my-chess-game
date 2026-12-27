@@ -1,0 +1,14 @@
+# One step straight, then two diagonally; every square on the way must be free.
+id = "janggi_elephant"
+name = "Janggi Elephant"
+symbol = "E"
+glyph = "象"
+value = 300
+cost = 170
+family = "janggi"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 3]]
+symmetry = "all8"
+lame = true

@@ -1,0 +1,10 @@
+id = "eastern"
+layer = "army"
+name = "Quân phương Đông"
+name_en = "Eastern pieces"
+description = "Mã, Tượng, Xe, Hậu được thay bằng quân của cờ tướng, janggi và shogi cổ cùng tầm sức, bốc thăm mỗi ván: Mã bị cản chân, Pháo ăn bằng cách nhảy qua một quân, Kỳ lân, Phượng hoàng, Long mã, Long vương…"
+description_en = "Knights, bishops, rooks and queens are swapped for pieces of xiangqi, janggi and the old shogi games of about the same strength, drawn for each game: horses that can be blocked, cannons that capture by jumping over a piece, kirins, phoenixes, dragon horses, dragon kings…"
+order = 5
+win = "checkmate"
+custom_pieces = true
+families = ["xiangqi", "janggi", "shogi"]

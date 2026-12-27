@@ -1,0 +1,16 @@
+# Moves like a rook but never captures by landing: an enemy piece next to where it stops
+# (orthogonally) with a friendly piece on its far side is captured (the Pincer Pawn of Ultima).
+id = "pincer"
+name = "Pincer"
+symbol = "P"
+glyph = "Pc"
+value = 300
+family = "arcane"
+icon = "crab"
+pinches = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"

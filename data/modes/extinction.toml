@@ -1,0 +1,9 @@
+id = "extinction"
+layer = "rule"
+name = "Tuyệt chủng"
+name_en = "Extinction"
+description = "Bên nào mất hết quân của một loại có trong thế ban đầu (mọi Tốt, cả hai Mã…) thì thua. Vua cũng là một loại quân."
+description_en = "A side that loses every piece of a kind it started with (all its pawns, both knights…) loses. The king is a kind too."
+order = 9
+win = "capture_royal"
+extinction = true

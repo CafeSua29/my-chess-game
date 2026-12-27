@@ -1,0 +1,11 @@
+# Round chess for three (roadmap 41): 6 sectors each and 6 rings. Straight over the middle a piece
+# comes out between the two others.
+id = "round-18-3"
+name = "Bàn tròn · 3 người"
+name_en = "Round · 3 players"
+width = 18
+height = 6
+shape = "round"
+players = 3
+moat = 3
+back = ["rook", "knight", "king", "queen", "bishop"]

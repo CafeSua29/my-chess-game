@@ -1,0 +1,13 @@
+# Jumps three squares orthogonally.
+id = "threeleaper"
+name = "Threeleaper"
+symbol = "H"
+glyph = "Th"
+value = 150
+family = "fairy"
+icon = "gem"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 0]]
+symmetry = "rotate4"

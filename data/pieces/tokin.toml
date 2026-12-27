@@ -1,0 +1,17 @@
+# A promoted shogi pawn: moves like a gold general.
+id = "tokin"
+name = "Tokin"
+symbol = "T"
+glyph = "と"
+value = 280
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"

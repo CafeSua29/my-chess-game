@@ -1,0 +1,13 @@
+# Jumps one square one way and six the other.
+id = "flamingo"
+name = "Flamingo"
+symbol = "F"
+glyph = "Fl"
+value = 200
+family = "fairy"
+icon = "bird"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 6]]
+symmetry = "all8"

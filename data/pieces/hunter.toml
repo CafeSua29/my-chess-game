@@ -1,0 +1,15 @@
+# Leaps like a knight, up to two times in one turn.
+id = "hunter"
+name = "Thợ săn"
+name_en = "Hunter"
+symbol = "H"
+glyph = "Hu"
+value = 600
+family = "original"
+icon = "antlers"
+steps = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

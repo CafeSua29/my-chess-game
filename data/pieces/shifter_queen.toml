@@ -1,0 +1,14 @@
+# Moves like a queen, then turns into the shifter knight; that one turns back after its move.
+id = "shifter_queen"
+name = "Shifter (Queen)"
+symbol = "J"
+glyph = "S*"
+value = 600
+family = "rogue"
+icon = "swirl"
+becomes = "shifter_knight"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

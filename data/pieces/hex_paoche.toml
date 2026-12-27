@@ -1,0 +1,17 @@
+# A chariot that also shoots like the cannon of xiangqi, on hexagons.
+id = "hex_paoche"
+name = "Xa pháo lục giác"
+name_en = "Hex Chariot Cannon"
+symbol = "P"
+value = 750
+family = "hex_eastern"
+icon = "siege"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+mode = "capture"

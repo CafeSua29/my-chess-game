@@ -1,0 +1,13 @@
+# Light hexagonal piece (roadmap 36), for the front rank: jumps two cells straight towards a side of
+# its cell, so it sees a quarter of the board.
+id = "hex_dabbaba"
+name = "Dabbaba lục giác"
+name_en = "Hex Dabbaba"
+symbol = "D"
+value = 140
+family = "hex_light"
+icon = "siege"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0], [-2, 0], [0, 2], [0, -2], [2, -2], [-2, 2]]

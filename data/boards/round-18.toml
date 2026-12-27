@@ -1,0 +1,13 @@
+# Round chess for two (roadmap 41): 18 sectors that go round and 4 rings, the first at the rim. White
+# has the sectors a to i, Black j to r, to the right as seen from the rim. Over the middle the two
+# armies stand as far apart as on the ordinary board; the gap at the end of each army (sector i and
+# r, two rings deep) keeps the rooks from striking each other along the rim.
+id = "round-18"
+name = "Bàn tròn 18 múi · 2 người"
+name_en = "Round, 18 sectors · 2 players"
+width = 18
+height = 4
+shape = "round"
+players = 2
+moat = 2
+back = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"]

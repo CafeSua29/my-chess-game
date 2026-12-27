@@ -1,0 +1,18 @@
+# Bishop plus camel.
+id = "caliph"
+name = "Caliph"
+symbol = "C"
+glyph = "Ca"
+value = 600
+family = "fairy"
+icon = "turban"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 3]]
+symmetry = "all8"

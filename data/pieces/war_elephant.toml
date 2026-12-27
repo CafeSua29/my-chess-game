@@ -1,0 +1,12 @@
+# Ferz plus alfil.
+id = "war_elephant"
+name = "War Elephant"
+symbol = "E"
+value = 260
+family = "fairy"
+icon = "elephant"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1], [2, 2]]
+symmetry = "rotate4"

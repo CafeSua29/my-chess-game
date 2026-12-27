@@ -1,0 +1,32 @@
+# Cờ Tư Lệnh. Goes any distance along files and ranks but captures one step away; two Commanders that
+# face each other with nothing in between take each other.
+id = "commander"
+name = "Tư lệnh"
+name_en = "Commander"
+symbol = "C"
+value = 0
+family = "commander"
+icon = "commander"
+tags = ["land", "foot", "commander"]
+royal = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"
+remote = "when_barred"
+
+# Facing the enemy Commander.
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"
+royal_only = true

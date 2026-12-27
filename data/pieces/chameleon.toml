@@ -1,0 +1,16 @@
+# Moves like a queen; captures each enemy piece only the way that piece captures (the Chameleon of
+# Ultima): like a knight to take a knight, by withdrawing to take a withdrawer.
+id = "chameleon"
+name = "Chameleon"
+symbol = "H"
+glyph = "Ch"
+value = 500
+family = "legion"
+icon = "swirl"
+copies = "victims"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"

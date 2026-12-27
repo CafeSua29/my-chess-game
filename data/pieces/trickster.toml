@@ -1,0 +1,18 @@
+# Changes places with any piece of its side, or leaps like a knight.
+id = "trickster"
+name = "Kẻ lừa đảo"
+name_en = "Trickster"
+symbol = "T"
+glyph = "Tk"
+value = 350
+family = "original"
+icon = "mask"
+
+[[moves]]
+kind = "swap"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

@@ -1,0 +1,12 @@
+# Hexagonal fairy piece (roadmap 33): a long leap to the twelve cells four steps away that lie on no line of the rook or the bishop, over anything in between.
+id = "hex_camel"
+name = "Lạc đà lục giác"
+name_en = "Hex Camel"
+symbol = "L"
+value = 250
+family = "hex_fairy"
+icon = "zebra"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 3], [3, 1], [4, -1], [4, -3], [3, -4], [1, -4], [-1, -3], [-3, -1], [-4, 1], [-4, 3], [-3, 4], [-1, 4]]

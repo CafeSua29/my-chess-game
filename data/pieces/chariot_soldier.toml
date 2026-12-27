@@ -1,0 +1,21 @@
+# Slides vertically and diagonally; up to two squares sideways.
+id = "chariot_soldier"
+name = "Chariot Soldier"
+symbol = "C"
+glyph = "車兵"
+value = 780
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0]]
+max = 2

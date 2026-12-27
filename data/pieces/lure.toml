@@ -1,0 +1,20 @@
+# Moves by changing places with any piece of its side. Captures one square diagonally. The piece
+# that captures it dies too.
+id = "lure"
+name = "Lure"
+symbol = "L"
+glyph = "Lu"
+value = 200
+family = "rogue"
+icon = "lantern"
+kills_captor = true
+
+[[moves]]
+kind = "swap"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "capture"

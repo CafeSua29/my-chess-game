@@ -1,0 +1,18 @@
+# One step forward; across the river also one step sideways. Never promotes. Needs the zone "far_side".
+id = "soldier"
+name = "Tốt (Soldier)"
+name_en = "Soldier"
+symbol = "S"
+glyph = "兵"
+value = 100
+family = "xiangqi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "mirror"
+from_zone = "far_side"

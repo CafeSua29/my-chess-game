@@ -1,0 +1,15 @@
+# Moves like a knight. After its move it also captures the enemy pieces on the corners of the
+# rectangle it forms with its king.
+id = "strategist"
+name = "Strategist"
+symbol = "S"
+glyph = "St"
+value = 550
+family = "legion"
+icon = "book"
+coordinates = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

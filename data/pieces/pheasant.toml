@@ -1,0 +1,16 @@
+# Jumps two squares straight ahead, or steps diagonally back.
+id = "pheasant"
+name = "Pheasant"
+symbol = "H"
+glyph = "雉"
+value = 120
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 2]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, -1]]
+symmetry = "mirror"

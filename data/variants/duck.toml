@@ -1,0 +1,15 @@
+id = "duck"
+name = "Cờ vịt"
+name_en = "Duck chess"
+description = "Hai bên chung một con vịt. Mỗi lượt gồm một nước đi rồi dời vịt sang một ô trống khác: không quân nào đứng lên hay đi xuyên qua vịt, chỉ Mã nhảy qua được, và không ai ăn được vịt. Không có chiếu: bắt Vua đối thủ để thắng. Bên tới lượt mà hết nước đi thì thắng."
+description_en = "Both sides share a duck. A turn is a move, then putting the duck on another empty square: nothing stands on the duck or slides through it, only knights jump over, and nobody captures it. There is no check: capture the enemy king to win. A side to move without a move wins."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+duck = true
+stalemate_wins = true
+max_plies = 400
+tiles = ["duck"]
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]

@@ -1,0 +1,28 @@
+id = "flag-fog"
+name = "Cướp cờ"
+name_en = "Capture the flag"
+description = "Bàn 8x9 có sương. Mỗi bên giữ một Lá cờ (F) không bao giờ đi; mất cờ là thua. Hai Chiến lũy (Z) cạnh cờ chỉ bị quân royal ăn, tức là không ai ăn được; hai Lính khiên (E) đứng cạnh cờ thì cờ không bị ăn. Hải đăng (I) đứng yên và soi sáng 4 ô quanh mình; Kiểm lâm (G) đi như Mã và nhìn 2 ô."
+description_en = "8x9 board with fog. Each side guards a Flag (F) that never moves; lose it and you lose. The two Barricades (Z) next to it can only be taken by royal pieces, so in practice by nobody; while a Shieldbearer (E) stands next to the flag, the flag cannot be taken. Beacons (I) never move and light up 4 squares around; the Ranger (G) moves like a knight and sees 2 squares around."
+width = 8
+height = 9
+# Knight and queen are there for promotions.
+pieces = ["flag", "barricade", "shieldbearer", "beacon", "ranger", "rook", "bishop", "queen", "knight", "pawn"]
+fog = true
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "rgbzfzqr",
+    "pppeeppp",
+    "1i4i1",
+    "8",
+    "8",
+    "8",
+    "1I4I1",
+    "PPPEEPPP",
+    "RGBZFZQR",
+]
+
+[symbols]
+barricade = "Z"
+beacon = "I"
+ranger = "G"

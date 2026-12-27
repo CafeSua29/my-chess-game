@@ -1,0 +1,22 @@
+# Slides up to two squares diagonally without capturing, or steps one square along a file or rank.
+# After a straight move it also captures the enemy piece right in front of it.
+id = "harpooner"
+name = "Harpooner"
+symbol = "P"
+glyph = "Hp"
+value = 350
+family = "legion"
+icon = "crosshair"
+approaches = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

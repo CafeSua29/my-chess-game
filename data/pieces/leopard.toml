@@ -1,0 +1,11 @@
+# A king step in every direction except sideways.
+id = "leopard"
+name = "Ferocious Leopard"
+symbol = "L"
+glyph = "豹"
+value = 260
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]

@@ -1,0 +1,10 @@
+id = "knight"
+name = "Knight"
+symbol = "N"
+value = 300
+family = "chess"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

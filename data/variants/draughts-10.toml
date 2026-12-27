@@ -1,0 +1,27 @@
+id = "draughts-10"
+name = "Cờ đam quốc tế"
+name_en = "International draughts"
+description = "Cờ đam 10x10 đúng luật quốc tế, không Vua, mỗi bên 20 quân trên ô tối. Quân đam đi chéo lên 1 ô, nhảy ăn quân kề bên cả lên lẫn xuống; dừng ở hàng cuối thì thành Đam vương, trượt chéo xa và nhảy ăn từ xa, đáp xuống ô trống nào phía sau cũng được. Bắt buộc ăn, và phải chọn cách ăn được nhiều quân nhất; quân bị ăn trong một chuỗi không được nhảy qua lần nữa. Ăn hết quân đối thủ, hoặc để họ hết nước đi, là thắng."
+description_en = "10x10 draughts by the international rules, without a chess king: 20 men a side on the dark squares. A man steps one square diagonally forward and jumps a piece next to it forward or back; one that ends its move on the last rank becomes a flying king, which slides along diagonals and jumps from afar, landing on any empty square beyond. Capturing is forced, and the capture that takes the most pieces must be played; a piece taken in a chain cannot be jumped twice. Take every enemy piece, or leave them without a move, to win."
+width = 10
+height = 10
+pieces = ["draughts_man", "flying_king"]
+fog = false
+win = "capture_all"
+max_plies = 400
+stalemate_loses = true
+forced_capture = true
+chain_captures = true
+max_capture = true
+setup = [
+    "1m1m1m1m1m",
+    "m1m1m1m1m1",
+    "1m1m1m1m1m",
+    "m1m1m1m1m1",
+    "10",
+    "10",
+    "1M1M1M1M1M",
+    "M1M1M1M1M1",
+    "1M1M1M1M1M",
+    "M1M1M1M1M1",
+]

@@ -1,0 +1,15 @@
+# Leaps like a knight. After a capture it turns into the piece it took (never a royal one).
+id = "thief"
+name = "Kẻ trộm"
+name_en = "Thief"
+symbol = "T"
+glyph = "Tf"
+value = 400
+family = "original"
+icon = "hood"
+mirrors = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

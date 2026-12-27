@@ -1,0 +1,22 @@
+# Slides up to four squares along a file or rank, or steps one square diagonally. It captures the
+# piece right in front of where it stops, and the piece right behind where it started.
+id = "vanguard"
+name = "Vanguard"
+symbol = "V"
+glyph = "Vg"
+value = 650
+family = "legion"
+icon = "helmet_plume"
+approaches = true
+withdraws = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 4
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

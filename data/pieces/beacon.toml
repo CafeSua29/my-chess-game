@@ -1,0 +1,11 @@
+# Never moves. Under fog it lights up every square within four king steps.
+id = "beacon"
+name = "Hải đăng"
+name_en = "Beacon"
+symbol = "B"
+glyph = "Be"
+value = 150
+family = "original"
+icon = "flame"
+sight = 4
+immobile = true

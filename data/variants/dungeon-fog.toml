@@ -1,0 +1,39 @@
+id = "dungeon-fog"
+name = "Hầm ngục trong sương"
+name_en = "Dungeon in the fog"
+description = "Bàn 10x10 có sương và mai phục (mỗi bên giấu được 1 quân), với các quân hầm ngục mà sương làm khó đoán: Wraith (T) chỉ ăn được quân địch cùng màu ô mà bên mình thấy, Basilisk (S) làm đông cứng quân bên cạnh và Heir (H) che cho Vua trong 3 ô, kể cả khi đứng trong sương (nước đi va phải nó thì không xảy ra), Lure (L) đổi chỗ với quân mình, Skirmisher và Raider (V, O) đi 2 hoặc 3 bước ngang dọc qua ô trống, Drake (D), Prowler (X) chạy dọc mép bàn và đập vỡ đá, Zealot (Z) chết thì nổ, Ember và Firebird (E, B) chết thì sống lại ở góc, Recruiter (C), Standard Bearer (F), Mirage (M), Arquebusier (A). Bốn ô đá giữa bàn. Bắt vua đối thủ để thắng."
+description_en = "10x10 board with fog and ambush (one hidden piece a side) and the dungeon pieces the fog makes hard to read: the Wraith (T) only takes enemy pieces on its colour that its side can see, the Basilisk (S) freezes its neighbours and the Heir (H) shields its king within 3 squares, even from the fog (a move that runs into one does not happen), the Lure (L) changes places with its own pieces, the Skirmisher and the Raider (V, O) take 2 or 3 orthogonal steps through empty squares, the Drake (D), the Prowler (X) runs along the edge and breaks rocks, the Zealot (Z) blows up when it dies, the Ember and the Firebird (E, B) come back in their corner, the Recruiter (C), the Standard Bearer (F), the Mirage (M), the Arquebusier (A). Four rocks in the middle. Capture the enemy king to win."
+width = 10
+height = 10
+# The queen is listed for the marchers to promote to.
+pieces = [
+    "king", "queen", "marcher", "skirmisher", "raider", "drake", "prowler", "heir", "standard_bearer",
+    "lure", "zealot", "mirage", "arquebusier", "firebird", "ember", "recruiter", "wraith", "basilisk",
+]
+fog = true
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "xodhkmfbax",
+    "vlteczetlv",
+    "ppppsppppp",
+    "10",
+    "10",
+    "10",
+    "10",
+    "PPPPSPPPPP",
+    "VLTECZETLV",
+    "XODHKMFBAX",
+]
+
+tiles = ["rock"]
+# Same row order as setup: the first row is rank 10.
+map = ["10", "10", "10", "10", "2#4#2", "2#4#2", "10", "10", "10", "10"]
+
+[symbols]
+marcher = "P"
+raider = "O"
+
+# Each side may keep one piece in ambush at a time.
+[ambush]
+max_hidden = 1

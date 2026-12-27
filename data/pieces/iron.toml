@@ -1,0 +1,16 @@
+# The three forward steps.
+id = "iron"
+name = "Iron General"
+symbol = "I"
+glyph = "鉄"
+value = 150
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"

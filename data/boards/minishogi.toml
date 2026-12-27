@@ -1,0 +1,6 @@
+id = "minishogi"
+name = "Shogi nhỏ 5×5"
+name_en = "Minishogi 5×5"
+width = 5
+height = 5
+base = "minishogi"

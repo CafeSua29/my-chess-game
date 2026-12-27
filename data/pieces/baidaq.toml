@@ -1,0 +1,21 @@
+# The old pawn: never two steps, promotes to a ferz only.
+id = "baidaq"
+name = "Baidaq"
+symbol = "P"
+glyph = "Bq"
+value = 90
+family = "historic"
+icon = "helmet"
+promotes_to = ["ferz"]
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"

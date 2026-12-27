@@ -1,0 +1,12 @@
+# A ring of 160 squares for four players, one on each side (roadmap 40): a 14x14 octagon with a hole
+# of twelve squares in the middle.
+id = "ring-14"
+name = "Vành khuyên 14 · 4 người"
+name_en = "Ring 14 · 4 players"
+width = 14
+height = 14
+shape = "ring"
+players = 4
+corner = 3
+hole = 4
+back = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"]

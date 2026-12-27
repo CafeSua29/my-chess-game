@@ -1,0 +1,14 @@
+# Moves like a queen. After a capture it turns into the piece it took (never into a royal one).
+id = "mirage"
+name = "Mirage"
+symbol = "M"
+glyph = "Mg"
+value = 950
+family = "rogue"
+icon = "mask"
+mirrors = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

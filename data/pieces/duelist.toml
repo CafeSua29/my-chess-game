@@ -1,0 +1,14 @@
+# Moves like a queen, and dies after each capture: it trades itself for any piece.
+id = "duelist"
+name = "Duelist"
+symbol = "D"
+glyph = "Du"
+value = 420
+family = "arcane"
+icon = "axe"
+perishes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

@@ -1,0 +1,15 @@
+# Moves like a king. A piece it captures is pushed one square back instead of dying, when there is
+# room behind it.
+id = "wrestler"
+name = "Wrestler"
+symbol = "W"
+glyph = "Wr"
+value = 300
+family = "legion"
+icon = "club"
+pushes = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

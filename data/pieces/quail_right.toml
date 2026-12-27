@@ -1,0 +1,19 @@
+# Slides straight ahead and diagonally back to the left; one step diagonally back to the right.
+id = "quail_right"
+name = "Right Quail"
+symbol = "R"
+glyph = "右鶉"
+value = 250
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+
+[[moves]]
+kind = "slide"
+vectors = [[-1, -1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, -1]]

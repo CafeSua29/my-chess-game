@@ -1,0 +1,18 @@
+# A crab turned around: the two flattest knight jumps forward and the two steepest backward.
+id = "barc"
+name = "Barc"
+symbol = "B"
+glyph = "Bc"
+value = 180
+family = "fairy"
+icon = "crab"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 1]]
+symmetry = "mirror"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, -2]]
+symmetry = "mirror"

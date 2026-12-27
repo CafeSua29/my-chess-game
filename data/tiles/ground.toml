@@ -1,0 +1,10 @@
+id = "ground"
+name = "Đất liền"
+name_en = "Mainland"
+symbol = ";"
+# Cờ Tư Lệnh (roadmap 23). Troops and aircraft, no ships: those stay on the sea and on the plain
+# squares of the coast.
+enter = "tags"
+enter_tags = ["land", "aircraft"]
+pass = "tags"
+pass_tags = ["land", "aircraft"]

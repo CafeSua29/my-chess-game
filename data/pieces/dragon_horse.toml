@@ -1,0 +1,17 @@
+# A promoted bishop: bishop plus one orthogonal step.
+id = "dragon_horse"
+name = "Dragon Horse"
+symbol = "H"
+glyph = "馬"
+value = 550
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

@@ -1,0 +1,17 @@
+# Slides up to three squares in any direction. It captures the piece right in front of where it
+# stops, and the piece right behind where it started.
+id = "typhoon"
+name = "Typhoon"
+symbol = "Y"
+glyph = "Ty"
+value = 800
+family = "legion"
+icon = "swirl"
+approaches = true
+withdraws = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 3

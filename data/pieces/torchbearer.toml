@@ -1,0 +1,23 @@
+# A pawn that never advances two squares. Under fog it sees every square within two king steps.
+id = "torchbearer"
+name = "Người cầm đuốc"
+name_en = "Torchbearer"
+symbol = "T"
+glyph = "Tc"
+value = 120
+family = "original"
+icon = "flame"
+promotes_to = ["queen"]
+sight = 2
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"

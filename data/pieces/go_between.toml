@@ -1,0 +1,11 @@
+# One step forward or back.
+id = "go_between"
+name = "Go-Between"
+symbol = "G"
+glyph = "仲"
+value = 60
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [0, -1]]

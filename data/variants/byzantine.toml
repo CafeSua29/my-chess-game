@@ -1,0 +1,30 @@
+id = "byzantine"
+name = "Cờ Byzantine"
+name_en = "Byzantine chess"
+description = "Zatrikion, cờ vua bàn tròn của người Byzantine (từ khoảng thế kỷ 10): bàn vành khăn 16 múi, 4 vòng với quân của shatranj. Alfil (L) nhảy chéo 2 ô, Ferz (F) đi chéo 1 ô. Bốn Tốt mỗi phía đi về hai chiều ngược nhau, 1 ô mỗi nước; bàn không có hàng cuối nên Tốt không phong cấp. Không ai qua được lỗ ở giữa. Hai Tốt cùng phe đi ngược chiều mà chặn đầu nhau thì đối thủ được nhấc cả hai khỏi bàn trước khi đi, không mất lượt. Thắng khi chiếu hết, khi đối thủ hết nước đi, hoặc khi đối thủ chỉ còn Vua (nếu ngay nước sau họ cũng làm mình chỉ còn Vua thì hòa)."
+description_en = "Zatrikion, the round chess of the Byzantines (from about the 10th century): a ring of 16 sectors and 4 rings with the pieces of shatranj. The Alfil (L) jumps two squares diagonally, the Ferz (F) moves one square diagonally. The four pawns on either side go round in opposite directions, one square at a time; the board has no last rank, so pawns never promote. Nobody crosses the hole in the middle. When two pawns of one side meet head on, the other side may lift both off the board before it moves, at no cost. You win by checkmate, by leaving the enemy without a move, or by leaving them only the king (a draw if their very next move leaves you only yours)."
+geometry = "round"
+width = 16
+height = 5
+pieces = ["circular_pawn_right", "circular_pawn_left", "knight", "alfil", "rukh", "ferz", "shah"]
+fog = false
+win = "checkmate"
+stalemate_loses = true
+bare_king = true
+blocked_pair = ["circular_pawn_right", "circular_pawn_left"]
+max_plies = 0
+# A ring of four times sixteen squares: the fifth ring, the innermost, is the hole nobody crosses.
+# White's side; Black has the same half a turn further on, so that each king faces the other's ferz.
+setup = ["16", "2TKFP10", "2TLLP10", "2TNNP10", "2TRRP10"]
+
+tiles = ["void"]
+map = ["________________", "16", "16", "16", "16"]
+
+# Nothing promotes: no piece is named.
+[promotions]
+zone = "far_line"
+pieces = {}
+
+[[zones]]
+id = "far_line"
+squares = ["l1:m4"]

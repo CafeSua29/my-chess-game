@@ -1,0 +1,12 @@
+# Jumps two or three squares along queen lines (Musketeer chess).
+id = "hawk"
+name = "Hawk"
+symbol = "H"
+value = 600
+family = "fairy"
+icon = "bird"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0], [3, 0], [2, 2], [3, 3]]
+symmetry = "rotate4"

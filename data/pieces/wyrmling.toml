@@ -1,0 +1,15 @@
+# Like the drake, with up to two steps.
+id = "wyrmling"
+name = "Wyrmling"
+symbol = "W"
+glyph = "Wy"
+value = 500
+family = "rogue"
+icon = "dragon"
+
+[[moves]]
+kind = "path"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2
+turn = "fan"

@@ -1,0 +1,18 @@
+id = "scattered"
+name = "Địa hình ngẫu nhiên"
+name_en = "Random Ground"
+description = "Cờ vua 8x8, không sương, trên bản đồ bốc mới mỗi ván từ seed của ván: đá chặn mọi quân trừ quân bay, nước thì quân vào được nhưng chỉ quân bay hay biết bơi đi xuyên qua, bùn giữ quân đứng trong đó chỉ đi 1 ô. Ô nằm ngẫu nhiên khắp bàn, hai bên không giống nhau. Chiếu hết để thắng."
+description_en = "8x8 chess without fog on a map drawn anew for each game from its seed: rocks stop every piece but flyers, water lets pieces in but only flyers and swimmers through, and a piece in mud moves one square only. The tiles lie at random all over the board, not the same for the two sides. Checkmate to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+# The fifty-move and repetition rules end every game, so there is no ply limit.
+max_plies = 0
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+
+# Roadmap 33: drawn from the seed of the game on the empty squares between the armies.
+[scatter]
+terrain = ["rock", "water", "mud"]
+percent = 25

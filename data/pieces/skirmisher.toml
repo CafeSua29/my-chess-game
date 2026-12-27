@@ -1,0 +1,15 @@
+# Up to two orthogonal steps in one move, turning if it likes, through empty squares. Captures
+# only where it stops.
+id = "skirmisher"
+name = "Skirmisher"
+symbol = "V"
+glyph = "Sm"
+value = 300
+family = "rogue"
+icon = "spear"
+
+[[moves]]
+kind = "path"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2

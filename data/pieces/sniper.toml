@@ -1,0 +1,24 @@
+# Steps one square like a king without capturing. Shoots along queen lines at a piece at least
+# two squares away and stays where it is.
+id = "sniper"
+name = "Xạ thủ"
+name_en = "Sniper"
+symbol = "S"
+glyph = "Sn"
+value = 700
+family = "original"
+icon = "crosshair"
+returns = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+min = 2

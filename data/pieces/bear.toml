@@ -1,0 +1,19 @@
+# Moves like a king, or slides up to two squares orthogonally.
+id = "bear"
+name = "Bear"
+symbol = "B"
+glyph = "Ba"
+value = 430
+family = "arcane"
+icon = "bull"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2

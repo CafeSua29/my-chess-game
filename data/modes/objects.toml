@@ -1,0 +1,10 @@
+id = "objects"
+layer = "rule"
+name = "Vật thể"
+name_en = "Objects"
+description = "Bom, kho báu, thánh địa, cổng dịch chuyển và (khi có sương mù) tháp canh nằm ở chỗ ngẫu nhiên khắp bàn, không đối xứng."
+description_en = "Bombs, treasures, sanctuaries, portals and (with fog) watchtowers lie in random places all over the board, not the same for every side."
+order = 4
+win = "capture_royal"
+objects = ["bomb", "treasure", "sanctuary", "watchtower"]
+portals = 1

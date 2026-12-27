@@ -1,0 +1,28 @@
+id = "minishogi"
+name = "Shogi nhỏ 5x5"
+name_en = "Minishogi"
+description = "Shogi trên bàn 5x5, không sương: mỗi bên có Vua, Vàng, Bạc, Tượng, Xe và một Tốt. Quân bị ăn vào tay bên ăn và thả lại được; phong cấp ở hàng cuối. Luật thả như shogi: không hai Tốt một cột, không thả chỗ không đi được nữa, không chiếu hết bằng Tốt vừa thả. Lặp lại thế 4 lần là hòa, chiếu mãi thì thua. Ván ngắn, rất nhiều đòn."
+description_en = "Shogi on a 5x5 board, without fog: each side has a king, a gold, a silver, a bishop, a rook and one pawn. Captured pieces go to the hand of their captor and can be dropped again; pieces promote on the last rank. Drops follow the rules of shogi: no two pawns on a file, no drop where the piece could not move, no checkmate by a dropped pawn. A position that occurs four times is a draw, and perpetual check loses. Short and sharp."
+width = 5
+height = 5
+pieces = [
+    "king", "gold", "silver", "shogi_pawn", "tokin",
+    "shogi_rook", "shogi_bishop", "dragon_king", "dragon_horse",
+]
+fog = false
+win = "checkmate"
+stalemate_loses = true
+max_plies = 400
+repetition = 4
+setup = ["rbsgk", "4p", "5", "P4", "KGSBR"]
+
+[drops]
+one_per_file = ["shogi_pawn"]
+no_mate = ["shogi_pawn"]
+
+# A side that checks with every move of a repetition loses.
+[perpetual]
+
+[[zones]]
+id = "promotion_zone"
+squares = ["a5:e5"]

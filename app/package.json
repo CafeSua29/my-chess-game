@@ -1,0 +1,35 @@
+{
+  "name": "fog-chess-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fog Chess: offline chess against a bot, with fog of war and custom pieces.",
+  "author": "Fog Chess",
+  "main": "./out/main/index.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.1",
+    "electron-vite": "^6.0.0",
+    "playwright-core": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.2"
+  }
+}

@@ -1,0 +1,15 @@
+# Walks up to two king steps, turning as it likes, through empty squares only.
+id = "wolf"
+name = "Wolf"
+symbol = "W"
+glyph = "Wo"
+value = 450
+cost = 620
+family = "arcane"
+icon = "cat"
+
+[[moves]]
+kind = "path"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 2

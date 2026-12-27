@@ -1,0 +1,12 @@
+id = "fantasy-fog"
+name = "Fantasy Fog"
+description = "Sương mù với quân tùy biến: Dragon (Hậu + Mã) thay Hậu, Mage (Tượng + Mã) thay Mã. Bắt vua đối thủ để thắng."
+description_en = "Fog of war with custom pieces: a Dragon (queen + knight) instead of the queen, Mages (bishop + knight) instead of the knights. Capture the enemy king to win."
+width = 8
+height = 8
+# Queen and knight are listed so that pawns can still promote to them.
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king", "dragon", "mage"]
+fog = true
+win = "capture_royal"
+max_plies = 300
+setup = ["rmbdkbmr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RMBDKBMR"]

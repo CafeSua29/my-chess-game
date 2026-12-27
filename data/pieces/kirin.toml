@@ -1,0 +1,17 @@
+# One diagonal step, or a jump of two squares orthogonally.
+id = "kirin"
+name = "Kirin"
+symbol = "K"
+glyph = "麒"
+value = 300
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"

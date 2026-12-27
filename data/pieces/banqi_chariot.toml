@@ -1,0 +1,14 @@
+# Fourth in rank.
+id = "banqi_chariot"
+name = "Xe (nửa bàn)"
+name_en = "Chariot (Banqi)"
+symbol = "R"
+glyph = "俥"
+value = 240
+family = "banqi"
+prey = ["banqi_chariot", "banqi_horse", "banqi_cannon", "banqi_soldier"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

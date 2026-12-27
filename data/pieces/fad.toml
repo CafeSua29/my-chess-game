@@ -1,0 +1,12 @@
+# Ferz plus alfil plus dabbaba.
+id = "fad"
+name = "FAD"
+symbol = "F"
+value = 450
+family = "fairy"
+icon = "elephant"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1], [2, 2], [2, 0]]
+symmetry = "rotate4"

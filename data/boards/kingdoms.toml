@@ -1,0 +1,7 @@
+id = "kingdoms"
+name = "Bàn Cờ Tam Quốc"
+name_en = "Three Kingdoms board"
+width = 9
+height = 15
+players = 3
+base = "three-kingdoms"

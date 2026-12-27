@@ -1,0 +1,17 @@
+# Slides up to two squares along a file or rank. A piece it captures is pushed one square on
+# instead of dying, when there is room; the pieces of its side next to it cannot be captured.
+id = "siege_ram"
+name = "Siege Ram"
+symbol = "R"
+glyph = "SR"
+value = 500
+family = "legion"
+icon = "siege"
+pushes = true
+guards = 1
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2

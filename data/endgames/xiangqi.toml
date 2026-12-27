@@ -1,0 +1,759 @@
+# Made by `chess-cli finds --kind endgames --count 9 --seed 1000` with Pikafish, which weighed each
+# position and played it out. Red is the player. Not written by hand.
+variant = "xiangqi"
+
+[[endgames]]
+id = "xiangqi-soldier-81e3ae6e"
+theme = "soldier"
+goal = "win"
+fen = "9/5g3/2S2a3/9/9/9/9/9/5G3/9 w - - 0 1"
+rating = 940
+
+[[endgames]]
+id = "xiangqi-soldier-3ebe386e"
+theme = "soldier"
+goal = "win"
+fen = "9/3S5/4g4/9/9/9/9/5G3/9/9 w - - 0 1"
+rating = 970
+
+[[endgames]]
+id = "xiangqi-soldier-2b2c2a46"
+theme = "soldier"
+goal = "win"
+fen = "9/2S1g4/9/9/9/9/9/9/9/5G3 w - - 0 1"
+rating = 990
+
+[[endgames]]
+id = "xiangqi-soldier-d2b35c06"
+theme = "soldier"
+goal = "win"
+fen = "4g4/9/5a3/4S4/9/9/9/4G4/9/9 w - - 0 1"
+rating = 1050
+
+[[endgames]]
+id = "xiangqi-soldier-0620f6b6"
+theme = "soldier"
+goal = "win"
+fen = "9/4g4/5a3/9/4S4/9/9/9/9/4G4 w - - 0 1"
+rating = 1070
+
+[[endgames]]
+id = "xiangqi-soldier-62aa0b2e"
+theme = "soldier"
+goal = "win"
+fen = "9/5g3/5aS2/9/9/9/9/9/9/4G4 w - - 0 1"
+rating = 1090
+
+[[endgames]]
+id = "xiangqi-soldier-a68bcc88"
+theme = "soldier"
+goal = "draw"
+fen = "3g5/9/9/9/9/9/3s5/4G4/4A4/9 w - - 0 1"
+rating = 1300
+
+[[endgames]]
+id = "xiangqi-soldier-8afeb370"
+theme = "soldier"
+goal = "draw"
+fen = "9/3g5/9/9/9/9/9/9/3sA4/5G3 w - - 0 1"
+rating = 1300
+
+[[endgames]]
+id = "xiangqi-soldier-8e993fd2"
+theme = "soldier"
+goal = "draw"
+fen = "9/4g4/9/9/9/9/9/4s4/4AG3/9 w - - 0 1"
+rating = 1700
+
+[[endgames]]
+id = "xiangqi-two-soldiers-7ddf35a4"
+theme = "two_soldiers"
+goal = "win"
+fen = "3g1a3/1SS6/9/9/9/9/9/9/9/4G4 w - - 0 1"
+rating = 840
+
+[[endgames]]
+id = "xiangqi-two-soldiers-b7207e18"
+theme = "two_soldiers"
+goal = "win"
+fen = "9/4g4/2S1ea3/3S5/9/9/9/4G4/9/9 w - - 0 1"
+rating = 860
+
+[[endgames]]
+id = "xiangqi-two-soldiers-ec5fbd30"
+theme = "two_soldiers"
+goal = "win"
+fen = "9/9/S3g3e/9/6S2/9/9/5G3/9/9 w - - 0 1"
+rating = 1050
+
+[[endgames]]
+id = "xiangqi-two-soldiers-f7d3bff6"
+theme = "two_soldiers"
+goal = "win"
+fen = "3a5/4S4/4g1S2/9/9/9/9/9/5G3/9 w - - 0 1"
+rating = 1070
+
+[[endgames]]
+id = "xiangqi-two-soldiers-065306e0"
+theme = "two_soldiers"
+goal = "win"
+fen = "2e6/9/e3g4/9/1SS6/9/9/9/9/3G5 w - - 0 1"
+rating = 1090
+
+[[endgames]]
+id = "xiangqi-two-soldiers-79d69519"
+theme = "two_soldiers"
+goal = "win"
+fen = "9/4g3S/9/4S4/9/3h5/9/9/4G4/9 w - - 0 1"
+rating = 1130
+
+[[endgames]]
+id = "xiangqi-two-soldiers-f6d6a115"
+theme = "two_soldiers"
+goal = "draw"
+fen = "5g3/9/9/4H4/9/9/3s4s/9/9/3G5 w - - 0 1"
+rating = 1300
+
+[[endgames]]
+id = "xiangqi-two-soldiers-b46cbee5"
+theme = "two_soldiers"
+goal = "draw"
+fen = "9/3H1g3/9/9/9/5s3/2s6/9/9/3G5 w - - 0 1"
+rating = 1770
+
+[[endgames]]
+id = "xiangqi-two-soldiers-e889b3b6"
+theme = "two_soldiers"
+goal = "draw"
+fen = "9/9/5g3/9/C8/9/9/4s3s/9/3G5 w - - 0 1"
+rating = 1840
+
+[[endgames]]
+id = "xiangqi-horse-0813e69d"
+theme = "horse"
+goal = "win"
+fen = "2H6/3g5/5a3/9/9/9/9/5G3/9/9 w - - 0 1"
+rating = 900
+
+[[endgames]]
+id = "xiangqi-horse-29d9eaad"
+theme = "horse"
+goal = "win"
+fen = "9/9/3g1H2e/9/9/9/9/9/9/4G4 w - - 0 1"
+rating = 920
+
+[[endgames]]
+id = "xiangqi-horse-5b0f7f2b"
+theme = "horse"
+goal = "win"
+fen = "3H5/3g5/9/9/9/9/9/9/5G3/9 w - - 0 1"
+rating = 970
+
+[[endgames]]
+id = "xiangqi-horse-a2ed7857"
+theme = "horse"
+goal = "win"
+fen = "9/9/H2g5/9/2e6/9/9/9/9/4G4 w - - 0 1"
+rating = 1010
+
+[[endgames]]
+id = "xiangqi-horse-e9976d5f"
+theme = "horse"
+goal = "win"
+fen = "9/4a4/3g1a3/2H6/9/9/9/5G3/9/9 w - - 0 1"
+rating = 1450
+
+[[endgames]]
+id = "xiangqi-horse-8e35495b"
+theme = "horse"
+goal = "win"
+fen = "5a3/4g4/3a5/6H2/9/9/9/5G3/9/9 w - - 0 1"
+rating = 1470
+
+[[endgames]]
+id = "xiangqi-horse-a4454301"
+theme = "horse"
+goal = "draw"
+fen = "4g4/9/9/9/6h2/6E2/9/9/5G3/9 w - - 0 1"
+rating = 1400
+
+[[endgames]]
+id = "xiangqi-horse-ca3568c3"
+theme = "horse"
+goal = "draw"
+fen = "9/4g4/9/1h7/9/2E6/9/9/5G3/9 w - - 0 1"
+rating = 1400
+
+[[endgames]]
+id = "xiangqi-horse-8a9eb293"
+theme = "horse"
+goal = "draw"
+fen = "3g5/9/9/9/9/9/9/3A5/4A4/2h1G4 w - - 0 1"
+rating = 1500
+
+[[endgames]]
+id = "xiangqi-cannon-1724ee4e"
+theme = "cannon"
+goal = "win"
+fen = "9/3Ca4/3g5/9/9/9/9/3A5/4G4/9 w - - 0 1"
+rating = 1010
+
+[[endgames]]
+id = "xiangqi-cannon-c5b33472"
+theme = "cannon"
+goal = "win"
+fen = "3g1C3/4a4/9/9/9/9/9/5G3/9/5A3 w - - 0 1"
+rating = 1040
+
+[[endgames]]
+id = "xiangqi-cannon-a71b8b2c"
+theme = "cannon"
+goal = "win"
+fen = "4Ca3/4g4/9/9/9/9/9/5A3/9/3G5 w - - 0 1"
+rating = 1060
+
+[[endgames]]
+id = "xiangqi-cannon-8180057c"
+theme = "cannon"
+goal = "win"
+fen = "9/9/3gea3/9/9/7C1/9/3A5/3G5/9 w - - 0 1"
+rating = 1260
+
+[[endgames]]
+id = "xiangqi-cannon-a8733b5e"
+theme = "cannon"
+goal = "win"
+fen = "3a5/3g5/3C1a3/9/9/9/9/5G3/4A4/9 w - - 0 1"
+rating = 1380
+
+[[endgames]]
+id = "xiangqi-cannon-e6a690b8"
+theme = "cannon"
+goal = "win"
+fen = "5g3/4a4/3a1C3/9/9/9/9/3G5/4A4/9 w - - 0 1"
+rating = 1460
+
+[[endgames]]
+id = "xiangqi-cannon-51a8a198"
+theme = "cannon"
+goal = "draw"
+fen = "3ag4/9/9/9/9/9/9/3GE4/9/1c3A3 w - - 0 1"
+rating = 1400
+
+[[endgames]]
+id = "xiangqi-cannon-8399f354"
+theme = "cannon"
+goal = "draw"
+fen = "4c4/9/3g1a3/9/9/9/9/E8/4AG3/9 w - - 0 1"
+rating = 1400
+
+[[endgames]]
+id = "xiangqi-cannon-7b3db1fc"
+theme = "cannon"
+goal = "draw"
+fen = "9/9/4ga3/c8/9/2E6/9/5G3/9/5A3 w - - 0 1"
+rating = 1400
+
+[[endgames]]
+id = "xiangqi-chariot-030413dd"
+theme = "chariot"
+goal = "win"
+fen = "9/3g5/3a1a3/9/3R5/9/9/9/5c3/4G4 w - - 0 1"
+rating = 1110
+
+[[endgames]]
+id = "xiangqi-chariot-e8a3ca99"
+theme = "chariot"
+goal = "win"
+fen = "3a5/4g4/3a5/9/5c3/9/9/7R1/9/3G5 w - - 0 1"
+rating = 1140
+
+[[endgames]]
+id = "xiangqi-chariot-0713310b"
+theme = "chariot"
+goal = "win"
+fen = "3g5/4a4/5a3/9/9/4R4/9/9/3c5/5G3 w - - 0 1"
+rating = 1300
+
+[[endgames]]
+id = "xiangqi-chariot-4ce9b197"
+theme = "chariot"
+goal = "win"
+fen = "4gae2/9/4ea3/9/1R7/9/9/9/4G4/9 w - - 0 1"
+rating = 1320
+
+[[endgames]]
+id = "xiangqi-chariot-e916561b"
+theme = "chariot"
+goal = "win"
+fen = "5ge2/4a4/R2a5/9/2e6/9/9/9/4G4/9 w - - 0 1"
+rating = 1340
+
+[[endgames]]
+id = "xiangqi-chariot-b5bf7c9d"
+theme = "chariot"
+goal = "win"
+fen = "2e2g3/4a4/4ea3/9/9/7R1/9/4G4/9/9 w - - 0 1"
+rating = 1410
+
+[[endgames]]
+id = "xiangqi-chariot-a6878449"
+theme = "chariot"
+goal = "draw"
+fen = "3g5/9/9/9/9/9/9/3A1G3/3rA4/2E3E2 w - - 0 1"
+rating = 1610
+
+[[endgames]]
+id = "xiangqi-chariot-f69ccd85"
+theme = "chariot"
+goal = "draw"
+fen = "9/4g2r1/9/9/9/2E3E2/9/3A1A3/9/3G5 w - - 0 1"
+rating = 1750
+
+[[endgames]]
+id = "xiangqi-chariot-89c4efa7"
+theme = "chariot"
+goal = "draw"
+fen = "1C7/3g5/8r/9/9/9/9/5A3/9/4GA3 w - - 0 1"
+rating = 1850
+
+[[endgames]]
+id = "xiangqi-horse-soldier-fe789415"
+theme = "horse_soldier"
+goal = "win"
+fen = "9/3Hg4/8e/7S1/2e6/9/9/5G3/9/9 w - - 0 1"
+rating = 1030
+
+[[endgames]]
+id = "xiangqi-horse-soldier-96b69c43"
+theme = "horse_soldier"
+goal = "win"
+fen = "3a2e2/4g4/5H2e/6S2/9/9/9/9/5G3/9 w - - 0 1"
+rating = 1140
+
+[[endgames]]
+id = "xiangqi-horse-soldier-de28275d"
+theme = "horse_soldier"
+goal = "win"
+fen = "5a3/4S4/3a1g3/9/9/9/9/1H7/9/4G4 w - - 0 1"
+rating = 1210
+
+[[endgames]]
+id = "xiangqi-horse-soldier-2f134ade"
+theme = "horse_soldier"
+goal = "win"
+fen = "5a3/9/3g1a3/4h4/H2S5/9/9/4G4/9/9 w - - 0 1"
+rating = 1210
+
+[[endgames]]
+id = "xiangqi-horse-soldier-fb669a0f"
+theme = "horse_soldier"
+goal = "win"
+fen = "5a3/9/S2g4e/9/2e6/9/9/2H6/5G3/9 w - - 0 1"
+rating = 1270
+
+[[endgames]]
+id = "xiangqi-horse-soldier-435506db"
+theme = "horse_soldier"
+goal = "win"
+fen = "2H1g1e2/4a4/e8/9/4S4/9/9/9/4G4/9 w - - 0 1"
+rating = 1300
+
+[[endgames]]
+id = "xiangqi-horse-soldier-40ad43e4"
+theme = "horse_soldier"
+goal = "draw"
+fen = "9/5g3/4H4/3h5/9/9/9/5A3/2s6/3AG4 w - - 0 1"
+rating = 1230
+
+[[endgames]]
+id = "xiangqi-horse-soldier-11924282"
+theme = "horse_soldier"
+goal = "draw"
+fen = "3H5/4g4/9/9/9/2E6/s8/9/7h1/3G5 w - - 0 1"
+rating = 1320
+
+[[endgames]]
+id = "xiangqi-horse-soldier-f4a90ab9"
+theme = "horse_soldier"
+goal = "draw"
+fen = "3g4h/9/9/9/S8/9/s8/5A3/4G4/3A5 w - - 0 1"
+rating = 1700
+
+[[endgames]]
+id = "xiangqi-cannon-soldier-9c049008"
+theme = "cannon_soldier"
+goal = "win"
+fen = "3a5/4a4/3C1g3/3S5/9/9/9/3AG4/9/9 w - - 0 1"
+rating = 920
+
+[[endgames]]
+id = "xiangqi-cannon-soldier-14ed618c"
+theme = "cannon_soldier"
+goal = "win"
+fen = "9/3g5/4S3e/1C7/6e2/9/9/4GA3/9/9 w - - 0 1"
+rating = 1100
+
+[[endgames]]
+id = "xiangqi-cannon-soldier-4e123370"
+theme = "cannon_soldier"
+goal = "win"
+fen = "3a5/3Cg4/3a5/S8/9/9/9/5G3/4A4/9 w - - 0 1"
+rating = 1160
+
+[[endgames]]
+id = "xiangqi-cannon-soldier-8e988c0c"
+theme = "cannon_soldier"
+goal = "win"
+fen = "2e6/9/4g3e/9/6S2/9/9/C8/4A4/4G4 w - - 0 1"
+rating = 1280
+
+[[endgames]]
+id = "xiangqi-cannon-soldier-0b0e39ca"
+theme = "cannon_soldier"
+goal = "win"
+fen = "9/4g4/8S/9/2e3e2/9/6C2/3G5/9/5A3 w - - 0 1"
+rating = 1370
+
+[[endgames]]
+id = "xiangqi-cannon-soldier-e7d98c47"
+theme = "cannon_soldier"
+goal = "win"
+fen = "3g5/7C1/e1h6/9/S8/9/9/3A5/4G4/9 w - - 0 1"
+rating = 1410
+
+[[endgames]]
+id = "xiangqi-cannon-soldier-d937b1b0"
+theme = "cannon_soldier"
+goal = "draw"
+fen = "3g5/4a3C/9/9/9/2E6/9/5As2/3c5/5G3 w - - 0 1"
+rating = 1480
+
+[[endgames]]
+id = "xiangqi-cannon-soldier-e5308081"
+theme = "cannon_soldier"
+goal = "draw"
+fen = "2ca5/9/4g4/9/9/9/9/4E4/3s1GH2/9 w - - 0 1"
+rating = 1520
+
+[[endgames]]
+id = "xiangqi-cannon-soldier-80d047d1"
+theme = "cannon_soldier"
+goal = "draw"
+fen = "3a3c1/3H5/3g5/9/9/9/9/4s4/4AG3/3A5 w - - 0 1"
+rating = 1520
+
+[[endgames]]
+id = "xiangqi-horse-cannon-329b9a7d"
+theme = "horse_cannon"
+goal = "win"
+fen = "3a1a3/4C4/3g5/9/9/9/7H1/9/9/4G4 w - - 0 1"
+rating = 860
+
+[[endgames]]
+id = "xiangqi-horse-cannon-d3f6b393"
+theme = "horse_cannon"
+goal = "win"
+fen = "3g5/4a4/3a1H1C1/9/9/9/5s3/9/4G4/9 w - - 0 1"
+rating = 1110
+
+[[endgames]]
+id = "xiangqi-horse-cannon-08cbcf3c"
+theme = "horse_cannon"
+goal = "win"
+fen = "9/4a4/3a1g3/9/8H/9/9/1h7/1C2G4/9 w - - 0 1"
+rating = 1130
+
+[[endgames]]
+id = "xiangqi-horse-cannon-837ab36e"
+theme = "horse_cannon"
+goal = "win"
+fen = "6H2/4ag3/5a3/9/7h1/9/9/8C/9/4G4 w - - 0 1"
+rating = 1150
+
+[[endgames]]
+id = "xiangqi-horse-cannon-182c1a2d"
+theme = "horse_cannon"
+goal = "win"
+fen = "3g5/9/3a1a3/9/9/6Hs1/4C4/9/9/3G5 w - - 0 1"
+rating = 1310
+
+[[endgames]]
+id = "xiangqi-horse-cannon-12251611"
+theme = "horse_cannon"
+goal = "win"
+fen = "3a1ge2/9/8H/9/2e6/9/9/4G4/8C/9 w - - 0 1"
+rating = 1340
+
+[[endgames]]
+id = "xiangqi-horse-cannon-f7858f42"
+theme = "horse_cannon"
+goal = "draw"
+fen = "5g3/9/5h3/9/8c/4H4/9/3A1G3/9/3A5 w - - 0 1"
+rating = 1700
+
+[[endgames]]
+id = "xiangqi-horse-cannon-f6d0d209"
+theme = "horse_cannon"
+goal = "draw"
+fen = "5g3/9/8c/9/9/9/9/E4h3/9/5GE2 w - - 0 1"
+rating = 1700
+
+[[endgames]]
+id = "xiangqi-horse-cannon-e23d070a"
+theme = "horse_cannon"
+goal = "draw"
+fen = "9/2H6/5g3/9/9/h1c6/9/4GA3/9/5A3 w - - 0 1"
+rating = 1800
+
+[[endgames]]
+id = "xiangqi-two-horses-688eda0a"
+theme = "two_horses"
+goal = "win"
+fen = "6e2/9/3g4e/9/H5H2/9/9/9/9/5G3 w - - 0 1"
+rating = 910
+
+[[endgames]]
+id = "xiangqi-two-horses-a9dd0a83"
+theme = "two_horses"
+goal = "win"
+fen = "3aga3/9/9/9/4H4/2H6/9/9/3G4h/9 w - - 0 1"
+rating = 1110
+
+[[endgames]]
+id = "xiangqi-two-horses-8ef7ba72"
+theme = "two_horses"
+goal = "win"
+fen = "3a1g3/9/e2H5/8c/9/9/9/9/3G4H/9 w - - 0 1"
+rating = 1130
+
+[[endgames]]
+id = "xiangqi-two-horses-4d6231d0"
+theme = "two_horses"
+goal = "win"
+fen = "2e6/4g4/4H4/9/2e6/4H4/9/3G5/9/9 w - - 0 1"
+rating = 1160
+
+[[endgames]]
+id = "xiangqi-two-horses-4d938674"
+theme = "two_horses"
+goal = "win"
+fen = "2e6/4H4/e2ag4/H8/9/9/9/3G5/9/9 w - - 0 1"
+rating = 1200
+
+[[endgames]]
+id = "xiangqi-two-horses-f1368600"
+theme = "two_horses"
+goal = "win"
+fen = "3a5/3g5/3a5/9/9/9/3H5/4s4/3GH4/9 w - - 0 1"
+rating = 1230
+
+[[endgames]]
+id = "xiangqi-two-horses-f40d265b"
+theme = "two_horses"
+goal = "draw"
+fen = "9/3g5/9/9/3h5/9/5h3/6H1E/3G5/9 w - - 0 1"
+rating = 1710
+
+[[endgames]]
+id = "xiangqi-two-horses-36477735"
+theme = "two_horses"
+goal = "draw"
+fen = "9/9/5g3/9/9/5h3/9/E4G3/9/3h1H3 w - - 0 1"
+rating = 1730
+
+[[endgames]]
+id = "xiangqi-two-horses-409935b2"
+theme = "two_horses"
+goal = "draw"
+fen = "5h3/9/5g3/9/1C7/9/9/E4A3/8h/4G4 w - - 0 1"
+rating = 1850
+
+[[endgames]]
+id = "xiangqi-two-cannons-27adbbbc"
+theme = "two_cannons"
+goal = "win"
+fen = "3a1a3/C8/3Cg4/9/9/9/9/3A5/1s7/3G5 w - - 0 1"
+rating = 1130
+
+[[endgames]]
+id = "xiangqi-two-cannons-d4f03962"
+theme = "two_cannons"
+goal = "win"
+fen = "2ea1a3/8C/e2g4C/9/9/9/9/4G4/9/5A3 w - - 0 1"
+rating = 1170
+
+[[endgames]]
+id = "xiangqi-two-cannons-2537efe4"
+theme = "two_cannons"
+goal = "win"
+fen = "5a3/4a4/4g4/9/8C/9/9/2sC1G3/9/3A5 w - - 0 1"
+rating = 1210
+
+[[endgames]]
+id = "xiangqi-two-cannons-37cdff5c"
+theme = "two_cannons"
+goal = "win"
+fen = "4C4/4g4/3a1a3/9/9/9/9/5G3/3s3C1/3A5 w - - 0 1"
+rating = 1260
+
+[[endgames]]
+id = "xiangqi-two-cannons-03cc2bab"
+theme = "two_cannons"
+goal = "win"
+fen = "9/3g5/3h5/9/6e2/9/9/3A1G3/2C6/5C3 w - - 0 1"
+rating = 1300
+
+[[endgames]]
+id = "xiangqi-two-cannons-b8ada9fd"
+theme = "two_cannons"
+goal = "win"
+fen = "5a3/4a4/5g3/3h5/9/9/2C6/3G1A3/6C2/9 w - - 0 1"
+rating = 1310
+
+[[endgames]]
+id = "xiangqi-two-cannons-4a183047"
+theme = "two_cannons"
+goal = "draw"
+fen = "5ac2/3g3H1/9/9/9/4c4/9/3AG4/9/5A3 w - - 0 1"
+rating = 1650
+
+[[endgames]]
+id = "xiangqi-two-cannons-139676af"
+theme = "two_cannons"
+goal = "draw"
+fen = "9/3g5/4Ha3/9/9/1c7/4c4/4E4/9/5G3 w - - 0 1"
+rating = 1800
+
+[[endgames]]
+id = "xiangqi-two-cannons-44cbc54d"
+theme = "two_cannons"
+goal = "draw"
+fen = "9/4a4/3g5/9/9/5cH2/9/3A2c2/9/3AG4 w - - 0 1"
+rating = 1800
+
+[[endgames]]
+id = "xiangqi-chariot-horse-0269ede9"
+theme = "chariot_horse"
+goal = "win"
+fen = "3Hg4/4a4/3a2h2/9/9/7R1/9/9/4G4/9 w - - 0 1"
+rating = 1010
+
+[[endgames]]
+id = "xiangqi-chariot-horse-a258756a"
+theme = "chariot_horse"
+goal = "win"
+fen = "3g2e2/9/8e/9/9/9/5c3/5G3/5R1H1/9 w - - 0 1"
+rating = 1010
+
+[[endgames]]
+id = "xiangqi-chariot-horse-d0da8a7d"
+theme = "chariot_horse"
+goal = "win"
+fen = "4g3r/9/9/6H2/7R1/9/9/9/5G3/9 w - - 0 1"
+rating = 1060
+
+[[endgames]]
+id = "xiangqi-chariot-horse-e8bc40e5"
+theme = "chariot_horse"
+goal = "win"
+fen = "1R7/6r2/4g4/9/9/9/9/6H2/3G5/9 w - - 0 1"
+rating = 1100
+
+[[endgames]]
+id = "xiangqi-chariot-horse-a3b0215b"
+theme = "chariot_horse"
+goal = "win"
+fen = "3a1r3/9/4ga3/9/1R7/9/9/9/1H3G3/9 w - - 0 1"
+rating = 1260
+
+[[endgames]]
+id = "xiangqi-chariot-horse-e1c6c895"
+theme = "chariot_horse"
+goal = "win"
+fen = "9/4ag3/5a3/5R3/9/3c5/2H6/9/7h1/4G4 w - - 0 1"
+rating = 1540
+
+[[endgames]]
+id = "xiangqi-chariot-horse-175f2423"
+theme = "chariot_horse"
+goal = "draw"
+fen = "9/4g4/9/R8/1h7/6Er1/9/4E4/9/4G4 w - - 0 1"
+rating = 1280
+
+[[endgames]]
+id = "xiangqi-chariot-horse-39918f9b"
+theme = "chariot_horse"
+goal = "draw"
+fen = "3h5/5g3/7R1/9/9/9/6r2/E8/4G4/6E2 w - - 0 1"
+rating = 1350
+
+[[endgames]]
+id = "xiangqi-chariot-horse-11163251"
+theme = "chariot_horse"
+goal = "draw"
+fen = "9/9/2r2g3/1R7/9/9/4h4/3A5/9/4G4 w - - 0 1"
+rating = 1850
+
+[[endgames]]
+id = "xiangqi-chariot-cannon-04a772e6"
+theme = "chariot_cannon"
+goal = "win"
+fen = "9/2c6/3g5/9/9/9/9/4G4/3h2C2/1R7 w - - 0 1"
+rating = 960
+
+[[endgames]]
+id = "xiangqi-chariot-cannon-40ddec56"
+theme = "chariot_cannon"
+goal = "win"
+fen = "9/3g5/3c5/9/4R4/9/6h2/3G2C2/9/9 w - - 0 1"
+rating = 960
+
+[[endgames]]
+id = "xiangqi-chariot-cannon-23b1d0da"
+theme = "chariot_cannon"
+goal = "win"
+fen = "5a3/4a4/3g3h1/2R6/6C2/9/3c5/9/5G3/9 w - - 0 1"
+rating = 980
+
+[[endgames]]
+id = "xiangqi-chariot-cannon-a4944678"
+theme = "chariot_cannon"
+goal = "win"
+fen = "5g3/9/8c/9/9/2R6/4h4/9/9/4G2C1 w - - 0 1"
+rating = 990
+
+[[endgames]]
+id = "xiangqi-chariot-cannon-11cea2e4"
+theme = "chariot_cannon"
+goal = "win"
+fen = "9/3g5/9/3C1R3/9/4h4/8c/9/3G5/9 w - - 0 1"
+rating = 1140
+
+[[endgames]]
+id = "xiangqi-chariot-cannon-fe481cf6"
+theme = "chariot_cannon"
+goal = "win"
+fen = "3gC4/4a4/5a3/6h2/9/1R7/9/9/9/5G3 w - - 0 1"
+rating = 1170
+
+[[endgames]]
+id = "xiangqi-chariot-cannon-8448cd82"
+theme = "chariot_cannon"
+goal = "draw"
+fen = "3g2c2/9/9/9/9/2R6/9/3A2r2/9/3G1A3 w - - 0 1"
+rating = 1550
+
+[[endgames]]
+id = "xiangqi-chariot-cannon-23471040"
+theme = "chariot_cannon"
+goal = "draw"
+fen = "6r2/4g4/9/9/R8/4c4/9/4E4/5G3/6E2 w - - 0 1"
+rating = 1630
+
+[[endgames]]
+id = "xiangqi-chariot-cannon-9eb5f604"
+theme = "chariot_cannon"
+goal = "draw"
+fen = "9/7c1/4g4/9/9/9/9/5A1r1/1R2AG3/9 w - - 0 1"
+rating = 1770

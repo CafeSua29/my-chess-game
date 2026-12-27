@@ -1,0 +1,10 @@
+id = "queen"
+name = "Queen"
+symbol = "Q"
+value = 900
+family = "chess"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

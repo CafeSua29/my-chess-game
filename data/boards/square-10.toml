@@ -1,0 +1,5 @@
+id = "square-10"
+name = "10×10"
+width = 10
+height = 10
+back = ["rook", "knight", "knight", "bishop", "queen", "king", "bishop", "knight", "knight", "rook"]

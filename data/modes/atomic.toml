@@ -1,0 +1,9 @@
+id = "atomic"
+layer = "rule"
+name = "Nguyên tử"
+name_en = "Atomic"
+description = "Mỗi lần ăn quân là một vụ nổ: mọi quân cách ô quân bị ăn một ô đều chết, kể cả quân vừa ăn và Vua."
+description_en = "Every capture is an explosion: every piece within one square of the captured piece dies, the capturer and the kings included."
+order = 7
+win = "capture_royal"
+atomic = 1

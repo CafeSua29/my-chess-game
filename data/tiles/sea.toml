@@ -1,0 +1,10 @@
+id = "sea"
+name = "Biển"
+name_en = "Sea"
+symbol = "-"
+# Cờ Tư Lệnh (roadmap 23). Only ships sail here, and aircraft fly over. Troops come along on board of
+# a ship.
+enter = "tags"
+enter_tags = ["ship"]
+pass = "tags"
+pass_tags = ["ship", "aircraft"]

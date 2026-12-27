@@ -1,0 +1,23 @@
+# Moves like a knight without capturing, and captures by jumping over an enemy piece right next
+# to it (in any of the eight directions) onto the empty square behind.
+id = "panther"
+name = "Báo săn"
+name_en = "Panther"
+symbol = "P"
+glyph = "Pt"
+value = 450
+family = "original"
+icon = "cat"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+max = 1

@@ -1,0 +1,9 @@
+id = "duck"
+layer = "rule"
+name = "Con vịt"
+name_en = "Duck"
+description = "Đi xong, bên vừa đi dời con vịt sang một ô trống khác. Không quân nào đứng lên hay đi xuyên qua vịt, chỉ nhảy qua được; không ai ăn được vịt. Bên tới lượt mà hết nước đi thì thắng."
+description_en = "After each move the side that moved puts the duck on another empty square. Nothing stands on the duck or slides through it, pieces only jump over; nobody captures it. A side to move without a move wins."
+order = 32
+win = "capture_royal"
+duck = true

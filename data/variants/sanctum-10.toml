@@ -1,0 +1,26 @@
+id = "sanctum-10"
+name = "Thánh địa"
+name_en = "Sanctum"
+description = "Cờ chiếu hết 10x10 có bốn ô thánh địa giữa bàn: quân (trừ Vua) đứng trên đó thì không bị ăn. Ai đưa quân (trừ Vua) tới ô kho báu ở rìa bàn (a5, j6) thì quân đó hóa thành Rồng và kho báu biến mất. Hiền giả (S) cho quân mình đứng cạnh đi thêm như Tượng; Kỵ binh nặng (C) đi như Mã hoặc tới 2 ô theo cột. Chiếu hết để thắng."
+description_en = "10x10 checkmate chess with four sanctuary squares in the middle: a piece (the king aside) standing on one cannot be captured. A piece (not the king) that reaches a treasure on the edge (a5, j6) becomes a Dragon, and the treasure is gone. The Sage (S) lets the pieces of its side next to it also move like a bishop; the Cavalier (C) moves like a knight or up to 2 squares along its file. Checkmate to win."
+width = 10
+height = 10
+pieces = ["king", "queen", "rook", "bishop", "knight", "pawn", "dragon", "sage", "cavalier"]
+fog = false
+win = "checkmate"
+max_plies = 400
+setup = [
+    "rcbsqksbcr",
+    "pppppppppp",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "PPPPPPPPPP",
+    "RCBSQKSBCR",
+]
+
+tiles = ["sanctuary", "treasure"]
+map = ["10", "10", "10", "10", "....++...$", "$...++....", "10", "10", "10", "10"]

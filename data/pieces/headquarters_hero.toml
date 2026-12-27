@@ -1,0 +1,19 @@
+# Cờ Tư Lệnh: what the Headquarters becomes once it threatens the enemy Commander or is left alone.
+# A hero: up to two steps in any direction.
+id = "headquarters_hero"
+name = "Sở chỉ huy anh hùng"
+name_en = "Heroic Headquarters"
+symbol = "O"
+value = 150
+family = "commander"
+icon = "headquarters_hero"
+tags = ["land", "base"]
+carries = 1
+carries_tags = ["commander"]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 2
+remote = "when_barred"

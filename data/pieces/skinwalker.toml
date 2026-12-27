@@ -1,0 +1,17 @@
+# Slides up to two squares in any direction without capturing; captures each enemy piece only the
+# way that piece captures.
+id = "skinwalker"
+name = "Skinwalker"
+symbol = "S"
+glyph = "Sk"
+value = 600
+family = "legion"
+icon = "wizard"
+copies = "victims"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+max = 2

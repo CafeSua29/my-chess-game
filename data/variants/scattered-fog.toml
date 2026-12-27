@@ -1,0 +1,18 @@
+id = "scattered-fog"
+name = "Sương và địa hình ngẫu nhiên"
+name_en = "Random Ground in the Fog"
+description = "Sương mù 8x8 trên bản đồ bốc mới mỗi ván từ seed của ván: đá, nước, bùn và rừng (quân trong rừng bị che với đối thủ), cùng một tháp canh mỗi bên (quân đứng trên đó nhìn xa 3 ô). Ô nằm ngẫu nhiên khắp bàn, hai bên không giống nhau. Bắt vua đối thủ để thắng."
+description_en = "8x8 fog of war on a map drawn anew for each game from its seed: rocks, water, mud and forests (a piece in a forest is hidden from the opponent), and a watchtower for each side (a piece on it sees 3 squares around). The tiles lie at random all over the board, not the same for the two sides. Capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = true
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+
+# Roadmap 33: drawn from the seed of the game on the empty squares between the armies.
+[scatter]
+objects = ["watchtower"]
+terrain = ["rock", "water", "mud", "forest"]
+percent = 30

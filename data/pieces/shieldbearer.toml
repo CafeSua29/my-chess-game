@@ -1,0 +1,23 @@
+# Steps one square forward or sideways, captures one square diagonally forward. Royal pieces of
+# its side next to it cannot be captured. Promotes to a queen on the last rank.
+id = "shieldbearer"
+name = "Lính khiên"
+name_en = "Shieldbearer"
+symbol = "E"
+glyph = "Sf"
+value = 150
+family = "original"
+icon = "shield"
+promotes_to = ["queen"]
+shields = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [1, 0], [-1, 0]]
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"

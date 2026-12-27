@@ -1,0 +1,30 @@
+id = "pawn"
+name = "Pawn"
+symbol = "P"
+value = 100
+family = "chess"
+promotes_to = ["queen", "rook", "bishop", "knight"]
+# Can be captured en passant right after a two-step advance, and captures that way itself.
+en_passant = true
+
+# One step forward onto an empty square.
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 1
+
+# Two steps forward on the first move; blocked by any piece in the way.
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 2
+only_unmoved = true
+
+# Diagonal capture.
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"

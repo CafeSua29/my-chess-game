@@ -1,0 +1,81 @@
+id = "chu-shogi"
+name = "Chu shogi (trung tượng kỳ)"
+name_en = "Chu Shogi"
+description = "Loại shogi lớn được chơi nhiều nhất thời xưa: bàn 12x12, mỗi bên 46 quân, không thả quân. Lion đi hai bước Vua mỗi lượt và ăn được cả hai lần; Voi Say phong thành Thái tử, một ông Vua thứ hai: phải bắt cả hai mới thắng. Quân phong cấp khi đi vào bốn hàng cuối, hoặc khi ăn quân ở đó, và chỉ một lần. Không được đổi Lion lấy Lion dễ dàng: Lion ở xa chỉ bị Lion ăn khi không ai ăn lại được. Bắt Vua để thắng; lặp lại thế 4 lần là hòa."
+description_en = "The most played of the large shogi games of old: a 12x12 board, 46 pieces a side and no drops. The Lion takes two king steps a turn and may capture with both; the Drunk Elephant promotes to a Crown Prince, a second king: both must be captured. Pieces promote when they enter the last four ranks, or capture there, and only once. Lions may not be traded off easily: a Lion takes a distant Lion only when nothing can take back. Capture the king to win; a position that occurs four times is a draw."
+width = 12
+height = 12
+pieces = [
+    "king", "crown_prince", "drunk_elephant", "lion", "queen", "kirin", "phoenix",
+    "dragon_king", "dragon_horse", "shogi_rook", "shogi_bishop",
+    "gold", "silver", "copper", "leopard", "blind_tiger",
+    "side_mover", "vertical_mover", "reverse_chariot", "lance", "go_between", "shogi_pawn",
+    "soaring_eagle", "horned_falcon", "flying_ox", "free_boar", "flying_stag", "whale", "white_horse",
+]
+fog = false
+win = "capture_royal"
+stalemate_loses = false
+max_plies = 1000
+repetition = 4
+setup = [
+    "lfcsgekgscfl",
+    "a1b1txot1b1a",
+    "mvrhdqndhrvm",
+    "pppppppppppp",
+    "3i4i3",
+    "12",
+    "12",
+    "3I4I3",
+    "PPPPPPPPPPPP",
+    "MVRHDNQDHRVM",
+    "A1B1TOXT1B1A",
+    "LFCSGKEGSCFL",
+]
+
+[symbols]
+crown_prince = "J"
+kirin = "O"
+leopard = "F"
+side_mover = "M"
+reverse_chariot = "A"
+go_between = "I"
+free_boar = "Z"
+flying_ox = "U"
+# There are more kinds than letters: the last ones take an accent.
+soaring_eagle = "É"
+horned_falcon = "Â"
+white_horse = "Ŵ"
+
+# Two lions may not be traded off, unless something worth it is taken on the way.
+[trade]
+piece = "lion"
+small = ["shogi_pawn", "go_between"]
+
+# Entering the last four ranks promotes, and so does a capture there: once.
+[promotions]
+zone = "promotion_zone"
+on_entry = true
+
+[promotions.pieces]
+drunk_elephant = "crown_prince"
+kirin = "lion"
+phoenix = "queen"
+dragon_king = "soaring_eagle"
+dragon_horse = "horned_falcon"
+shogi_rook = "dragon_king"
+shogi_bishop = "dragon_horse"
+gold = "shogi_rook"
+silver = "vertical_mover"
+copper = "side_mover"
+leopard = "shogi_bishop"
+blind_tiger = "flying_stag"
+side_mover = "free_boar"
+vertical_mover = "flying_ox"
+reverse_chariot = "whale"
+lance = "white_horse"
+go_between = "drunk_elephant"
+shogi_pawn = "gold"
+
+[[zones]]
+id = "promotion_zone"
+squares = ["a9:l12"]

@@ -1,0 +1,7 @@
+# A covered pit: the first piece to stop here is lost, and the pit is filled in. A king does not
+# fall into it, and a bomb-proof piece climbs out.
+id = "trap"
+name = "Bẫy sập"
+name_en = "Trap"
+symbol = "("
+fatal = true

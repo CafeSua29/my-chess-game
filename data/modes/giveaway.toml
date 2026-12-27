@@ -1,0 +1,9 @@
+id = "giveaway"
+layer = "rule"
+name = "Ăn hết để thắng"
+name_en = "Losing chess"
+description = "Cờ ngược: có nước ăn quân thì phải ăn, Vua chỉ là quân thường (không chiếu, không nhập thành), và bên nào mất hết quân hoặc hết nước đi là thắng."
+description_en = "Chess turned around: a capture must be played when there is one, the king is an ordinary piece (no check, no castling), and a side that loses every piece or has no move left wins."
+order = 22
+win = "lose_all"
+forced_capture = true

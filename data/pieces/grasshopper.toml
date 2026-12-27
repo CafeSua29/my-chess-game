@@ -1,0 +1,13 @@
+# Moves along queen lines by jumping over one piece onto the square right behind it.
+id = "grasshopper"
+name = "Grasshopper"
+symbol = "G"
+value = 180
+family = "fairy"
+icon = "grasshopper"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 1

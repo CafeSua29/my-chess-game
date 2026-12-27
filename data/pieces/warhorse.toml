@@ -1,0 +1,20 @@
+# Moves like a knight or steps one square along a file or rank. A piece it captures with a step is
+# pushed one square on instead of dying, when there is room behind it.
+id = "warhorse"
+name = "Warhorse"
+symbol = "N"
+glyph = "Wh"
+value = 400
+family = "legion"
+icon = "horse"
+pushes = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

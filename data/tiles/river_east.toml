@@ -1,0 +1,11 @@
+id = "river_east"
+name = "Sông chảy ra xa cột a"
+name_en = "River flowing away from the a-file"
+symbol = ")"
+# Water that flows (roadmap 33): anyone may wade in, but a slide ends there, as in water (only
+# flying and swimming pieces cross in one move); at the end of a side's turn its pieces standing
+# here drift one square away from the a-file, as on a current.
+enter = "all"
+pass = "tags"
+pass_tags = ["flying", "swimming"]
+drift = [1, 0]

@@ -1,0 +1,15 @@
+# Moves like a king. Every plain square it leaves becomes a rock.
+id = "mason"
+name = "Thợ xây"
+name_en = "Mason"
+symbol = "M"
+glyph = "Ms"
+value = 300
+family = "original"
+icon = "hammer"
+leaves_tile = "rock"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

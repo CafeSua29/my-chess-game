@@ -1,0 +1,9 @@
+id = "uneven"
+layer = "rule"
+name = "Hai bên khác quân"
+name_en = "Different armies"
+description = "Mỗi bên bốc thăm bộ quân riêng thay vì dùng chung một bộ; tổng điểm của các bộ xấp xỉ nhau (lệch tối đa khoảng nửa Tốt). Cần quân bốc thăm: Quân tùy biến, hay hàng Tốt ngẫu nhiên."
+description_en = "Every side draws its own army instead of all playing the same one; the armies are worth about the same altogether (within about half a pawn). It needs pieces that are drawn: Custom pieces, or a random front rank."
+order = 21
+win = "checkmate"
+uneven = true

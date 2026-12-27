@@ -1,0 +1,14 @@
+# Moves and captures like a rook, and pinches enemy pieces against friendly ones.
+id = "jailer"
+name = "Jailer"
+symbol = "J"
+glyph = "Jl"
+value = 650
+family = "arcane"
+icon = "tower"
+pinches = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"

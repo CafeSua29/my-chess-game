@@ -1,0 +1,14 @@
+# Leaps like a knight. A non-royal piece it captures joins its side, on the square it left.
+id = "siren"
+name = "Siren"
+symbol = "S"
+glyph = "Si"
+value = 480
+family = "arcane"
+icon = "shell"
+converts = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

@@ -1,0 +1,16 @@
+# Up to three steps through empty squares: the first one orthogonal, each later one straight on
+# or diagonally forward along that first direction. Captures only where it stops.
+id = "drake"
+name = "Drake"
+symbol = "D"
+glyph = "Dk"
+value = 1100
+family = "rogue"
+icon = "dragon"
+
+[[moves]]
+kind = "path"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 3
+turn = "fan"

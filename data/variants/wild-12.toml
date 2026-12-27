@@ -1,0 +1,35 @@
+id = "wild-12"
+name = "Hoang dã 12x12"
+name_en = "Wilderness 12x12"
+description = "Bàn 12x12 có sương, mai phục, đá và hai cặp cổng. Thêm Pháo (C), Archbishop (A), Dragon (D), Scout (S) và Grasshopper (G). Mỗi bên giấu được 2 quân. Bắt vua đối thủ để thắng."
+description_en = "12x12 board with fog, ambush, rocks and two pairs of portals. Cannons (C), Archbishops (A), Dragons (D), Scouts (S) and Grasshoppers (G) join in. Each side may hide 2 pieces. Capture the enemy king to win."
+width = 12
+height = 12
+pieces = [
+    "pawn", "knight", "bishop", "rook", "queen", "king",
+    "cannon", "archbishop", "dragon", "scout", "grasshopper",
+]
+fog = true
+win = "capture_royal"
+max_plies = 500
+setup = [
+    "rncbaqkdbcnr",
+    "2s1g2g1s2",
+    "pppppppppppp",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "PPPPPPPPPPPP",
+    "2S1G2G1S2",
+    "RNCBAQKDBCNR",
+]
+
+tiles = ["rock"]
+map = ["12", "12", "12", "12", "12", "2#2##2#2", "2#2##2#2", "12", "12", "12", "12", "12"]
+portals = [["a5", "l8"], ["l5", "a8"]]
+
+[ambush]
+max_hidden = 2

@@ -1,0 +1,14 @@
+# Moves like a queen. Stealth: a queen the opponent does not see coming.
+id = "umbra"
+name = "Umbra"
+symbol = "U"
+glyph = "Ub"
+value = 1000
+family = "arcane"
+icon = "witch"
+stealth = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

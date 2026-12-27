@@ -1,0 +1,20 @@
+# Steps one square diagonally or leaps two orthogonally. The other non-royal pieces of its side
+# within two king steps of it cannot be captured.
+id = "aegis"
+name = "Aegis"
+symbol = "A"
+glyph = "Ae"
+value = 300
+family = "arcane"
+icon = "halo"
+guards = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"

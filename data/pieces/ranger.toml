@@ -1,0 +1,17 @@
+# Leaps like a knight. Under fog it also sees every square within two king steps, and it
+# notices pieces in ambush (or under cover) three squares away.
+id = "ranger"
+name = "Kiểm lâm"
+name_en = "Ranger"
+symbol = "R"
+glyph = "Rg"
+value = 350
+family = "original"
+icon = "hood"
+sight = 2
+detect = 3
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

@@ -1,0 +1,35 @@
+id = "xiangqi-horse-mates"
+group = "xiangqi"
+order = 6
+title = "Chiếu hết bằng Mã"
+title_en = "Mates with the Horse"
+piece = "horse"
+variant = "xiangqi"
+
+[[steps]]
+text = "Mã Hậu Pháo: Mã đứng cách Tướng một điểm trên cùng cột và khóa hai bên, Pháo ở sau Mã chiếu hết."
+text_en = "Horse, then cannon: the horse stands on the general's file with one point between and holds both sides; the cannon behind it gives mate."
+fen = "4g4/9/4H4/9/9/C8/9/9/9/3G5 w - - 0 1"
+goal = "win"
+solution = "a5e5"
+
+[[steps]]
+text = "Ngọa Tào Mã: Mã nhảy tới điểm ngay cạnh cung, dưới Tượng đáy. Xe đứng sau đã giữ cột Tướng muốn chạy."
+text_en = "The horse in the manger: it jumps to the point beside the palace, just below the elephant's home. The chariot behind already holds the file the general would flee to."
+fen = "2e1gae2/4a4/9/3H5/9/9/9/9/3R5/4G4 w - - 0 1"
+goal = "win"
+solution = "d7c9"
+
+[[steps]]
+text = "Quải Giác Mã: Mã chiếu từ góc cung. Hai Sĩ chưa lên nên chỉ còn điểm giữa, mà Xe đã khóa."
+text_en = "The horse on the corner: it checks from the corner of the palace. Both advisors are at home, so only the centre is left, and the chariot holds it."
+fen = "3aga3/R8/9/9/4H4/9/9/9/9/3G5 w - - 0 1"
+goal = "win"
+solution = "e6d8"
+
+[[steps]]
+text = "Điếu Ngư Mã: từ ngoài cung, Mã khóa hai điểm Tướng có thể chạy, còn Xe chiếu ở hàng đáy."
+text_en = "The fishing horse: from outside the palace it holds two points the general could run to, and the chariot checks on the last rank."
+fen = "4ga3/9/2H6/9/9/9/9/9/9/R2G5 w - - 0 1"
+goal = "win"
+solution = "a1a10"

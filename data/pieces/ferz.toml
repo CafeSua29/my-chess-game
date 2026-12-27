@@ -1,0 +1,11 @@
+id = "ferz"
+name = "Ferz"
+symbol = "F"
+value = 130
+family = "fairy"
+icon = "turban"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

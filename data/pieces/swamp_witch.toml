@@ -1,0 +1,22 @@
+# Slides up to two squares diagonally, or steps one square straight. Every plain square it
+# leaves becomes mud.
+id = "swamp_witch"
+name = "Phù thủy đầm lầy"
+name_en = "Swamp Witch"
+symbol = "W"
+glyph = "Sw"
+value = 350
+family = "original"
+icon = "witch"
+leaves_tile = "mud"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

@@ -1,0 +1,18 @@
+# Knight plus a jump of two squares orthogonally.
+id = "carpenter"
+name = "Carpenter"
+symbol = "C"
+glyph = "Cp"
+value = 450
+family = "fairy"
+icon = "hammer"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"

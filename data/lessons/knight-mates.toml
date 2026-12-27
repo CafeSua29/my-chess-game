@@ -1,0 +1,21 @@
+id = "knight-mates"
+group = "mates"
+order = 2
+title = "Chiếu hết với Mã"
+title_en = "Mating with the Knight"
+piece = "knight"
+variant = "standard"
+
+[[steps]]
+text = "Vua đen bị quân nhà vây kín, chỉ Mã với tới được. Chiếu hết."
+text_en = "The black king is walled in by its own pieces, and only the knight can reach it. Mate."
+fen = "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1"
+goal = "win"
+solution = "g5f7"
+
+[[steps]]
+text = "Mã giữ g8 và đỡ ô h7. Xe chiếu hết."
+text_en = "The knight covers g8 and protects h7. Mate with the rook."
+fen = "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1"
+goal = "win"
+solution = "a7h7"

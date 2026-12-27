@@ -1,0 +1,28 @@
+# A pawn turned inside out: moves diagonally forward, captures straight ahead.
+id = "berolina_pawn"
+name = "Berolina Pawn"
+symbol = "P"
+value = 100
+family = "fairy"
+icon = "helmet"
+promotes_to = ["queen", "rook", "bishop", "knight"]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "move"
+max = 1
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "move"
+max = 2
+only_unmoved = true
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+mode = "capture"

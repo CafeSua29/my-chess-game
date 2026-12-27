@@ -1,0 +1,18 @@
+# Moves like a king, or any distance along the edge of the board, either way round. Breaks the
+# rocks it lands on.
+id = "prowler"
+name = "Prowler"
+symbol = "X"
+glyph = "Pw"
+value = 400
+family = "rogue"
+icon = "cat"
+tags = ["breaker"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "edge"

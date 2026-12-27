@@ -1,0 +1,22 @@
+# Steps one square forward. Captures one or two squares straight ahead, leaping. Promotes to a
+# queen on the last rank.
+id = "spearman"
+name = "Lính giáo"
+name_en = "Spearman"
+symbol = "S"
+glyph = "Sr"
+value = 130
+family = "original"
+icon = "spear"
+promotes_to = ["queen"]
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [0, 2]]
+mode = "capture"

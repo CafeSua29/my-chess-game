@@ -1,0 +1,20 @@
+# Jumps exactly two squares away: straight, knight-like or diagonally (the 16 squares of the ring
+# around its neighbours). After its first capture of a turn it must move once more.
+id = "whirlwind"
+name = "Whirlwind"
+symbol = "W"
+glyph = "Ww"
+value = 600
+family = "rogue"
+icon = "swirl"
+moves_again = true
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0], [2, 2]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

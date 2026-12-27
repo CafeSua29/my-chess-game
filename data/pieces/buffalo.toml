@@ -1,0 +1,12 @@
+# Knight plus camel plus zebra.
+id = "buffalo"
+name = "Buffalo"
+symbol = "U"
+value = 720
+family = "fairy"
+icon = "bull"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [1, 3], [2, 3]]
+symmetry = "all8"

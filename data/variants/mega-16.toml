@@ -1,0 +1,75 @@
+id = "mega-16"
+name = "Đại chiến 16x16"
+name_en = "Grand battle 16x16"
+description = "Bàn lớn nhất, 16x16, có sương: mỗi bên ba hàng quân với 20 loại quân, sông có cầu, đá, vực, tường và hai cặp cổng. Cứ 24 nước các cây cầu lại ngập trong 12 nước. Bắt vua đối thủ để thắng."
+description_en = "The largest board, 16x16, with fog: three rows of pieces a side and 20 kinds of pieces, a river with bridges, rocks, chasms, walls and two pairs of portals. Every 24 moves the bridges are flooded for 12 moves. Capture the enemy king to win."
+width = 16
+height = 16
+pieces = [
+    "pawn", "knight", "bishop", "rook", "queen", "king", "dragon", "mage", "scout",
+    "cannon", "archbishop", "chancellor", "nightrider", "phoenix", "war_elephant",
+    "zebra", "grasshopper", "centaur", "ferz", "wazir",
+]
+fog = true
+win = "capture_royal"
+max_plies = 800
+setup = [
+    "rtnbcahqkdmcbntr",
+    "sxezgufwwfugzexs",
+    "pppppppppppppppp",
+    "16",
+    "16",
+    "16",
+    "16",
+    "16",
+    "16",
+    "16",
+    "16",
+    "16",
+    "16",
+    "PPPPPPPPPPPPPPPP",
+    "SXEZGUFWWFUGZEXS",
+    "RTNBCAHQKDMCBNTR",
+]
+
+tiles = ["rock", "water", "wall", "chasm"]
+map = [
+    "16",
+    "16",
+    "16",
+    "16",
+    "7==7",
+    "1##2#4#2##1",
+    "5^^2^^5",
+    "~~~..~~~~~~..~~~",
+    "~~~..~~~~~~..~~~",
+    "5^^2^^5",
+    "1##2#4#2##1",
+    "7==7",
+    "16",
+    "16",
+    "16",
+    "16",
+]
+portals = [["a5", "p12"], ["p5", "a12"]]
+
+# Letters that clash inside this variant.
+[symbols]
+chancellor = "H"
+nightrider = "T"
+
+# The bridges flood at ply 24, 48, 72... and dry up again 12 plies later.
+[[events]]
+every = 24
+set = [
+    ["d8", "water"], ["e8", "water"], ["l8", "water"], ["m8", "water"],
+    ["d9", "water"], ["e9", "water"], ["l9", "water"], ["m9", "water"],
+]
+
+[[events]]
+every = 24
+first = 36
+set = [
+    ["d8", "plain"], ["e8", "plain"], ["l8", "plain"], ["m8", "plain"],
+    ["d9", "plain"], ["e9", "plain"], ["l9", "plain"], ["m9", "plain"],
+]

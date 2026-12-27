@@ -1,0 +1,28 @@
+id = "checkers-10"
+name = "Cờ đam có vua"
+name_en = "Draughts with a king"
+description = "Bàn 10x10 không sương, mỗi bên 15 quân đam trên ô tối và một Vua cờ vua. Quân đam (C) đi chéo lên 1 ô, ăn bằng cách nhảy qua quân địch kề bên theo đường chéo (cả lên lẫn xuống) sang ô trống ngay sau; tới hàng cuối thì thành Đam vương (D), trượt chéo xa và nhảy ăn từ xa. Bắt buộc ăn: có nước ăn (của bất kỳ quân nào, kể cả Vua) thì phải ăn, nhiều cách ăn thì chọn tùy ý. Ăn liên tiếp: quân vừa nhảy ăn mà còn nhảy ăn được thì phải ăn tiếp trong cùng lượt; quân đam lên hàng cuối thì thành Đam vương và hết lượt. Bắt Vua đối thủ để thắng (quân đam cũng nhảy ăn được Vua)."
+description_en = "10x10 board without fog: each side has 15 draughts men on the dark squares and a chess king. A man (C) steps one square diagonally forward and captures by jumping over an enemy piece next to it on a diagonal (forward or back) onto the empty square behind; on the last rank it becomes a crowned king (D) that slides along diagonals and captures by jumping from afar. Capturing is forced: when any piece (the king too) can take, you must take, choosing freely among the captures. Captures chain: a piece that has just jumped must keep jumping in the same turn while it can take; a man that reaches the last rank is crowned and the turn ends. Capture the enemy king to win (men may jump the king too)."
+width = 10
+height = 10
+pieces = ["king", "checker", "checker_king"]
+fog = false
+win = "capture_royal"
+max_plies = 400
+forced_capture = true
+chain_captures = true
+setup = [
+    "1c1ckc1c1c",
+    "c1c1c1c1c1",
+    "1c1c1c1c1c",
+    "10",
+    "10",
+    "10",
+    "10",
+    "C1C1C1C1C1",
+    "1C1C1C1C1C",
+    "C1C1CKC1C1",
+]
+
+[symbols]
+checker_king = "D"

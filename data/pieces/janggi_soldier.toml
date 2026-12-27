@@ -1,0 +1,16 @@
+# One step forward or sideways, from the start.
+id = "janggi_soldier"
+name = "Janggi Soldier"
+symbol = "S"
+glyph = "卒"
+value = 150
+family = "janggi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "mirror"

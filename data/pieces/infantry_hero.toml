@@ -1,0 +1,17 @@
+# Cờ Tư Lệnh: what the Infantry becomes once it threatens the enemy Commander or is left alone.
+# A hero: one step further, and in every direction.
+id = "infantry_hero"
+name = "Bộ binh anh hùng"
+name_en = "Heroic Infantry"
+symbol = "J"
+value = 200
+family = "commander"
+icon = "infantry_hero"
+tags = ["land", "foot"]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 2
+remote = "when_barred"

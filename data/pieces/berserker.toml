@@ -1,0 +1,16 @@
+# Steps one square or leaps two squares in any direction. After a capture it must move again,
+# once a turn.
+id = "berserker"
+name = "Cuồng chiến binh"
+name_en = "Berserker"
+symbol = "B"
+glyph = "Bz"
+value = 550
+family = "original"
+icon = "axe"
+moves_again = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1], [2, 0], [2, 2]]
+symmetry = "rotate4"

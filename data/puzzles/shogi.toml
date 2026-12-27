@@ -1,0 +1,255 @@
+# Made by `chess-cli puzzles --variant shogi --count 60 --moves 3 --seed 1000`: positions with one
+# way to win in the fewest moves. Not written by hand.
+variant = "shogi"
+
+[[puzzles]]
+id = "shogi-6070f878"
+fen = "ln1gk2nl/3rbg1s1/1pp1D2p1/p2Bp1p1p/5P3/4P2P1/PPN1K1P1P/L7L/2S2GSN1[PPgspp] w - - 0 25"
+moves = "e7f8"
+rating = 610
+themes = []
+
+[[puzzles]]
+id = "shogi-221e79ed"
+fen = "lnsgkgsnl/1r7/pppppp1p1/6p2/2PN4p/PP1P3P1/h1GSPhP1P/3K1GSR1/2g~4NL[p] b - - 2 21"
+moves = "f3d1"
+rating = 720
+themes = []
+
+[[puzzles]]
+id = "shogi-471da66b"
+fen = "1ns4Hl/3gk4/lp1ppg1pp/2p2p3/4P1p2/P1PP5/1PsKSPPPP/1h2G3R/L4G1NL[SNPRn] b - - 1 18"
+moves = "b2c2"
+rating = 800
+themes = []
+
+[[puzzles]]
+id = "shogi-d1e00eec"
+fen = "l8/1n1G2G~2/kpD2D3/p4s1H1/1n2pg2K/1SP6/3g1g~1t1/7g~1/1G7[SLLLPPPPPppppppppb] w - - 0 74"
+moves = "c7b7"
+rating = 880
+themes = []
+
+[[puzzles]]
+id = "shogi-ca975908"
+fen = "ln3ksnl/1R1D3g1/1pp2gp1p/p3pp1P1/9/2P6/PP1PPPP1P/1BSK1G1pL/LN1G2SN1[SPb] w - - 1 21"
+moves = "d8e8"
+rating = 880
+themes = []
+
+[[puzzles]]
+id = "shogi-60631853"
+fen = "5gsnl/4g4/2s1ppkp1/bp1p2p2/1P6p/PL7/2NRS1P1P/L1p1r1g~S1/2GK1b1NL[PPgpppp] b - - 1 35"
+moves = "e1e1=gold*drop"
+rating = 900
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-ebf4e7ba"
+fen = "ln1k1gsnl/8r/1pp1pp1p1/3pl1p2/5K2p/P1PP1P3/2g1P1PPP/1sB1GS3/3g~1dSNL[PBgp] b - - 1 31"
+moves = "g5g5=gold*drop"
+rating = 950
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-86ba1c41"
+fen = "1n1g2snl/l4kg2/1spp1bppp/4P1P2/1N6R/2P3R2/1P1PSP1PP/3G2g~SL/8K[LPPPPgpb] b - - 3 50"
+moves = "h1h1=gold*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-bb5f5ce0"
+fen = "1n1s1k1s1/lr7/1pppT1Hpp/p4p3/9/2P1K4/PPNP1PN2/L2SGG3/7S1[GGNPPRllpppb] w - - 0 29"
+moves = "e9e9=shogi_rook*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-c73f5393"
+fen = "4k1snp/lD7/n1p2pRp1/1p1G2p2/4SP3/2P3PP1/1P2KG2g~/1S7/1t5G1[GLPPBBsnnlpppp] w - - 1 57"
+moves = "e8e8=gold*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-c37794eb"
+fen = "R2H1ks1l/4p1g2/2nn2np1/2P1S1K1p/5P2P/4P2h1/9/9/7g~1[GSSLPPPPPPPPRggnlppp] w - - 1 71"
+moves = "d9e9"
+rating = 980
+themes = []
+
+[[puzzles]]
+id = "shogi-1e885824"
+fen = "Sn1g1ks1l/9/1p5pn/2pp4p/PN7/LPPP2PPP/r1GK1PG2/9/4d4[GLPssnlppppbb] b - - 0 58"
+moves = "e4e4=shogi_bishop*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-dbe32bf9"
+fen = "l1sgkgsn1/9/1ppppp1p1/6p2/r8/3bN2P1/NPP1PPP1g~/LSKG2GS1/7d1[PPnlpppb] b - - 1 21"
+moves = "b1b1=shogi_bishop*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-78a90e9f"
+fen = "l3gksn1/1r1G~2g1l/5p2p/p1pp2pp1/5K2P/h1hS1PPP1/1P2t1N1L/4tS1RG/9[SNPglppp] b - - 0 40"
+moves = "f6f6=gold*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-b0efcbce"
+fen = "l7d/9/2G~4Tp/1g3G3/P2skP1GP/LP3s3/4g3K/5h1g~1/S8[NLPPPPPPPPsnlpppprb] b - - 2 94"
+moves = "i2i2=shogi_rook*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-a3099d0a"
+fen = "ln1g3n1/5k1Hl/1ppp4p/p3pgpp1/9/PPPPK1P2/4P2PP/LS2s2S1/4d3L[SPRBggnnp] b - - 1 28"
+moves = "e5e5=gold*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-a965667e"
+fen = "lns1g1gTl/9/p3N3p/k8/NP1p5/K3h1P1P/2d6/2s6/9[LPPPPBggssnlpppppppr] w - - 1 62"
+moves = "b7b7=shogi_bishop*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-90a73641"
+fen = "lnsgk1gn1/1r6l/2p2ps1p/p2ppb1P1/2K4R1/P1PBPP3/L1NPS1N1P/5t1GL/9[PPgspp] b - - 2 29"
+moves = "c6c6=gold*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-867e2eaf"
+fen = "lnsgkg3/5s3/4p1npl/1pp2b2p/5pp2/1BP1P2PP/1PNpGPPKN/2d4SL/4G4[Pslppr] b - - 3 31"
+moves = "g2g2=silver*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-307c0a54"
+fen = "lnsgkgsBl/1r7/1pp1ppnp1/p2p2p2/4Ps2p/P1PP5/LP2KPPPP/2h2S1R1/5G1NL[gn] b - - 0 22"
+moves = "d3d3=gold*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-f49a784b"
+fen = "ln2k1snl/1R1s3g1/1pp2gp1p/p3pp1P1/3D5/2P6/PP1PPPP1P/1BSK1G1pL/LN1G2SN1[Pb] w - - 0 20"
+moves = "d5d8 e9f9 d8e8"
+rating = 1170
+themes = []
+
+[[puzzles]]
+id = "shogi-eab50776"
+fen = "1G~2k3l/2ng1gB2/3p1p3/2P4pp/7NP/3KSPP1L/1g~7/2b1d4/3g5[SSSNNPPRgpppppppp] b - - 0 74"
+moves = "e2e4 d4c5 b6b6=gold*drop"
+rating = 1430
+themes = []
+
+[[puzzles]]
+id = "shogi-9c5f2dd7"
+fen = "1G~1k1gsnl/4r4/2pppp2n/1S7/6p1p/9/g~1hhs3P/6G2/6K2[GNLPPPPRgsnppppppp] w - - 0 42"
+moves = "c9c9=shogi_rook*drop d9d8 b6c7"
+rating = 1530
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-553c6d01"
+fen = "5gsnl/4g4/2s1ppkp1/bp1p2p2/1P6p/PL7/2NRS1P1P/L1pK2g~S1/2G2b1NL[PPgppppr] b - - 1 34"
+moves = "e2e2=shogi_rook*drop d2d1 e1e1=gold*drop"
+rating = 1530
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-bb2b934e"
+fen = "R2gk1s1l/2s1p1g2/2nn2np1/pH2s3p/2P3K2/3SPP2P/2G1G1hg~1/d8/9[LPPPPPPPnlppp] b - - 0 57"
+moves = "g3h4 g5g6 e6f7"
+rating = 1530
+themes = []
+
+[[puzzles]]
+id = "shogi-218cd89d"
+fen = "Sn1g1ks1l/9/1p5pn/2pp4p/PN7/LPPP2PPP/3K1PG2/9/4d4[GGLPssnlpppprbb] b - - 0 57"
+moves = "e3e3=shogi_rook*drop d3c2 b3b3=silver*drop"
+rating = 1530
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-fa779fcd"
+fen = "l1sg2sn1/1r6l/ppk3gpp/2n1K1p2/9/PP2PP1PP/L2P2P1G/9/8r[SNPPBgsnlpppb] b - - 0 40"
+moves = "d6d6=gold*drop e6e7 d6d7"
+rating = 1530
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-dd5907fa"
+fen = "l3gksn1/1r1G~2g1l/5p2p/p1pp2Kp1/8P/h1hS1PPP1/1P4N1L/4tt1RG/9[SNPPgslppp] b - - 0 41"
+moves = "f6f6=gold*drop g6h6 h7h7=lance*drop"
+rating = 1530
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-13277d11"
+fen = "l7T/1D4g2/2G~5p/1g2k4/P2s1P2P/LP7/8r/4K4/8S[SNPPPPPPPPPggsnnllpppbb] b - - 1 75"
+moves = "e3e3=gold*drop e2e1 e2e2=gold*drop"
+rating = 1530
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-ee107d92"
+fen = "ln3g1nl/4P2k1/1ppgsHnpp/9/9/LPP1R4/4SPPs1/5K2L/9[NPPPBggsppppppr] b - - 1 60"
+moves = "g2g2=shogi_rook*drop f2f1 e2e2=gold*drop"
+rating = 1530
+themes = ["drop"]
+
+[[puzzles]]
+id = "shogi-4af1303c"
+fen = "1nsgkgG~1l/1r7/G~pp1Hp1pp/4P1R2/5P2P/5K3/1PPP5/6G1t/9[SLPPBgssnnnpppp] w - - 1 49"
+moves = "g9f9 e9f9 g6g9"
+rating = 1610
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "shogi-0289fd17"
+fen = "sD4snl/4H1k2/1D2sp1pp/6N2/9/2GGPG2P/6K1L/2g~6/8t[GLPPPsnnpppppppppb] w - - 0 72"
+moves = "b9g9 g8g9 h8h8=gold*drop"
+rating = 1610
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "shogi-2ff45463"
+fen = "ln1gkg1nl/3rb2s1/1pp1D2p1/p2Bp1p1p/5P3/4P2P1/PPN1K1P1P/L7L/2S2GSN1[SPPgpp] w - - 0 24"
+moves = "f8f8=silver*drop f9f8 e7f8"
+rating = 1630
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "shogi-63932eb7"
+fen = "4gksnp/lD1S5/n1p2p1p1/1p1G2p2/4SP3/2P3PP1/1P2KG2g~/1S7/t6G1[LPPRBBnnlpppp] w - - 0 55"
+moves = "d8e9=gold f9e9 e8e8=gold*drop"
+rating = 1670
+themes = ["sacrifice", "promotion"]
+
+[[puzzles]]
+id = "shogi-e8f8cf93"
+fen = "lnsg1k3/2r4g1/1pppLGB1p/6H2/9/3KR2N1/1tP2PPPP/7S1/7NL[GPPPPPssnlppp] w - - 1 46"
+moves = "f8f8=gold*drop c8f8 f7f8"
+rating = 1710
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "shogi-72b98ae8"
+fen = "lnsg2gnl/2ks5/pp6p/2p4D1/3p1N3/KP1hP1P1P/5PNPL/6d2/1s7[SLPPPPBggppp] b - - 0 48"
+moves = "a3a3=gold*drop a4a3 g2a2"
+rating = 1710
+themes = ["sacrifice", "drop"]

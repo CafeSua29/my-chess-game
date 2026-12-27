@@ -1,0 +1,9 @@
+id = "river_west"
+name = "Sông chảy về phía cột a"
+name_en = "River flowing towards the a-file"
+symbol = "]"
+# Like river_east, flowing one square towards the a-file.
+enter = "all"
+pass = "tags"
+pass_tags = ["flying", "swimming"]
+drift = [-1, 0]

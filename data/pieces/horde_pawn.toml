@@ -1,0 +1,34 @@
+# The pawn of the horde (roadmap 45): a chess pawn that goes two squares from anywhere in its camp
+# (zone "camp", the first two ranks), whether it has moved before or not.
+id = "horde_pawn"
+name = "Tốt bầy"
+name_en = "Horde Pawn"
+symbol = "P"
+value = 100
+family = "chess"
+promotes_to = ["queen", "rook", "bishop", "knight"]
+en_passant = true
+# A double step off the first rank cannot be captured in passing.
+en_passant_from = "second"
+
+# One step forward onto an empty square.
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 1
+
+# Two steps forward out of the camp.
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 2
+from_zone = "camp"
+
+# Diagonal capture.
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"

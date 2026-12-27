@@ -1,0 +1,16 @@
+# Hexagonal fairy piece (roadmap 33): the hex bishop's slides and the hex knight's leaps.
+id = "hex_archbishop"
+name = "Tổng giám mục lục giác"
+name_en = "Hex Archbishop"
+symbol = "A"
+value = 650
+family = "hex_fairy"
+icon = "mitre"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]

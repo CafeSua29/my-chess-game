@@ -1,0 +1,18 @@
+# Round chess for four (roadmap 41): 5 sectors each and 6 rings, an army three ranks deep. Straight
+# over the middle a piece comes out at the player across.
+id = "round-20-4"
+name = "Bàn tròn · 4 người"
+name_en = "Round · 4 players"
+width = 20
+height = 6
+shape = "round"
+players = 4
+moat = 3
+
+[army]
+rook = ["a1", "d1"]
+queen = ["b1"]
+king = ["c1"]
+bishop = ["a2", "d2"]
+knight = ["b2", "c2"]
+pawn = ["a3", "b3", "c3", "d3"]

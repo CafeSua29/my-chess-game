@@ -1,0 +1,11 @@
+id = "traps"
+layer = "rule"
+name = "Đất hiểm"
+name_en = "Treacherous Ground"
+description = "Bẫy sập, băng mỏng và đất lún nằm ở chỗ ngẫu nhiên khắp bàn. Bẫy nuốt quân đầu tiên dừng ở đó (trừ Vua); băng nứt ra rồi tan thành nước sau mỗi lần có quân rời đi; đất lún thành bùn khi có quân giẫm lên."
+description_en = "Traps, thin ice and soft ground lie in random places all over the board. A trap swallows the first piece to stop on it (kings excepted); ice cracks, then melts into water, each time a piece leaves it; soft ground turns to mud under the first piece."
+order = 19
+win = "capture_royal"
+objects = ["trap"]
+terrain = ["thin_ice", "soft_ground"]
+terrain_percent = 25

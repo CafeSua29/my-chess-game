@@ -1,0 +1,18 @@
+# Jumps to the squares exactly five away: five straight, or three and four.
+id = "fiveleaper"
+name = "Fiveleaper"
+symbol = "V"
+glyph = "Fi"
+value = 300
+family = "fairy"
+icon = "star"
+
+[[moves]]
+kind = "leap"
+vectors = [[5, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 4]]
+symmetry = "all8"

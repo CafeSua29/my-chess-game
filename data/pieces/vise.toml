@@ -1,0 +1,19 @@
+# Moves like a king or leaps two squares orthogonally, and pinches enemy pieces.
+id = "vise"
+name = "Vise"
+symbol = "V"
+glyph = "Vi"
+value = 380
+family = "arcane"
+icon = "hammer"
+pinches = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"

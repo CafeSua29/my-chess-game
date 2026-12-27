@@ -1,0 +1,13 @@
+id = "shogi_bishop"
+name = "Shogi Bishop"
+symbol = "B"
+glyph = "角"
+value = 330
+family = "shogi"
+promotes_to = ["dragon_horse"]
+promotes_in = "promotion_zone"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"

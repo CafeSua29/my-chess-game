@@ -1,0 +1,18 @@
+# Moves and captures one step straight ahead or diagonally forward.
+id = "sergeant"
+name = "Sergeant"
+symbol = "S"
+glyph = "Sg"
+value = 130
+family = "fairy"
+icon = "helmet"
+promotes_to = ["queen", "rook", "bishop", "knight"]
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"

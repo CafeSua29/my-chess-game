@@ -1,0 +1,21 @@
+# The guard of janggi: moves like the general. Needs the zones "palace" and "palace_lines".
+id = "palace_guard"
+name = "Sĩ janggi (Sa)"
+name_en = "Janggi Guard (Sa)"
+symbol = "A"
+glyph = "士"
+value = 250
+family = "janggi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+to_zone = "palace"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+from_zone = "palace_lines"
+to_zone = "palace_lines"

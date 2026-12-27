@@ -1,0 +1,19 @@
+# Slides like a queen or like a nightrider (knight leaps repeated in one direction).
+id = "nightmare"
+name = "Ác mộng"
+name_en = "Nightmare"
+symbol = "N"
+glyph = "Nm"
+value = 1500
+family = "original"
+icon = "horse_moon"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 2]]
+symmetry = "all8"

@@ -1,0 +1,15 @@
+id = "checkers"
+name = "Cờ đam Anh 8x8"
+name_en = "Checkers"
+description = "Cờ đam Anh trên bàn cờ vua, không Vua, mỗi bên 12 quân trên ô tối. Quân đam đi chéo lên 1 ô và chỉ nhảy ăn về phía trước; tới hàng cuối thì thành Đam vương, đi và nhảy ăn 1 ô theo cả bốn đường chéo, và hết lượt. Bắt buộc ăn, có nhiều cách thì chọn tùy ý, nhảy được tiếp thì phải nhảy tiếp. Ăn hết quân đối thủ, hoặc để họ hết nước đi, là thắng."
+description_en = "English draughts on a chessboard, without a chess king: 12 men a side on the dark squares. A man steps one square diagonally forward and jumps forward only; on the last rank it becomes a king, which steps and jumps one square along all four diagonals, and the turn ends. Capturing is forced, choosing freely among the captures, and a piece that can jump on must. Take every enemy piece, or leave them without a move, to win."
+width = 8
+height = 8
+pieces = ["english_man", "english_king"]
+fog = false
+win = "capture_all"
+max_plies = 300
+stalemate_loses = true
+forced_capture = true
+chain_captures = true
+setup = ["1m1m1m1m", "m1m1m1m1", "1m1m1m1m", "8", "8", "M1M1M1M1", "1M1M1M1M", "M1M1M1M1"]

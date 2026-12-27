@@ -1,0 +1,17 @@
+# The Gorgon on hexagons: enemy pieces next to it cannot move.
+id = "hex_gorgon"
+name = "Gorgon lục giác"
+name_en = "Hex Gorgon"
+symbol = "G"
+value = 850
+family = "hex_arcane"
+icon = "snake"
+paralyzes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]

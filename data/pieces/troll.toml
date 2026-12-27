@@ -1,0 +1,19 @@
+# Moves like a king or leaps three squares orthogonally. It breaks rocks it stops on.
+id = "troll"
+name = "Troll"
+symbol = "T"
+glyph = "Tl"
+value = 380
+family = "arcane"
+icon = "club"
+tags = ["breaker"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 0]]
+symmetry = "rotate4"

@@ -1,0 +1,16 @@
+# Cờ Tư Lệnh. One step in any direction.
+id = "militia"
+name = "Dân quân"
+name_en = "Militia"
+symbol = "M"
+value = 100
+family = "commander"
+icon = "militia"
+tags = ["land", "foot"]
+hero = "militia_hero"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+remote = "when_barred"

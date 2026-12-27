@@ -1,0 +1,13 @@
+id = "shogi_rook"
+name = "Shogi Rook"
+symbol = "R"
+glyph = "飛"
+value = 500
+family = "shogi"
+promotes_to = ["dragon_king"]
+promotes_in = "promotion_zone"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"

@@ -1,0 +1,12 @@
+id = "standard"
+name = "Standard Chess"
+description = "Cờ vua chuẩn, không sương: chiếu, chiếu hết, hòa do hết nước, luật 50 nước và lặp thế 3 lần."
+description_en = "Standard chess without fog: check, checkmate, stalemate, the fifty-move rule and threefold repetition."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+# The fifty-move and repetition rules end every game, so there is no ply limit.
+max_plies = 0
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]

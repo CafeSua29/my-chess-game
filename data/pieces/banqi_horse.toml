@@ -1,0 +1,14 @@
+# Fifth in rank.
+id = "banqi_horse"
+name = "Mã (nửa bàn)"
+name_en = "Horse (Banqi)"
+symbol = "H"
+glyph = "傌"
+value = 200
+family = "banqi"
+prey = ["banqi_horse", "banqi_cannon", "banqi_soldier"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

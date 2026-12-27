@@ -1,0 +1,13 @@
+id = "progressive"
+name = "Cờ Lũy tiến"
+name_en = "Progressive Chess"
+description = "Cờ vua 8x8 không sương, mỗi lượt đi nhiều hơn lượt trước một nước: Trắng 1 nước, Đen 2, Trắng 3, Đen 4, rồi 5 nước mỗi lượt cho tới hết ván. Các nước trong lượt đi bằng quân nào cũng được. Không có chiếu: bắt Vua đối thủ để thắng, ở bất kỳ nước nào của lượt."
+description_en = "8x8 chess without fog where each turn has one move more than the one before: White 1, Black 2, White 3, Black 4, then 5 moves a turn to the end. The moves of a turn may be made with any pieces. There is no check: capture the enemy king to win, on any move of a turn."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+max_plies = 200
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+progressive = 5

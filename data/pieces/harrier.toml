@@ -1,0 +1,15 @@
+# Slides up to two squares in any direction, capturing by landing or by withdrawing.
+id = "harrier"
+name = "Harrier"
+symbol = "H"
+glyph = "Hr"
+value = 420
+family = "arcane"
+icon = "bird"
+withdraws = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 2

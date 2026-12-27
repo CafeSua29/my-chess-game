@@ -1,0 +1,13 @@
+# Jumps three squares one way and four the other.
+id = "antelope"
+name = "Antelope"
+symbol = "N"
+glyph = "An"
+value = 250
+family = "fairy"
+icon = "antlers"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 4]]
+symmetry = "all8"

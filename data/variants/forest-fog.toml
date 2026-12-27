@@ -1,0 +1,31 @@
+id = "forest-fog"
+name = "Rừng sương"
+name_en = "Misty forest"
+description = "Bàn 10x10 có sương và rừng: quân (trừ Vua) đứng trong rừng thì đối thủ không thấy, trừ khi một quân của họ đứng đủ gần để dò ra. Hai tháp canh giữa bàn cho quân đứng trên đó nhìn xa 3 ô. Kiểm lâm (G) đi như Mã, nhìn 2 ô quanh mình và dò quân ẩn 3 ô; Nhà tiên tri (O) nhìn 3 ô, dò 4 ô; Tu sĩ rừng (D) đi qua đâu thì ô bằng nó hóa thành rừng; Người cầm đuốc (T) là tốt nhìn được 2 ô. Bắt vua đối thủ để thắng."
+description_en = "10x10 board with fog and forests: a piece (the king aside) standing in a forest is hidden from the opponent unless one of their pieces comes close enough to detect it. Two watchtowers in the middle let the piece on them see 3 squares around. The Ranger (G) moves like a knight, sees 2 squares around and detects hidden pieces 3 squares away; the Oracle (O) sees 3 squares and detects 4; the Druid (D) turns every plain square it leaves into forest; the Torchbearer (T) is a pawn that sees 2 squares around. Capture the enemy king to win."
+width = 10
+height = 10
+# Rook, bishop, knight and queen are there for the torchbearers and pawns to promote to.
+pieces = ["king", "queen", "rook", "bishop", "knight", "pawn", "ranger", "druid", "oracle", "torchbearer"]
+fog = true
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "rnbdqkobgr",
+    "ppttpptppp",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "PPTTPPTPPP",
+    "RNBDQKOBGR",
+]
+
+tiles = ["forest", "watchtower"]
+# Same row order as setup: the first row is rank 10.
+map = ["10", "10", "10", ".&&....&&.", ".&..!...&.", ".&...!..&.", ".&&....&&.", "10", "10", "10"]
+
+[symbols]
+ranger = "G"

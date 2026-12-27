@@ -1,0 +1,21 @@
+id = "castling"
+group = "rules"
+order = 4
+title = "Nhập thành"
+title_en = "Castling"
+piece = "rook"
+variant = "standard"
+
+[[steps]]
+text = "Vua đi hai ô về phía Xe, rồi Xe nhảy sang phía bên kia Vua. Chỉ được khi cả hai chưa đi, giữa chúng không có quân nào, Vua không bị chiếu và không đi qua ô bị tấn công. Nhập thành cánh Vua."
+text_en = "The king goes two squares towards a rook, and the rook jumps to its other side. Neither may have moved, nothing may stand between them, and the king may not be in check or pass an attacked square. Castle on the king side."
+fen = "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1"
+goal = "play"
+solution = "e1g1"
+
+[[steps]]
+text = "Tượng đen đang tấn công ô f1. Nhập thành cánh Hậu."
+text_en = "The black bishop attacks f1. Castle on the queen side."
+fen = "4k3/8/8/8/2b5/8/5PPP/R3K2R w KQ - 0 1"
+goal = "play"
+solution = "e1c1"

@@ -1,0 +1,18 @@
+# The Lance of shogi on hexagons: runs along the three lines ahead; unlike the one of shogi it may step
+# straight back, so that it is never stuck.
+id = "hex_lance"
+name = "Hương xa lục giác"
+name_en = "Hex Lance"
+symbol = "L"
+value = 300
+family = "hex_eastern"
+icon = "flag"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [1, 0], [-1, 1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[0, -1]]
+mode = "move"

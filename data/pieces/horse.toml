@@ -1,0 +1,14 @@
+# A knight that can be blocked: the square next to it, towards the target, must be free.
+id = "horse"
+name = "Mã (Horse)"
+name_en = "Horse"
+symbol = "H"
+glyph = "傌"
+value = 270
+family = "xiangqi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+lame = true

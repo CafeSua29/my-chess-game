@@ -1,0 +1,16 @@
+# Moves like a rook. Under fog it is always hidden from the enemy, and so are the pieces of its side
+# next to it.
+id = "shroud"
+name = "Shroud"
+symbol = "D"
+glyph = "Sh"
+value = 600
+family = "legion"
+icon = "ghost"
+cloaks = true
+stealth = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"

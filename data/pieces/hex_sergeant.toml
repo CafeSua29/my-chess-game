@@ -1,0 +1,14 @@
+# Light hexagonal piece (roadmap 36), for the front rank: one step to any of the three cells ahead of
+# it, taking as it moves.
+id = "hex_sergeant"
+name = "Trung sĩ lục giác"
+name_en = "Hex Sergeant"
+symbol = "S"
+value = 150
+family = "hex_light"
+icon = "helmet_plume"
+promotes_to = ["hex_queen", "hex_rook", "hex_bishop", "hex_knight"]
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [1, 0], [-1, 1]]

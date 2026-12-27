@@ -1,0 +1,14 @@
+# The Jailer on hexagons: a rook that also takes what it pins between itself and another piece of its
+# side, along the three straight lines.
+id = "hex_jailer"
+name = "Cai ngục lục giác"
+name_en = "Hex Jailer"
+symbol = "J"
+value = 650
+family = "hex_arcane"
+icon = "lantern"
+pinches = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]

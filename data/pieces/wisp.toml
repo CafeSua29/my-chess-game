@@ -1,0 +1,16 @@
+# Moves like a king. Under fog it is always hidden from the enemy, and so are the pieces of its side
+# next to it.
+id = "wisp"
+name = "Wisp"
+symbol = "I"
+glyph = "Wi"
+value = 300
+family = "legion"
+icon = "flame"
+cloaks = true
+stealth = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

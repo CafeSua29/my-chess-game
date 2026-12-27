@@ -1,0 +1,13 @@
+id = "antichess"
+name = "Cờ ăn hết để thắng"
+name_en = "Antichess"
+description = "Cờ vua ngược trên bàn 8x8, không sương: có nước ăn quân thì phải ăn (được chọn nước ăn nào). Vua chỉ là quân thường, bị ăn được, không có chiếu và không nhập thành. Bên nào mất hết quân, hoặc tới lượt mà không còn nước đi, là thắng. Tốt phong cấp thành Hậu, Xe, Tượng hay Mã."
+description_en = "Chess turned around, on an 8x8 board without fog: when a capture is possible, a capture must be played (any of them). The king is an ordinary piece that can be taken; there is no check and no castling. A side that loses every piece, or has no move on its turn, wins. Pawns promote to a queen, rook, bishop or knight."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "lose_all"
+max_plies = 300
+forced_capture = true
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]

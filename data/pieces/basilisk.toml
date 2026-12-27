@@ -1,0 +1,16 @@
+# Moves like a queen but never captures. Pieces next to it, of either side, cannot move, unless
+# they freeze others too.
+id = "basilisk"
+name = "Basilisk"
+symbol = "S"
+glyph = "Bs"
+value = 600
+family = "rogue"
+icon = "snake"
+freezes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"

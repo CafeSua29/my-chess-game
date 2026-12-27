@@ -1,0 +1,13 @@
+id = "marseillais"
+name = "Cờ Marseille"
+name_en = "Marseillais Chess"
+description = "Cờ vua 8x8 không sương, mỗi lượt đi hai nước liền nhau, bằng cùng một quân hay hai quân khác nhau. Lượt đầu tiên của Trắng chỉ một nước, để bù lợi thế đi trước. Không có chiếu: bắt Vua đối thủ để thắng (kể cả ở nước thứ hai)."
+description_en = "8x8 chess without fog where each turn is two moves in a row, with the same piece or two different ones. White's first turn is a single move, to make up for moving first. There is no check: capture the enemy king to win (on the second move too)."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+moves_per_turn = 2

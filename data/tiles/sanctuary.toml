@@ -1,0 +1,7 @@
+id = "sanctuary"
+name = "Thánh địa"
+name_en = "Sanctuary"
+symbol = "+"
+# No move may capture a non-royal piece standing here. Royal pieces get no protection, and
+# explosions still kill.
+sanctuary = true

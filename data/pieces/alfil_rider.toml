@@ -1,0 +1,12 @@
+# Repeats the alfil jump in a straight line.
+id = "alfil_rider"
+name = "Alfilrider"
+symbol = "A"
+value = 200
+family = "fairy"
+icon = "elephant"
+
+[[moves]]
+kind = "slide"
+vectors = [[2, 2]]
+symmetry = "rotate4"

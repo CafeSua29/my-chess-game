@@ -1,0 +1,30 @@
+{
+  "version": "sf_19",
+  "name": "Stockfish 19",
+  "home": "https://stockfishchess.org",
+  "source": "https://github.com/official-stockfish/Stockfish/tree/sf_19",
+  "builds": {
+    "win32-x64": {
+      "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-x86-64-universal.zip",
+      "size": 81431614,
+      "sha256": "3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7"
+    },
+    "linux-x64": {
+      "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz",
+      "size": 81388977,
+      "sha256": "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f"
+    }
+  },
+  "notice": [
+    "Stockfish 19, by the Stockfish developers (AUTHORS in this folder).",
+    "Licence: GNU General Public License, version 3 (Copying.txt in this folder).",
+    "Fog Chess runs it as a separate program; it is not built into Fog Chess.",
+    "Source code of this exact version: https://github.com/official-stockfish/Stockfish/tree/sf_19",
+    "The program in this folder is the official build of that version, unchanged, taken out of:",
+    "  Windows: https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-x86-64-universal.zip",
+    "           SHA-256 3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7",
+    "  Linux:   https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz",
+    "           SHA-256 9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f",
+    ""
+  ]
+}

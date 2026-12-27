@@ -1,0 +1,13 @@
+# Moves along queen lines by jumping over one piece and landing any distance behind it.
+id = "lion_hopper"
+name = "Lion Hopper"
+symbol = "L"
+glyph = "Lh"
+value = 300
+family = "fairy"
+icon = "lion"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

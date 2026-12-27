@@ -1,0 +1,17 @@
+# One step diagonally or straight ahead.
+id = "khon"
+name = "Khon"
+symbol = "S"
+glyph = "Kh"
+value = 250
+family = "makruk"
+icon = "stupa"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]

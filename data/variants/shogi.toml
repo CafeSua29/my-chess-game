@@ -1,0 +1,39 @@
+id = "shogi"
+name = "Shogi"
+description = "Cờ shogi đủ luật trên bàn 9x9, không sương: quân bị ăn vào tay bên ăn và thả lại được xuống ô trống. Quân đi vào, ra hay trong ba hàng cuối được chọn phong cấp, và phải phong khi không còn nước đi nào khác. Không thả quân vào ô nó không bao giờ đi được nữa, không thả hai Tốt chưa phong trên một cột, không chiếu hết bằng Tốt vừa thả. Chiếu hết để thắng; lặp lại thế 4 lần là hòa, nhưng bên nào chiếu suốt các nước lặp (chiếu mãi) thì thua."
+description_en = "Shogi with all its rules on a 9x9 board, without fog: a captured piece goes to the hand of its captor and can be dropped again on an empty square. A piece moving into, out of or inside the last three ranks may promote, and must when it could not move any more. No drop where the piece could never move, no second unpromoted pawn on a file, no checkmate by a dropped pawn. Checkmate to win; a position that occurs four times is a draw, unless one side checked with every move in between: perpetual check loses."
+width = 9
+height = 9
+pieces = [
+    "king", "gold", "silver", "shogi_knight", "lance", "shogi_pawn", "tokin",
+    "shogi_rook", "shogi_bishop", "dragon_king", "dragon_horse",
+]
+fog = false
+win = "checkmate"
+stalemate_loses = true
+# Games of this length are called off as draws.
+max_plies = 600
+repetition = 4
+setup = [
+    "lnsgkgsnl",
+    "1r5b1",
+    "ppppppppp",
+    "9",
+    "9",
+    "9",
+    "PPPPPPPPP",
+    "1B5R1",
+    "LNSGKGSNL",
+]
+
+[drops]
+one_per_file = ["shogi_pawn"]
+no_mate = ["shogi_pawn"]
+
+# A side that checks with every move of a repetition loses.
+[perpetual]
+
+# A move that starts or ends here may promote.
+[[zones]]
+id = "promotion_zone"
+squares = ["a7:i9"]

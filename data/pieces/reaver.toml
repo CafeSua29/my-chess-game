@@ -1,0 +1,14 @@
+# Moves like a king. After its first capture of a turn it must move once more.
+id = "reaver"
+name = "Reaver"
+symbol = "A"
+glyph = "Rv"
+value = 350
+family = "rogue"
+icon = "axe"
+moves_again = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

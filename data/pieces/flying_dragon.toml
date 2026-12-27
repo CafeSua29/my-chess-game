@@ -1,0 +1,13 @@
+# Up to two squares diagonally.
+id = "flying_dragon"
+name = "Flying Dragon"
+symbol = "D"
+glyph = "竜"
+value = 220
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2

@@ -1,0 +1,31 @@
+id = "bishop"
+group = "pieces"
+order = 2
+title = "Tượng"
+title_en = "The Bishop"
+piece = "bishop"
+variant = "standard"
+
+[[steps]]
+text = "Tượng đi chéo, xa bao nhiêu cũng được. Đưa Tượng tới ô có dấu."
+text_en = "The bishop goes diagonally, as far as it likes. Bring it to the marked square."
+fen = "6k1/8/8/8/8/8/8/2B3K1 w - - 0 1"
+goal = "reach"
+targets = "g5"
+solution = "c1g5"
+
+[[steps]]
+text = "Tượng không bao giờ rời màu ô của nó. Tới cả hai ô có dấu trong hai nước."
+text_en = "A bishop never leaves the colour of its square. Reach both marked squares in two moves."
+fen = "6k1/8/8/8/8/8/1B6/6K1 w - - 0 1"
+goal = "reach"
+targets = "e5 b8"
+solution = "b2e5 e5b8"
+
+[[steps]]
+text = "Ăn cả ba Tốt trong ba nước."
+text_en = "Take all three pawns in three moves."
+fen = "7k/1p6/8/3p4/8/5p2/B7/6K1 w - - 0 1"
+goal = "reach"
+targets = "d5 b7 f3"
+solution = "a2d5 d5b7 b7f3"

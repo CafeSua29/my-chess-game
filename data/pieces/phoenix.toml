@@ -1,0 +1,17 @@
+# One orthogonal step, or a jump of two squares diagonally.
+id = "phoenix"
+name = "Phoenix"
+symbol = "X"
+glyph = "鳳"
+value = 300
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "rotate4"

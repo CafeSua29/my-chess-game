@@ -1,0 +1,11 @@
+# A king step in every direction except straight ahead.
+id = "blind_tiger"
+name = "Blind Tiger"
+symbol = "T"
+glyph = "虎"
+value = 280
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, -1], [1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]

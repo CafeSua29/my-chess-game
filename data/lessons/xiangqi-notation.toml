@@ -1,0 +1,42 @@
+id = "xiangqi-notation"
+group = "xiangqi"
+order = 3
+title = "Cách ghi nước cờ"
+title_en = "Writing the Moves"
+piece = "soldier"
+variant = "xiangqi"
+
+[[steps]]
+text = "Mỗi nước có bốn ký hiệu: quân, cột đang đứng, hướng đi, rồi tới đâu. Mỗi bên đếm cột từ 1 tới 9, bắt đầu từ bên phải của mình. Dấu - là đi ngang (bình): số cuối là cột tới. Hãy đi P2-5: Pháo cột 2 sang cột 5."
+text_en = "Each move has four signs: the piece, the file it stands on, the direction, and where to. Each side counts the files from 1 to 9, starting on its own right. A - means sideways: the last number is the file it reaches. Play P2-5: the cannon (P) of file 2 goes to file 5."
+fen = "rheagaehr/9/1c5c1/s1s1s1s1s/9/9/S1S1S1S1S/1C5C1/9/RHEAGAEHR w - - 0 1"
+goal = "play"
+solution = "h3e3"
+
+[[steps]]
+text = "Dấu chấm là tiến. Quân đi thẳng như Xe, Pháo, Tốt, Tướng thì số cuối là số bước. Hãy đi X1.4: Xe cột 1 tiến 4 bước."
+text_en = "A dot means forward. For the pieces that go straight (chariot X, cannon P, soldier B, general Tg) the last number is how many steps. Play X1.4: the chariot of file 1 goes forward 4 points."
+fen = "4g4/9/9/s7s/9/9/9/9/9/R2G4R w - - 0 1"
+goal = "play"
+solution = "i1i5"
+
+[[steps]]
+text = "Mã, Tượng, Sĩ đi chéo nên số cuối luôn là cột tới, dù tiến hay thoái. Hãy đi M2.3: Mã cột 2 tiến lên cột 3."
+text_en = "The horse (M), elephant (T) and advisor (S) go diagonally, so the last number is always the file they reach. Play M2.3: the horse of file 2 goes forward to file 3."
+fen = "rheagaehr/9/1c5c1/s1s1s1s1s/9/9/S1S1S1S1S/1C2C4/9/RHEAGAEHR w - - 0 1"
+goal = "play"
+solution = "h1g3"
+
+[[steps]]
+text = "Dấu / là thoái, đi lùi về phía mình. Hãy đi X4/2: Xe cột 4 lùi 2 bước."
+text_en = "A / means backward, towards your own side. Play X4/2: the chariot of file 4 goes back 2 points."
+fen = "4g4/9/9/9/5R3/9/9/9/9/3G5 w - - 0 1"
+goal = "play"
+solution = "f6f4"
+
+[[steps]]
+text = "Đen cũng đếm cột từ bên phải của mình, nên cột 1 của Đen là cột 9 của Đỏ. Bạn cầm Đen: hãy đi M8.7."
+text_en = "Black counts from its own right as well, so Black's file 1 is Red's file 9. You are Black: play M8.7."
+fen = "rheagaehr/9/1c5c1/s1s1s1s1s/9/9/S1S1S1S1S/1C2C4/9/RHEAGAEHR b - - 0 1"
+goal = "play"
+solution = "h10g8"

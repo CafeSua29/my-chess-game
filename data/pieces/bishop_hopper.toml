@@ -1,0 +1,14 @@
+# A grasshopper on bishop lines only.
+id = "bishop_hopper"
+name = "Bishopper"
+symbol = "B"
+glyph = "Bh"
+value = 80
+family = "fairy"
+icon = "grasshopper"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 1

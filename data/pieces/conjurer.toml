@@ -1,0 +1,19 @@
+# Jumps two squares diagonally, possibly one more square orthogonally from there: to (2, 2),
+# (1, 2), (3, 2) and their turns.
+id = "conjurer"
+name = "Conjurer"
+symbol = "J"
+glyph = "Cj"
+value = 600
+family = "rogue"
+icon = "wizard"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 3]]
+symmetry = "all8"

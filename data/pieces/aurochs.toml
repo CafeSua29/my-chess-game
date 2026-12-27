@@ -1,0 +1,20 @@
+# Moves like a rook or steps one square diagonally. A piece it captures is pushed one square on
+# instead of dying, when there is room behind it.
+id = "aurochs"
+name = "Aurochs"
+symbol = "A"
+glyph = "Au"
+value = 700
+family = "legion"
+icon = "bull"
+pushes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

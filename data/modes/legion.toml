@@ -1,0 +1,10 @@
+id = "legion"
+layer = "army"
+name = "Quân đoàn"
+name_en = "Legion"
+description = "Mã, Tượng, Xe, Hậu được thay bằng quân đoàn cùng tầm sức, bốc thăm mỗi ván: quân ăn bằng cách áp sát, phối hợp với Vua, nhảy dài qua quân địch, đẩy lùi quân bị ăn, tắc kè ăn mỗi quân theo cách quân đó ăn, và (khi có sương) quân tung màn khói che quân mình."
+description_en = "Knights, bishops, rooks and queens are swapped for legion pieces of about the same strength, drawn for each game: pieces that capture by advancing, by coordinating with the king, by long-leaping over enemy pieces, that push back what they capture, chameleons that capture each piece the way it captures, and (with fog) smoke-casters that hide the pieces next to them."
+order = 4
+win = "capture_royal"
+custom_pieces = true
+families = ["legion"]

@@ -1,0 +1,20 @@
+id = "hill"
+name = "Vua đồi"
+name_en = "King of the hill"
+description = "Cờ vua chuẩn (chiếu hết) thêm một cách thắng: đưa Vua lên đồi, bốn ô giữa bàn d4, e4, d5, e5, mà không bị chiếu. Ván kết thúc ngay khi Vua tới đồi."
+description_en = "Standard chess (checkmate) with one more way to win: bring your king to the hill, the four central squares d4, e4, d5, e5, without being in check. The game ends as soon as a king reaches the hill."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+
+[[zones]]
+id = "hill"
+squares = ["d4:e5"]
+
+# No pieces listed: the royal pieces count.
+[goal]
+zone = "hill"

@@ -1,0 +1,71 @@
+# Cờ Tư Lệnh. Up to two steps along files and ranks or one along a diagonal; shoots down aircraft as
+# far as that.
+# Heavy: between the two banks (zones "home" and "far") it only goes straight along a ford (zone
+# "ford"), or on board of an engineer. It captures across the river anywhere.
+id = "missile"
+name = "Tên lửa"
+name_en = "Missile"
+symbol = "S"
+value = 200
+family = "commander"
+icon = "missile"
+tags = ["land", "heavy"]
+flak = [2, 1]
+hero = "missile_hero"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"
+max = 2
+from_zone = "home"
+to_zone = "home"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"
+max = 2
+from_zone = "far"
+to_zone = "far"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+from_zone = "home"
+to_zone = "home"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+from_zone = "far"
+to_zone = "far"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+mode = "move"
+max = 2
+from_zone = "ford"
+to_zone = "ford"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"
+max = 2
+remote = "when_barred"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+remote = "when_barred"

@@ -1,0 +1,16 @@
+# Cờ Tam Quốc lord: one orthogonal step inside the palace, without the flying-general rule of
+# xiangqi (with three players nobody faces just one other). Needs the zone "palace".
+id = "kingdom_general"
+name = "Chúa công (Tam Quốc)"
+name_en = "Lord (Three Kingdoms)"
+symbol = "G"
+glyph = "帥"
+value = 0
+family = "xiangqi"
+royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+to_zone = "palace"

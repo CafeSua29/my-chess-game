@@ -1,0 +1,971 @@
+# Named openings of chess (roadmap 49). Each line is the shortest usual one that shows the opening;
+# `crates/host/tests/study.rs` plays it through and checks that it is recognised by its own name.
+variant = "standard"
+
+[[openings]]
+id = "kings-pawn-opening"
+name = "Khai cuộc tốt Vua"
+name_en = "King's Pawn Opening"
+about = "Chiếm trung tâm và mở đường ngay cho Hậu và Tượng."
+about_en = "Takes the centre and opens the way for the queen and a bishop at once."
+moves = "e2e4"
+
+[[openings]]
+id = "open-game"
+name = "Khai cuộc mở"
+name_en = "Open Game"
+about = "Hai bên cùng chiếm trung tâm; ván cờ thường mở và nhiều đòn phối hợp."
+about_en = "Both sides take the centre; the game is usually open and full of combinations."
+moves = "e2e4 e7e5"
+
+[[openings]]
+id = "kings-knight-opening"
+name = "Khai cuộc Mã cánh Vua"
+name_en = "King's Knight Opening"
+about = "Ra Mã và đánh ngay vào Tốt e5."
+about_en = "Brings out a knight and attacks the pawn on e5 at once."
+moves = "e2e4 e7e5 g1f3"
+
+[[openings]]
+id = "ruy-lopez"
+name = "Ván cờ Tây Ban Nha"
+name_en = "Ruy Lopez"
+about = "Tượng ép quân Mã đang giữ Tốt e5: sức ép lâu dài lên trung tâm."
+about_en = "The bishop presses the knight that guards e5: lasting pressure on the centre."
+moves = "e2e4 e7e5 g1f3 b8c6 f1b5"
+
+[[openings]]
+id = "ruy-lopez-morphy-defence"
+name = "Tây Ban Nha: phòng thủ Morphy"
+name_en = "Ruy Lopez: Morphy Defence"
+about = "Đen hỏi ngay Tượng định đi đâu: cách đáp phổ biến nhất."
+about_en = "Black asks the bishop at once where it is going: the most common answer."
+moves = "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6"
+
+[[openings]]
+id = "ruy-lopez-exchange-variation"
+name = "Tây Ban Nha: biến đổi quân"
+name_en = "Ruy Lopez: Exchange Variation"
+about = "Trắng đổi Tượng lấy Mã để làm hỏng hàng Tốt của Đen, nhắm tàn cuộc."
+about_en = "White trades the bishop for the knight to spoil Black's pawns and aims at the ending."
+moves = "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5c6"
+
+[[openings]]
+id = "ruy-lopez-closed-defence"
+name = "Tây Ban Nha: phòng thủ đóng"
+name_en = "Ruy Lopez: Closed Defence"
+about = "Đen giữ chắc trung tâm rồi mới nhập thành; ván cờ dài và nhiều kế hoạch."
+about_en = "Black holds the centre firmly before castling; a long game rich in plans."
+moves = "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7"
+
+[[openings]]
+id = "ruy-lopez-open-variation"
+name = "Tây Ban Nha: biến mở"
+name_en = "Ruy Lopez: Open Variation"
+about = "Đen ăn Tốt e4 để có quân hoạt động, chấp nhận trung tâm dễ bị đánh."
+about_en = "Black takes on e4 for active pieces and accepts a centre that can be attacked."
+moves = "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4"
+
+[[openings]]
+id = "ruy-lopez-berlin-defence"
+name = "Tây Ban Nha: phòng thủ Berlin"
+name_en = "Ruy Lopez: Berlin Defence"
+about = "Phản công vào e4 ngay: nổi tiếng rất khó phá."
+about_en = "Hits back at e4 at once: famous for being hard to break."
+moves = "e2e4 e7e5 g1f3 b8c6 f1b5 g8f6"
+
+[[openings]]
+id = "ruy-lopez-schliemann-defence"
+name = "Tây Ban Nha: phòng thủ Schliemann"
+name_en = "Ruy Lopez: Schliemann Defence"
+about = "Đen đẩy Tốt f để tấn công sớm, đổi lại Vua hở."
+about_en = "Black pushes the f-pawn for an early attack and leaves the king open."
+moves = "e2e4 e7e5 g1f3 b8c6 f1b5 f7f5"
+
+[[openings]]
+id = "italian-game"
+name = "Ván cờ Ý"
+name_en = "Italian Game"
+about = "Tượng nhắm f7, điểm yếu nhất của Đen lúc đầu ván."
+about_en = "The bishop aims at f7, Black's weakest point early in the game."
+moves = "e2e4 e7e5 g1f3 b8c6 f1c4"
+
+[[openings]]
+id = "giuoco-piano"
+name = "Ván cờ Ý: Giuoco Piano"
+name_en = "Giuoco Piano"
+about = "Hai bên ra quân yên lặng, thế cờ cân bằng."
+about_en = "Both sides develop quietly and stay level."
+moves = "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5"
+
+[[openings]]
+id = "evans-gambit"
+name = "Gambit Evans"
+name_en = "Evans Gambit"
+about = "Bỏ một Tốt để kéo Tượng Đen đi và chiếm trung tâm nhanh."
+about_en = "Gives a pawn to lure the bishop away and take the centre quickly."
+moves = "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4"
+
+[[openings]]
+id = "two-knights-defence"
+name = "Phòng thủ hai Mã"
+name_en = "Two Knights Defence"
+about = "Đen đánh trả vào e4 thay vì chỉ giữ."
+about_en = "Black hits back at e4 instead of only guarding."
+moves = "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6"
+
+[[openings]]
+id = "two-knights-defence-knight-attack"
+name = "Phòng thủ hai Mã: tấn công bằng Mã"
+name_en = "Two Knights Defence: Knight Attack"
+about = "Trắng dồn hai quân vào f7; Đen phải biết cách đáp."
+about_en = "White piles up on f7; Black has to know the answer."
+moves = "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5"
+
+[[openings]]
+id = "fried-liver-attack"
+name = "Tấn công gan rán"
+name_en = "Fried Liver Attack"
+about = "Bỏ Mã ở f7 để kéo Vua Đen ra giữa bàn."
+about_en = "Gives the knight on f7 to draw Black's king into the middle."
+moves = "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7"
+
+[[openings]]
+id = "scotch-opening"
+name = "Khai cuộc Scotland"
+name_en = "Scotch Opening"
+about = "Mở trung tâm ngay từ nước thứ ba."
+about_en = "Opens the centre as early as move three."
+moves = "e2e4 e7e5 g1f3 b8c6 d2d4"
+
+[[openings]]
+id = "scotch-game"
+name = "Ván cờ Scotland"
+name_en = "Scotch Game"
+about = "Mã Trắng đứng mạnh ở giữa, đường mở cho cả hai Tượng."
+about_en = "White's knight stands strongly in the middle and both bishops have open lines."
+moves = "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4"
+
+[[openings]]
+id = "scotch-gambit"
+name = "Gambit Scotland"
+name_en = "Scotch Gambit"
+about = "Không ăn lại ngay mà ra Tượng, lấy tốc độ đổi một Tốt."
+about_en = "Develops the bishop instead of taking back: speed for a pawn."
+moves = "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4"
+
+[[openings]]
+id = "three-knights-opening"
+name = "Khai cuộc ba Mã"
+name_en = "Three Knights Opening"
+about = "Ra Mã thứ hai, giữ e4 thật chắc."
+about_en = "Brings out the second knight and holds e4 firmly."
+moves = "e2e4 e7e5 g1f3 b8c6 b1c3"
+
+[[openings]]
+id = "four-knights-game"
+name = "Ván cờ bốn Mã"
+name_en = "Four Knights Game"
+about = "Bốn Mã cùng ra: thế cờ đối xứng, chắc chắn."
+about_en = "All four knights are out: symmetrical and sound."
+moves = "e2e4 e7e5 g1f3 b8c6 b1c3 g8f6"
+
+[[openings]]
+id = "ponziani-opening"
+name = "Khai cuộc Ponziani"
+name_en = "Ponziani Opening"
+about = "Chuẩn bị đẩy d4 với Tốt đỡ phía sau."
+about_en = "Prepares d4 with a pawn behind it."
+moves = "e2e4 e7e5 g1f3 b8c6 c2c3"
+
+[[openings]]
+id = "petrovs-defence"
+name = "Phòng thủ Petrov (Nga)"
+name_en = "Petrov's Defence"
+about = "Đen không giữ e5 mà đánh trả e4: dễ dẫn tới thế cân bằng."
+about_en = "Black attacks e4 instead of guarding e5: it often leads to a level game."
+moves = "e2e4 e7e5 g1f3 g8f6"
+
+[[openings]]
+id = "philidor-defence"
+name = "Phòng thủ Philidor"
+name_en = "Philidor Defence"
+about = "Giữ e5 bằng Tốt: chắc nhưng hơi chật."
+about_en = "Guards e5 with a pawn: solid but a little cramped."
+moves = "e2e4 e7e5 g1f3 d7d6"
+
+[[openings]]
+id = "latvian-gambit"
+name = "Gambit Latvia"
+name_en = "Latvian Gambit"
+about = "Phản công liều lĩnh ở cánh Vua; đúng bài thì Trắng hơn."
+about_en = "A bold strike on the king's side; with correct play White is better."
+moves = "e2e4 e7e5 g1f3 f7f5"
+
+[[openings]]
+id = "elephant-gambit"
+name = "Gambit Voi"
+name_en = "Elephant Gambit"
+about = "Đen bỏ Tốt trung tâm để ra quân nhanh."
+about_en = "Black gives a centre pawn to develop quickly."
+moves = "e2e4 e7e5 g1f3 d7d5"
+
+[[openings]]
+id = "kings-gambit"
+name = "Gambit Vua"
+name_en = "King's Gambit"
+about = "Bỏ Tốt f để chiếm trung tâm và mở cột f: khai cuộc của những ván tấn công cổ điển."
+about_en = "Gives the f-pawn for the centre and the open f-file: the opening of the classic attacks."
+moves = "e2e4 e7e5 f2f4"
+
+[[openings]]
+id = "kings-gambit-accepted"
+name = "Gambit Vua: nhận"
+name_en = "King's Gambit Accepted"
+about = "Đen lấy Tốt và phải giữ nó trước một trận tấn công."
+about_en = "Black takes the pawn and has to hold it against an attack."
+moves = "e2e4 e7e5 f2f4 e5f4"
+
+[[openings]]
+id = "kings-gambit-declined"
+name = "Gambit Vua: từ chối"
+name_en = "King's Gambit Declined"
+about = "Đen không ăn mà chặn Trắng nhập thành bằng Tượng."
+about_en = "Black declines and stops White from castling with the bishop."
+moves = "e2e4 e7e5 f2f4 f8c5"
+
+[[openings]]
+id = "vienna-game"
+name = "Ván cờ Vienna"
+name_en = "Vienna Game"
+about = "Giữ e4 trước rồi mới tính đẩy f4."
+about_en = "Guards e4 first and keeps f4 for later."
+moves = "e2e4 e7e5 b1c3"
+
+[[openings]]
+id = "bishops-opening"
+name = "Khai cuộc Tượng"
+name_en = "Bishop's Opening"
+about = "Đưa Tượng ra trước, để ngỏ nhiều cách sắp Mã."
+about_en = "Brings the bishop out first and leaves the knights free to choose."
+moves = "e2e4 e7e5 f1c4"
+
+[[openings]]
+id = "centre-game"
+name = "Khai cuộc trung tâm"
+name_en = "Centre Game"
+about = "Mở trung tâm ngay, nhưng Hậu sẽ phải ra sớm."
+about_en = "Opens the centre at once, though the queen will have to come out early."
+moves = "e2e4 e7e5 d2d4"
+
+[[openings]]
+id = "danish-gambit"
+name = "Gambit Đan Mạch"
+name_en = "Danish Gambit"
+about = "Bỏ tới hai Tốt để hai Tượng nhắm thẳng cánh Vua."
+about_en = "Gives as many as two pawns so that both bishops aim at the king."
+moves = "e2e4 e7e5 d2d4 e5d4 c2c3"
+
+[[openings]]
+id = "wayward-queen-attack"
+name = "Hậu ra sớm"
+name_en = "Wayward Queen Attack"
+about = "Dọa ăn e5 và chiếu hết ở f7; Đen đỡ đúng thì Hậu mất thời gian."
+about_en = "Threatens e5 and mate on f7; if Black answers well the queen loses time."
+moves = "e2e4 e7e5 d1h5"
+
+[[openings]]
+id = "bongcloud-attack"
+name = "Tấn công Bongcloud"
+name_en = "Bongcloud Attack"
+about = "Nước đùa nổi tiếng: Vua đi trước, mất quyền nhập thành."
+about_en = "The famous joke: the king walks first and gives up castling."
+moves = "e2e4 e7e5 e1e2"
+
+[[openings]]
+id = "sicilian-defence"
+name = "Phòng thủ Sicilia"
+name_en = "Sicilian Defence"
+about = "Đen tranh ô d4 từ bên cạnh: cách đáp e4 hiếu chiến và phổ biến nhất."
+about_en = "Black fights for d4 from the side: the sharpest and most common answer to e4."
+moves = "e2e4 c7c5"
+
+[[openings]]
+id = "sicilian-najdorf-variation"
+name = "Sicilia: biến Najdorf"
+name_en = "Sicilian: Najdorf Variation"
+about = "Nước a6 nhỏ giữ mọi kế hoạch của Đen còn mở."
+about_en = "The small move a6 keeps all of Black's plans open."
+moves = "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6"
+
+[[openings]]
+id = "sicilian-dragon-variation"
+name = "Sicilia: biến Con rồng"
+name_en = "Sicilian: Dragon Variation"
+about = "Tượng Đen lên g7 nhìn dọc đường chéo dài."
+about_en = "Black's bishop goes to g7 and looks down the long diagonal."
+moves = "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6"
+
+[[openings]]
+id = "sicilian-classical-variation"
+name = "Sicilia: biến cổ điển"
+name_en = "Sicilian: Classical Variation"
+about = "Đen ra hai Mã tự nhiên rồi mới chọn thế Tốt."
+about_en = "Black develops both knights and chooses the pawns later."
+moves = "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 b8c6"
+
+[[openings]]
+id = "sicilian-scheveningen-variation"
+name = "Sicilia: biến Scheveningen"
+name_en = "Sicilian: Scheveningen Variation"
+about = "Hai Tốt d6, e6 cạnh nhau: trung tâm nhỏ mà rất dẻo."
+about_en = "Pawns on d6 and e6 side by side: a small but supple centre."
+moves = "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 e7e6"
+
+[[openings]]
+id = "sicilian-sveshnikov-variation"
+name = "Sicilia: biến Sveshnikov"
+name_en = "Sicilian: Sveshnikov Variation"
+about = "Đen đuổi Mã, nhận ô d5 yếu đổi lấy quân hoạt động."
+about_en = "Black chases the knight and accepts a weak d5 for active pieces."
+moves = "e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 g8f6 b1c3 e7e5"
+
+[[openings]]
+id = "sicilian-accelerated-dragon"
+name = "Sicilia: Con rồng tăng tốc"
+name_en = "Sicilian: Accelerated Dragon"
+about = "Đưa Tượng lên g7 sớm để có thể đẩy d5 trong một nước."
+about_en = "Gets the bishop to g7 early, hoping to play d5 in one go."
+moves = "e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 g7g6"
+
+[[openings]]
+id = "sicilian-rossolimo-attack"
+name = "Sicilia: tấn công Rossolimo"
+name_en = "Sicilian: Rossolimo Attack"
+about = "Trắng tránh các biến mở, đổi Tượng để làm hỏng Tốt."
+about_en = "White avoids the open lines and trades the bishop to spoil the pawns."
+moves = "e2e4 c7c5 g1f3 b8c6 f1b5"
+
+[[openings]]
+id = "sicilian-kan-variation"
+name = "Sicilia: biến Kan"
+name_en = "Sicilian: Kan Variation"
+about = "Đen chờ, chưa cho biết Mã và Tượng sẽ đứng đâu."
+about_en = "Black waits and does not yet show where the knights and bishop go."
+moves = "e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 a7a6"
+
+[[openings]]
+id = "sicilian-taimanov-variation"
+name = "Sicilia: biến Taimanov"
+name_en = "Sicilian: Taimanov Variation"
+about = "Ra Mã c6 trước và để ngỏ đường cho Hậu, Tượng."
+about_en = "Develops the knight to c6 first and keeps the queen and bishop free."
+moves = "e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 b8c6"
+
+[[openings]]
+id = "sicilian-alapin-variation"
+name = "Sicilia: biến Alapin"
+name_en = "Sicilian: Alapin Variation"
+about = "Chuẩn bị đẩy d4 và ăn lại bằng Tốt."
+about_en = "Prepares d4 with a pawn ready to take back."
+moves = "e2e4 c7c5 c2c3"
+
+[[openings]]
+id = "closed-sicilian"
+name = "Sicilia đóng"
+name_en = "Closed Sicilian"
+about = "Trắng không mở trung tâm mà từ từ tấn công cánh Vua."
+about_en = "White keeps the centre closed and slowly attacks on the king's side."
+moves = "e2e4 c7c5 b1c3"
+
+[[openings]]
+id = "smith-morra-gambit"
+name = "Gambit Smith-Morra"
+name_en = "Smith-Morra Gambit"
+about = "Bỏ một Tốt lấy hai cột mở và quân ra nhanh."
+about_en = "Gives a pawn for two open files and quick development."
+moves = "e2e4 c7c5 d2d4"
+
+[[openings]]
+id = "french-defence"
+name = "Phòng thủ Pháp"
+name_en = "French Defence"
+about = "Đen xây bức tường Tốt rồi đánh vào trung tâm bằng d5."
+about_en = "Black builds a wall of pawns and strikes at the centre with d5."
+moves = "e2e4 e7e6"
+
+[[openings]]
+id = "french-advance-variation"
+name = "Phòng thủ Pháp: biến tiến tốt"
+name_en = "French: Advance Variation"
+about = "Trắng giành không gian; Đen sẽ phá chân chuỗi Tốt bằng c5."
+about_en = "White gains space; Black will attack the base of the chain with c5."
+moves = "e2e4 e7e6 d2d4 d7d5 e4e5"
+
+[[openings]]
+id = "french-exchange-variation"
+name = "Phòng thủ Pháp: biến đổi quân"
+name_en = "French: Exchange Variation"
+about = "Đổi Tốt để có thế đối xứng, dễ chơi."
+about_en = "Trades pawns for a symmetrical and simple game."
+moves = "e2e4 e7e6 d2d4 d7d5 e4d5"
+
+[[openings]]
+id = "french-tarrasch-variation"
+name = "Phòng thủ Pháp: biến Tarrasch"
+name_en = "French: Tarrasch Variation"
+about = "Mã ở d2 không bị Tượng ghim và để ngỏ nước c3."
+about_en = "A knight on d2 cannot be pinned and leaves c3 free."
+moves = "e2e4 e7e6 d2d4 d7d5 b1d2"
+
+[[openings]]
+id = "french-winawer-variation"
+name = "Phòng thủ Pháp: biến Winawer"
+name_en = "French: Winawer Variation"
+about = "Tượng ghim Mã; ván cờ phức tạp và không cân xứng."
+about_en = "The bishop pins the knight; a complex and lopsided game follows."
+moves = "e2e4 e7e6 d2d4 d7d5 b1c3 f8b4"
+
+[[openings]]
+id = "french-classical-variation"
+name = "Phòng thủ Pháp: biến cổ điển"
+name_en = "French: Classical Variation"
+about = "Đen ra Mã tự nhiên, ép Trắng quyết định ở trung tâm."
+about_en = "Black develops naturally and makes White decide in the centre."
+moves = "e2e4 e7e6 d2d4 d7d5 b1c3 g8f6"
+
+[[openings]]
+id = "caro-kann-defence"
+name = "Phòng thủ Caro-Kann"
+name_en = "Caro-Kann Defence"
+about = "Chuẩn bị d5 mà không nhốt Tượng ô trắng: rất chắc."
+about_en = "Prepares d5 without shutting in the light bishop: very solid."
+moves = "e2e4 c7c6"
+
+[[openings]]
+id = "caro-kann-advance-variation"
+name = "Caro-Kann: biến tiến tốt"
+name_en = "Caro-Kann: Advance Variation"
+about = "Trắng giành không gian, Đen đưa Tượng ra ngoài chuỗi Tốt."
+about_en = "White gains space while Black's bishop gets outside the chain."
+moves = "e2e4 c7c6 d2d4 d7d5 e4e5"
+
+[[openings]]
+id = "caro-kann-exchange-variation"
+name = "Caro-Kann: biến đổi quân"
+name_en = "Caro-Kann: Exchange Variation"
+about = "Thế Tốt rõ ràng: Trắng tấn công cánh Vua, Đen cánh Hậu."
+about_en = "A clear structure: White attacks on the king's side, Black on the queen's."
+moves = "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5"
+
+[[openings]]
+id = "caro-kann-panov-attack"
+name = "Caro-Kann: tấn công Panov"
+name_en = "Caro-Kann: Panov Attack"
+about = "Trắng mở trung tâm, thường nhận một Tốt cô lập đổi lấy hoạt động."
+about_en = "White opens the centre and often accepts a lone pawn for activity."
+moves = "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c2c4"
+
+[[openings]]
+id = "caro-kann-classical-variation"
+name = "Caro-Kann: biến cổ điển"
+name_en = "Caro-Kann: Classical Variation"
+about = "Đen đưa Tượng ra trước khi khóa bằng e6."
+about_en = "Black brings the bishop out before closing the door with e6."
+moves = "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5"
+
+[[openings]]
+id = "scandinavian-defence"
+name = "Phòng thủ Scandinavia"
+name_en = "Scandinavian Defence"
+about = "Đánh thẳng vào Tốt e4 ngay nước đầu."
+about_en = "Attacks the e4-pawn on the very first move."
+moves = "e2e4 d7d5"
+
+[[openings]]
+id = "scandinavian-queen-recapture"
+name = "Scandinavia: Hậu ăn lại"
+name_en = "Scandinavian: Queen Recapture"
+about = "Hậu ra sớm và sẽ bị Mã đuổi, nhưng thế cờ của Đen rõ ràng."
+about_en = "The queen comes out early and will be chased, but Black's setup is clear."
+moves = "e2e4 d7d5 e4d5 d8d5"
+
+[[openings]]
+id = "scandinavian-modern-variation"
+name = "Scandinavia: biến hiện đại"
+name_en = "Scandinavian: Modern Variation"
+about = "Đen lấy lại Tốt bằng Mã, tránh để Hậu bị đuổi."
+about_en = "Black takes the pawn back with the knight and spares the queen."
+moves = "e2e4 d7d5 e4d5 g8f6"
+
+[[openings]]
+id = "alekhines-defence"
+name = "Phòng thủ Alekhine"
+name_en = "Alekhine's Defence"
+about = "Dụ Tốt Trắng tiến lên rồi đánh vào chúng."
+about_en = "Lures White's pawns forward and then attacks them."
+moves = "e2e4 g8f6"
+
+[[openings]]
+id = "pirc-defence"
+name = "Phòng thủ Pirc"
+name_en = "Pirc Defence"
+about = "Cho Trắng trung tâm lớn, sau đó phá nó bằng quân."
+about_en = "Lets White have a big centre and undermines it with the pieces."
+moves = "e2e4 d7d6"
+
+[[openings]]
+id = "modern-defence"
+name = "Phòng thủ hiện đại"
+name_en = "Modern Defence"
+about = "Tượng lên g7 trước, chưa cho biết Mã ở đâu."
+about_en = "The bishop goes to g7 first; the knight's place stays open."
+moves = "e2e4 g7g6"
+
+[[openings]]
+id = "nimzowitsch-defence"
+name = "Phòng thủ Nimzowitsch"
+name_en = "Nimzowitsch Defence"
+about = "Nước lạ, kéo Trắng ra khỏi bài đã học."
+about_en = "An unusual move that takes White out of the books."
+moves = "e2e4 b8c6"
+
+[[openings]]
+id = "owens-defence"
+name = "Phòng thủ Owen"
+name_en = "Owen's Defence"
+about = "Tượng Đen nhắm e4 từ xa ở b7."
+about_en = "Black's bishop aims at e4 from b7."
+moves = "e2e4 b7b6"
+
+[[openings]]
+id = "queens-pawn-opening"
+name = "Khai cuộc tốt Hậu"
+name_en = "Queen's Pawn Opening"
+about = "Chiếm trung tâm với một Tốt đã có Hậu đỡ."
+about_en = "Takes the centre with a pawn the queen already guards."
+moves = "d2d4"
+
+[[openings]]
+id = "closed-game"
+name = "Khai cuộc đóng"
+name_en = "Closed Game"
+about = "Trung tâm ít mở hơn; ván cờ thiên về kế hoạch."
+about_en = "The centre opens less; the game is more about plans."
+moves = "d2d4 d7d5"
+
+[[openings]]
+id = "queens-gambit"
+name = "Gambit Hậu"
+name_en = "Queen's Gambit"
+about = "Mời Đen bỏ trung tâm để lấy Tốt c: Tốt này thường lấy lại được."
+about_en = "Offers the c-pawn for the centre: it can usually be won back."
+moves = "d2d4 d7d5 c2c4"
+
+[[openings]]
+id = "queens-gambit-accepted"
+name = "Gambit Hậu: nhận"
+name_en = "Queen's Gambit Accepted"
+about = "Đen lấy Tốt rồi trả lại đúng lúc để ra quân thoải mái."
+about_en = "Black takes the pawn and gives it back in time to develop freely."
+moves = "d2d4 d7d5 c2c4 d5c4"
+
+[[openings]]
+id = "queens-gambit-declined"
+name = "Gambit Hậu: từ chối"
+name_en = "Queen's Gambit Declined"
+about = "Giữ d5 thật chắc; Tượng ô trắng phải chờ."
+about_en = "Holds d5 firmly; the light bishop has to wait."
+moves = "d2d4 d7d5 c2c4 e7e6"
+
+[[openings]]
+id = "tarrasch-defence"
+name = "Phòng thủ Tarrasch"
+name_en = "Tarrasch Defence"
+about = "Đen nhận Tốt cô lập để quân được tự do."
+about_en = "Black accepts a lone pawn so that the pieces are free."
+moves = "d2d4 d7d5 c2c4 e7e6 b1c3 c7c5"
+
+[[openings]]
+id = "queens-gambit-declined-exchange"
+name = "Gambit Hậu từ chối: biến đổi quân"
+name_en = "Queen's Gambit Declined: Exchange"
+about = "Trắng thường đẩy Tốt b để tạo điểm yếu ở cánh Hậu."
+about_en = "White often pushes the b-pawn to create a weakness on the queen's side."
+moves = "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c4d5 e6d5"
+
+[[openings]]
+id = "slav-defence"
+name = "Phòng thủ Slav"
+name_en = "Slav Defence"
+about = "Giữ d5 bằng Tốt c mà không nhốt Tượng."
+about_en = "Guards d5 with the c-pawn without shutting in the bishop."
+moves = "d2d4 d7d5 c2c4 c7c6"
+
+[[openings]]
+id = "semi-slav-defence"
+name = "Phòng thủ bán Slav"
+name_en = "Semi-Slav Defence"
+about = "Tam giác Tốt vững chắc, sau đó bung ra bằng b5 hay c5."
+about_en = "A firm triangle of pawns that later breaks out with b5 or c5."
+moves = "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 e7e6"
+
+[[openings]]
+id = "albin-countergambit"
+name = "Phản gambit Albin"
+name_en = "Albin Countergambit"
+about = "Đen bỏ Tốt để cắm một Tốt ở d4."
+about_en = "Black gives a pawn to plant another on d4."
+moves = "d2d4 d7d5 c2c4 e7e5"
+
+[[openings]]
+id = "chigorin-defence"
+name = "Phòng thủ Chigorin"
+name_en = "Chigorin Defence"
+about = "Dựa vào quân thay vì Tốt để tranh trung tâm."
+about_en = "Fights for the centre with pieces instead of pawns."
+moves = "d2d4 d7d5 c2c4 b8c6"
+
+[[openings]]
+id = "london-system"
+name = "Hệ thống London"
+name_en = "London System"
+about = "Ra Tượng trước khi đóng bằng e3: một thế trận dùng được với gần như mọi cách đáp."
+about_en = "The bishop comes out before e3: one setup against almost everything."
+moves = "d2d4 d7d5 c1f4"
+
+[[openings]]
+id = "london-system-against-the-indian"
+name = "Hệ thống London đối Ấn Độ"
+name_en = "London System against the Indian"
+about = "Cùng thế trận London khi Đen ra Mã trước."
+about_en = "The same London setup when Black brings out the knight first."
+moves = "d2d4 g8f6 c1f4"
+
+[[openings]]
+id = "london-system-knight-first"
+name = "Hệ thống London: ra Mã trước"
+name_en = "London System: Knight First"
+about = "Mã lên f3 rồi Tượng mới ra f4: tránh các nước c5 sớm của Đen."
+about_en = "The knight comes to f3 before the bishop goes to f4, which avoids the early c5 of Black."
+moves = "d2d4 d7d5 g1f3 g8f6 c1f4"
+
+[[openings]]
+id = "london-system-against-the-kings-indian"
+name = "Hệ thống London đối Ấn Độ cánh Vua"
+name_en = "London System against the King's Indian"
+about = "Trắng giữ thế trận chắc chắn trước Tượng g7 của Đen."
+about_en = "White keeps a solid setup against the bishop that comes to g7."
+moves = "d2d4 g8f6 g1f3 g7g6 c1f4"
+
+[[openings]]
+id = "london-system-against-e6"
+name = "Hệ thống London đối e6"
+name_en = "London System against e6"
+about = "Trắng ra Tượng rồi dựng Tốt e3, c3 thành một khối."
+about_en = "White brings out the bishop and then builds a wall with pawns on e3 and c3."
+moves = "d2d4 g8f6 g1f3 e7e6 c1f4"
+
+[[openings]]
+id = "blackmar-diemer-gambit"
+name = "Gambit Blackmar-Diemer"
+name_en = "Blackmar-Diemer Gambit"
+about = "Bỏ Tốt e lấy tốc độ và cột f mở."
+about_en = "Gives the e-pawn for speed and an open f-file."
+moves = "d2d4 d7d5 e2e4"
+
+[[openings]]
+id = "colle-system"
+name = "Hệ thống Colle"
+name_en = "Colle System"
+about = "Sắp quân gọn rồi đẩy e4 khi đã sẵn sàng."
+about_en = "A compact setup that plays e4 when everything is ready."
+moves = "d2d4 d7d5 g1f3 g8f6 e2e3"
+
+[[openings]]
+id = "indian-defence"
+name = "Phòng thủ Ấn Độ"
+name_en = "Indian Defence"
+about = "Đen ngăn e4 bằng Mã và chưa lộ thế Tốt."
+about_en = "Black stops e4 with the knight and keeps the pawns undecided."
+moves = "d2d4 g8f6"
+
+[[openings]]
+id = "trompowsky-attack"
+name = "Tấn công Trompowsky"
+name_en = "Trompowsky Attack"
+about = "Đánh ngay vào Mã để làm hỏng hàng Tốt."
+about_en = "Goes for the knight at once to spoil the pawns."
+moves = "d2d4 g8f6 c1g5"
+
+[[openings]]
+id = "nimzo-indian-defence"
+name = "Phòng thủ Nimzo-Ấn Độ"
+name_en = "Nimzo-Indian Defence"
+about = "Ghim Mã để giữ e4: một trong những phòng thủ tốt nhất chống d4."
+about_en = "Pins the knight to control e4: one of the best defences to d4."
+moves = "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4"
+
+[[openings]]
+id = "queens-indian-defence"
+name = "Phòng thủ Ấn Độ cánh Hậu"
+name_en = "Queen's Indian Defence"
+about = "Tượng ra b7 canh e4 từ xa."
+about_en = "The bishop on b7 watches e4 from afar."
+moves = "d2d4 g8f6 c2c4 e7e6 g1f3 b7b6"
+
+[[openings]]
+id = "bogo-indian-defence"
+name = "Phòng thủ Bogo-Ấn Độ"
+name_en = "Bogo-Indian Defence"
+about = "Chiếu bằng Tượng để đổi quân và nhẹ thế."
+about_en = "Checks with the bishop to trade pieces and ease the game."
+moves = "d2d4 g8f6 c2c4 e7e6 g1f3 f8b4"
+
+[[openings]]
+id = "catalan-opening"
+name = "Khai cuộc Catalan"
+name_en = "Catalan Opening"
+about = "Tượng g2 ép dọc đường chéo dài về phía cánh Hậu của Đen."
+about_en = "The bishop on g2 presses along the long diagonal towards Black's queen's side."
+moves = "d2d4 g8f6 c2c4 e7e6 g2g3"
+
+[[openings]]
+id = "kings-indian-setup"
+name = "Thế trận Ấn Độ cánh Vua"
+name_en = "King's Indian Setup"
+about = "Đen sắp đưa Tượng lên g7; còn chọn được Grünfeld hay Ấn Độ cánh Vua."
+about_en = "Black is about to play the bishop to g7 and can still choose the Grünfeld or the King's Indian."
+moves = "d2d4 g8f6 c2c4 g7g6"
+
+[[openings]]
+id = "kings-indian-defence"
+name = "Phòng thủ Ấn Độ cánh Vua"
+name_en = "King's Indian Defence"
+about = "Nhường trung tâm trước, sau đó phản công mạnh bằng e5 hay c5."
+about_en = "Gives up the centre first and then strikes hard with e5 or c5."
+moves = "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7"
+
+[[openings]]
+id = "kings-indian-samisch-variation"
+name = "Ấn Độ cánh Vua: biến Sämisch"
+name_en = "King's Indian: Sämisch Variation"
+about = "Dựng trung tâm thật vững rồi tấn công cánh Vua."
+about_en = "Builds a very firm centre and then attacks on the king's side."
+moves = "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 f2f3"
+
+[[openings]]
+id = "kings-indian-four-pawns-attack"
+name = "Ấn Độ cánh Vua: tấn công bốn tốt"
+name_en = "King's Indian: Four Pawns Attack"
+about = "Bốn Tốt Trắng tràn lên giữa bàn: mạnh nhưng dễ bị đánh."
+about_en = "Four white pawns flood the middle: strong, but a target."
+moves = "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 f2f4"
+
+[[openings]]
+id = "grunfeld-defence"
+name = "Phòng thủ Grünfeld"
+name_en = "Grünfeld Defence"
+about = "Để Trắng có trung tâm rồi bắn phá nó bằng Tượng g7."
+about_en = "Lets White have the centre and shoots at it with the bishop on g7."
+moves = "d2d4 g8f6 c2c4 g7g6 b1c3 d7d5"
+
+[[openings]]
+id = "benoni-defence"
+name = "Phòng thủ Benoni"
+name_en = "Benoni Defence"
+about = "Đánh vào d4, mời Trắng đẩy Tốt qua."
+about_en = "Hits at d4 and invites the pawn to advance."
+moves = "d2d4 g8f6 c2c4 c7c5"
+
+[[openings]]
+id = "modern-benoni"
+name = "Benoni hiện đại"
+name_en = "Modern Benoni"
+about = "Đen có Tốt đông ở cánh Hậu, Trắng đông ở trung tâm."
+about_en = "Black gets more pawns on the queen's side, White in the centre."
+moves = "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6"
+
+[[openings]]
+id = "benko-gambit"
+name = "Gambit Benko"
+name_en = "Benko Gambit"
+about = "Bỏ một Tốt để Xe Đen ép lâu dài trên hai cột a, b."
+about_en = "Gives a pawn for lasting pressure with the rooks on the a- and b-files."
+moves = "d2d4 g8f6 c2c4 c7c5 d4d5 b7b5"
+
+[[openings]]
+id = "budapest-gambit"
+name = "Gambit Budapest"
+name_en = "Budapest Gambit"
+about = "Bỏ Tốt e để ra quân nhanh, đầy bẫy."
+about_en = "Gives the e-pawn for quick play full of traps."
+moves = "d2d4 g8f6 c2c4 e7e5"
+
+[[openings]]
+id = "dutch-defence"
+name = "Phòng thủ Hà Lan"
+name_en = "Dutch Defence"
+about = "Giành ô e4 và chuẩn bị tấn công cánh Vua."
+about_en = "Claims e4 and prepares an attack on the king's side."
+moves = "d2d4 f7f5"
+
+[[openings]]
+id = "dutch-staunton-gambit"
+name = "Hà Lan: gambit Staunton"
+name_en = "Dutch: Staunton Gambit"
+about = "Trắng bỏ Tốt để lợi dụng cánh Vua hở của Đen."
+about_en = "White gives a pawn to use Black's open king's side."
+moves = "d2d4 f7f5 e2e4"
+
+[[openings]]
+id = "old-benoni-defence"
+name = "Benoni cổ"
+name_en = "Old Benoni Defence"
+about = "Đánh vào d4 ngay nước đầu."
+about_en = "Hits at d4 on the very first move."
+moves = "d2d4 c7c5"
+
+[[openings]]
+id = "englund-gambit"
+name = "Gambit Englund"
+name_en = "Englund Gambit"
+about = "Bẫy nhiều hơn là chắc; Trắng đi cẩn thận thì hơn."
+about_en = "More tricky than sound; careful play leaves White better."
+moves = "d2d4 e7e5"
+
+[[openings]]
+id = "modern-defence-against-the-queens-pawn"
+name = "Phòng thủ hiện đại đối tốt Hậu"
+name_en = "Modern Defence against the Queen's Pawn"
+about = "Tượng lên g7 trước, để Trắng tự xây trung tâm."
+about_en = "The bishop goes to g7 first and White may build the centre."
+moves = "d2d4 g7g6"
+
+[[openings]]
+id = "english-opening"
+name = "Khai cuộc Anh"
+name_en = "English Opening"
+about = "Canh d5 từ bên cạnh, giữ trung tâm linh hoạt."
+about_en = "Controls d5 from the side and keeps the centre flexible."
+moves = "c2c4"
+
+[[openings]]
+id = "english-reversed-sicilian"
+name = "Khai cuộc Anh: Sicilia đảo"
+name_en = "English: Reversed Sicilian"
+about = "Trắng chơi Sicilia với thêm một nước."
+about_en = "White plays a Sicilian with a move more."
+moves = "c2c4 e7e5"
+
+[[openings]]
+id = "english-symmetrical-variation"
+name = "Khai cuộc Anh: biến đối xứng"
+name_en = "English: Symmetrical Variation"
+about = "Hai bên soi gương nhau cho tới khi có người phá thế."
+about_en = "Both sides mirror each other until somebody breaks away."
+moves = "c2c4 c7c5"
+
+[[openings]]
+id = "reti-opening"
+name = "Khai cuộc Réti"
+name_en = "Réti Opening"
+about = "Ra Mã trước, giấu kế hoạch ở trung tâm."
+about_en = "Develops the knight first and hides the plan for the centre."
+moves = "g1f3"
+
+[[openings]]
+id = "reti-opening-reti-gambit"
+name = "Réti: gambit Réti"
+name_en = "Réti Opening: Réti Gambit"
+about = "Đánh vào d5 từ bên cạnh thay vì đẩy d4."
+about_en = "Attacks d5 from the side instead of playing d4."
+moves = "g1f3 d7d5 c2c4"
+
+[[openings]]
+id = "kings-indian-attack"
+name = "Tấn công Ấn Độ cánh Vua"
+name_en = "King's Indian Attack"
+about = "Thế Ấn Độ cánh Vua với quân Trắng: chắc và dễ nhớ."
+about_en = "The King's Indian setup with White: sound and easy to remember."
+moves = "g1f3 d7d5 g2g3"
+
+[[openings]]
+id = "nimzo-larsen-attack"
+name = "Tấn công Nimzo-Larsen"
+name_en = "Nimzo-Larsen Attack"
+about = "Tượng ra b2 ép dọc đường chéo dài."
+about_en = "The bishop goes to b2 and presses along the long diagonal."
+moves = "b2b3"
+
+[[openings]]
+id = "polish-opening"
+name = "Khai cuộc Ba Lan"
+name_en = "Polish Opening"
+about = "Giành đất cánh Hậu, Tượng ra b2."
+about_en = "Gains space on the queen's side with the bishop on b2."
+moves = "b2b4"
+
+[[openings]]
+id = "birds-opening"
+name = "Khai cuộc Bird"
+name_en = "Bird's Opening"
+about = "Thế Hà Lan với quân Trắng, canh e5."
+about_en = "A Dutch with White that controls e5."
+moves = "f2f4"
+
+[[openings]]
+id = "froms-gambit"
+name = "Gambit From"
+name_en = "From's Gambit"
+about = "Đen bỏ Tốt để tấn công cánh Vua đã hở."
+about_en = "Black gives a pawn to attack the opened king's side."
+moves = "f2f4 e7e5"
+
+[[openings]]
+id = "kings-fianchetto-opening"
+name = "Khai cuộc Tượng cánh Vua"
+name_en = "King's Fianchetto Opening"
+about = "Tượng lên g2 trước, trung tâm tính sau."
+about_en = "The bishop goes to g2 first; the centre comes later."
+moves = "g2g3"
+
+[[openings]]
+id = "grob-opening"
+name = "Khai cuộc Grob"
+name_en = "Grob Opening"
+about = "Nước đầu lạ và yếu, chủ yếu để gây bất ngờ."
+about_en = "An odd and weak first move, mostly for surprise."
+moves = "g2g4"
+
+[[openings]]
+id = "van-geet-opening"
+name = "Khai cuộc Van Geet"
+name_en = "Van Geet Opening"
+about = "Ra Mã trước cả Tốt, dễ chuyển sang thế khác."
+about_en = "A knight before any pawn; it easily turns into something else."
+moves = "b1c3"
+
+[[openings]]
+id = "vant-kruijs-opening"
+name = "Khai cuộc Van't Kruijs"
+name_en = "Van't Kruijs Opening"
+about = "Nước khiêm tốn, để Đen chọn cách chơi."
+about_en = "A modest move that lets Black choose the game."
+moves = "e2e3"
+
+[[openings]]
+id = "barnes-opening"
+name = "Khai cuộc Barnes"
+name_en = "Barnes Opening"
+about = "Nước đầu tệ nhất: hở Vua và chiếm mất chỗ của Mã."
+about_en = "About the worst first move: it opens the king and takes the knight's square."
+moves = "f2f3"
+
+[[openings]]
+id = "barnes-opening-fools-mate"
+name = "Khai cuộc Barnes: bẫy chiếu hết hai nước"
+name_en = "Barnes Opening: Fool's Mate"
+about = "Đen chiếu hết ngay bằng Hậu ở h4."
+about_en = "Black mates at once with the queen on h4."
+moves = "f2f3 e7e5 g2g4"

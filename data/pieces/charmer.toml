@@ -1,0 +1,14 @@
+# Moves like a king. A non-royal piece it captures joins its side, on the square it left.
+id = "charmer"
+name = "Charmer"
+symbol = "C"
+glyph = "Cm"
+value = 420
+family = "arcane"
+icon = "jester"
+converts = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

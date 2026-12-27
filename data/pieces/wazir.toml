@@ -1,0 +1,11 @@
+id = "wazir"
+name = "Wazir"
+symbol = "W"
+value = 120
+family = "fairy"
+icon = "turban"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

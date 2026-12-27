@@ -1,0 +1,15 @@
+# Steps like a king without capturing; captures each enemy piece only the way that piece captures.
+id = "gecko"
+name = "Gecko"
+symbol = "E"
+glyph = "Gk"
+value = 300
+family = "legion"
+icon = "snake"
+copies = "victims"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"

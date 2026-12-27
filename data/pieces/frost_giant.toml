@@ -1,0 +1,15 @@
+# Moves like a king. The pieces next to it, of either side, cannot move.
+id = "frost_giant"
+name = "Người khổng lồ băng"
+name_en = "Frost Giant"
+symbol = "F"
+glyph = "Fg"
+value = 500
+family = "original"
+icon = "snowflake"
+freezes = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

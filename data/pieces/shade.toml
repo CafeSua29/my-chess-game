@@ -1,0 +1,19 @@
+# Teleports to any empty square without capturing, and captures like a knight.
+id = "shade"
+name = "Bóng đêm"
+name_en = "Shade"
+symbol = "S"
+glyph = "Sd"
+value = 500
+family = "original"
+icon = "ghost"
+
+[[moves]]
+kind = "teleport"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "capture"

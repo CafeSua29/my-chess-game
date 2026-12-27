@@ -1,0 +1,15 @@
+# Moves like the enemy piece that moved last, when it saw that move; otherwise like a knight.
+id = "jester"
+name = "Hề"
+name_en = "Jester"
+symbol = "J"
+glyph = "Je"
+value = 350
+family = "original"
+icon = "jester"
+copies = "last_enemy_mover"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

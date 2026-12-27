@@ -1,0 +1,19 @@
+# The lion of chu shogi: two king steps in one turn, or one jump to any square two away. It may
+# capture with each step, so it can take two pieces, or take one next to it and step back.
+id = "lion"
+name = "Lion"
+symbol = "N"
+glyph = "獅"
+value = 1400
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+again = "any"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0], [2, 1], [2, 2]]
+symmetry = "all8"

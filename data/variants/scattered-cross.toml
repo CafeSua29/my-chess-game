@@ -1,0 +1,35 @@
+id = "scattered-cross"
+name = "Chữ thập trong sương, địa hình ngẫu nhiên"
+name_en = "Random Ground on the Cross"
+description = "Bốn người trên bàn chữ thập 12x12 có sương, bản đồ bốc mới mỗi ván từ seed của ván: đá, nước, bùn và rừng (quân trong rừng bị che với đối thủ), cùng một tháp canh cho mỗi người (quân đứng trên đó nhìn xa 3 ô). Phần bàn gần Vua của mỗi người có số ô địa hình như nhau, ở chỗ khác nhau. Mất Vua là bị loại; người cuối cùng còn Vua thắng."
+description_en = "Four players on a 12x12 cross under fog, on a map drawn anew for each game from its seed: rocks, water, mud and forests (a piece in a forest is hidden from its enemies), and a watchtower for each player (a piece on it sees 3 squares around). The part of the board nearest to each player's king has the same number of tiles, in different places. Losing the king puts a player out; the last one with a king wins."
+width = 12
+height = 12
+players = 4
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = true
+win = "capture_royal"
+max_plies = 1200
+# White's army; the others get theirs a quarter of a turn on.
+setup = ["12", "12", "12", "12", "12", "12", "12", "12", "12", "12", "3PPPPPP3", "3RNQKBR3"]
+tiles = ["void"]
+map = [
+    "___......___",
+    "___......___",
+    "___......___",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "___......___",
+    "___......___",
+    "___......___",
+]
+
+# Roadmap 37: as much for every player, on the squares closest to their king.
+[scatter]
+objects = ["watchtower"]
+terrain = ["rock", "water", "mud", "forest"]
+percent = 25

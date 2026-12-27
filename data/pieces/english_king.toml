@@ -1,0 +1,23 @@
+# The king of English draughts (checkers): one square along any diagonal, and takes by jumping over
+# the enemy piece next to it on any diagonal.
+id = "english_king"
+name = "Đam vương Anh"
+name_en = "Checkers King"
+symbol = "K"
+glyph = "ĐV"
+value = 170
+family = "draughts"
+icon = "checker_king"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+max = 1

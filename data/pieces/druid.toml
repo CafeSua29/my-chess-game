@@ -1,0 +1,15 @@
+# Steps one square or leaps two squares straight. Every plain square it leaves becomes forest.
+id = "druid"
+name = "Tu sĩ rừng"
+name_en = "Druid"
+symbol = "D"
+glyph = "Dr"
+value = 350
+family = "original"
+icon = "leaf"
+leaves_tile = "forest"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1], [2, 0]]
+symmetry = "rotate4"

@@ -1,0 +1,12 @@
+# A (1, 4) leaper.
+id = "giraffe"
+name = "Giraffe"
+symbol = "G"
+value = 180
+family = "fairy"
+icon = "giraffe"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 4]]
+symmetry = "all8"

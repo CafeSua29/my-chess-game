@@ -1,0 +1,15 @@
+# Moves like a rook. A piece it captures is pushed one square on instead of dying, when there is
+# room behind it.
+id = "behemoth"
+name = "Behemoth"
+symbol = "B"
+glyph = "Be"
+value = 550
+family = "legion"
+icon = "bull"
+pushes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"

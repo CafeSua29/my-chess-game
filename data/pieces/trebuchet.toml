@@ -1,0 +1,23 @@
+# Rolls up to two squares sideways, or is flung to any square of its file, over anything in between.
+id = "trebuchet"
+name = "Trebuchet"
+symbol = "T"
+glyph = "Tb"
+value = 400
+family = "rogue"
+icon = "siege"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0]]
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [
+    [0, 1], [0, -1], [0, 2], [0, -2], [0, 3], [0, -3],
+    [0, 4], [0, -4], [0, 5], [0, -5], [0, 6], [0, -6],
+    [0, 7], [0, -7], [0, 8], [0, -8], [0, 9], [0, -9],
+    [0, 10], [0, -10], [0, 11], [0, -11], [0, 12], [0, -12],
+    [0, 13], [0, -13], [0, 14], [0, -14], [0, 15], [0, -15],
+]

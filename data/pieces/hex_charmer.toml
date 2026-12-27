@@ -1,0 +1,13 @@
+# The Charmer on hexagons: what it takes joins its side where the Charmer started.
+id = "hex_charmer"
+name = "Kẻ mê hoặc lục giác"
+name_en = "Hex Charmer"
+symbol = "C"
+value = 420
+family = "hex_arcane"
+icon = "turban"
+converts = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

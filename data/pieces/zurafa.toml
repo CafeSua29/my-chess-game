@@ -1,0 +1,16 @@
+# The giraffe of Tamerlane chess: one diagonal step, then at least three squares straight on.
+id = "zurafa"
+name = "Zurafa"
+symbol = "Z"
+glyph = "Zu"
+value = 350
+cost = 180
+family = "historic"
+icon = "giraffe"
+
+[[moves]]
+kind = "bent"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+turn = "orthogonal"
+min = 4

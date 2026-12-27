@@ -1,0 +1,12 @@
+# Knight plus zebra.
+id = "okapi"
+name = "Okapi"
+symbol = "O"
+value = 480
+family = "fairy"
+icon = "zebra"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 3]]
+symmetry = "all8"

@@ -1,0 +1,19 @@
+id = "hill-fog"
+name = "Vua đồi trong sương"
+name_en = "King of the hill in the fog"
+description = "Sương mù 8x8 với quân cờ vua thường. Thắng khi bắt được vua đối thủ, hoặc khi đưa được Vua mình lên đồi (d4, e4, d5, e5) và đứng đó hết lượt."
+description_en = "8x8 fog of war with the usual chess pieces. Win by capturing the enemy king, or by bringing your own king to the hill (d4, e4, d5, e5) and standing there at the end of your turn."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = true
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+
+[[zones]]
+id = "hill"
+squares = ["d4:e5"]
+
+[goal]
+zone = "hill"

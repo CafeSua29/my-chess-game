@@ -1,0 +1,24 @@
+# Leaps like a knight, or one or two squares orthogonally.
+id = "minotaur"
+name = "Minotaur"
+symbol = "M"
+glyph = "Mn"
+value = 480
+cost = 600
+family = "arcane"
+icon = "bull"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

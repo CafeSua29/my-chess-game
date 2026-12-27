@@ -1,0 +1,9 @@
+id = "circe"
+layer = "rule"
+name = "Tái sinh (Circe)"
+name_en = "Circe"
+description = "Quân bị ăn (trừ Vua) sống lại ở ô xuất phát cùng loại gần nhất, nếu ô đó trống; không thì chết hẳn."
+description_en = "A captured piece (kings excepted) comes back on the nearest starting square of its kind when that square is free; otherwise it is gone for good."
+order = 14
+win = "capture_royal"
+circe = true

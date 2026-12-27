@@ -1,0 +1,13 @@
+# Moves and captures one step straight ahead.
+id = "shogi_pawn"
+name = "Shogi Pawn"
+symbol = "P"
+glyph = "歩"
+value = 80
+family = "shogi"
+promotes_to = ["tokin"]
+promotes_in = "promotion_zone"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]

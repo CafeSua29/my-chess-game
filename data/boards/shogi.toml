@@ -1,0 +1,6 @@
+id = "shogi"
+name = "Shogi (cờ Nhật)"
+name_en = "Shogi (Japanese chess)"
+width = 9
+height = 9
+base = "shogi"

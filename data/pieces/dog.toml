@@ -1,0 +1,16 @@
+# One step straight ahead or diagonally back.
+id = "dog"
+name = "Dog"
+symbol = "D"
+glyph = "犬"
+value = 90
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, -1]]
+symmetry = "mirror"

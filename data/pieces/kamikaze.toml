@@ -1,0 +1,16 @@
+# Slides up to two squares like a queen. When it dies it blows up: every piece next to it dies.
+id = "kamikaze"
+name = "Cảm tử quân"
+name_en = "Kamikaze"
+symbol = "K"
+glyph = "Kz"
+value = 350
+family = "original"
+icon = "bomb"
+explodes = 1
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 2

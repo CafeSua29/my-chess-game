@@ -1,0 +1,15 @@
+# Steps one square diagonally. Pieces of its side next to it may also move like a bishop.
+id = "sage"
+name = "Hiền giả"
+name_en = "Sage"
+symbol = "S"
+glyph = "Sa"
+value = 300
+family = "original"
+icon = "book"
+grants = "bishop"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

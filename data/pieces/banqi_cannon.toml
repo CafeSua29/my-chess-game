@@ -1,0 +1,21 @@
+# Takes a piece of any rank by jumping over exactly one other piece; next to it, it takes nothing.
+id = "banqi_cannon"
+name = "Pháo (nửa bàn)"
+name_en = "Cannon (Banqi)"
+symbol = "C"
+glyph = "炮"
+value = 450
+family = "banqi"
+prey = ["banqi_general", "banqi_advisor", "banqi_elephant", "banqi_chariot", "banqi_horse", "banqi_cannon", "banqi_soldier"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"

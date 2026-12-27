@@ -1,0 +1,21 @@
+# Moves like a bishop or steps one square along a file or rank. Under fog it sees two squares around
+# it, and the pieces of its side next to it are hidden from the enemy.
+id = "soothsayer"
+name = "Soothsayer"
+symbol = "O"
+glyph = "So"
+value = 450
+family = "legion"
+icon = "eye"
+cloaks = true
+sight = 2
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

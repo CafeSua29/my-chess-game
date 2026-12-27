@@ -1,0 +1,15 @@
+# Moves like a king. Under fog the pieces of its side next to it are hidden from the enemy, as in
+# a forest.
+id = "mistweaver"
+name = "Mistweaver"
+symbol = "M"
+glyph = "Mw"
+value = 250
+family = "legion"
+icon = "hood"
+cloaks = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

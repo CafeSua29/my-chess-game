@@ -1,0 +1,21 @@
+# Slides sideways and diagonally; up to two squares vertically.
+id = "water_buffalo"
+name = "Water Buffalo"
+symbol = "B"
+glyph = "水"
+value = 750
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0]]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+max = 2

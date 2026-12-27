@@ -1,0 +1,14 @@
+# The highest rank, but a soldier takes it and it never takes a soldier.
+id = "banqi_general"
+name = "Tướng (nửa bàn)"
+name_en = "General (Banqi)"
+symbol = "G"
+glyph = "帥"
+value = 900
+family = "banqi"
+prey = ["banqi_general", "banqi_advisor", "banqi_elephant", "banqi_chariot", "banqi_horse", "banqi_cannon"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

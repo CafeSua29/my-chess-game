@@ -1,0 +1,6 @@
+id = "shatranj"
+name = "Shatranj (cờ Ba Tư)"
+name_en = "Shatranj"
+width = 8
+height = 8
+base = "shatranj"

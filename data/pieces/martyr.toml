@@ -1,0 +1,23 @@
+# Steps one square forward, captures one square diagonally forward. The piece that captures it
+# dies too. Promotes to a queen on the last rank.
+id = "martyr"
+name = "Tử sĩ"
+name_en = "Martyr"
+symbol = "M"
+glyph = "Mt"
+value = 160
+family = "original"
+icon = "halo"
+promotes_to = ["queen"]
+kills_captor = true
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"

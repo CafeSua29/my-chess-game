@@ -1,0 +1,24 @@
+# The man of English draughts (checkers): steps one square diagonally forward and takes by jumping
+# forward only; on the last rank it becomes a checkers king.
+id = "english_man"
+name = "Quân đam Anh"
+name_en = "Checkers Man"
+symbol = "M"
+glyph = "Đ"
+value = 100
+family = "draughts"
+icon = "checker"
+promotes_to = ["english_king"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"
+max = 1

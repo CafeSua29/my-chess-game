@@ -1,0 +1,15 @@
+# Steps one square straight. Pieces of its side next to it may also move like a knight.
+id = "drummer"
+name = "Tay trống"
+name_en = "Drummer"
+symbol = "D"
+glyph = "Dm"
+value = 300
+family = "original"
+icon = "drum"
+grants = "knight"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

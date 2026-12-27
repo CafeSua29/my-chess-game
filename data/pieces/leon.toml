@@ -1,0 +1,18 @@
+# The lion of Grande Acedrex: jumps three squares straight, or three and one aside.
+id = "leon"
+name = "Leon"
+symbol = "L"
+glyph = "Le"
+value = 320
+family = "historic"
+icon = "lion"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 1]]
+symmetry = "all8"

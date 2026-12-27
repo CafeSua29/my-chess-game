@@ -1,0 +1,7 @@
+id = "shrine"
+name = "Đền thiêng"
+name_en = "Shrine"
+symbol = "@"
+# The first non-royal piece to end a move here becomes a queen, and the shrine is gone (the square
+# turns plain). The variant must have the queen.
+transforms_to = "queen"

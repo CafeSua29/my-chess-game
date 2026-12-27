@@ -1,0 +1,35 @@
+id = "shogi-lite"
+name = "Shogi không thả quân"
+name_en = "Shogi without drops"
+description = "Quân và bàn 9x9 của shogi, không sương. Quân vào ba hàng cuối được chọn phong cấp. Khác shogi thật: quân bị ăn không thả lại được. Chiếu hết để thắng; bên hết nước đi là thua. Lặp lại thế 4 lần là hòa, chiếu mãi thì thua."
+description_en = "The pieces and 9x9 board of shogi, without fog. A piece entering the last three ranks may promote. Unlike real shogi, captured pieces cannot be dropped back. Checkmate to win; a side left without a move loses. A position that occurs four times is a draw, and perpetual check loses."
+width = 9
+height = 9
+pieces = [
+    "king", "gold", "silver", "shogi_knight", "lance", "shogi_pawn", "tokin",
+    "shogi_rook", "shogi_bishop", "dragon_king", "dragon_horse",
+]
+fog = false
+win = "checkmate"
+stalemate_loses = true
+max_plies = 0
+repetition = 4
+setup = [
+    "lnsgkgsnl",
+    "1r5b1",
+    "ppppppppp",
+    "9",
+    "9",
+    "9",
+    "PPPPPPPPP",
+    "1B5R1",
+    "LNSGKGSNL",
+]
+
+# A side that checks with every move of a repetition loses.
+[perpetual]
+
+# A move that starts or ends here may promote.
+[[zones]]
+id = "promotion_zone"
+squares = ["a7:i9"]

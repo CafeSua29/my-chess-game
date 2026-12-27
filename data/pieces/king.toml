@@ -1,0 +1,13 @@
+id = "king"
+name = "King"
+symbol = "K"
+value = 0
+family = "chess"
+royal = true
+# While unmoved, castles with an unmoved castle_partner on the same rank.
+castling = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

@@ -1,0 +1,19 @@
+# A diagonal cannon: moves like a bishop, captures by jumping over one piece.
+id = "vao"
+name = "Vao"
+symbol = "V"
+value = 250
+family = "fairy"
+icon = "cannon"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "capture"

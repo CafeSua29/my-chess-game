@@ -1,0 +1,10 @@
+id = "arcane"
+layer = "army"
+name = "Quân huyền thuật"
+name_en = "Arcane pieces"
+description = "Mã, Tượng, Xe, Hậu được thay bằng quân huyền thuật cùng tầm sức, bốc thăm mỗi ván: quân ăn bằng cách rút lui hay kẹp, quân làm tê liệt, hộ vệ, thu phục quân bị ăn, ăn xong thì chết, và (khi có sương) quân ẩn thân."
+description_en = "Knights, bishops, rooks and queens are swapped for arcane pieces of about the same strength, drawn for each game: pieces that capture by withdrawing or pinching, that paralyze, guard, win over the pieces they capture or die after capturing, and (with fog) stealthy ones."
+order = 3
+win = "capture_royal"
+custom_pieces = true
+families = ["arcane"]

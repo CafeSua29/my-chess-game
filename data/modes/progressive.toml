@@ -1,0 +1,9 @@
+id = "progressive"
+layer = "rule"
+name = "Lũy tiến"
+name_en = "Progressive"
+description = "Mỗi lượt đi nhiều hơn lượt trước một nước: Trắng 1, Đen 2, Trắng 3, Đen 4, rồi 5 nước mỗi lượt, bằng quân nào cũng được."
+description_en = "Each turn has one move more than the one before: White 1, Black 2, White 3, Black 4, then 5 moves a turn, with any pieces."
+order = 15
+win = "capture_royal"
+progressive = 5

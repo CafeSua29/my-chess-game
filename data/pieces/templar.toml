@@ -1,0 +1,21 @@
+# Slides up to two squares orthogonally or steps one square diagonally. The other non-royal
+# pieces of its side next to it cannot be captured.
+id = "templar"
+name = "Templar"
+symbol = "T"
+glyph = "Tp"
+value = 480
+family = "arcane"
+icon = "mitre_cross"
+guards = 1
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

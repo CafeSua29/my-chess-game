@@ -1,0 +1,26 @@
+id = "river-10"
+name = "Sông 10x10"
+name_en = "River 10x10"
+description = "Sương mù trên bàn 10x10 có sông hai hàng giữa bàn: quân trượt lội xuống nước là phải dừng, chỉ hai cây cầu ở cột c và h cho đi thẳng qua. Dragon bay qua sông; Mage và Scout thêm vào hai bên. Bắt vua đối thủ để thắng."
+description_en = "Fog of war on a 10x10 board with a two-rank river in the middle: sliding pieces that wade in must stop, only the two bridges on files c and h let them straight across. Dragons fly over the river; Mages and Scouts join both sides. Capture the enemy king to win."
+width = 10
+height = 10
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king", "dragon", "mage", "scout"]
+fog = true
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "rnbsdkmbnr",
+    "pppppppppp",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "PPPPPPPPPP",
+    "RNBSDKMBNR",
+]
+
+tiles = ["water"]
+map = ["10", "10", "10", "10", "~~.~~~~.~~", "~~.~~~~.~~", "10", "10", "10", "10"]

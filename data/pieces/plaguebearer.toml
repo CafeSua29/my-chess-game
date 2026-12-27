@@ -1,0 +1,14 @@
+# Moves like a king. A piece that captures it turns into a plaguebearer (royal pieces do not).
+id = "plaguebearer"
+name = "Plaguebearer"
+symbol = "L"
+glyph = "Pl"
+value = 200
+family = "rogue"
+icon = "plague"
+infects = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

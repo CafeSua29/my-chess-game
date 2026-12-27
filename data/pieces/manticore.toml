@@ -1,0 +1,14 @@
+# One orthogonal step, then on like a bishop, away from where it started.
+id = "manticore"
+name = "Manticore"
+symbol = "M"
+glyph = "Mc"
+value = 700
+family = "fairy"
+icon = "lion"
+
+[[moves]]
+kind = "bent"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+turn = "diagonal"

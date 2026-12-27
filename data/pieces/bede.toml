@@ -1,0 +1,17 @@
+# Bishop plus dabbaba.
+id = "bede"
+name = "Bede"
+symbol = "B"
+value = 480
+family = "fairy"
+icon = "mitre"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"

@@ -1,0 +1,22 @@
+# A pawn of the round games of old (roadmap 41): it goes round the ring to the left (as seen from the
+# rim), never towards the middle, and takes one sector further on the ring beside its own. The
+# variant says where it promotes.
+id = "circular_pawn_left"
+name = "Tốt vòng trái"
+name_en = "Left ring pawn"
+symbol = "T"
+value = 100
+family = "circular"
+promotes_to = ["queen", "rook", "bishop", "knight"]
+promotes_in = "far_line"
+
+[[moves]]
+kind = "slide"
+vectors = [[-1, 0]]
+mode = "move"
+max = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[-1, 1], [-1, -1]]
+mode = "capture"

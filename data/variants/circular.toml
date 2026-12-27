@@ -1,0 +1,22 @@
+id = "circular"
+name = "Cờ vòng"
+name_en = "Circular chess"
+description = "Cờ vua trên một vành khăn 64 ô: 16 múi, 4 vòng, giữa là lỗ không quân nào qua được. Hai cột quân của mỗi bên đứng lưng vào nhau, Vua và Hậu ở vòng trong cùng, bốn Tốt mỗi phía đi về hai chiều ngược nhau quanh vòng. Xe và Hậu đi vòng quanh được nhưng không về lại ô cũ. Tốt đi 1 ô mỗi nước và phong cấp sau sáu ô, ở hai múi đầu của đối thủ. Không nhập thành, không bắt qua đường. Chiếu hết để thắng."
+description_en = "Chess on a ring of 64 squares: 16 sectors, 4 rings, and in the middle a hole nobody crosses. The two files of pieces of each side stand back to back, king and queen on the innermost ring, and the four pawns on either side go round in opposite directions. Rooks and queens may go round the ring, but not back to their own square. Pawns move one square at a time and promote after six, on the two sectors where the opponent's pieces start. No castling, no en passant. Checkmate to win."
+geometry = "round"
+width = 16
+height = 5
+pieces = ["circular_pawn_right", "circular_pawn_left", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+max_plies = 0
+# A ring of four times sixteen squares: the fifth ring, the innermost, is the hole nobody crosses.
+# White's side; Black has the same half a turn further on, so that each king faces the other's queen.
+setup = ["16", "2TKQP10", "2TBBP10", "2TNNP10", "2TRRP10"]
+
+tiles = ["void"]
+map = ["________________", "16", "16", "16", "16"]
+
+[[zones]]
+id = "far_line"
+squares = ["l1:m4"]

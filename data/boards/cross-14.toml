@@ -1,0 +1,10 @@
+# A 14x14 square with 3x3 corners cut off, for four players, one on each side.
+id = "cross-14"
+name = "Chữ thập 14 · 4 người"
+name_en = "Cross 14 · 4 players"
+width = 14
+height = 14
+shape = "cross"
+players = 4
+corner = 3
+back = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"]

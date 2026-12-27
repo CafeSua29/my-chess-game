@@ -1,0 +1,9 @@
+id = "river"
+layer = "rule"
+name = "Sông"
+name_en = "River"
+description = "Một con sông hai hàng nước chảy ngang bàn (bàn từ 9 hàng), ở chỗ ngẫu nhiên giữa hai đội quân, chừa vài chỗ cạn để lội qua; bàn hẹp như shogi thì sông chỉ một hàng. Trên bàn Cờ Tam Quốc, mỗi nước có một dòng nước chảy ngang ngay sau hàng Tốt. Quân trượt vào sông thì phải dừng lại (trừ quân bay hay biết bơi), và cuối mỗi lượt quân của bên vừa đi đang đứng dưới sông trôi một ô theo dòng."
+description_en = "A river, two ranks of water with a few fords left dry, flows across the board (9 ranks or more) somewhere between the armies; on a narrow one, like that of shogi, it is one rank wide. On the Three Kingdoms board one rank of water runs across every kingdom, right behind its soldiers. A sliding piece that enters it has to stop (unless it flies or swims), and at the end of each turn the pieces of the side that moved drift one square downstream."
+order = 23
+win = "checkmate"
+river = true

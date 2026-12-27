@@ -1,0 +1,46 @@
+id = "xiangqi-opening"
+group = "xiangqi"
+order = 4
+title = "Vào ván cho đúng"
+title_en = "Starting Well"
+piece = "horse"
+variant = "xiangqi"
+
+[[steps]]
+text = "Tốt giữa của Đen chỉ có Mã giữ, mà Mã chưa ra. Đưa một Pháo vào cột giữa để nhắm nó: đó là Đương Đầu Pháo."
+text_en = "Black's central soldier can only be guarded by a horse that is not out yet. Bring a cannon to the middle file to aim at it: the central cannon."
+fen = "rheagaehr/9/1c5c1/s1s1s1s1s/9/9/S1S1S1S1S/1C5C1/9/RHEAGAEHR w - - 0 1"
+goal = "play"
+accept = "b3e3"
+solution = "h3e3"
+
+[[steps]]
+text = "Bạn cầm Đen và Pháo Đỏ đang nhắm Tốt giữa. Ra một Mã về phía giữa bàn để giữ Tốt."
+text_en = "You are Black and Red's cannon aims at your central soldier. Bring a horse out towards the middle to guard it."
+fen = "rheagaehr/9/1c5c1/s1s1s1s1s/9/9/S1S1S1S1S/1C2C4/9/RHEAGAEHR b - - 0 1"
+goal = "play"
+accept = "b10c8"
+solution = "h10g8"
+
+[[steps]]
+text = "Xe là quân mạnh nhất nhưng lúc đầu bị nhốt trong góc. Mã đã ra, cột bên cạnh đã trống: đưa Xe sang đó ngay."
+text_en = "The chariot is the strongest piece, but it starts shut in the corner. The horse is out and the next file is open: bring the chariot there at once."
+fen = "rheagae1r/9/1c4hc1/s1s1s1s1s/9/9/S1S1S1S1S/1C2C1H2/9/RHEAGAE1R w - - 0 1"
+goal = "play"
+solution = "i1h1"
+
+[[steps]]
+text = "Tốt của chính mình đang cản chân Mã. Tiến Tốt đứng ngay trước một Mã để mở đường cho nó."
+text_en = "Your own soldiers stand in the way of your horses. Push the soldier right in front of a horse to open its road."
+fen = "r1eagaehr/9/1ch4c1/s1s1s1s1s/9/9/S1S1S1S1S/1CH3HC1/9/R1EAGAE1R w - - 0 1"
+goal = "play"
+accept = "c4c5"
+solution = "g4g5"
+
+[[steps]]
+text = "Đừng tham ăn: Pháo ăn Tốt giữa lúc này sẽ đứng một mình. Trước hết hãy giữ chắc nhà: nối hai Sĩ, hai Tượng bằng cách đưa một Tượng vào giữa."
+text_en = "Do not be greedy: a cannon that takes the central soldier now would stand alone. First make your home safe: link the elephants by bringing one to the middle."
+fen = "r1eagaehr/9/1c4hc1/s1s1s1s1s/9/9/S1S1S1S1S/1C4HC1/9/RHEAGAE1R w - - 0 1"
+goal = "play"
+accept = "c1e3"
+solution = "g1e3"

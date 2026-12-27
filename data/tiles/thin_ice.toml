@@ -1,0 +1,6 @@
+# Thin ice: it holds a piece once. When that piece leaves, the ice is cracked.
+id = "thin_ice"
+name = "Băng mỏng"
+name_en = "Thin Ice"
+symbol = "/"
+crumbles_to = "cracked_ice"

@@ -1,0 +1,17 @@
+# Slides up to two squares in any direction. It also captures by withdrawing, and the enemy pieces
+# on the corners of the rectangle it forms with its king.
+id = "tactician"
+name = "Tactician"
+symbol = "T"
+glyph = "Tc"
+value = 650
+family = "legion"
+icon = "eye"
+coordinates = true
+withdraws = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 2

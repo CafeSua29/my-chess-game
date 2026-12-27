@@ -1,0 +1,13 @@
+# One knight jump, or two in the same direction as a single jump.
+id = "skyrider"
+name = "Skyrider"
+symbol = "Y"
+glyph = "Sk"
+value = 450
+family = "rogue"
+icon = "pegasus"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 4]]
+symmetry = "all8"

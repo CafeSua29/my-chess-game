@@ -1,0 +1,109 @@
+id = "commander-total-fog"
+name = "Cờ Tư Lệnh: Tổng lực trong sương"
+name_en = "Commander Chess: Total War in the Fog"
+description = "Tổng lực có sương mù: chỉ bắt được Tư lệnh địch mới thắng, hết 90 lượt mỗi bên thì tính điểm theo quân đã diệt. Điểm của bạn hiện trong ván là phần bạn biết: máy bay địch bị phòng không của bạn bắn rơi ngoài tầm nhìn tới cuối ván mới được cộng."
+description_en = "Total War under the fog: only capturing the enemy Commander wins, and after 90 turns each the points for the pieces destroyed decide. The points shown to you during the game are those you know of: enemy aircraft your anti-air guns shot down out of your sight are added at the end."
+width = 11
+height = 12
+pieces = [
+    "commander",
+    "infantry",
+    "militia",
+    "engineer",
+    "tank",
+    "artillery",
+    "anti_air",
+    "missile",
+    "air_force",
+    "navy",
+    "headquarters",
+    "infantry_hero",
+    "militia_hero",
+    "engineer_hero",
+    "tank_hero",
+    "artillery_hero",
+    "anti_air_hero",
+    "missile_hero",
+    "air_force_hero",
+    "navy_hero",
+    "headquarters_hero",
+]
+fog = true
+win = "capture_royal"
+# The author plays this form for 30 minutes: 90 turns each, at ten seconds a turn.
+max_plies = 180
+setup = [
+    "4c6",
+    "2fh1hf2n1",
+    "1a2s2a3",
+    "2gt1tg1n2",
+    "ie2m2ei2",
+    "11",
+    "11",
+    "IE2M2EI2",
+    "2GT1TG1N2",
+    "1A2S2A3",
+    "2FH1HF2N1",
+    "4C6",
+]
+
+# Files j and k are the sea, on White's right. File i and the mouth of the river (g6, h6, g7, h7) are
+# the coast, plain squares for ships and troops alike.
+tiles = ["sea", "ground"]
+map = [
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;...--",
+    ";;;;;;...--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+]
+
+# The river runs between ranks 6 and 7.
+[[zones]]
+id = "home"
+squares = ["a1:k6"]
+
+[[zones]]
+id = "far"
+squares = ["a7:k12"]
+
+# The two fords where heavy pieces cross it.
+[[zones]]
+id = "ford"
+squares = ["d1:d12", "f1:f12"]
+
+# Only the Commander decides the battle. When nobody has taken it in time, the side with more points
+# wins: what the pieces it took are worth, by the author's table (which leaves the headquarters out).
+# Taking the Commander brings its own points and the bonus.
+[points]
+bonus = 100
+
+[points.pieces]
+commander = 100
+navy = 80
+navy_hero = 80
+air_force = 40
+air_force_hero = 40
+artillery = 30
+artillery_hero = 30
+tank = 20
+tank_hero = 20
+missile = 20
+missile_hero = 20
+infantry = 10
+infantry_hero = 10
+militia = 10
+militia_hero = 10
+engineer = 10
+engineer_hero = 10
+anti_air = 10
+anti_air_hero = 10
+headquarters = 0
+headquarters_hero = 0

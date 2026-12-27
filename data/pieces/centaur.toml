@@ -1,0 +1,18 @@
+# King step plus knight.
+id = "centaur"
+name = "Centaur"
+symbol = "U"
+value = 550
+cost = 690
+family = "fairy"
+icon = "horse"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

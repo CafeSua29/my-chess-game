@@ -1,0 +1,16 @@
+# Moves like a king. When it dies it blows up: every piece next to it dies, the one that took it
+# included. Bombs do not hurt it.
+id = "zealot"
+name = "Zealot"
+symbol = "Z"
+glyph = "Zl"
+value = 500
+family = "rogue"
+icon = "bomb"
+explodes = 1
+bomb_proof = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

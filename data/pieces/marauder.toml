@@ -1,0 +1,14 @@
+# One king step at a time, up to three in one turn; it may turn and capture on the way.
+id = "marauder"
+name = "Marauder"
+symbol = "Z"
+glyph = "Mr"
+value = 550
+family = "rogue"
+icon = "axe"
+steps = 3
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

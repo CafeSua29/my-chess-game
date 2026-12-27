@@ -1,0 +1,40 @@
+id = "bestiary-12"
+name = "Bách thú 12x12"
+name_en = "Bestiary 12x12"
+description = "Bàn 12x12 không sương, mỗi bên 22 loại quân: ngoài quân cờ vua còn có Griffon (G), Manticore (M), Osprey (O), Mammoth (E), Lynx (L), Banshee (H), Raven (V), Caliph (C), Canvasser (A), Unicorno (U), Zurafa (Z), Picket (X), Half-Duck (D), Colonel (I), Lion Hopper (J) và Leon (Y). Bắt vua đối thủ để thắng."
+description_en = "12x12 board without fog, 22 kinds of pieces a side: besides the chess pieces there are Griffon (G), Manticore (M), Osprey (O), Mammoth (E), Lynx (L), Banshee (H), Raven (V), Caliph (C), Canvasser (A), Unicorno (U), Zurafa (Z), Picket (X), Half-Duck (D), Colonel (I), Lion Hopper (J) and Leon (Y). Capture the enemy king to win."
+width = 12
+height = 12
+pieces = [
+    "pawn", "knight", "bishop", "rook", "queen", "king",
+    "griffon", "manticore", "osprey", "mammoth", "lynx", "banshee", "raven", "caliph",
+    "canvasser", "unicorno", "zurafa", "picket", "half_duck", "colonel", "lion_hopper", "leon",
+]
+fog = false
+win = "capture_royal"
+max_plies = 500
+setup = [
+    "rnbgcqkambnr",
+    "oelhvuzxdijy",
+    "pppppppppppp",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "PPPPPPPPPPPP",
+    "OELHVUZXDIJY",
+    "RNBGCQKAMBNR",
+]
+
+# Letters that clash inside this variant.
+[symbols]
+mammoth = "E"
+banshee = "H"
+raven = "V"
+canvasser = "A"
+picket = "X"
+colonel = "I"
+lion_hopper = "J"
+leon = "Y"

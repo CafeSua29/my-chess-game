@@ -1,0 +1,21 @@
+# Slides straight forward, steps one square diagonally or one square back.
+id = "lancer"
+name = "Lancer"
+symbol = "L"
+glyph = "La"
+value = 330
+family = "arcane"
+icon = "spear"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, -1]]

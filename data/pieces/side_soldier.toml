@@ -1,0 +1,20 @@
+# Slides sideways; up to two squares forward, one step back.
+id = "side_soldier"
+name = "Side Soldier"
+symbol = "S"
+glyph = "横兵"
+value = 380
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0]]
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[0, -1]]

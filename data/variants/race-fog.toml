@@ -1,0 +1,20 @@
+id = "race-fog"
+name = "Vượt sương"
+name_en = "Race through the fog"
+description = "Sương mù 8x8: đưa Vua sang hàng cuối bên kia bàn (hàng 8 với Trắng, hàng 1 với Đen) trước đối thủ, hoặc bắt vua đối thủ. Người cầm đuốc (T) thay cho tốt, nhìn được 2 ô quanh mình."
+description_en = "8x8 fog of war: bring your king to the far side of the board (rank 8 for White, rank 1 for Black) before your opponent does, or capture the enemy king. Torchbearers (T) stand in for the pawns and see 2 squares around."
+width = 8
+height = 8
+pieces = ["torchbearer", "knight", "bishop", "rook", "queen", "king"]
+fog = true
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "tttttttt", "8", "8", "8", "8", "TTTTTTTT", "RNBQKBNR"]
+
+[[zones]]
+id = "finish_line"
+squares = ["a8:h8"]
+
+[goal]
+zone = "finish_line"
+pieces = ["king"]

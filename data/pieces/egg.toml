@@ -1,0 +1,9 @@
+# Never moves. It only stands in the way.
+id = "egg"
+name = "Egg"
+symbol = "G"
+glyph = "Eg"
+value = 100
+family = "rogue"
+icon = "egg"
+immobile = true

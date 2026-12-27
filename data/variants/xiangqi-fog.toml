@@ -1,0 +1,43 @@
+id = "xiangqi-fog"
+name = "Cờ tướng sương mù"
+name_en = "Xiangqi in the fog"
+description = "Cờ tướng trong sương: chỉ thấy những ô quân mình đi tới được. Không có chiếu, bắt được Tướng đối thủ là thắng; Tướng nào lộ mặt trên cột trống sẽ bị Tướng kia bắt. Bên hết nước đi là thua. Chiếu mãi hoặc đuổi mãi một quân tới khi thấy lại đúng một cảnh lần thứ ba cũng thua."
+description_en = "Chinese chess in the fog: you only see the squares your pieces can move to. There is no check: capturing the enemy General wins, and a General that shows itself on an open file is taken by the other. A side left without a move loses, and so does one that keeps checking, or chasing the same piece, until it sees the same scene for the third time."
+width = 9
+height = 10
+pieces = ["general", "advisor", "elephant", "horse", "chariot", "cannon", "soldier"]
+fog = true
+win = "capture_royal"
+stalemate_loses = true
+max_plies = 400
+setup = [
+    "rheagaehr",
+    "9",
+    "1c5c1",
+    "s1s1s1s1s",
+    "9",
+    "9",
+    "S1S1S1S1S",
+    "1C5C1",
+    "9",
+    "RHEAGAEHR",
+]
+
+# Nobody may check, or chase the same piece, for ever. In the fog a player is judged by what it
+# sees: when the same sight comes back for the third time and it did nothing else, it loses.
+[perpetual]
+chase = true
+free = ["soldier"]
+prized = ["chariot"]
+
+[[zones]]
+id = "palace"
+squares = ["d1:f3"]
+
+[[zones]]
+id = "home_side"
+squares = ["a1:i5"]
+
+[[zones]]
+id = "far_side"
+squares = ["a6:i10"]

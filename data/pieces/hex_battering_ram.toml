@@ -1,0 +1,14 @@
+# The Battering Ram on hexagons: pushes the piece it runs into one cell on.
+id = "hex_battering_ram"
+name = "Xe phá thành lục giác"
+name_en = "Hex Battering Ram"
+symbol = "R"
+value = 420
+family = "hex_legion"
+icon = "bull"
+pushes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+max = 2

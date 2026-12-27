@@ -1,0 +1,15 @@
+id = "scout"
+name = "Scout"
+symbol = "S"
+value = 250
+family = "original"
+icon = "eye"
+# Notices enemy pieces in ambush two squares away; every other piece only sees its neighbours.
+detect = 2
+
+# Up to two squares in any direction.
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 2

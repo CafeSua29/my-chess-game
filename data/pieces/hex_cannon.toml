@@ -1,0 +1,18 @@
+# Hexagonal fairy piece (roadmap 33): moves like the hex rook; takes by jumping over exactly one piece along the same lines, as the cannon of xiangqi.
+id = "hex_cannon"
+name = "Pháo lục giác"
+name_en = "Hex Cannon"
+symbol = "O"
+value = 400
+family = "hex_fairy"
+icon = "cannon"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+mode = "move"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+mode = "capture"

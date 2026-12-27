@@ -1,0 +1,16 @@
+# Moves like any kind of enemy piece its side can see; with none in sight, like a king. Teleport
+# captures cannot take it.
+id = "doppel"
+name = "Doppel"
+symbol = "D"
+glyph = "Dp"
+value = 500
+family = "rogue"
+icon = "mask"
+warded = true
+copies = "enemy_kinds"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

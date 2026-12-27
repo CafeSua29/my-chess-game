@@ -1,0 +1,11 @@
+# Queen of hexagonal chess: the rook's and the bishop's slides together.
+id = "hex_queen"
+name = "Hậu lục giác"
+name_en = "Hex Queen"
+symbol = "Q"
+value = 900
+family = "hex"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

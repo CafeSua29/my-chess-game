@@ -1,0 +1,22 @@
+# Slides up to four squares straight or steps one square diagonally. Swims: crosses water in
+# one move.
+id = "kraken"
+name = "Thủy quái"
+name_en = "Kraken"
+symbol = "K"
+glyph = "Kr"
+value = 550
+family = "original"
+icon = "kraken"
+tags = ["swimming"]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 4
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

@@ -1,0 +1,9 @@
+id = "drops"
+layer = "rule"
+name = "Thả quân"
+name_en = "Drops"
+description = "Quân bị ăn đổi phe và vào tay bên ăn; thay cho một nước đi, thả một quân trong tay xuống ô trống (có sương thì chỉ ô đang thấy). Tốt không thả ở hàng 1 và hàng cuối."
+description_en = "A captured piece changes sides and goes to the hand of its captor; instead of moving you may drop a piece from your hand on an empty square (under fog, only one in your sight). Pawns are not dropped on the first or the last rank."
+order = 17
+win = "checkmate"
+drops = true

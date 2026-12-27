@@ -1,0 +1,23 @@
+id = "racing-kings"
+name = "Đua Vua"
+name_en = "Racing Kings"
+description = "Không có Tốt, hai Vua cùng chạy đua lên hàng 8: Vua nào tới trước thì thắng. Không ai được chiếu Vua đối thủ, cũng không được để Vua mình bị chiếu. Trắng tới trước thì Đen còn một lượt: Đen cũng tới được hàng 8 thì hòa."
+description_en = "No pawns: both kings race to the eighth rank, and the first one there wins. Nobody may give check, nor leave their own king in check. When White gets there first, Black has one more turn: reaching the eighth rank as well makes a draw."
+width = 8
+height = 8
+pieces = ["knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+no_checks = true
+max_plies = 0
+setup = ["8", "8", "8", "8", "8", "8", "krbnNBRK", "qrbnNBRQ"]
+
+[[zones]]
+id = "finish"
+squares = ["a8:h8"]
+shared = true
+
+# No pieces listed: the kings count.
+[goal]
+zone = "finish"
+reply = true

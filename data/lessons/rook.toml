@@ -1,0 +1,31 @@
+id = "rook"
+group = "pieces"
+order = 1
+title = "Xe"
+title_en = "The Rook"
+piece = "rook"
+variant = "standard"
+
+[[steps]]
+text = "Xe đi thẳng theo hàng hoặc cột, xa bao nhiêu cũng được. Đưa Xe tới ô có dấu."
+text_en = "The rook goes straight along ranks and files, as far as it likes. Bring it to the marked square."
+fen = "6k1/8/8/8/8/8/8/R5K1 w - - 0 1"
+goal = "reach"
+targets = "a7"
+solution = "a1a7"
+
+[[steps]]
+text = "Muốn rẽ thì cần thêm một nước. Tới cả hai ô có dấu trong hai nước."
+text_en = "Turning a corner takes another move. Reach both marked squares in two moves."
+fen = "6k1/8/8/8/3R4/8/8/6K1 w - - 0 1"
+goal = "reach"
+targets = "d7 b7"
+solution = "d4d7 d7b7"
+
+[[steps]]
+text = "Xe ăn quân địch bằng cách đi vào ô của nó. Ăn cả ba Tốt trong ba nước."
+text_en = "The rook captures by moving onto an enemy piece. Take all three pawns in three moves."
+fen = "6k1/8/1p3p2/8/8/8/1p6/5RK1 w - - 0 1"
+goal = "reach"
+targets = "f6 b6 b2"
+solution = "f1f6 f6b6 b6b2"

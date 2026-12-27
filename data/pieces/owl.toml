@@ -1,0 +1,21 @@
+# Steps one square diagonally or leaps like a camel (3, 1). Under fog it also sees every square
+# within three king steps.
+id = "owl"
+name = "Owl"
+symbol = "O"
+glyph = "Ow"
+value = 330
+cost = 430
+family = "arcane"
+icon = "bird"
+sight = 3
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 1]]
+symmetry = "all8"

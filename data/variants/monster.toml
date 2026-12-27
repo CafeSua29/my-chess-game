@@ -1,0 +1,13 @@
+id = "monster"
+name = "Cờ Quái vật"
+name_en = "Monster Chess"
+description = "Trắng chỉ có Vua và bốn Tốt (c2 tới f2) nhưng mỗi lượt đi hai nước, ngay từ lượt đầu; Đen đủ quân, mỗi lượt một nước. Bàn 8x8 không sương. Không có chiếu: bắt Vua đối thủ để thắng, kể cả ở nước thứ hai của lượt."
+description_en = "White has only the king and four pawns (c2 to f2) but makes two moves every turn, from the first one; Black has the full army and one move a turn. 8x8 board without fog. There is no check: capture the enemy king to win, on the second move of a turn too."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "2PPPP2", "4K3"]
+moves_by_side = [2, 1]

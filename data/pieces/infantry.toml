@@ -1,0 +1,16 @@
+# Cờ Tư Lệnh. One step along files and ranks.
+id = "infantry"
+name = "Bộ binh"
+name_en = "Infantry"
+symbol = "I"
+value = 100
+family = "commander"
+icon = "infantry"
+tags = ["land", "foot"]
+hero = "infantry_hero"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+remote = "when_barred"

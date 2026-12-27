@@ -1,0 +1,16 @@
+# Slides vertically and diagonally forward.
+id = "white_horse"
+name = "White Horse"
+symbol = "W"
+glyph = "白"
+value = 500
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "mirror"

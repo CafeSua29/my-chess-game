@@ -1,0 +1,29 @@
+id = "scattered-gates"
+name = "Cổng ngẫu nhiên, đất trồi sụt"
+name_en = "Random Gates, Restless Ground"
+description = "Cờ vua 8x8, không sương. Mỗi ván bốc từ seed của ván: hai cặp cổng hai chiều và ba chỗ chúng ghé qua (cứ 10 nước lại dời, rồi quay về chỗ đầu), hai ô bùn hay nước, và bốn ô sẽ biến đổi: tới nước thứ 12 chúng trồi lên thành đá, đẩy quân đang đứng đó sang ô trống gần nhất, 12 nước sau sụt xuống như cũ, cứ thế lặp lại. Lịch và chỗ biết trước từ đầu ván. Chiếu hết để thắng."
+description_en = "8x8 chess without fog. Drawn anew for each game from its seed: two pairs of two-way portals and the three places they go round (they move on every 10 plies, then come back to the first), two squares of mud or water, and four squares that change: at ply 12 they rise into rocks and push the pieces on them to the nearest free square, 12 plies later they sink again, and so on. When and where is known from the start. Checkmate to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+# The fifty-move and repetition rules end every game, so there is no ply limit.
+max_plies = 0
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+
+# Roadmap 40: the portals, their stops and the squares that change, drawn from the seed of the game.
+[scatter]
+terrain = ["mud", "water"]
+percent = 10
+portals = 1
+portal_stops = 3
+portal_every = 10
+
+# They rise at ply 12, 36, 60... and sink at ply 24, 48, 72...
+[[scatter.events]]
+tile = "rock"
+count = 2
+every = 24
+first = 12
+lasts = 12

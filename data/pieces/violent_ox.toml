@@ -1,0 +1,13 @@
+# Up to two squares orthogonally.
+id = "violent_ox"
+name = "Violent Ox"
+symbol = "V"
+glyph = "猛"
+value = 250
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2

@@ -1,0 +1,16 @@
+# Slides up to three squares diagonally. A skeleton rises on every square it leaves.
+id = "necromancer"
+name = "Pháp sư tử linh"
+name_en = "Necromancer"
+symbol = "N"
+glyph = "Nc"
+value = 550
+family = "original"
+icon = "skull"
+leaves = "skeleton"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 3

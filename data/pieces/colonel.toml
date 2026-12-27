@@ -1,0 +1,22 @@
+# A rook forward and sideways, the four forward knight jumps, and a king step.
+id = "colonel"
+name = "Colonel"
+symbol = "O"
+glyph = "Co"
+value = 650
+family = "fairy"
+icon = "helmet_plume"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [1, 0], [-1, 0]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1]]
+symmetry = "mirror"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

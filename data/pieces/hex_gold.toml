@@ -1,0 +1,13 @@
+# The Gold General of shogi on hexagons: a step to any neighbour, or across one of the two corners
+# ahead.
+id = "hex_gold"
+name = "Kim tướng lục giác"
+name_en = "Hex Gold General"
+symbol = "G"
+value = 270
+family = "hex_eastern"
+icon = "gem"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, 2]]

@@ -1,0 +1,8 @@
+id = "classic"
+layer = "army"
+name = "Cờ vua cổ điển"
+name_en = "Classic chess"
+description = "Quân cờ vua thường. Bàn lớn hơn 8×8 có thêm Mã, Tượng, Xe."
+description_en = "The ordinary chess pieces. Boards larger than 8×8 get extra knights, bishops and rooks."
+order = 1
+win = "checkmate"

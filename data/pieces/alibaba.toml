@@ -1,0 +1,13 @@
+# Jumps two squares along queen lines.
+id = "alibaba"
+name = "Alibaba"
+symbol = "A"
+glyph = "Ab"
+value = 220
+family = "fairy"
+icon = "turban"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0], [2, 2]]
+symmetry = "rotate4"

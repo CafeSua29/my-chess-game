@@ -1,0 +1,11 @@
+id = "gates"
+layer = "rule"
+name = "Cửa và cần gạt"
+name_en = "Gates and Levers"
+description = "Cửa đóng, cửa mở và cần gạt nằm ở chỗ ngẫu nhiên khắp bàn. Quân dừng ở cần gạt thì mọi cửa đổi: cửa đóng mở ra, cửa mở đóng lại và đẩy quân đứng trên đó đi."
+description_en = "Closed gates, open gates and levers lie in random places all over the board. A piece that stops on a lever flips every gate: closed ones open, open ones close and push away the piece standing there."
+order = 24
+win = "capture_royal"
+objects = ["lever", "gate_open"]
+terrain = ["gate"]
+terrain_percent = 15

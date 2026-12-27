@@ -1,0 +1,14 @@
+# Grande Acedrex: a knight jump, then on like a bishop, away from where it started.
+id = "unicorno"
+name = "Unicorno"
+symbol = "U"
+glyph = "Un"
+value = 650
+family = "historic"
+icon = "unicorn"
+
+[[moves]]
+kind = "bent"
+vectors = [[1, 2]]
+symmetry = "all8"
+turn = "diagonal"

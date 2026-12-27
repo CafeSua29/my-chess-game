@@ -1,0 +1,12 @@
+id = "siege-10"
+name = "Công thành 10x10"
+name_en = "Siege 10x10"
+description = "Bàn 10x10 không sương, quân xô đẩy và áp sát. Hàng trước là Đội hình (X): bước một ô ngang/dọc, ăn quân đứng ngay trước ô nó bước tới và kẹp quân địch vào quân mình. Hàng sau: Xe phá thành (R), Chiến mã (N), Voi chiến (U), Bò rừng (A) đẩy lùi quân chúng ăn thay vì giết (không còn chỗ lùi thì quân đó chết); Người phóng lao (P) và Kỵ binh xung kích (G) ăn quân đứng ngay trước ô chúng dừng. Không có chiếu: bắt Vua đối thủ để thắng."
+description_en = "A 10x10 board without fog, of shoving and charging pieces. The front row is the Phalanx (X): it steps one square along a file or rank, captures the piece right in front of the square it steps to, and sandwiches enemy pieces against friendly ones. The back row: the Battering Rams (R), Warhorses (N), Tuskers (U) and the Aurochs (A) push back what they capture instead of killing it (a piece with no room behind it dies); the Harpooner (P) and the Charger (G) capture the piece right in front of the square they stop on. There is no check: capture the enemy king to win."
+width = 10
+height = 10
+pieces = ["king", "phalanx", "battering_ram", "warhorse", "tusker", "harpooner", "aurochs", "charger"]
+fog = false
+win = "capture_royal"
+max_plies = 400
+setup = ["rnupakgunr", "xxxxxxxxxx", "10", "10", "10", "10", "10", "10", "XXXXXXXXXX", "RNUPAKGUNR"]

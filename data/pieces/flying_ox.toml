@@ -1,0 +1,16 @@
+# Bishop plus a vertical slide.
+id = "flying_ox"
+name = "Flying Ox"
+symbol = "O"
+glyph = "牛"
+value = 600
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]

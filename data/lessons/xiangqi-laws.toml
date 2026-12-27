@@ -1,0 +1,28 @@
+id = "xiangqi-laws"
+group = "xiangqi"
+order = 7
+title = "Khốn bí và chiếu mãi"
+title_en = "No Moves and Endless Checks"
+piece = "general"
+variant = "xiangqi"
+
+[[steps]]
+text = "Khác cờ vua: bên tới lượt mà hết nước đi thì thua, dù không bị chiếu. Đó là khốn bí. Đi một nước để Tướng đen không còn chỗ nào."
+text_en = "Unlike chess, the side that has no move left loses, in check or not. Make a move that leaves the black general nowhere to go."
+fen = "3g5/9/4S4/9/9/9/9/9/9/4G4 w - - 0 1"
+goal = "win"
+solution = "e8e9"
+
+[[steps]]
+text = "Tốt đã qua sông mạnh nhất khi chưa xuống đáy, vì Tốt không lùi được. Đi ngang để Tướng đen hết đường."
+text_en = "A soldier across the river is strongest while it has not reached the last rank, for it can never go back. Go sideways and leave the general no way out."
+fen = "3g5/5S3/9/9/9/9/9/9/9/4G4 w - - 0 1"
+goal = "win"
+solution = "f9e9"
+
+[[steps]]
+text = "Đen dọa chiếu hết bạn ở nước sau. Chiếu bằng X2-5 thì Tướng đen chỉ né qua lại, mà chiếu mãi để lặp thế là thua. Tìm nước chiếu hết ngay."
+text_en = "Black threatens to mate you on the next move. After the check X2-5 the general only steps to and fro, and whoever checks for ever to repeat the position loses. Find the move that mates at once."
+fen = "4g4/9/6H2/9/9/7R1/1r7/9/r8/5G3 w - - 0 1"
+goal = "win"
+solution = "h5h10"

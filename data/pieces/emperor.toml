@@ -1,0 +1,17 @@
+# A royal piece that moves like a king. Under fog it sees every square within two king steps.
+id = "emperor"
+name = "Hoàng đế"
+name_en = "Emperor"
+symbol = "E"
+glyph = "Ep"
+value = 0
+family = "original"
+icon = "crown"
+royal = true
+sight = 2
+detect = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

@@ -1,0 +1,37 @@
+# Cờ Tư Lệnh. Flies up to four squares in any direction over everything; takes the place of its target
+# or bombs it and flies back. Anti-air fire shoots it down.
+id = "air_force"
+name = "Không quân"
+name_en = "Air Force"
+symbol = "F"
+value = 400
+family = "commander"
+icon = "air_force"
+# "flying": over the rocks and the water of other games' maps too (roadmap 30).
+tags = ["aircraft", "flying"]
+carries = 1
+carries_tags = ["foot", "tank"]
+airborne = true
+hero = "air_force_hero"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [3, 0], [4, 0], [1, 1], [2, 2], [3, 3], [4, 4]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [3, 0], [4, 0], [1, 1], [2, 2], [3, 3], [4, 4]]
+symmetry = "rotate4"
+mode = "capture"
+targets = ["land", "ship"]
+remote = "optional"
+
+# In the air there is no bombing: it takes the place of the other aircraft.
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [3, 0], [4, 0], [1, 1], [2, 2], [3, 3], [4, 4]]
+symmetry = "rotate4"
+mode = "capture"
+targets = ["aircraft"]

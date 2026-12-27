@@ -1,0 +1,12 @@
+id = "rock"
+name = "Đá"
+name_en = "Rock"
+symbol = "#"
+# Only flying pieces may land on a rock (and breakers, which break it).
+enter = "tags"
+enter_tags = ["flying"]
+# Sliders are stopped by it, unless they fly or phase through. Leapers jump over it as over a piece.
+pass = "tags"
+pass_tags = ["flying", "phasing"]
+# Pieces tagged as breakers may land on it, which breaks it: it becomes a plain square.
+broken_by = ["breaker"]

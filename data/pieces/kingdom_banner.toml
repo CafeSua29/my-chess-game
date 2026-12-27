@@ -1,0 +1,16 @@
+# Cờ Tam Quốc banner (Hỏa of Shu, Kỳ of Wei, Phong of Wu): two points straight, then one
+# diagonally outwards, like a longer xiangqi horse; a piece on either of the two straight points
+# blocks it.
+id = "kingdom_banner"
+name = "Cờ hiệu (Hỏa, Kỳ, Phong)"
+name_en = "Banner (Fire, Flag, Wind)"
+symbol = "F"
+glyph = "旗"
+value = 300
+family = "xiangqi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 3]]
+symmetry = "all8"
+lame = true

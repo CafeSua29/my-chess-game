@@ -1,0 +1,30 @@
+id = "bughouse"
+name = "Cờ bốn người hai bàn (Bughouse)"
+name_en = "Bughouse"
+description = "Hai đội hai người, hai bàn cờ vua cạnh nhau: Trắng và Đỏ một đội, Đen và Lam một đội. Mỗi người chơi một bàn. Quân bạn ăn được vào tay đồng đội ở bàn bên kia, và đồng đội thả nó xuống ô trống của bàn mình thay cho một nước đi. Tốt không thả ở hàng 1 và hàng cuối; quân do Tốt phong thì về lại Tốt. Không có chiếu: đội nào bắt được Vua đối thủ trước, ở bàn nào cũng được, thì cả đội thắng. Hết giờ hay chịu thua thì cả đội thua."
+description_en = "Two teams of two, two chessboards side by side: White and Red against Black and Blue. Everybody plays at one board. What you capture goes to the hand of your partner at the other board, who may drop it on an empty square there instead of moving. Pawns are not dropped on the first or the last rank; a promoted pawn goes over as a pawn. There is no check: the team that first captures an enemy king, at either board, wins. Running out of time or resigning loses for the whole team."
+width = 18
+height = 8
+players = 4
+tables = 2
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+repetition = 3
+max_plies = 800
+tiles = ["void"]
+# White's side; the other three get theirs from it.
+setup = ["18", "18", "18", "18", "18", "18", "PPPPPPPP10", "RNBQKBNR10"]
+map = [
+    "8__8",
+    "8__8",
+    "8__8",
+    "8__8",
+    "8__8",
+    "8__8",
+    "8__8",
+    "8__8",
+]
+
+[drops]
+not_first_rank = ["pawn"]

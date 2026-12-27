@@ -1,0 +1,13 @@
+# Cờ Tư Lệnh. Does not move; only the Commander may go inside.
+id = "headquarters"
+name = "Sở chỉ huy"
+name_en = "Headquarters"
+symbol = "H"
+value = 50
+family = "commander"
+icon = "headquarters"
+tags = ["land", "base"]
+carries = 1
+carries_tags = ["commander"]
+immobile = true
+hero = "headquarters_hero"

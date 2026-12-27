@@ -1,0 +1,42 @@
+id = "dungeon-12"
+name = "Hầm ngục 12x12"
+name_en = "Dungeon 12x12"
+description = "Bàn 12x12, không sương, với bộ quân hầm ngục: Drake và Wyrmling (D, W) đi 3 hoặc 2 bước tỏa ra theo hướng đầu, Prowler (X) chạy dọc mép bàn và đập vỡ đá, Roc (R) = Griffon + Xe, Sphinx (Y) = Manticore + Tượng, Conjurer (I), Halberdier (N) đi như Vua ăn như Hậu, Shifter (J) đổi Hậu ↔ Mã, Brute (U, V) nhảy vào khối 3x3 rồi đổi tay, Heir (H) che cho Vua trong 3 ô, Standard Bearer (F) cho quân bên cạnh đi như Hậu, Lure (L) đổi chỗ với quân mình và kéo theo kẻ ăn nó, Zealot (Z) chết thì nổ, Mirage (M) thành quân nó ăn, Arquebusier (A) ăn xong về chỗ cũ, Firebird và Ember (B, E) chết thì sống lại ở góc, Recruiter (C) để lại tốt, Wraith (T) ăn quân địch cùng màu ô ở bất cứ đâu, Basilisk (S) làm đông cứng quân bên cạnh, Egg (G) không bao giờ đi. Bốn ô đá và bốn ô bom giữa bàn. Bắt vua đối thủ để thắng."
+description_en = "12x12 board without fog and a dungeon army: the Drake and the Wyrmling (D, W) take 3 or 2 steps fanning out from their first one, the Prowler (X) runs along the edge and breaks rocks, Roc (R) = griffon + rook, Sphinx (Y) = manticore + bishop, the Conjurer (I), the Halberdier (N) moves like a king and captures like a queen, the Shifter (J) swaps queen ↔ knight, the Brutes (U, V) jump into a 3x3 block and switch hands, the Heir (H) shields its king within 3 squares, the Standard Bearer (F) lets its neighbours move like a queen, the Lure (L) changes places with its own pieces and takes its captor down with it, the Zealot (Z) blows up when it dies, the Mirage (M) turns into what it takes, the Arquebusier (A) goes back after a capture, the Firebird and the Ember (B, E) come back in their corner, the Recruiter (C) leaves pawns behind, the Wraith (T) takes enemy pieces on its own colour anywhere, the Basilisk (S) freezes its neighbours, the Egg (G) never moves. Four rocks and four bombs in the middle. Capture the enemy king to win."
+width = 12
+height = 12
+# The queen is listed for the marchers to promote to; the shifter knight and the left brute are what
+# the shifter queen and the right brute turn into.
+pieces = [
+    "king", "queen", "marcher", "drake", "wyrmling", "prowler", "roc", "sphinx", "conjurer",
+    "halberdier", "shifter_queen", "shifter_knight", "brute_left", "brute_right", "heir",
+    "standard_bearer", "lure", "zealot", "mirage", "arquebusier", "firebird", "ember", "recruiter",
+    "wraith", "basilisk", "egg",
+]
+fog = false
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "xridhkjmnyax",
+    "vwtfelzbcewu",
+    "gppppspppppg",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "GPPPPSPPPPPG",
+    "VWTFELZBCEWU",
+    "XRIDHKJMNYAX",
+]
+
+tiles = ["rock", "bomb"]
+# Same row order as setup: the first row is rank 12.
+map = ["12", "12", "12", "12", "12", "2#2**2#2", "2#2**2#2", "12", "12", "12", "12", "12"]
+
+[symbols]
+marcher = "P"
+sphinx = "Y"
+conjurer = "I"
+brute_right = "V"

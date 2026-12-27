@@ -1,0 +1,15 @@
+# Moves like a queen. A piece it captures is pushed one square on instead of dying, when there is
+# room behind it.
+id = "titan"
+name = "Titan"
+symbol = "T"
+glyph = "Ti"
+value = 950
+family = "legion"
+icon = "helmet"
+pushes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

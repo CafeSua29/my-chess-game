@@ -1,0 +1,18 @@
+# Rook plus nightrider.
+id = "raven"
+name = "Raven"
+symbol = "R"
+glyph = "Rv"
+value = 900
+family = "fairy"
+icon = "bird"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 2]]
+symmetry = "all8"

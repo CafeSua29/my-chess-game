@@ -1,0 +1,19 @@
+# Leaps like a knight or two squares diagonally. Stealth.
+id = "nightblade"
+name = "Nightblade"
+symbol = "N"
+glyph = "Nb"
+value = 360
+family = "arcane"
+icon = "mask"
+stealth = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "rotate4"

@@ -1,0 +1,14 @@
+# The horse of xiangqi on hexagons: one step straight, then one across a corner away from where it
+# started; a piece on the first cell stops it.
+id = "hex_ma"
+name = "Mã cản chân lục giác"
+name_en = "Hex Horse of Xiangqi"
+symbol = "M"
+value = 250
+family = "hex_eastern"
+icon = "horse_moon"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]
+lame = true

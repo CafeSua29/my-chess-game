@@ -1,0 +1,6 @@
+id = "current_east"
+name = "Dòng chảy ra xa cột a"
+name_en = "Current away from the a-file"
+symbol = ">"
+# Like current_north, one file away from the a-file.
+drift = [1, 0]

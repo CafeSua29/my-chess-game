@@ -1,0 +1,17 @@
+# Steps one square diagonally or leaps two squares straight. Under fog it sees every square
+# within three king steps and notices hidden pieces four squares away.
+id = "oracle"
+name = "Nhà tiên tri"
+name_en = "Oracle"
+symbol = "O"
+glyph = "Or"
+value = 300
+family = "original"
+icon = "eye"
+sight = 3
+detect = 4
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1], [2, 0]]
+symmetry = "rotate4"

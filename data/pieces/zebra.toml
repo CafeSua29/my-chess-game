@@ -1,0 +1,12 @@
+# A (2, 3) leaper.
+id = "zebra"
+name = "Zebra"
+symbol = "Z"
+value = 200
+family = "fairy"
+icon = "zebra"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 3]]
+symmetry = "all8"

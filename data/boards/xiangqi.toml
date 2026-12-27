@@ -1,0 +1,6 @@
+id = "xiangqi"
+name = "Cờ tướng"
+name_en = "Xiangqi"
+width = 9
+height = 10
+base = "xiangqi"

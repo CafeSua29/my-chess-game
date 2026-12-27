@@ -1,0 +1,19 @@
+# Leaps like a knight or slides up to two squares diagonally.
+id = "tiger"
+name = "Tiger"
+symbol = "T"
+glyph = "Ti"
+value = 560
+family = "arcane"
+icon = "cat"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2

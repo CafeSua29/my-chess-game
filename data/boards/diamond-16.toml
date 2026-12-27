@@ -1,0 +1,17 @@
+# A diamond of 144 squares for four players, one at each tip (roadmap 40); six pieces and six pawns
+# each: with eight the pawns of neighbours would attack each other at once.
+id = "diamond-16"
+name = "Kim cương 16 · 4 người"
+name_en = "Diamond 16 · 4 players"
+width = 16
+height = 16
+shape = "diamond"
+players = 4
+
+[army]
+queen = ["h1"]
+king = ["i1"]
+rook = ["g2", "j2"]
+bishop = ["h2"]
+knight = ["i2"]
+pawn = ["f3", "g3", "h3", "i3", "j3", "k3"]

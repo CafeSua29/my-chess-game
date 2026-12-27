@@ -1,0 +1,16 @@
+# Slides straight ahead and diagonally back.
+id = "multi_general"
+name = "Multi General"
+symbol = "M"
+glyph = "雑"
+value = 400
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, -1]]
+symmetry = "mirror"

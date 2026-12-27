@@ -1,0 +1,12 @@
+# Hexagonal fairy piece (roadmap 33): one or two cells straight towards a neighbour, jumping over the first.
+id = "hex_ram"
+name = "Xe húc lục giác"
+name_en = "Hex Ram"
+symbol = "W"
+value = 250
+family = "hex_fairy"
+icon = "bull"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [2, 0], [-2, 0], [0, 2], [0, -2], [2, -2], [-2, 2]]

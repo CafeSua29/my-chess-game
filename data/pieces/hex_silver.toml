@@ -1,0 +1,13 @@
+# The Silver General of shogi on hexagons: a step to one of the three neighbours ahead, or across any
+# corner but the two behind.
+id = "hex_silver"
+name = "Ngân tướng lục giác"
+name_en = "Hex Silver General"
+symbol = "S"
+value = 220
+family = "hex_eastern"
+icon = "coronet"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [1, 0], [-1, 1], [1, 1], [-1, 2], [2, -1], [-2, 1]]

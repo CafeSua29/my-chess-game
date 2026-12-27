@@ -1,0 +1,16 @@
+# The royal piece of Knightmate: it moves like a knight, and losing it loses the game. While
+# unmoved it castles with an unmoved castle_partner on the same rank, like a king.
+id = "royal_knight"
+name = "Royal Knight"
+symbol = "K"
+glyph = "Kn"
+value = 0
+family = "fairy"
+icon = "horse_moon"
+royal = true
+castling = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

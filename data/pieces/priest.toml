@@ -1,0 +1,18 @@
+# Knight plus one diagonal step.
+id = "priest"
+name = "Priest"
+symbol = "P"
+glyph = "Pr"
+value = 450
+family = "fairy"
+icon = "mitre_cross"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

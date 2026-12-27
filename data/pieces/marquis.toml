@@ -1,0 +1,18 @@
+# Knight plus one orthogonal step.
+id = "marquis"
+name = "Marquis"
+symbol = "Q"
+glyph = "Mq"
+value = 480
+family = "fairy"
+icon = "horse"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

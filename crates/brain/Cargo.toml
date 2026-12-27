@@ -1,0 +1,13 @@
+[package]
+name = "chess-brain"
+description = "Bots for Fog Chess. A brain only ever sees its own PlayerView."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+chess-core = { workspace = true }
+
+[dev-dependencies]
+chess-data = { workspace = true }

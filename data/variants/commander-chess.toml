@@ -1,0 +1,89 @@
+id = "commander-chess"
+name = "Cờ Tư Lệnh"
+name_en = "Commander Chess"
+description = "Cờ Tư Lệnh Việt Nam trên bàn 11x12 có biển, bờ biển và sông: hải, lục, không quân cùng đánh. Tàu chở quân, máy bay ném bom rồi bay về, cao xạ và tên lửa bắn rơi máy bay, quân nào chiếu được Tư lệnh địch thì thành anh hùng. Bắt Tư lệnh, hoặc tiêu diệt hết hải quân, hết không quân hay hết lục quân của địch để thắng."
+description_en = "Vietnamese Commander Chess on an 11x12 board with sea, coast and a river: navy, army and air force fight together. Ships carry troops, aircraft bomb and fly back, anti-air guns and missiles shoot them down, and a piece that threatens the enemy Commander becomes a hero. Capture the Commander, or destroy the whole enemy navy, air force or army to win."
+width = 11
+height = 12
+pieces = [
+    "commander",
+    "infantry",
+    "militia",
+    "engineer",
+    "tank",
+    "artillery",
+    "anti_air",
+    "missile",
+    "air_force",
+    "navy",
+    "headquarters",
+    "infantry_hero",
+    "militia_hero",
+    "engineer_hero",
+    "tank_hero",
+    "artillery_hero",
+    "anti_air_hero",
+    "missile_hero",
+    "air_force_hero",
+    "navy_hero",
+    "headquarters_hero",
+]
+fog = false
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "4c6",
+    "2fh1hf2n1",
+    "1a2s2a3",
+    "2gt1tg1n2",
+    "ie2m2ei2",
+    "11",
+    "11",
+    "IE2M2EI2",
+    "2GT1TG1N2",
+    "1A2S2A3",
+    "2FH1HF2N1",
+    "4C6",
+]
+
+# Files j and k are the sea, on White's right. File i and the mouth of the river (g6, h6, g7, h7) are
+# the coast, plain squares for ships and troops alike.
+tiles = ["sea", "ground"]
+map = [
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;...--",
+    ";;;;;;...--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+    ";;;;;;;;.--",
+]
+
+# The river runs between ranks 6 and 7.
+[[zones]]
+id = "home"
+squares = ["a1:k6"]
+
+[[zones]]
+id = "far"
+squares = ["a7:k12"]
+
+# The two fords where heavy pieces cross it.
+[[zones]]
+id = "ford"
+squares = ["d1:d12", "f1:f12"]
+
+# A side also loses with both ships gone, or both aircraft, or its whole army.
+[[losses]]
+pieces = ["navy", "navy_hero"]
+
+[[losses]]
+pieces = ["air_force", "air_force_hero"]
+
+[[losses]]
+pieces = ["infantry", "infantry_hero", "tank", "tank_hero", "artillery", "artillery_hero"]

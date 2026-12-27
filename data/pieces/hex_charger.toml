@@ -1,0 +1,14 @@
+# The Charger on hexagons: up to three cells straight, and takes the piece it stops in front of too.
+id = "hex_charger"
+name = "Kỵ binh xung phong lục giác"
+name_en = "Hex Charger"
+symbol = "C"
+value = 480
+family = "hex_legion"
+icon = "horse"
+approaches = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+max = 3

@@ -1,0 +1,16 @@
+# Steps one square along a file or rank. It also captures the enemy piece right in front of the
+# square it steps to, and the enemy pieces it closes in against a piece of its side.
+id = "phalanx"
+name = "Phalanx"
+symbol = "X"
+glyph = "Ph"
+value = 300
+family = "legion"
+icon = "shield"
+approaches = true
+pinches = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

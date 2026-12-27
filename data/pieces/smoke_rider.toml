@@ -1,0 +1,14 @@
+# Moves like a knight. Under fog the pieces of its side next to it are hidden from the enemy.
+id = "smoke_rider"
+name = "Smoke Rider"
+symbol = "S"
+glyph = "Sr"
+value = 350
+family = "legion"
+icon = "horse"
+cloaks = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

@@ -1,0 +1,7 @@
+id = "lever"
+name = "Cần gạt"
+name_en = "Lever"
+symbol = "?"
+# A piece ending a move here (by either side) flips every gate of the map: closed gates open and
+# open gates close. Pieces left on a closed gate are pushed away as by a terrain event.
+switch = true

@@ -1,0 +1,16 @@
+# Up to three orthogonal steps in one move, turning if it likes, through empty squares. Captures
+# only where it stops.
+id = "raider"
+name = "Raider"
+symbol = "V"
+glyph = "Rd"
+value = 550
+cost = 690
+family = "rogue"
+icon = "axe"
+
+[[moves]]
+kind = "path"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 3

@@ -1,0 +1,13 @@
+# The Fugitive on hexagons: a step that also takes the piece it steps straight away from.
+id = "hex_fugitive"
+name = "Kẻ đào tẩu lục giác"
+name_en = "Hex Fugitive"
+symbol = "F"
+value = 300
+family = "hex_arcane"
+icon = "squirrel"
+withdraws = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

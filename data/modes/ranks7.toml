@@ -1,0 +1,9 @@
+id = "ranks7"
+layer = "rule"
+name = "7 hàng quân"
+name_en = "7 ranks of pieces"
+description = "Đội quân của mỗi bên dày 7 hàng: hàng đầu vẫn là Tốt, các hàng giữa có đủ quân như hàng sau (chỗ của Vua là quân mạnh nhất, ở cờ vua là Hậu). Trên bàn lục giác, Tốt tiến lên và quân lấp đầy các ô phía sau."
+description_en = "Every side's army is 7 ranks deep: the front rank is still pawns, and the ranks in between have the pieces of the back rank (the strongest piece where the king would be, a queen in chess). On a hexagon the pawns step forward and pieces fill the cells behind them."
+order = 29
+win = "checkmate"
+ranks = 7

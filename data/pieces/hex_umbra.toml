@@ -1,0 +1,13 @@
+# The Umbra on hexagons: a hidden queen.
+id = "hex_umbra"
+name = "Bóng tối lục giác"
+name_en = "Hex Umbra"
+symbol = "U"
+value = 1050
+family = "hex_arcane"
+icon = "witch"
+stealth = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

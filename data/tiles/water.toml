@@ -1,0 +1,9 @@
+id = "water"
+name = "Nước"
+name_en = "Water"
+symbol = "~"
+# Anyone may wade in, but a slide ends there: only flying and swimming pieces cross water in one
+# move.
+enter = "all"
+pass = "tags"
+pass_tags = ["flying", "swimming"]

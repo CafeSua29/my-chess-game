@@ -1,0 +1,13 @@
+# The Assassin on hexagons: a hidden killer that moves like the Squire.
+id = "hex_assassin"
+name = "Sát thủ lục giác"
+name_en = "Hex Assassin"
+symbol = "S"
+value = 480
+family = "hex_arcane"
+icon = "mask"
+stealth = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]

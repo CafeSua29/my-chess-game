@@ -1,0 +1,13 @@
+# A rook that goes at most four squares.
+id = "short_rook"
+name = "Short Rook"
+symbol = "R"
+value = 400
+family = "fairy"
+icon = "tower"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 4

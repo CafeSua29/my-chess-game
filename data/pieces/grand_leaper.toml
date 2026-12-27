@@ -1,0 +1,27 @@
+# Moves like a queen without capturing, or like a knight; captures by jumping over enemy pieces
+# along any line, landing on any empty square beyond.
+id = "grand_leaper"
+name = "Grand Leaper"
+symbol = "G"
+glyph = "GL"
+value = 850
+family = "legion"
+icon = "frog"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+multi = true

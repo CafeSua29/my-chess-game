@@ -1,0 +1,8 @@
+id = "forest"
+name = "Rừng"
+name_en = "Forest"
+symbol = "&"
+# Pieces walk into and through it as on a plain square, but a piece standing in the forest (royal
+# pieces aside) is concealed from the opponent unless one of their pieces stands within its detect
+# range, as if in ambush. Only in variants with fog.
+conceals = true

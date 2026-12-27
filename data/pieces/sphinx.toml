@@ -1,0 +1,19 @@
+# Manticore plus bishop.
+id = "sphinx"
+name = "Sphinx"
+symbol = "X"
+glyph = "Sp"
+value = 1000
+family = "rogue"
+icon = "lion"
+
+[[moves]]
+kind = "bent"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+turn = "diagonal"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"

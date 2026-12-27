@@ -1,0 +1,22 @@
+# The chariot of janggi: a rook that also slides along the diagonals of both palaces. Needs the zone
+# "palace_lines".
+id = "palace_chariot"
+name = "Xe janggi (Cha)"
+name_en = "Janggi Chariot (Cha)"
+symbol = "R"
+glyph = "車"
+value = 650
+family = "janggi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2
+from_zone = "palace_lines"
+to_zone = "palace_lines"

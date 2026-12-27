@@ -1,0 +1,9 @@
+# Where ts-rs writes the TypeScript bindings (see scripts/gen-types.mjs).
+[env]
+TS_RS_EXPORT_DIR = { value = "app/src/shared/protocol", relative = true }
+
+# The C runtime goes into the binaries: chess-host.exe would otherwise need VCRUNTIME140.dll, which
+# a fresh Windows does not have (it comes with the Visual C++ Redistributable), and the packaged app
+# would open with no host to talk to.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

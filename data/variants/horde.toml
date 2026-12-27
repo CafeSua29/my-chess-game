@@ -1,0 +1,24 @@
+id = "horde"
+name = "Bầy Tốt"
+name_en = "Horde"
+description = "Trắng có 36 Tốt và không có Vua, Đen có đội quân cờ vua bình thường. Trắng thắng khi chiếu hết Vua đen; Đen thắng khi ăn sạch quân trắng. Tốt trắng ở hàng 1 cũng đi được hai ô như ở hàng 2."
+description_en = "White has 36 pawns and no king, Black the usual army. White wins by checkmating the black king, Black by capturing every white piece. White pawns may go two squares from the first rank as well as from the second."
+width = 8
+height = 8
+pieces = ["pawn", "horde_pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+kingless = "White"
+max_plies = 0
+setup = ["rnbqkbnr", "pppppppp", "8", "1HH2HH1", "HHHHHHHH", "HHHHHHHH", "HHHHHHHH", "HHHHHHHH"]
+
+[symbols]
+horde_pawn = "H"
+
+[[zones]]
+id = "camp"
+squares = ["a1:h2"]
+
+[[zones]]
+id = "second"
+squares = ["a2:h2"]

@@ -1,0 +1,9 @@
+id = "front"
+layer = "rule"
+name = "Hàng Tốt ngẫu nhiên"
+name_en = "Random front rank"
+description = "Hàng đầu không còn toàn Tốt (hay Binh, Lính): mỗi chỗ bốc thăm một quân yếu, mỗi loại từ hai quân trở lên, mỗi ván một khác."
+description_en = "The front rank is not all pawns (or soldiers): every place draws a weak piece, two or more of each kind, another draw each game."
+order = 30
+win = "checkmate"
+front = true

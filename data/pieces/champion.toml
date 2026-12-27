@@ -1,0 +1,12 @@
+# Wazir plus dabbaba plus alfil (Omega chess).
+id = "champion"
+name = "Champion"
+symbol = "H"
+value = 420
+family = "fairy"
+icon = "helmet_plume"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [2, 2]]
+symmetry = "rotate4"

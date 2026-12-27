@@ -1,0 +1,17 @@
+# Teleports to any empty square, or moves and captures one square diagonally.
+id = "djinn"
+name = "Djinn"
+symbol = "D"
+glyph = "Dj"
+value = 450
+family = "arcane"
+icon = "swirl"
+
+[[moves]]
+kind = "teleport"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

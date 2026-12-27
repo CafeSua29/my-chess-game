@@ -1,0 +1,10 @@
+id = "bishop"
+name = "Bishop"
+symbol = "B"
+value = 320
+family = "chess"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"

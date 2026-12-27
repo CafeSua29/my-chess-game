@@ -1,0 +1,14 @@
+# The Shield Wall on hexagons: pushes the piece it steps into, and guards the pieces next to it.
+id = "hex_shield_wall"
+name = "Tường khiên lục giác"
+name_en = "Hex Shield Wall"
+symbol = "W"
+value = 320
+family = "hex_legion"
+icon = "wall"
+guards = 1
+pushes = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]

@@ -1,0 +1,20 @@
+# Light hexagonal piece (roadmap 36), for the front rank: the pawn of hexagonal chess turned inside
+# out, moving where that one takes and taking where it moves.
+id = "hex_berolina"
+name = "Tốt Berolina lục giác"
+name_en = "Hex Berolina Pawn"
+symbol = "B"
+value = 110
+family = "hex_light"
+icon = "helmet"
+promotes_to = ["hex_queen", "hex_rook", "hex_bishop", "hex_knight"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 1]]
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+mode = "capture"

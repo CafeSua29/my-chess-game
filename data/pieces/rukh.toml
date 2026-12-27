@@ -1,0 +1,13 @@
+# The rook of the old games: no castling.
+id = "rukh"
+name = "Rukh"
+symbol = "R"
+glyph = "Rk"
+value = 500
+family = "historic"
+icon = "tower"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"

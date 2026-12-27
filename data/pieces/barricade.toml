@@ -1,0 +1,11 @@
+# Never moves, and only royal pieces may capture it.
+id = "barricade"
+name = "Chiến lũy"
+name_en = "Barricade"
+symbol = "B"
+glyph = "Bd"
+value = 100
+family = "original"
+icon = "wall"
+immobile = true
+only_royal_captures = true

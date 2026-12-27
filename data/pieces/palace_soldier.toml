@@ -1,0 +1,25 @@
+# The soldier of janggi: one step forward or sideways from the start, and diagonally forward along the
+# lines of the enemy palace. Needs the zone "palace_lines".
+id = "palace_soldier"
+name = "Tốt janggi (Jol)"
+name_en = "Janggi Soldier (Jol)"
+symbol = "S"
+glyph = "卒"
+value = 150
+family = "janggi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "mirror"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+from_zone = "palace_lines"
+to_zone = "palace_lines"

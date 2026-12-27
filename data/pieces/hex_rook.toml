@@ -1,0 +1,11 @@
+# Rook of hexagonal chess: slides through the six neighbouring directions.
+id = "hex_rook"
+name = "Xe lục giác"
+name_en = "Hex Rook"
+symbol = "R"
+value = 500
+family = "hex"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]

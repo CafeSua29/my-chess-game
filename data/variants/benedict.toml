@@ -1,0 +1,13 @@
+id = "benedict"
+name = "Benedict (không ăn quân)"
+name_en = "Benedict"
+description = "Quân và bàn cờ vua, không sương, nhưng không ai ăn quân: sau mỗi nước, mọi quân địch mà quân vừa đi tấn công được từ ô mới đổi sang phe bạn. Quân đổi phe không kéo theo quân khác. Không có chiếu: làm Vua đối thủ đổi phe để thắng."
+description_en = "Chess pieces and board without fog, but nothing is captured: after each move, every enemy piece the moved piece attacks from its new square joins your side. A turned piece turns nothing by itself. There is no check: turn the enemy king to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+max_plies = 300
+benedict = true
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]

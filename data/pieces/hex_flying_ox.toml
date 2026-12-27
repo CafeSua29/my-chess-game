@@ -1,0 +1,12 @@
+# The Flying Ox of the great shogi games on hexagons: a bishop that also runs forward and back.
+id = "hex_flying_ox"
+name = "Phi ngưu lục giác"
+name_en = "Hex Flying Ox"
+symbol = "F"
+value = 560
+family = "hex_eastern"
+icon = "antlers"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2], [0, 1], [0, -1]]

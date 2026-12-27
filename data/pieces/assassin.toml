@@ -1,0 +1,20 @@
+# Moves like a king or a knight. Stealth: the opponent sees it only when one of their pieces
+# is close enough to detect it, as if it always stood in a forest.
+id = "assassin"
+name = "Assassin"
+symbol = "A"
+glyph = "As"
+value = 550
+family = "arcane"
+icon = "hood"
+stealth = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

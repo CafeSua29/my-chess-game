@@ -1,0 +1,16 @@
+# Moves like a queen but never captures. Enemy pieces next to it cannot move (the Immobilizer
+# of Ultima); pieces of its own side move freely.
+id = "immobilizer"
+name = "Immobilizer"
+symbol = "I"
+glyph = "Im"
+value = 600
+family = "arcane"
+icon = "totem"
+paralyzes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"

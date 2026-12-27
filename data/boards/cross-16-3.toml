@@ -1,0 +1,11 @@
+# The cross of four players with one side left empty, with room for armies of three ranks (roadmap
+# 36).
+id = "cross-16-3"
+name = "Chữ thập 16 · 3 người"
+name_en = "Cross 16 · 3 players"
+width = 16
+height = 16
+shape = "cross"
+players = 3
+corner = 4
+back = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"]

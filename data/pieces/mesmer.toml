@@ -1,0 +1,22 @@
+# Slides up to two squares diagonally or steps one square orthogonally. Stealth, and enemy pieces
+# next to it cannot move: a trap the opponent walks into.
+id = "mesmer"
+name = "Mesmer"
+symbol = "M"
+glyph = "Me"
+value = 500
+family = "arcane"
+icon = "blink"
+stealth = true
+paralyzes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

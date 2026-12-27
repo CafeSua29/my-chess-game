@@ -1,0 +1,35 @@
+# Cờ Tư Lệnh: what the Air Force becomes once it threatens the enemy Commander or is left alone.
+# A hero: one square further, and anti-air fire does not stop it.
+id = "air_force_hero"
+name = "Không quân anh hùng"
+name_en = "Heroic Air Force"
+symbol = "P"
+value = 500
+family = "commander"
+icon = "air_force_hero"
+# "flying": over the rocks and the water of other games' maps too (roadmap 30).
+tags = ["aircraft", "flying"]
+carries = 1
+carries_tags = ["foot", "tank"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]
+symmetry = "rotate4"
+mode = "capture"
+targets = ["land", "ship"]
+remote = "optional"
+
+# In the air there is no bombing: it takes the place of the other aircraft.
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]
+symmetry = "rotate4"
+mode = "capture"
+targets = ["aircraft"]

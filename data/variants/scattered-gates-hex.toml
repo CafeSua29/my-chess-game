@@ -1,0 +1,40 @@
+id = "scattered-gates-hex"
+name = "Lục giác, cổng và nước dâng"
+name_en = "Gates and Tides on the Hexagon"
+description = "Cờ lục giác ba người trên bàn 91 ô, có sương. Mỗi ván bốc từ seed của ván: ba cặp cổng hai chiều, một tháp canh cho mỗi người (quân đứng trên đó nhìn xa 3 ô), và cho mỗi người hai ô mà nước dâng tới: ngập từ nước thứ 15, rút sau 15 nước, cứ thế lặp lại (nước thì quân vào được nhưng chỉ quân bay hay biết bơi đi xuyên qua). Mất Vua là bị loại; người cuối cùng còn Vua thắng."
+description_en = "Hexagonal chess for three on a board of 91 cells, under fog. Drawn anew for each game from its seed: three pairs of two-way portals, a watchtower for each player (a piece on it sees 3 cells around), and two cells for each player that the tide reaches: they flood at ply 15, dry after 15 plies, and so on (water lets pieces in, but only flyers and swimmers through). Losing the king puts a player out; the last one with a king wins."
+width = 11
+height = 11
+players = 3
+geometry = "hex"
+pieces = ["hex_king", "hex_queen", "hex_rook", "hex_bishop", "hex_knight", "hex_pawn"]
+fog = true
+win = "capture_royal"
+max_plies = 900
+# White's army; the others get theirs a third of a turn on.
+setup = [
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "3PPR5",
+    "4PNP4",
+    "5BKP3",
+]
+
+# Roadmap 40: as much for every player, drawn from the seed of the game.
+[scatter]
+objects = ["watchtower"]
+portals = 1
+
+# The tide comes at ply 15, 45, 75... and goes at ply 30, 60, 90...
+[[scatter.events]]
+tile = "water"
+count = 2
+every = 30
+first = 15
+lasts = 15

@@ -1,0 +1,11 @@
+# One step forward, sideways or diagonally forward.
+id = "evil_wolf"
+name = "Evil Wolf"
+symbol = "W"
+glyph = "狼"
+value = 230
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [1, 0], [-1, 0], [1, 1], [-1, 1]]

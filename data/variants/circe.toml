@@ -1,0 +1,13 @@
+id = "circe"
+name = "Cờ Circe"
+name_en = "Circe Chess"
+description = "Cờ vua 8x8 không sương, nhưng quân bị ăn (trừ Vua) sống lại ngay ở ô xuất phát của nó: Tốt ở ô đầu cột của nó, quân khác ở ô xuất phát cùng loại gần nhất theo cột. Ô đó đã có quân thì quân bị ăn chết hẳn. Không có chiếu: bắt Vua đối thủ để thắng."
+description_en = "8x8 chess without fog, but a captured piece (kings excepted) comes back at once on its starting square: a pawn on the start of its file, any other piece on the starting square of its kind nearest by file. When that square is taken the piece is gone for good. There is no check: capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+circe = true

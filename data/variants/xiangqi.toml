@@ -1,0 +1,45 @@
+id = "xiangqi"
+name = "Cờ tướng"
+name_en = "Xiangqi"
+description = "Cờ tướng trên bàn 9x10, không sương: Tướng và Sĩ ở trong cung, Tượng không qua sông, Mã bị cản chân, Pháo ăn quân bằng cách nhảy qua một quân, Tốt qua sông thì đi ngang được, hai Tướng không được đối mặt. Chiếu hết để thắng; bên hết nước đi là thua. Lặp lại thế 3 lần là hòa, trừ khi một bên chiếu mãi hoặc đuổi mãi một quân: bên đó thua."
+description_en = "Chinese chess on a 9x10 board without fog: the General and the Advisors stay in the palace, Elephants do not cross the river, Horses can be blocked, Cannons capture by jumping over one piece, Soldiers move sideways once across the river, and the two Generals may not face each other. Checkmate to win; a side left without a move loses. A position that occurs three times is a draw, unless one side kept checking or kept chasing the same piece: that side loses."
+width = 9
+height = 10
+pieces = ["general", "advisor", "elephant", "horse", "chariot", "cannon", "soldier"]
+fog = false
+win = "checkmate"
+stalemate_loses = true
+max_plies = 0
+setup = [
+    "rheagaehr",
+    "9",
+    "1c5c1",
+    "s1s1s1s1s",
+    "9",
+    "9",
+    "S1S1S1S1S",
+    "1C5C1",
+    "9",
+    "RHEAGAEHR",
+]
+
+# When the position repeats, a side that checked, or threatened the same piece, with every move
+# loses. Soldiers (and the General) may chase; a protected chariot may not be chased by a lesser
+# piece either.
+[perpetual]
+chase = true
+free = ["soldier"]
+prized = ["chariot"]
+
+# Zones are written from White's side; Black gets the mirror image.
+[[zones]]
+id = "palace"
+squares = ["d1:f3"]
+
+[[zones]]
+id = "home_side"
+squares = ["a1:i5"]
+
+[[zones]]
+id = "far_side"
+squares = ["a6:i10"]

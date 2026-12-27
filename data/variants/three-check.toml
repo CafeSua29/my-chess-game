@@ -1,0 +1,13 @@
+id = "three-check"
+name = "Chiếu ba lần"
+name_en = "Three-check"
+description = "Cờ vua chuẩn, không sương, có chiếu hết, thêm một cách thắng: chiếu Vua đối thủ đủ ba lần. Số lần mỗi bên đã chiếu hiện trên thanh người chơi."
+description_en = "Standard chess without fog, with checkmate, plus another way to win: check the enemy king three times. The checks each side has given show on the player bars."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+max_plies = 0
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+checks_to_win = 3

@@ -1,0 +1,53 @@
+id = "three-kingdoms"
+name = "Cờ Tam Quốc"
+name_en = "Three Kingdoms"
+description = "Cờ tướng ba người: Thục (đỏ, đi trước), Ngụy (xanh dương) và Ngô (xanh lá) đi lần lượt ngược chiều kim đồng hồ trên bàn ghép từ ba nửa bàn cờ tướng. Qua sông, các đường bên trái dẫn sang nước bên trái, bên phải sang nước bên phải, đường giữa rẽ sang cả hai (ngã ba tam giới). Mỗi nước có thêm hai Cờ hiệu (Hỏa, Kỳ, Phong) đi thẳng hai điểm rồi chéo một điểm. Bắt Chúa công của một nước thì thu phục mọi quân còn lại của nước đó; nước cuối cùng còn Chúa công thắng. Lặp lại thế 3 lần là hòa, trừ khi một nước chiếu mãi hoặc đuổi mãi một quân: nước đó bị loại."
+description_en = "Three-player Chinese chess: Shu (red, moves first), Wei (blue) and Wu (green) take turns counter-clockwise on a board made of three xiangqi halves. Across the river the left lines lead to the left kingdom, the right lines to the right one, and the middle line to both (the three-way crossing). Each kingdom also has two Banners (Fire, Flag, Wind) that go two points straight, then one diagonally. Taking a kingdom's Lord wins over all of its remaining pieces; the last kingdom with a Lord wins. A position that occurs three times is a draw, unless one kingdom kept checking or kept chasing the same piece: that one is out."
+width = 9
+height = 15
+players = 3
+geometry = "kingdoms"
+pieces = ["kingdom_general", "advisor", "elephant", "horse", "chariot", "cannon", "soldier", "kingdom_banner"]
+fog = false
+win = "capture_royal"
+annex = true
+max_plies = 600
+repetition = 3
+# Shu's half (ranks 1-5); Wei and Wu get theirs in ranks 6-10 and 11-15.
+setup = [
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "S1S1S1S1S",
+    "9",
+    "1CF3FC1",
+    "9",
+    "RHEAGAEHR",
+]
+
+# A position that occurs three times is a draw, unless somebody kept checking or kept chasing the
+# same piece: that player is out, and the others play on.
+[perpetual]
+chase = true
+free = ["soldier"]
+prized = ["chariot"]
+
+# Zones are written for Shu and go round to the others: the far side is both other halves.
+[[zones]]
+id = "palace"
+squares = ["d1:f3"]
+
+[[zones]]
+id = "home_side"
+squares = ["a1:i5"]
+
+[[zones]]
+id = "far_side"
+squares = ["a6:i15"]

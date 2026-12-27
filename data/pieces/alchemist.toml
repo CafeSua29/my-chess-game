@@ -1,0 +1,26 @@
+# Slides up to two squares diagonally, leaps two orthogonally, and steps one square orthogonally
+# without capturing.
+id = "alchemist"
+name = "Alchemist"
+symbol = "A"
+glyph = "Al"
+value = 400
+family = "arcane"
+icon = "gem"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"

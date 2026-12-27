@@ -1,0 +1,24 @@
+id = "conclave-10"
+name = "Hội kín"
+name_en = "Conclave"
+description = "Bàn 10x10 không sương với quân huyền thuật: Mê hoặc (E, Tượng) và Tiên cá (S, Mã) thu phục quân chúng ăn; Hiệp sĩ đền (T) che cho quân mình đứng kề không bị ăn; Cai ngục (J) là Xe biết kẹp quân địch vào quân mình; Ong (W) ăn xong thì chết. Không có chiếu: bắt Vua đối thủ để thắng."
+description_en = "A 10x10 board without fog with arcane pieces: the Enchanter (E, a bishop) and the Siren (S, a knight) win over the pieces they capture; the Templar (T) keeps the pieces of its side next to it from being captured; the Jailer (J) is a rook that pinches enemy pieces against friendly ones; the Wasp (W) dies after capturing. There is no check: capture the enemy king to win."
+width = 10
+height = 10
+# The classic pieces are listed so that pawns can still promote to them.
+pieces = ["king", "queen", "jailer", "siren", "templar", "enchanter", "wasp", "pawn", "rook", "bishop", "knight"]
+fog = false
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "jsteqketsj",
+    "ppwppppwpp",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "PPWPPPPWPP",
+    "JSTEQKETSJ",
+]

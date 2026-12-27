@@ -1,0 +1,20 @@
+# Teleports to any empty square, or captures like a king. Under fog it also sees every square
+# next to it.
+id = "blinker"
+name = "Blinker"
+symbol = "T"
+glyph = "Bl"
+value = 450
+family = "rogue"
+icon = "blink"
+sight = 1
+
+[[moves]]
+kind = "teleport"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"

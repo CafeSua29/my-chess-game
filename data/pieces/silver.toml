@@ -1,0 +1,17 @@
+id = "silver"
+name = "Silver General"
+symbol = "S"
+glyph = "銀"
+value = 250
+family = "shogi"
+promotes_to = ["gold"]
+promotes_in = "promotion_zone"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]

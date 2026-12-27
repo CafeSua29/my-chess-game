@@ -1,0 +1,7 @@
+id = "chasm"
+name = "Vực"
+name_en = "Chasm"
+symbol = "^"
+# Nothing can stand in a chasm, but a slide carries a piece across it.
+enter = "none"
+pass = "all"

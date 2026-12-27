@@ -1,0 +1,25 @@
+id = "quake-fog"
+name = "Động đất"
+name_en = "Earthquake"
+description = "Sương mù 8x8 với địa hình động: tới nước thứ 12, bốn ô giữa bàn trồi lên thành đá và đẩy quân đang đứng đó sang ô trống gần nhất; 12 nước sau đá lại sụt xuống. Chu kỳ lặp lại suốt ván. Bắt vua đối thủ để thắng."
+description_en = "8x8 fog of war with moving terrain: at move 12 the four centre squares rise into rocks and push the pieces on them to the nearest free square; 12 moves later the rocks sink again. The cycle repeats all game. Capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = true
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+
+tiles = ["rock"]
+
+# The centre rises at ply 12, 36, 60...
+[[events]]
+every = 24
+first = 12
+set = [["d4", "rock"], ["e4", "rock"], ["d5", "rock"], ["e5", "rock"]]
+
+# ...and sinks back at ply 24, 48, 72...
+[[events]]
+every = 24
+set = [["d4", "plain"], ["e4", "plain"], ["d5", "plain"], ["e5", "plain"]]

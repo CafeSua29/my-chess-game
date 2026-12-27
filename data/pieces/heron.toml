@@ -1,0 +1,22 @@
+# Moves like a bishop without capturing; captures by jumping over enemy pieces along a diagonal,
+# landing on any empty square beyond.
+id = "heron"
+name = "Heron"
+symbol = "E"
+glyph = "He"
+value = 450
+family = "legion"
+icon = "bird"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+multi = true

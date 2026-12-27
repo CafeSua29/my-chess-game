@@ -1,0 +1,29 @@
+# A promoted dragon king: a queen that on the two forward diagonals steps like a lion instead of
+# sliding. It takes one or two steps that way, or one step out and back, or jumps to the second
+# square.
+id = "soaring_eagle"
+name = "Soaring Eagle"
+symbol = "E"
+glyph = "鷲"
+value = 1050
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, -1], [-1, -1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+again = "line"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "mirror"

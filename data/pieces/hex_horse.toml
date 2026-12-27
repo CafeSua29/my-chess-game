@@ -1,0 +1,16 @@
+# Hexagonal fairy piece (roadmap 33): the hex bishop's slides and one step to a neighbouring cell, like the promoted bishop of shogi.
+id = "hex_horse"
+name = "Long mã lục giác"
+name_en = "Hex Dragon Horse"
+symbol = "H"
+value = 420
+family = "hex_fairy"
+icon = "horse_moon"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]

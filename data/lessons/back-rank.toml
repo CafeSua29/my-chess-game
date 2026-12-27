@@ -1,0 +1,21 @@
+id = "back-rank"
+group = "mates"
+order = 1
+title = "Hàng cuối"
+title_en = "The Back Rank"
+piece = "rook"
+variant = "standard"
+
+[[steps]]
+text = "Xe đen giữ hàng cuối nhưng không có quân nào đỡ. Chiếu hết."
+text_en = "The black rook guards the back rank, but nothing protects it. Mate."
+fen = "3r2k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1"
+goal = "win"
+solution = "d2d8"
+
+[[steps]]
+text = "Một Xe khóa hàng bảy. Xe kia chiếu hết ở hàng tám."
+text_en = "One rook locks the seventh rank. The other mates on the eighth."
+fen = "6k1/R7/8/8/8/8/1R6/6K1 w - - 0 1"
+goal = "win"
+solution = "b2b8"

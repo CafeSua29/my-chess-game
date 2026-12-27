@@ -1,0 +1,15 @@
+id = "ambush-fog"
+name = "Ambush"
+description = "Sương mù có mai phục: tốn một nước để giấu một quân khỏi mắt đối thủ. Scout (S) thay một Mã và phát hiện quân ẩn từ xa. Bắt vua đối thủ để thắng."
+description_en = "Fog of war with ambushes: spend a move to hide a piece from the opponent. A Scout (S) replaces a knight and spots hidden pieces from afar. Capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king", "scout"]
+fog = true
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbsr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBSR"]
+
+# Each side may keep one piece in ambush at a time.
+[ambush]
+max_hidden = 1

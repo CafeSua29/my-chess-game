@@ -1,0 +1,15 @@
+# Two diagonal steps, blocked by a piece on the square in between, never across the river. Needs the zone "home_side".
+id = "elephant"
+name = "Tượng (Elephant)"
+name_en = "Elephant"
+symbol = "E"
+glyph = "相"
+value = 200
+family = "xiangqi"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "rotate4"
+lame = true
+to_zone = "home_side"

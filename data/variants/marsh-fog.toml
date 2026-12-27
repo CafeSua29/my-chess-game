@@ -1,0 +1,30 @@
+id = "marsh-fog"
+name = "Đầm lầy trong sương"
+name_en = "Marsh in the fog"
+description = "Bàn 10x10 có sương và một dòng sông chảy ngang giữa bàn: cuối lượt của bạn, quân của bạn đứng trên dòng chảy trôi 1 ô theo chiều nước (hàng 6 chảy về cột a, hàng 5 chảy ra xa cột a). Bốn ô nước giữa sông chặn quân trượt, trừ quân bơi và quân bay. Ô bùn (c3, h3, c8, h8) giữ chân quân: đứng trong bùn chỉ đi được 1 ô. Thủy quái (X) và Cướp biển (I) bơi qua nước; Phù thủy đầm lầy (W) đi qua đâu thì ô bằng nó hóa thành bùn. Bắt vua đối thủ để thắng."
+description_en = "10x10 board with fog and a river across the middle: at the end of your turn, your pieces standing in the current drift one square downstream (rank 6 flows towards the a-file, rank 5 away from it). Four water squares in the river stop sliding pieces, except swimmers and flyers. Mud (c3, h3, c8, h8) holds pieces: one standing in it only moves one square. The Kraken (X) and the Pirate (I) swim across water; the Swamp Witch (W) turns every plain square it leaves into mud. Capture the enemy king to win."
+width = 10
+height = 10
+pieces = ["king", "queen", "rook", "bishop", "knight", "pawn", "kraken", "pirate", "swamp_witch"]
+fog = true
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "rnibqkbwxr",
+    "pppppppppp",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "PPPPPPPPPP",
+    "RNIBQKBWXR",
+]
+
+tiles = ["current_west", "current_east", "water", "mud"]
+map = ["10", "10", "..%....%..", "10", "<<<<~~<<<<", ">>>>~~>>>>", "10", "..%....%..", "10", "10"]
+
+[symbols]
+kraken = "X"
+pirate = "I"

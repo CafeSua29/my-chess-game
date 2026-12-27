@@ -1,0 +1,9 @@
+id = "benedict"
+layer = "rule"
+name = "Không ăn quân (Benedict)"
+name_en = "Benedict"
+description = "Không ai ăn quân: sau mỗi nước, mọi quân địch mà quân vừa đi tấn công được từ ô mới đổi sang phe bạn. Vua đổi phe là thua."
+description_en = "Nothing is captured: after each move, every enemy piece the moved piece attacks from its new square joins your side. A side whose king is turned loses."
+order = 18
+win = "capture_royal"
+benedict = true

@@ -1,0 +1,11 @@
+# Never moves. The pieces next to it, of either side, cannot move.
+id = "scarecrow"
+name = "Bù nhìn"
+name_en = "Scarecrow"
+symbol = "S"
+glyph = "Sc"
+value = 150
+family = "original"
+icon = "scarecrow"
+immobile = true
+freezes = true

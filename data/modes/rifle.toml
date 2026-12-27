@@ -1,0 +1,9 @@
+id = "rifle"
+layer = "rule"
+name = "Súng trường"
+name_en = "Rifle"
+description = "Quân ăn quân thì đứng nguyên tại chỗ: nó \"bắn\" quân địch mà không di chuyển. Tốt ăn ở hàng cuối thì không phong cấp."
+description_en = "A capturing piece stays where it is: it \"shoots\" the enemy piece without moving. A pawn capturing on the last rank does not promote."
+order = 11
+win = "checkmate"
+rifle = true

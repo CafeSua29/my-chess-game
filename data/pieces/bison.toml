@@ -1,0 +1,12 @@
+# Camel plus zebra.
+id = "bison"
+name = "Bison"
+symbol = "B"
+value = 420
+family = "fairy"
+icon = "bull"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 3], [2, 3]]
+symmetry = "all8"

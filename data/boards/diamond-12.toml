@@ -1,0 +1,17 @@
+# A diamond of 84 squares for two players, each at a tip (roadmap 40): the rows are 2, 4, 6... 12
+# squares long and back again. White's army fills its tip, a pawn on each of eight files.
+id = "diamond-12"
+name = "Kim cương 12 · 2 người"
+name_en = "Diamond 12 · 2 players"
+width = 12
+height = 12
+shape = "diamond"
+players = 2
+
+[army]
+queen = ["f1"]
+king = ["g1"]
+bishop = ["e2", "h2"]
+knight = ["f2", "g2"]
+rook = ["d3", "i3"]
+pawn = ["e3", "f3", "g3", "h3", "c4", "d4", "i4", "j4"]

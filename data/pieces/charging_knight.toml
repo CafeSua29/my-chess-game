@@ -1,0 +1,17 @@
+# The four forward knight jumps; a king step sideways and backward.
+id = "charging_knight"
+name = "Charging Knight"
+symbol = "N"
+glyph = "CN"
+value = 330
+family = "fairy"
+icon = "horse"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1]]
+symmetry = "mirror"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, -1], [1, -1], [-1, -1]]

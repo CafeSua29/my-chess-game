@@ -1,0 +1,11 @@
+id = "fog"
+name = "Fog of War"
+description = "Cờ vua chuẩn trong sương mù: bạn chỉ thấy những ô quân mình đi tới được. Bắt vua đối thủ để thắng."
+description_en = "Standard chess in the fog: you only see the squares your pieces can move to. Capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = true
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]

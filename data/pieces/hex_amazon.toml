@@ -1,0 +1,16 @@
+# Hexagonal fairy piece (roadmap 33): the hex queen's slides and the hex knight's leaps.
+id = "hex_amazon"
+name = "Nữ chúa lục giác"
+name_en = "Hex Amazon"
+symbol = "M"
+value = 1250
+family = "hex_fairy"
+icon = "crown"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]

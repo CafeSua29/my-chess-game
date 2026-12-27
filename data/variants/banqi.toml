@@ -1,0 +1,21 @@
+id = "banqi"
+name = "Cờ nửa bàn (Banqi)"
+name_en = "Banqi (half chess)"
+description = "32 quân cờ tướng xáo chung cả hai phe, úp kín nửa bàn. Mỗi lượt lật một quân, hoặc đi một quân của mình một ô ngang hay dọc. Quân lật đầu tiên luôn là của người lật nó, nên người đi trước cầm Đỏ. Quân ăn quân ngang bậc hoặc thấp hơn: Tướng, Sĩ, Tượng, Xe, Mã, Pháo, Tốt; riêng Tốt ăn được Tướng còn Tướng không ăn được Tốt, và Pháo ăn mọi bậc bằng cách nhảy qua đúng một quân. Ăn hết quân đối thủ, hay làm đối thủ hết nước đi, là thắng. Hòa sau 40 nước liền không ăn, không lật."
+description_en = "The 32 pieces of xiangqi are shuffled together and laid face down over half a board. A turn turns one piece up, or moves one of yours one square along a file or rank. The first piece turned up always belongs to whoever turned it, so the first player has Red. A piece takes pieces of its own rank or lower: General, Advisor, Elephant, Chariot, Horse, Cannon, Soldier; but a Soldier takes the General, the General never takes a Soldier, and a Cannon takes any rank by jumping over exactly one piece. Take every enemy piece, or leave the enemy without a move, to win. Forty moves in a row without a capture or a piece turned up draw."
+width = 8
+height = 4
+pieces = ["banqi_general", "banqi_advisor", "banqi_elephant", "banqi_chariot", "banqi_horse", "banqi_cannon", "banqi_soldier", "banqi_covered"]
+fog = false
+win = "capture_all"
+covered = "banqi_covered"
+stalemate_loses = true
+quiet_limit = 80
+max_plies = 0
+# What the pieces are; where they lie is drawn for every game.
+setup = [
+    "gaaeerrh",
+    "hccsssss",
+    "HCCSSSSS",
+    "GAAEERRH",
+]

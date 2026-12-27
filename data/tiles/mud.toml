@@ -1,0 +1,7 @@
+id = "mud"
+name = "Bùn"
+name_en = "Mud"
+symbol = "%"
+# A piece standing in the mud only moves to the squares next to it (one king step). Sliders still
+# cross it freely.
+slows = true

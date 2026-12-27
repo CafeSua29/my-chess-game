@@ -1,0 +1,5 @@
+# 02 — Bot alpha-beta (không sương)
+
+**XONG 15/12/2026.** Việc đã làm và các quyết định: [history/02-bot-alpha-beta.md](../history/02-bot-alpha-beta.md). Cách bot chơi và số đo: [rules/bots.md](../rules/bots.md). Đặc tả gốc giữ nguyên dưới đây.
+
+**02 — Bot alpha-beta (không sương).** `Position::from_view` (bổ sung vào view thông tin *công khai* như cờ `moved`, quyền nhập thành, ô en passant). Khi có fog thì các thông tin này của **đối thủ** không còn là công khai (cờ `moved` của quân địch cho biết nó từng rời ô): chỉ đưa vào view phần của bên mình, kèm test không rò rỉ. Tách `search(position, limits) -> SearchResult` để 03 dùng lại. Negamax + alpha-beta, iterative deepening, quiescence, MVV-LVA, killer, transposition table Zobrist. Giới hạn theo số node để test tất định, giới hạn theo thời gian cho người chơi. Lượng giá dựa trên `value`, độ cơ động và hình học (không hard-code theo id quân). Nếu làm bitboard thì bắt buộc so khớp perft với core trên mọi biến thể. Mục tiêu: thắng ≥ 95% trước greedy trong 200 ván ở 100 ms/nước. Kết quả ghi vào `docs/rules/bots.md`.

@@ -1,0 +1,42 @@
+id = "xiangqi-mates"
+group = "xiangqi"
+order = 5
+title = "Chiếu hết bằng Xe và Pháo"
+title_en = "Mates with Chariots and Cannons"
+piece = "chariot"
+variant = "xiangqi"
+
+[[steps]]
+text = "Song Xe Thác: một Xe khóa một hàng, Xe kia chiếu ở hàng bên cạnh. Chiếu hết."
+text_en = "The ladder of two chariots: one holds a rank, the other checks on the rank beside it. Mate."
+fen = "4g4/R8/9/9/9/9/9/9/9/1R1G5 w - - 0 1"
+goal = "win"
+solution = "b1b10"
+
+[[steps]]
+text = "Trùng Pháo: hai Pháo trên cùng cột, Pháo sau lấy Pháo trước làm ngòi. Quân nào chen vào cũng thành ngòi cho Pháo trước."
+text_en = "Double cannons: on one file, the one behind uses the one in front as its screen. Whatever steps in between becomes a screen for the front one."
+fen = "3aga3/9/9/9/9/4C4/9/1C7/9/3G5 w - - 0 1"
+goal = "win"
+solution = "b3e3"
+
+[[steps]]
+text = "Thiết Môn Thuyên: Pháo giữ cột giữa nên Sĩ giữa bị ghim, còn Tướng của bạn đỡ Xe từ xa. Đưa Xe xuống đáy."
+text_en = "The iron bolt: the cannon holds the middle file, so the advisor there is pinned, and your general backs the chariot from afar. Bring the chariot to the last rank."
+fen = "4ga3/4a4/4e4/s8/3R5/4C4/9/9/9/3G5 w - - 0 1"
+goal = "win"
+solution = "d6d10"
+
+[[steps]]
+text = "Muộn Cung: Tướng bị chính Sĩ của mình vây kín, và Sĩ còn làm ngòi cho Pháo. Chiếu hết ở hàng đáy."
+text_en = "The smothered palace: the general is shut in by its own advisors, and one of them is the screen for your cannon. Mate on the last rank."
+fen = "2e1ga3/4a4/9/9/9/9/9/8C/9/4G4 w - - 0 1"
+goal = "win"
+solution = "i3i10"
+
+[[steps]]
+text = "Tướng của bạn cũng tấn công được: hai Tướng không được nhìn nhau, nên cột nó đứng là cột cấm. Chiếu hết bằng Xe."
+text_en = "Your general attacks too: the two may not face each other, so the file it stands on is forbidden. Mate with the chariot."
+fen = "5g3/9/9/9/9/2R6/9/9/9/4G4 w - - 0 1"
+goal = "win"
+solution = "c5f5"

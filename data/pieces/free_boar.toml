@@ -1,0 +1,16 @@
+# Bishop plus a sideways slide.
+id = "free_boar"
+name = "Free Boar"
+symbol = "F"
+glyph = "猪"
+value = 600
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0]]

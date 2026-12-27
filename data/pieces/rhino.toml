@@ -1,0 +1,21 @@
+# Slides along its file, steps one square diagonally, or one square sideways.
+id = "rhino"
+name = "Rhino"
+symbol = "R"
+glyph = "Ri"
+value = 420
+family = "arcane"
+icon = "bull"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0]]

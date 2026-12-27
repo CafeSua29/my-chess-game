@@ -1,0 +1,21 @@
+# Moves like a knight; also captures by jumping over enemy pieces along a file or rank, landing on
+# any empty square beyond.
+id = "springbok"
+name = "Springbok"
+symbol = "B"
+glyph = "Sb"
+value = 500
+family = "legion"
+icon = "antlers"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"
+multi = true

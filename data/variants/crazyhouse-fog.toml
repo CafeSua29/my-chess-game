@@ -1,0 +1,15 @@
+id = "crazyhouse-fog"
+name = "Crazyhouse trong sương"
+name_en = "Crazyhouse in the fog"
+description = "Crazyhouse có sương mù: quân bạn ăn được vào tay bạn và thả lại được, nhưng chỉ xuống ô bạn đang thấy. Bạn không biết đối thủ đang cầm gì và thả ở đâu ngoài tầm nhìn. Tốt không thả ở hàng 1 và hàng cuối. Không có chiếu: bắt Vua đối thủ để thắng."
+description_en = "Crazyhouse in the fog of war: pieces you take go to your hand and can be dropped again, but only on squares in your sight. You are not told what the opponent holds, nor what they drop out of your sight. Pawns are not dropped on the first or the last rank. There is no check: capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = true
+win = "capture_royal"
+max_plies = 400
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+
+[drops]
+not_first_rank = ["pawn"]

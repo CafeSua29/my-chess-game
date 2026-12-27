@@ -1,0 +1,32 @@
+id = "scattered-hex"
+name = "Lục giác, địa hình ngẫu nhiên"
+name_en = "Random Ground on the Hexagon"
+description = "Cờ lục giác ba người trên bàn 91 ô, không sương, bản đồ bốc mới mỗi ván từ seed của ván: đá chặn mọi quân trừ quân bay, nước thì quân vào được nhưng chỉ quân bay hay biết bơi đi xuyên qua, bùn giữ quân đứng trong đó chỉ đi 1 ô. Phần bàn gần Vua của mỗi người có số ô địa hình như nhau, ở chỗ khác nhau. Mất Vua là bị loại; người cuối cùng còn Vua thắng."
+description_en = "Hexagonal chess for three on a board of 91 cells, without fog, on a map drawn anew for each game from its seed: rocks stop every piece but flyers, water lets pieces in but only flyers and swimmers through, and a piece in mud moves one cell only. The part of the board nearest to each player's king has the same number of tiles, in different places. Losing the king puts a player out; the last one with a king wins."
+width = 11
+height = 11
+players = 3
+geometry = "hex"
+pieces = ["hex_king", "hex_queen", "hex_rook", "hex_bishop", "hex_knight", "hex_pawn"]
+fog = false
+win = "capture_royal"
+max_plies = 900
+# White's army; the others get theirs a third of a turn on.
+setup = [
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "3PPR5",
+    "4PNP4",
+    "5BKP3",
+]
+
+# Roadmap 37: as much for every player, on the cells closest to their king.
+[scatter]
+terrain = ["rock", "water", "mud"]
+percent = 20

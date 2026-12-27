@@ -1,0 +1,18 @@
+# Cờ Tư Lệnh. One step along files and ranks, and takes one heavy piece across the river.
+id = "engineer"
+name = "Công binh"
+name_en = "Engineer"
+symbol = "E"
+value = 100
+family = "commander"
+icon = "engineer"
+tags = ["land", "engineer"]
+carries = 1
+carries_tags = ["heavy"]
+hero = "engineer_hero"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+remote = "when_barred"

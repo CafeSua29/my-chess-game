@@ -1,0 +1,6 @@
+# A sapling: it shoots up into a forest around the first piece to stop here. The forest needs fog.
+id = "sapling"
+name = "Mầm cây"
+name_en = "Sapling"
+symbol = "["
+trodden_to = "forest"

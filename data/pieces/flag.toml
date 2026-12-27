@@ -1,0 +1,11 @@
+# The royal piece of capture the flag: it never moves. Lose it and you lose.
+id = "flag"
+name = "Lá cờ"
+name_en = "Flag"
+symbol = "F"
+glyph = "Fa"
+value = 0
+family = "original"
+icon = "flag"
+royal = true
+immobile = true

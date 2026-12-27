@@ -1,0 +1,15 @@
+# The six-player hexagon for five players: the sixth corner stays empty (roadmap 24).
+id = "hex-13-5"
+name = "Lục giác · 5 người"
+name_en = "Hexagon · 5 players"
+width = 13
+height = 13
+shape = "hexagon"
+players = 5
+
+[army]
+hex_king = ["h2"]
+hex_rook = ["h1"]
+hex_bishop = ["g1"]
+hex_knight = ["g2"]
+hex_pawn = ["i1", "f2", "e3", "f3", "g3"]

@@ -1,0 +1,16 @@
+# Slides up to three squares along a file or rank. After a move it also captures the enemy piece
+# right in front of it.
+id = "charger"
+name = "Charger"
+symbol = "G"
+glyph = "Cg"
+value = 500
+family = "legion"
+icon = "horse_moon"
+approaches = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 3

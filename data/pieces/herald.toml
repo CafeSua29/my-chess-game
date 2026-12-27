@@ -1,0 +1,20 @@
+# Leaps like a knight or two squares in any direction. Under fog it also sees the squares next
+# to it.
+id = "herald"
+name = "Herald"
+symbol = "H"
+glyph = "Hl"
+value = 430
+family = "arcane"
+icon = "flag"
+sight = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0], [2, 2]]
+symmetry = "rotate4"

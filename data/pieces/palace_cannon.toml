@@ -1,0 +1,26 @@
+# The cannon of janggi: moves and captures by jumping over exactly one piece, which may not be a
+# cannon, and never captures a cannon. In a palace it also jumps from corner to corner, over a
+# piece in the middle. Needs the zone "palace_lines".
+id = "palace_cannon"
+name = "Pháo janggi (Po)"
+name_en = "Janggi Cannon (Po)"
+symbol = "C"
+glyph = "包"
+value = 400
+family = "janggi"
+tags = ["cannon"]
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+shuns = ["cannon"]
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 1
+from_zone = "palace_lines"
+to_zone = "palace_lines"
+shuns = ["cannon"]

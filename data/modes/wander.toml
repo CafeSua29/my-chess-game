@@ -1,0 +1,11 @@
+id = "wander"
+layer = "rule"
+name = "Cổng dời chỗ"
+name_en = "Wandering Portals"
+description = "Cổng dịch chuyển nằm ở chỗ ngẫu nhiên khắp bàn, và cứ sau một số lượt đi (thường là 10) lại sang chỗ khác, vòng qua vài chỗ biết trước (thường là bốn). Các cổng của cách chơi khác cũng dời theo."
+description_en = "Portals stand in random places all over the board, and every so many moves (10 as a rule) they go somewhere else, round a few places known in advance (four as a rule). The portals of other rules move along."
+order = 20
+win = "checkmate"
+portals = 1
+portal_stops = 4
+portal_every = 10

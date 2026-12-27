@@ -1,0 +1,27 @@
+# A king step; slides diagonally forward and straight back; up to two squares diagonally back.
+id = "eagle"
+name = "Mountain Eagle"
+symbol = "E"
+glyph = "鵰"
+value = 650
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "mirror"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, -1]]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, -1]]
+symmetry = "mirror"
+max = 2

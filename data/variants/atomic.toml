@@ -1,0 +1,13 @@
+id = "atomic"
+name = "Cờ nguyên tử"
+name_en = "Atomic"
+description = "Cờ vua 8x8 không sương, mỗi lần ăn quân là một vụ nổ: mọi quân trong 1 ô quanh ô quân bị ăn đều chết, kể cả quân vừa ăn và Vua (của cả hai bên). Không có chiếu; mất Vua là thua, hai Vua cùng nổ thì người đi thắng."
+description_en = "8x8 chess without fog where every capture is an explosion: every piece within one square of the captured piece dies, the capturer and the kings (of both sides) included. There is no check; losing your king loses, and when both kings blow up the player who moved wins."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+atomic = 1

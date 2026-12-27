@@ -1,0 +1,14 @@
+# The king of the old games: no castling.
+id = "shah"
+name = "Shah"
+symbol = "K"
+glyph = "Sh"
+value = 0
+family = "historic"
+icon = "crown"
+royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

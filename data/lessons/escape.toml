@@ -1,0 +1,29 @@
+id = "escape"
+group = "rules"
+order = 2
+title = "Đỡ chiếu"
+title_en = "Getting out of Check"
+piece = "king"
+variant = "standard"
+
+[[steps]]
+text = "Bị chiếu thì phải đỡ ngay. Cách một: ăn quân đang chiếu."
+text_en = "A check has to be answered at once. One way: take the piece that gives it."
+fen = "4k3/8/8/8/8/8/5PPP/R3r1K1 w - - 0 1"
+goal = "play"
+solution = "a1e1"
+
+[[steps]]
+text = "Cách hai: đưa một quân vào chắn giữa."
+text_en = "Another way: put a piece in between."
+fen = "4k3/8/8/8/8/3B4/5PPP/r5K1 w - - 0 1"
+goal = "play"
+accept = "d3b1"
+solution = "d3f1"
+
+[[steps]]
+text = "Cách ba: chạy. Chỉ còn một ô an toàn."
+text_en = "The third way: run. Only one square is safe."
+fen = "4k3/8/8/8/8/8/5PP1/r5K1 w - - 0 1"
+goal = "play"
+solution = "g1h2"

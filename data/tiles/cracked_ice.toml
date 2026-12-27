@@ -1,0 +1,6 @@
+# Cracked ice: it still holds a piece, and breaks up into open water when that piece leaves.
+id = "cracked_ice"
+name = "Băng nứt"
+name_en = "Cracked Ice"
+symbol = "{"
+crumbles_to = "water"

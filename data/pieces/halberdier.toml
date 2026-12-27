@@ -1,0 +1,20 @@
+# Moves like a king, captures like a queen.
+id = "halberdier"
+name = "Halberdier"
+symbol = "N"
+glyph = "Hb"
+value = 600
+family = "rogue"
+icon = "spear"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"

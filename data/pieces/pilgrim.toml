@@ -1,0 +1,17 @@
+# Slides diagonally forward or straight back.
+id = "pilgrim"
+name = "Pilgrim"
+symbol = "L"
+glyph = "Pi"
+value = 350
+family = "rogue"
+icon = "pilgrim"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "mirror"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, -1]]

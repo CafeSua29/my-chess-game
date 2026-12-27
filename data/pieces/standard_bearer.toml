@@ -1,0 +1,15 @@
+# Moves like a king. The pieces of its side next to it may also move like a queen (pieces that
+# move again after a capture or blow up only move that way, without capturing).
+id = "standard_bearer"
+name = "Standard Bearer"
+symbol = "F"
+glyph = "Sb"
+value = 400
+family = "rogue"
+icon = "flag"
+grants = "queen"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

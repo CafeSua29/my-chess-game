@@ -1,0 +1,36 @@
+id = "mythic-fog"
+name = "Thần thoại 10x10"
+name_en = "Mythic 10x10"
+description = "Bàn 10x10 có sương và mai phục với bộ quân phiêu lưu: Warlord (W, vua đi thêm nước Mã), Chimera (X), Griffon (G), Manticore (M), Archer (A), Trebuchet (T), Pilgrim (L), Sentinel (S), Skyrider (Y), Squire (E) và tốt Marcher luôn đi được 2 ô. Mỗi bên giấu được 2 quân. Bắt Warlord đối thủ để thắng."
+description_en = "10x10 board with fog and ambush and an adventurer's army: Warlord (W, a king that also jumps like a knight), Chimera (X), Griffon (G), Manticore (M), Archer (A), Trebuchet (T), Pilgrim (L), Sentinel (S), Skyrider (Y), Squire (E), and Marcher pawns that can always move two squares. Each side may hide 2 pieces. Capture the enemy Warlord to win."
+width = 10
+height = 10
+# The queen is listed so that marchers can promote to it.
+pieces = [
+    "marcher", "queen", "warlord", "chimera", "griffon", "manticore",
+    "archer", "trebuchet", "pilgrim", "sentinel", "skyrider", "squire",
+]
+fog = true
+win = "capture_royal"
+max_plies = 400
+# The two armies are turned half a circle against each other, so that no trebuchet starts on the
+# file of the other: it could take it on the very first move.
+setup = [
+    "1ylmwxglyt",
+    "1ase2esa1",
+    "pppppppppp",
+    "10",
+    "10",
+    "10",
+    "10",
+    "PPPPPPPPPP",
+    "1ASE2ESA1",
+    "TYLGXWMLY1",
+]
+
+[symbols]
+marcher = "P"
+squire = "E"
+
+[ambush]
+max_hidden = 2

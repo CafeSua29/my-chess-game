@@ -1,0 +1,17 @@
+# A promoted rook: rook plus one diagonal step.
+id = "dragon_king"
+name = "Dragon King"
+symbol = "D"
+glyph = "龍"
+value = 700
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

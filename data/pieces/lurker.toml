@@ -1,0 +1,14 @@
+# Moves like a king, without being royal. Stealth.
+id = "lurker"
+name = "Lurker"
+symbol = "L"
+glyph = "Lk"
+value = 250
+family = "arcane"
+icon = "eye"
+stealth = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

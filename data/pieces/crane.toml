@@ -1,0 +1,16 @@
+# A king step in every direction except sideways.
+id = "crane"
+name = "Crane"
+symbol = "C"
+glyph = "鶴"
+value = 240
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [0, -1]]

@@ -1,0 +1,14 @@
+# The Immobilizer on hexagons: takes nothing, but enemy pieces next to it cannot move.
+id = "hex_immobilizer"
+name = "Kẻ trấn áp lục giác"
+name_en = "Hex Immobilizer"
+symbol = "I"
+value = 600
+family = "hex_arcane"
+icon = "eye"
+paralyzes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "move"

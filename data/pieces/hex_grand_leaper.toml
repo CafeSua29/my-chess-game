@@ -1,0 +1,23 @@
+# The Grand Leaper on hexagons: a Long Leaper that is a knight as well.
+id = "hex_grand_leaper"
+name = "Đại nhảy dài lục giác"
+name_en = "Hex Grand Leaper"
+symbol = "G"
+value = 900
+family = "hex_legion"
+icon = "frog"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "capture"
+multi = true

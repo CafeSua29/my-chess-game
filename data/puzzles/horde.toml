@@ -1,0 +1,164 @@
+# Made by `chess-cli puzzles --variant horde --count 45 --moves 3 --seed 1000`: positions with one
+# way to win in the fewest moves. Not written by hand.
+variant = "horde"
+
+[[puzzles]]
+id = "horde-459d773d"
+fen = "r1bqkbnr/ppppp2p/n4HH1/1HH3HH/HHHH1HHH/HHHHHHH1/HHHHHHHH/HHHHHHHH w kq - 1 6"
+moves = "f6f7"
+rating = 550
+themes = []
+
+[[puzzles]]
+id = "horde-6981e368"
+fen = "rn3Q2/1b1kH2p/1p5H/1HpH2HH/H1H1HHHH/HHH2HHH/HH6/HHH3HH w - - 3 50"
+moves = "f8d8"
+rating = 590
+themes = []
+
+[[puzzles]]
+id = "horde-1f88a429"
+fen = "8/8/8/1HQ5/k2H1HHH/H1H1H1H1/1H1H1H1H/H2H1H2 w - - 3 56"
+moves = "c5b4"
+rating = 610
+themes = []
+
+[[puzzles]]
+id = "horde-492f35d6"
+fen = "2k3r1/H2p1p2/3H1H1p/6HH/1H3H1H/2H1HH2/HH1H3H/HHH4H w - - 0 39"
+moves = "a7a8=queen"
+rating = 620
+themes = ["promotion"]
+
+[[puzzles]]
+id = "horde-eb6085da"
+fen = "2k5/4Q3/1H6/3H4/H7/1HH1HH2/HH3HHH/6H1 w - - 1 61"
+moves = "e7c7"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "horde-22b511d0"
+fen = "rn1k4/1b2r2p/1p1H1Q1H/1HpH2HH/H1H1HHHH/HHH2HHH/HH6/HHH3HH w - - 3 48"
+moves = "f6e7 d8c8 e7e8"
+rating = 1030
+themes = []
+
+[[puzzles]]
+id = "horde-ef21821b"
+fen = "Q7/H1k2pH1/2H2n2/4H1H1/1HbH1HpH/8/6H1/6HH w - - 0 51"
+moves = "a8b7 c7d8 a7a8=queen"
+rating = 1140
+themes = []
+
+[[puzzles]]
+id = "horde-6a2f575f"
+fen = "1Q6/2p5/2n1H3/4H3/HHHH2k1/H2H4/2HH3Q/1HH5 w - - 0 55"
+moves = "b8g8 g4f3 g8g3"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "horde-d5b819e6"
+fen = "N3Q3/7k/2Q5/3HH3/1H1H4/3H1H2/6qH/7H w - - 2 53"
+moves = "h1g2 h7g7 c6g6"
+rating = 1360
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-6563901b"
+fen = "5k2/1p5p/1H1HHH1H/2H3H1/2HHH2H/H2HH1H1/H1H3H1/HHH2HHH w - - 1 47"
+moves = "d6d7 f8g8 d7d8=queen"
+rating = 1370
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-c613ffd6"
+fen = "3Q3r/H7/1H1H1H2/2HQH1k1/HHH3Hp/7H/H3H2H/HHHH1HHH w - - 1 52"
+moves = "d8h8 g5g6 d5g8"
+rating = 1390
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-ad326e7a"
+fen = "8/8/8/kH6/2QH1HHH/H1H1H1H1/1H1H1H1H/H2H1H2 w - - 1 55"
+moves = "c4c5 a5a4 c5b4"
+rating = 1410
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-62e30f9b"
+fen = "1k6/4Q3/8/1H1H4/H7/1HH1HH2/HH3HHH/6H1 w - - 3 60"
+moves = "b5b6 b8c8 e7c7"
+rating = 1430
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-69f9c698"
+fen = "2b4r/1p3p1p/n1H1k2n/7H/3b3q/8/8/5r2 b - - 0 50"
+moves = "h4h5 c6b7 c8b7"
+rating = 1450
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-fe027090"
+fen = "Q7/2H2pp1/1k3p2/5H2/3HH1H1/2H2H2/1H6/1HH1r3 w - - 0 45"
+moves = "c7c8=queen e1c1 a8a6"
+rating = 1480
+themes = ["quiet", "promotion"]
+
+[[puzzles]]
+id = "horde-6e5420af"
+fen = "3Q4/1H4k1/2p3H1/6HH/HH1H1Hb1/1H2H1H1/1HH2H1H/H2H2HH w - - 1 53"
+moves = "b7b8=queen g4d1 b8b7"
+rating = 1510
+themes = ["quiet", "promotion"]
+
+[[puzzles]]
+id = "horde-47bbf740"
+fen = "8/p5H1/H4k2/1H1Q3H/H4H2/1H4H1/HHH1H2H/HHH2H2 w - - 1 59"
+moves = "g7g8=queen f6e7 d5d8"
+rating = 1530
+themes = ["quiet", "promotion"]
+
+[[puzzles]]
+id = "horde-079d2dec"
+fen = "4kb2/8/n3H3/4Q2H/r2H2HH/Hp5H/1H2n3/H7 w - - 3 60"
+moves = "e5b5 e8e7 b5d7 e7f6 d7f7"
+rating = 1690
+themes = []
+
+[[puzzles]]
+id = "horde-95b889e7"
+fen = "r1bk1b2/1p3n2/1HpHH1Q1/H4HH1/1H1HH2H/1HH2HH1/HHHH1HHH/HHHHHHHH w - - 1 24"
+moves = "g6f6 d8e8 d6d7 c8d7 e6f7"
+rating = 1700
+themes = []
+
+[[puzzles]]
+id = "horde-8a18bdc3"
+fen = "1Q5Q/2p5/2n1H3/4H3/HHHH1kH1/H2H4/2HH4/1HH5 w - - 0 54"
+moves = "h8h2 f4g4 b8g8 g4f3 g8g3"
+rating = 1730
+themes = []
+
+[[puzzles]]
+id = "horde-b45c01cb"
+fen = "2b4r/1p1k1p1p/n3H2n/2H4H/3b3q/8/8/5r2 b - - 0 49"
+moves = "d7e6 c5c6 h4h5 c6b7 c8b7"
+rating = 1780
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-159eb8c6"
+fen = "8/4H3/2k5/6H1/3Q3H/1HH2HH1/2H3H1/HHHHH1HH w - - 1 62"
+moves = "e7e8=queen c6c7 d4c5 c7b7 e8c8"
+rating = 1820
+themes = ["promotion"]
+
+[[puzzles]]
+id = "horde-14941da7"
+fen = "1r1k2r1/HH1p1p2/3b1H1p/2H3HH/1H3H1H/2H1HH2/HH1H3H/HHH4H w - - 0 37"
+moves = "c5d6 b8b7 a7a8=queen b7b8 a8b8"
+rating = 1850
+themes = ["quiet"]

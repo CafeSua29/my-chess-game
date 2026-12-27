@@ -1,0 +1,14 @@
+# The Chameleon on hexagons: takes every piece the way that piece itself takes.
+id = "hex_chameleon"
+name = "Tắc kè lục giác"
+name_en = "Hex Chameleon"
+symbol = "H"
+value = 500
+family = "hex_legion"
+icon = "jester"
+copies = "victims"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "move"

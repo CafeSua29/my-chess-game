@@ -1,0 +1,16 @@
+# Moves like a queen but never captures by landing: after a move it captures the enemy piece right
+# in front of the square it stops on, in the direction it went (the Advancer of Rococo).
+id = "advancer"
+name = "Advancer"
+symbol = "A"
+glyph = "Ad"
+value = 450
+family = "legion"
+icon = "spear"
+approaches = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"

@@ -1,0 +1,16 @@
+id = "crazyhouse"
+name = "Crazyhouse (thả quân)"
+name_en = "Crazyhouse"
+description = "Cờ vua chuẩn, không sương, nhưng quân bị ăn đổi phe và vào tay bên ăn: thay cho một nước đi, thả một quân trong tay xuống ô trống bất kỳ, kể cả để che chiếu hay chiếu hết. Tốt không thả ở hàng 1 và hàng cuối. Quân do Tốt phong mà bị ăn thì về lại Tốt. Chiếu hết để thắng."
+description_en = "Standard chess without fog, but a captured piece changes sides and goes to the hand of its captor: instead of moving you may drop a piece from your hand on any empty square, even to block a check or to give mate. Pawns are not dropped on the first or the last rank. A promoted pawn goes to the hand as a pawn. Checkmate to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+# Captures and drops start the fifty-move count again, so a limit ends the longest games.
+max_plies = 600
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+
+[drops]
+not_first_rank = ["pawn"]

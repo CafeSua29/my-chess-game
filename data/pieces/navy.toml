@@ -1,0 +1,41 @@
+# Cờ Tư Lệnh. Sails up to four squares in any direction over the sea and along the coast, past anything
+# but other ships. Sinks ships as far as that, shells the land up to three squares away, and shoots
+# down aircraft next to it.
+id = "navy"
+name = "Hải quân"
+name_en = "Navy"
+symbol = "N"
+value = 800
+family = "commander"
+icon = "navy"
+tags = ["ship"]
+carries = 2
+carries_tags = ["foot", "tank", "aircraft"]
+flak = [1, 0]
+hero = "navy_hero"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+max = 4
+blocked_by = ["ship"]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+max = 4
+blocked_by = ["ship"]
+targets = ["ship"]
+remote = "when_barred"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [3, 0], [1, 1], [2, 2], [3, 3]]
+symmetry = "rotate4"
+mode = "capture"
+targets = ["land", "aircraft"]
+remote = "when_barred"

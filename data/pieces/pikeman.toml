@@ -1,0 +1,16 @@
+# Steps one square along a file or rank and never captures by landing: it captures the enemy piece
+# right in front of the square it steps to.
+id = "pikeman"
+name = "Pikeman"
+symbol = "K"
+glyph = "Pk"
+value = 200
+family = "legion"
+icon = "spear"
+approaches = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"

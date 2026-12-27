@@ -1,0 +1,12 @@
+# Moves like a king, but is an ordinary piece.
+id = "commoner"
+name = "Commoner"
+symbol = "M"
+value = 300
+family = "fairy"
+icon = "cap"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

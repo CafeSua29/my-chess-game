@@ -1,0 +1,20 @@
+# Leaps two squares in any direction or three orthogonally. Under fog it also sees every square
+# within two king steps.
+id = "cyclops"
+name = "Cyclops"
+symbol = "C"
+glyph = "Cc"
+value = 340
+family = "arcane"
+icon = "eye"
+sight = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0], [2, 2]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 0]]
+symmetry = "rotate4"

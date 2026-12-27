@@ -1,0 +1,30 @@
+id = "xiangqi-palace"
+group = "xiangqi"
+order = 2
+title = "Cung và sông"
+title_en = "Palace and River"
+piece = "general"
+variant = "xiangqi"
+
+[[steps]]
+text = "Sĩ đi chéo một điểm và không ra khỏi cung. Tới điểm có dấu trong hai nước."
+text_en = "The advisor goes one point diagonally and never leaves the palace. Reach the marked point in two moves."
+fen = "3g5/9/9/9/9/9/9/9/9/3AG4 w - - 0 1"
+goal = "reach"
+targets = "f3"
+solution = "d1e2 e2f3"
+
+[[steps]]
+text = "Tượng đi chéo đúng hai điểm và không qua sông. Tới cả hai điểm có dấu."
+text_en = "The elephant goes exactly two points diagonally and never crosses the river. Reach both marked points."
+fen = "3g5/9/9/9/9/9/9/9/9/2E1G4 w - - 0 1"
+goal = "reach"
+targets = "e3 g5"
+solution = "c1e3 e3g5"
+
+[[steps]]
+text = "Hai Tướng không được nhìn thẳng vào nhau trên một cột trống, nên Tướng đen không sang được cột e. Chiếu hết bằng Xe."
+text_en = "The two generals may not face each other on an open file, so the black one cannot step to the e-file. Mate with the chariot."
+fen = "3g5/9/9/9/9/9/9/9/9/R3G4 w - - 0 1"
+goal = "win"
+solution = "a1d1"

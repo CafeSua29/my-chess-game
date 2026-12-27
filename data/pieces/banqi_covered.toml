@@ -1,0 +1,9 @@
+# What every piece of banqi looks like until it is turned up. Nobody moves it or takes it.
+id = "banqi_covered"
+name = "Quân chưa lật"
+name_en = "Covered piece"
+symbol = "X"
+glyph = "？"
+value = 250
+family = "banqi"
+immobile = true

@@ -1,0 +1,12 @@
+# Jumps two squares orthogonally.
+id = "dabbaba"
+name = "Dabbaba"
+symbol = "D"
+value = 120
+family = "fairy"
+icon = "siege"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"

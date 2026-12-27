@@ -1,0 +1,29 @@
+id = "beasts-10"
+name = "Mãnh thú"
+name_en = "Beasts"
+description = "Cờ chiếu hết 10x10 với các quân ăn kiểu nhảy: Châu chấu (L) đi như Hậu nhưng chỉ ăn bằng cách nhảy qua quân đầu tiên trên đường sang ô trống ngay sau; Báo săn (A) đi như Mã và ăn bằng cách nhảy qua quân địch kề bên. Xe phá thành (J) trượt theo cột, bước ngang 1 ô và đập vỡ đá nó dừng lên. Hai ô đá giữa bàn. Chiếu hết để thắng."
+description_en = "10x10 checkmate chess with pieces that capture by jumping: the Locust (L) moves like a queen but only captures by jumping over the first piece in its way onto the empty square right behind; the Panther (A) moves like a knight and captures by jumping over an enemy piece next to it. The Juggernaut (J) slides along its file, steps one square sideways and breaks the rocks it stops on. Two rocks in the middle. Checkmate to win."
+width = 10
+height = 10
+pieces = ["king", "queen", "rook", "bishop", "knight", "pawn", "locust", "panther", "juggernaut"]
+fog = false
+win = "checkmate"
+max_plies = 400
+setup = [
+    "rnalqklanr",
+    "ppjppppjpp",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "PPJPPPPJPP",
+    "RNALQKLANR",
+]
+
+tiles = ["rock"]
+map = ["10", "10", "10", "10", "......#...", "...#......", "10", "10", "10", "10"]
+
+[symbols]
+panther = "A"

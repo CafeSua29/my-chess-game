@@ -1,0 +1,12 @@
+id = "ultima"
+name = "Cờ Ultima"
+name_en = "Ultima"
+description = "Bộ quân đầy đủ của cờ Ultima, bàn 8x8 không sương. Mọi quân (trừ Vua) đi như Hậu nhưng không ăn bằng cách đứng lên quân địch, mỗi quân ăn một kiểu: Kẹp (P, hàng Tốt, đi như Xe) kẹp quân địch vào quân mình; Phối hợp (C) ăn quân ở góc hình chữ nhật tạo bởi nó và Vua mình; Nhảy dài (L) nhảy qua quân địch để ăn, nhiều quân một lúc; Tắc kè (H) ăn mỗi quân theo đúng cách quân đó ăn; Rút lui (W) ăn quân sau lưng khi đi ra xa; Bất động (I) làm quân địch đứng kề không đi được. Không có chiếu: bắt Vua đối thủ để thắng."
+description_en = "The full set of Ultima, on an 8x8 board without fog. Every piece but the king moves like a queen yet never captures by landing on an enemy piece; each captures its own way: the Pincers (P, the pawn row, moving like rooks) sandwich an enemy piece against a friendly one; the Coordinator (C) captures on the corners of the rectangle it forms with its king; the Long Leaper (L) jumps over enemy pieces to capture them, several at once; the Chameleon (H) captures each piece the way that piece captures; the Withdrawer (W) captures the piece behind it by moving away; the Immobilizer (I) stops enemy pieces next to it from moving. There is no check: capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["king", "pincer", "coordinator", "long_leaper", "chameleon", "withdrawer", "immobilizer"]
+fog = false
+win = "capture_royal"
+max_plies = 300
+setup = ["clhwkhli", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "CLHWKHLI"]

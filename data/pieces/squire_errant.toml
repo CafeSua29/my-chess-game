@@ -1,0 +1,21 @@
+# One step orthogonally, or a slide of up to two squares diagonally. Becomes a queen once it
+# captures.
+id = "squire_errant"
+name = "Squire Errant"
+symbol = "E"
+glyph = "Se"
+value = 400
+family = "rogue"
+icon = "helmet_plume"
+promotes_on_capture = "queen"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2

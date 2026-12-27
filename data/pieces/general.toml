@@ -1,0 +1,22 @@
+# Xiangqi general: one orthogonal step inside the palace. Needs the zone "palace".
+id = "general"
+name = "Tướng (General)"
+name_en = "General"
+symbol = "G"
+glyph = "帥"
+value = 0
+family = "xiangqi"
+royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+to_zone = "palace"
+
+# Flying general: two generals may not face each other on an open file.
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+mode = "capture"
+royal_only = true

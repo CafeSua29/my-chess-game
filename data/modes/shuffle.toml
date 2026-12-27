@@ -1,0 +1,9 @@
+id = "shuffle"
+layer = "rule"
+name = "Xáo hàng sau"
+name_en = "Shuffled back rank"
+description = "Hàng sau được xáo ngẫu nhiên mỗi ván, mọi bên xáo như nhau (kiểu Fischer Random): Tượng đứng hai màu ô khác nhau, Vua đứng giữa hai Xe. Nhập thành theo luật Chess960: Vua và Xe tới đúng ô như cờ vua thường, dù xuất phát ở đâu."
+description_en = "The back rank is shuffled for each game, the same way for every side (as in Fischer Random): the bishops stand on squares of both colours, and the king stands between two rooks. Castling is that of Chess960: king and rook end where they do in ordinary chess, wherever they start."
+order = 6
+win = "checkmate"
+shuffle = true

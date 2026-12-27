@@ -1,0 +1,13 @@
+# Light hexagonal piece (roadmap 36), for the front rank: one step over a corner of its cell, so it
+# keeps to a third of the board, like the bishop.
+id = "hex_ferz"
+name = "Quân sư lục giác"
+name_en = "Hex Ferz"
+symbol = "F"
+value = 130
+family = "hex_light"
+icon = "turban"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

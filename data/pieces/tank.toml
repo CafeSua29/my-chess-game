@@ -1,0 +1,19 @@
+# Cờ Tư Lệnh. Up to two steps along files and ranks, with one foot soldier on board.
+id = "tank"
+name = "Xe tăng"
+name_en = "Tank"
+symbol = "T"
+value = 200
+family = "commander"
+icon = "tank"
+tags = ["land", "tank"]
+carries = 1
+carries_tags = ["foot"]
+hero = "tank_hero"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2
+remote = "when_barred"

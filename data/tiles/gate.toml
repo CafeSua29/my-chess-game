@@ -1,0 +1,8 @@
+id = "gate"
+name = "Cửa đóng"
+name_en = "Closed gate"
+symbol = "|"
+# A closed gate is a wall. A piece ending a move on a lever opens it.
+enter = "none"
+pass = "none"
+flips_to = "gate_open"

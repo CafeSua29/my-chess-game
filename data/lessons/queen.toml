@@ -1,0 +1,23 @@
+id = "queen"
+group = "pieces"
+order = 3
+title = "Hậu"
+title_en = "The Queen"
+piece = "queen"
+variant = "standard"
+
+[[steps]]
+text = "Hậu là quân mạnh nhất: đi được như Xe lẫn như Tượng. Tới ô có dấu trong hai nước."
+text_en = "The queen is the strongest piece: she moves like a rook and like a bishop. Reach the marked square in two moves."
+fen = "6k1/8/8/8/8/8/8/3Q2K1 w - - 0 1"
+goal = "reach"
+targets = "a5"
+solution = "d1d2 d2a5"
+
+[[steps]]
+text = "Ăn cả ba Tốt trong ba nước."
+text_en = "Take all three pawns in three moves."
+fen = "7k/8/p7/8/8/3p4/p7/3Q2K1 w - - 0 1"
+goal = "reach"
+targets = "d3 a6 a2"
+solution = "d1d3 d3a6 a6a2"

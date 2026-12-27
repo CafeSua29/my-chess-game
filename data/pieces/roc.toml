@@ -1,0 +1,19 @@
+# Griffon plus rook.
+id = "roc"
+name = "Roc"
+symbol = "R"
+glyph = "Rc"
+value = 1200
+family = "rogue"
+icon = "bird"
+
+[[moves]]
+kind = "bent"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+turn = "orthogonal"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"

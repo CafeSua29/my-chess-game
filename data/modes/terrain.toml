@@ -1,0 +1,10 @@
+id = "terrain"
+layer = "rule"
+name = "Địa hình"
+name_en = "Terrain"
+description = "Đá, nước và bùn rải ngẫu nhiên khắp bàn, không đối xứng: đá chặn đường, nước chỉ quân bay hay biết bơi mới trượt qua, bùn làm quân chậm lại."
+description_en = "Rocks, water and mud are scattered at random over the whole board, not the same for every side: rocks block, only flying or swimming pieces slide through water, mud slows pieces down."
+order = 2
+win = "checkmate"
+terrain = ["rock", "water", "mud"]
+terrain_percent = 25

@@ -1,0 +1,20 @@
+id = "dragon"
+name = "Dragon"
+symbol = "D"
+value = 1200
+family = "original"
+icon = "dragon"
+# Flies: crosses rocks and water in one slide, and may land on a rock.
+tags = ["flying"]
+
+# Queen moves.
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+# Knight moves.
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

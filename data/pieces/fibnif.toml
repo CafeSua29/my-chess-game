@@ -1,0 +1,18 @@
+# One diagonal step, or one of the four steepest knight jumps.
+id = "fibnif"
+name = "Fibnif"
+symbol = "F"
+glyph = "Fb"
+value = 300
+family = "fairy"
+icon = "horse"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [1, -2]]
+symmetry = "mirror"

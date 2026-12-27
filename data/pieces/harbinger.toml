@@ -1,0 +1,22 @@
+# Moves like a king without capturing; captures any piece it sees on a square of its own colour,
+# never a royal one, and dies doing so.
+id = "harbinger"
+name = "Harbinger"
+symbol = "H"
+glyph = "Hg"
+value = 450
+family = "arcane"
+icon = "plague"
+perishes = true
+spares_royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "teleport"
+mode = "capture"
+same_color = true

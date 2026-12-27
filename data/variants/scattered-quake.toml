@@ -1,0 +1,34 @@
+id = "scattered-quake"
+name = "Đất trời biến động"
+name_en = "Shifting World"
+description = "Bàn 10x10 có sương, bản đồ bốc mới mỗi ván từ seed của ván (đá, nước, bùn, rừng che quân) và còn đổi trong ván: tới nước thứ 16, bốn ô giữa bàn trồi lên thành đá và đẩy quân đang đứng đó sang ô trống gần nhất, 16 nước sau lại sụt xuống, cứ thế lặp lại; một cặp cổng hai chiều cứ 12 nước lại dời sang chỗ khác, vòng qua ba chỗ. Bốn ô giữa và những chỗ cổng ghé qua không bao giờ có địa hình bốc sẵn. Bắt Vua đối thủ để thắng."
+description_en = "A 10x10 board under fog on a map drawn anew for each game from its seed (rocks, water, mud, forests that hide pieces), which goes on changing: at ply 16 the four centre squares rise into rocks and push the pieces on them to the nearest free square, 16 plies later they sink again, and so on; a pair of two-way portals moves every 12 plies, round three places. The centre and the places the portals visit never get a drawn tile. Capture the enemy king to win."
+width = 10
+height = 10
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = true
+win = "capture_royal"
+max_plies = 400
+setup = ["rnbbqkbbnr", "pppppppppp", "10", "10", "10", "10", "10", "10", "PPPPPPPPPP", "RNBBQKBBNR"]
+tiles = ["rock"]
+portals = [["b5", "i6"]]
+
+[portal_cycle]
+every = 12
+stops = [[["d4", "g7"]], [["i5", "b6"]]]
+
+# The centre rises at ply 16, 48, 80...
+[[events]]
+every = 32
+first = 16
+set = [["e5", "rock"], ["f5", "rock"], ["e6", "rock"], ["f6", "rock"]]
+
+# ...and sinks back at ply 32, 64, 96...
+[[events]]
+every = 32
+set = [["e5", "plain"], ["f5", "plain"], ["e6", "plain"], ["f6", "plain"]]
+
+# Roadmap 33 and 37: drawn from the seed of the game, off the squares above.
+[scatter]
+terrain = ["rock", "water", "mud", "forest"]
+percent = 25

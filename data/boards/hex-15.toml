@@ -1,0 +1,17 @@
+# Hexagonal chess (Gliński's army) on a hexagon with two more rings of cells: room for armies of
+# three and four ranks (roadmap 36).
+id = "hex-15"
+name = "Lục giác 15 · 2 người"
+name_en = "Hexagon 15 · 2 players"
+width = 15
+height = 15
+shape = "hexagon"
+players = 2
+
+[army]
+hex_king = ["i1"]
+hex_queen = ["g2"]
+hex_rook = ["e4", "k1"]
+hex_knight = ["f3", "j1"]
+hex_bishop = ["h1", "h2", "h3"]
+hex_pawn = ["d5", "e5", "f5", "g5", "h5", "i4", "j3", "k2", "l1"]

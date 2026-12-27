@@ -1,0 +1,16 @@
+# Slides up to two squares along a file or rank. A piece it captures is pushed one square back
+# instead of dying, when there is room behind it.
+id = "battering_ram"
+name = "Battering Ram"
+symbol = "R"
+glyph = "Ra"
+value = 450
+family = "legion"
+icon = "hammer"
+pushes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2

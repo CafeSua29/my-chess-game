@@ -1,0 +1,6 @@
+id = "gate_open"
+name = "Cửa mở"
+name_en = "Open gate"
+symbol = ":"
+# An open gate is a plain square until a piece ends a move on a lever: then it closes.
+flips_to = "gate"

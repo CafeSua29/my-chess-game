@@ -1,0 +1,10 @@
+id = "bomb"
+name = "Bom"
+name_en = "Bomb"
+symbol = "*"
+# Any piece may step on it, and it does not stop sliders passing over.
+enter = "all"
+pass = "all"
+# The piece that lands on it sets it off: every piece within 1 king step is destroyed, that piece
+# included (except bomb_proof pieces). Then it is a plain square.
+explodes = 1

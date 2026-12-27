@@ -1,0 +1,12 @@
+id = "capablanca"
+name = "Cờ 10x8"
+name_en = "Chess 10x8"
+description = "Bàn 10x8 kiểu Capablanca, không sương: thêm Archbishop (A, Tượng + Mã) và Chancellor (C, Xe + Mã). Chiếu hết để thắng."
+description_en = "Capablanca-style 10x8 board without fog, with an Archbishop (A, bishop + knight) and a Chancellor (C, rook + knight). Checkmate to win."
+width = 10
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king", "archbishop", "chancellor"]
+fog = false
+win = "checkmate"
+max_plies = 0
+setup = ["rnabqkbcnr", "pppppppppp", "10", "10", "10", "10", "PPPPPPPPPP", "RNABQKBCNR"]

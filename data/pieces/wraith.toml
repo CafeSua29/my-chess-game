@@ -1,0 +1,22 @@
+# Moves like a king without capturing. Captures any enemy piece on a square of its own colour,
+# wherever it is in sight, except royal pieces and the warded ones.
+id = "wraith"
+name = "Wraith"
+symbol = "T"
+glyph = "Wr"
+value = 500
+cost = 670
+family = "rogue"
+icon = "ghost"
+spares_royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "teleport"
+mode = "capture"
+same_color = true

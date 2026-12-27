@@ -1,0 +1,20 @@
+# Moves like a king or a knight. Royal pieces of its side next to it cannot be captured.
+id = "paladin"
+name = "Hiệp sĩ thánh"
+name_en = "Paladin"
+symbol = "P"
+glyph = "Pd"
+value = 650
+family = "original"
+icon = "shield"
+shields = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

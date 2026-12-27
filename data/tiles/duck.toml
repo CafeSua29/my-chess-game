@@ -1,0 +1,8 @@
+id = "duck"
+name = "Vịt"
+name_en = "Duck"
+symbol = '"'
+# The duck of duck chess (roadmap 45): nothing stands on it and nothing slides through it. Leapers
+# still jump over. The players move it themselves: `duck = true` in the variant.
+enter = "none"
+pass = "none"

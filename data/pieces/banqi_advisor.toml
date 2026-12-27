@@ -1,0 +1,14 @@
+# Second only to the general.
+id = "banqi_advisor"
+name = "Sĩ (nửa bàn)"
+name_en = "Advisor (Banqi)"
+symbol = "A"
+glyph = "仕"
+value = 550
+family = "banqi"
+prey = ["banqi_advisor", "banqi_elephant", "banqi_chariot", "banqi_horse", "banqi_cannon", "banqi_soldier"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

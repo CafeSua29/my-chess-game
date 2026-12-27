@@ -1,0 +1,12 @@
+id = "smoke-fog"
+name = "Màn khói (sương)"
+name_en = "Smokescreen (fog)"
+description = "Cờ vua trong sương, Mã và Tượng được thay bằng quân tung màn khói: Kỵ sĩ khói (S) đi như Mã, Mạng che (V) đi như Tượng. Quân mình đứng kề chúng bị che với đối thủ như đứng trong rừng: đối thủ chỉ thấy khi có quân đứng sát bên. Đi vào ô tưởng trống mà có quân bị che thì ăn luôn quân đó. Không có chiếu: bắt Vua đối thủ để thắng."
+description_en = "Chess in the fog where knights and bishops are swapped for smoke-casting pieces: the Smoke Rider (S) moves like a knight, the Veil (V) like a bishop. Friendly pieces next to them are hidden from the enemy as in a forest: the enemy only sees them from right next to them. Moving onto a square that looks empty but holds a hidden piece captures it. There is no check: capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king", "smoke_rider", "veil"]
+fog = true
+win = "capture_royal"
+max_plies = 300
+setup = ["rsvqkvsr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RSVQKVSR"]

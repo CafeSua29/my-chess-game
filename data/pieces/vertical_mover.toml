@@ -1,0 +1,14 @@
+id = "vertical_mover"
+name = "Vertical Mover"
+symbol = "V"
+glyph = "竪"
+value = 350
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0]]

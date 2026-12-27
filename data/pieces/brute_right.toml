@@ -1,0 +1,17 @@
+# Jumps to any square of the 3x3 block ahead and to the right of it, or behind and to the left.
+# Then it turns into the left-swinging brute.
+id = "brute_right"
+name = "Brute (Right)"
+symbol = "U"
+glyph = "B>"
+value = 450
+family = "rogue"
+icon = "club"
+becomes = "brute_left"
+
+[[moves]]
+kind = "leap"
+vectors = [
+    [1, 1], [2, 1], [3, 1], [1, 2], [2, 2], [3, 2], [1, 3], [2, 3], [3, 3],
+    [-1, -1], [-2, -1], [-3, -1], [-1, -2], [-2, -2], [-3, -2], [-1, -3], [-2, -3], [-3, -3],
+]

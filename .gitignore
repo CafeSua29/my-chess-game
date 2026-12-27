@@ -1,0 +1,8 @@
+/target/
+# Downloaded by the scripts (Fairy-Stockfish, Pikafish); see scripts/lib/fsf.mjs and pikafish.mjs.
+/engines/
+node_modules/
+app/out/
+app/dist/
+app/e2e/out/
+*.tsbuildinfo

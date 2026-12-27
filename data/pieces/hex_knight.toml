@@ -1,0 +1,12 @@
+# Knight of hexagonal chess: jumps to the twelve cells one straight step and one diagonal step
+# away (never a neighbour, never on a line), over anything in between.
+id = "hex_knight"
+name = "Mã lục giác"
+name_en = "Hex Knight"
+symbol = "N"
+value = 300
+family = "hex"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]

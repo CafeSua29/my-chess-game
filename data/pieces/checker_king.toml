@@ -1,0 +1,22 @@
+# The crowned checker: slides diagonally without capturing, and captures by jumping a piece
+# anywhere along a diagonal (the squares before it empty), landing on the square right behind.
+id = "checker_king"
+name = "Đam vương"
+name_en = "Checker King"
+symbol = "K"
+glyph = "CK"
+value = 450
+family = "original"
+icon = "checker_king"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "capture"

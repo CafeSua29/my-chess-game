@@ -1,0 +1,9 @@
+id = "stalemate"
+layer = "rule"
+name = "Hết nước là thua"
+name_en = "No move loses"
+description = "Bên tới lượt mà không còn nước đi nào (dù không bị chiếu) thì thua, như cờ tướng và shogi, thay vì hòa."
+description_en = "A side to move with no move left (even when not in check) loses, as in xiangqi and shogi, instead of drawing."
+order = 12
+win = "checkmate"
+stalemate_loses = true

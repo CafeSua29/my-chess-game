@@ -1,0 +1,21 @@
+# Slides up to two squares diagonally or steps one square along a file or rank. A piece it
+# captures is pushed one square on instead of dying, when there is room behind it.
+id = "tusker"
+name = "Tusker"
+symbol = "U"
+glyph = "Tu"
+value = 350
+family = "legion"
+icon = "elephant"
+pushes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

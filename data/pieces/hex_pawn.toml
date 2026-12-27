@@ -1,0 +1,27 @@
+# Pawn of hexagonal chess: one cell straight forward (two from its starting cell), takes on the
+# two cells forward to the left and to the right, and promotes at the far edge of the board.
+id = "hex_pawn"
+name = "Tốt lục giác"
+name_en = "Hex Pawn"
+symbol = "P"
+value = 100
+family = "hex"
+promotes_to = ["hex_queen", "hex_rook", "hex_bishop", "hex_knight"]
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 1
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 2
+only_unmoved = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 1]]
+mode = "capture"

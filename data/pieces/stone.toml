@@ -1,0 +1,12 @@
+# The two forward diagonal steps.
+id = "stone"
+name = "Stone General"
+symbol = "O"
+glyph = "石"
+value = 100
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"

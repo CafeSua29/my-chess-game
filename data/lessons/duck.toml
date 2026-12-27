@@ -1,0 +1,15 @@
+id = "duck"
+group = "special"
+order = 3
+title = "Con vịt"
+title_en = "The Duck"
+piece = "pawn"
+variant = "duck"
+
+[[steps]]
+text = "Cờ vịt: đi xong, bạn đặt con vịt lên một ô trống, và không quân nào đi qua được nó. Đưa Tốt tới ô có dấu."
+text_en = "Duck chess: after your move you put the duck on an empty square, and no piece can pass it. Bring the pawn to the marked square."
+fen = "4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3 w - - 0 1"
+goal = "reach"
+targets = "e4"
+solution = "e2e4"

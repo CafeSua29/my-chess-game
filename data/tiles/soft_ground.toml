@@ -1,0 +1,6 @@
+# Soft ground: the first piece to stop here sinks in, and the square is mud from then on.
+id = "soft_ground"
+name = "Đất lún"
+name_en = "Soft Ground"
+symbol = "}"
+trodden_to = "mud"

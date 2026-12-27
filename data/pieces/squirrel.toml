@@ -1,0 +1,17 @@
+# Jumps to any square exactly two away.
+id = "squirrel"
+name = "Squirrel"
+symbol = "Q"
+value = 600
+family = "fairy"
+icon = "squirrel"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0], [2, 2]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

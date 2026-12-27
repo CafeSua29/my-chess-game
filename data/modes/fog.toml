@@ -1,0 +1,9 @@
+id = "fog"
+layer = "rule"
+name = "Sương mù"
+name_en = "Fog of war"
+description = "Bạn chỉ thấy những ô quân mình đi tới được."
+description_en = "You only see the squares your pieces can move to."
+order = 1
+win = "capture_royal"
+fog = true

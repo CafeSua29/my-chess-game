@@ -1,0 +1,13 @@
+# A rook that does not castle.
+id = "chariot"
+name = "Xe (Chariot)"
+name_en = "Chariot"
+symbol = "R"
+glyph = "車"
+value = 500
+family = "xiangqi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"

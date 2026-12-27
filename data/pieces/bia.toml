@@ -1,0 +1,22 @@
+# The makruk pawn: one step, captures diagonally, promotes to a met (ferz) in the zone "promotion_zone".
+id = "bia"
+name = "Bia"
+symbol = "P"
+glyph = "Bi"
+value = 90
+family = "makruk"
+icon = "shell"
+promotes_to = ["ferz"]
+promotes_in = "promotion_zone"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"

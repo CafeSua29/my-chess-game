@@ -1,0 +1,20 @@
+id = "mage"
+name = "Mage"
+symbol = "M"
+value = 850
+family = "original"
+icon = "wizard"
+# Phases through rocks while sliding, but cannot stop on one.
+tags = ["phasing"]
+
+# Bishop moves.
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+# Knight moves. Spells come with roadmap 04.
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

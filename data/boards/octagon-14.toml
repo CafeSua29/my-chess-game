@@ -1,0 +1,11 @@
+# An octagon of 172 squares for four players, one on each side (roadmap 40): a 14x14 square whose
+# corners are cut off aslant. More open than the cross of the same size.
+id = "octagon-14"
+name = "Bát giác 14 · 4 người"
+name_en = "Octagon 14 · 4 players"
+width = 14
+height = 14
+shape = "octagon"
+players = 4
+corner = 3
+back = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"]

@@ -1,0 +1,11 @@
+# A 12x12 square with 3x3 corners cut off, for four players, one on each side; six pieces and
+# six pawns each. With 2x2 corners the pawns next to a corner would attack each other at once.
+id = "cross-12"
+name = "Chữ thập 12 · 4 người"
+name_en = "Cross 12 · 4 players"
+width = 12
+height = 12
+shape = "cross"
+players = 4
+corner = 3
+back = ["rook", "knight", "queen", "king", "bishop", "rook"]

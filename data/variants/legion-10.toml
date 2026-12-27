@@ -1,0 +1,15 @@
+id = "legion-10"
+name = "Quân đoàn 10x10"
+name_en = "Legion 10x10"
+description = "Bàn 10x10 không sương với quân đoàn, mỗi quân một cách ăn lạ. Hàng trước là Lính giáo (P): bước một ô ngang/dọc, chỉ ăn quân đứng ngay trước ô nó bước tới. Hàng sau: Xe công thành (R) đẩy lùi quân nó ăn; Chiến mã (N) đi như Mã hoặc bước một ô ngang/dọc, ăn bằng bước thẳng thì đẩy lùi; Nhảy dài (L) nhảy qua quân địch để ăn; Áp sát (A) ăn quân trước mặt; Người khổng lồ (T) là Hậu biết đẩy; Phối hợp (C) ăn quân ở góc hình chữ nhật với Vua; Tắc kè (H) ăn mỗi quân theo cách quân đó ăn; Linh dương (B) đi như Mã và ăn bằng cách nhảy qua quân địch theo hàng, cột như Nhảy dài. Không có chiếu: bắt Vua đối thủ để thắng."
+description_en = "A 10x10 board without fog with the legion, each piece capturing its own odd way. The front row are Pikemen (P): they step one square along a file or rank and only capture the piece right in front of the square they step to. The back row: Siege Rams (R) push back what they capture; Warhorses (N) move like knights or step one square along a file or rank, and push back what they capture with a step; the Long Leaper (L) jumps over enemy pieces to capture them; the Advancer (A) captures the piece in front of it; the Titan (T) is a pushing queen; the Coordinator (C) captures on the corners of its rectangle with the king; the Chameleon (H) captures each piece the way that piece captures; Springboks (B) move like knights and capture by jumping over enemy pieces along files and ranks, like the Long Leaper. There is no check: capture the enemy king to win."
+width = 10
+height = 10
+pieces = ["king", "pikeman", "siege_ram", "warhorse", "long_leaper", "advancer", "titan", "coordinator", "chameleon", "springbok"]
+fog = false
+win = "capture_royal"
+max_plies = 400
+setup = ["rnlatkchbr", "pppppppppp", "10", "10", "10", "10", "10", "10", "PPPPPPPPPP", "RNLATKCHBR"]
+
+[symbols]
+pikeman = "P"

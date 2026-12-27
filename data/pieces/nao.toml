@@ -1,0 +1,20 @@
+# A cannon on nightrider lines: moves like a nightrider, captures by jumping over one piece.
+id = "nao"
+name = "Nao"
+symbol = "N"
+glyph = "Na"
+value = 320
+family = "fairy"
+icon = "cannon"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "move"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "capture"

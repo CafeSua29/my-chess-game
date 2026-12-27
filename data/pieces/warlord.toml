@@ -1,0 +1,19 @@
+# A royal piece that moves like a king or a knight. It does not castle.
+id = "warlord"
+name = "Warlord"
+symbol = "W"
+glyph = "Wl"
+value = 0
+family = "rogue"
+icon = "horned_helm"
+royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

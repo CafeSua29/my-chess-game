@@ -1,0 +1,14 @@
+# The Aegis on hexagons: a step to a neighbour or across a corner, and no piece of its side next to it
+# (the royal one aside) can be taken.
+id = "hex_aegis"
+name = "Khiên thần lục giác"
+name_en = "Hex Aegis"
+symbol = "A"
+value = 330
+family = "hex_arcane"
+icon = "shield"
+guards = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

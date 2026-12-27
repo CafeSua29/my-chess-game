@@ -1,0 +1,15 @@
+# Moves like the enemy piece that made the last move, when its side saw that move; otherwise
+# (or when that piece copies or teleports itself) like a king.
+id = "mimic"
+name = "Mimic"
+symbol = "I"
+glyph = "Mi"
+value = 300
+family = "rogue"
+icon = "mask"
+copies = "last_enemy_mover"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

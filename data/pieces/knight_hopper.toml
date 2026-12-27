@@ -1,0 +1,14 @@
+# A grasshopper on nightrider lines: jumps one piece on a line of knight jumps and lands right behind it.
+id = "knight_hopper"
+name = "Nightriderhopper"
+symbol = "N"
+glyph = "Nh"
+value = 100
+family = "fairy"
+icon = "grasshopper"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 2]]
+symmetry = "all8"
+max = 1

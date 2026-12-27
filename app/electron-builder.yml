@@ -1,0 +1,74 @@
+# Packaging; run it through "npm run dist" from the repo root (scripts/dist.mjs), which first puts the
+# host and the engine of the target OS into target/dist-stage/<win|linux>/. Windows is packaged on
+# Windows; Linux on Linux, or on Windows with "npm run dist -- --linux" (docs/dev/environment.md).
+appId: com.fogchess.app
+productName: Fog Chess
+copyright: Fog Chess
+
+directories:
+  output: dist
+
+# Vite has already bundled everything into out/. out/.host holds dev copies of the host binary
+# and must never be shipped.
+files:
+  - out/**/*
+  - "!out/.host/**"
+  - package.json
+
+# ${os} is the OS of the package ("win" or "linux"), not the one the build runs on.
+extraResources:
+  - from: ../target/dist-stage/${os}/bin
+    to: bin
+  - from: ../data
+    to: data
+  # Fairy-Stockfish (GPL-3) runs as its own program; its licence and source address go with it.
+  - from: ../target/dist-stage/${os}/fairy-stockfish
+    to: engines/fairy-stockfish
+  # Stockfish (GPL-3) and Pikafish (GPL-3; its network not for commercial use) likewise, since
+  # 27/12/2026: programs of their own, each with its licences and the address of its source code.
+  - from: ../target/dist-stage/${os}/stockfish
+    to: engines/stockfish
+  - from: ../target/dist-stage/${os}/pikafish
+    to: engines/pikafish
+
+# An installer since 27/12/2026: the portable file unpacked itself into %TEMP% at every start, and
+# with Stockfish and Pikafish inside that is some 570 MB each time. The installer unpacks once.
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+# The installer asks where to put the game (the user's wish, 27/12/2026): some 570 MB, which not
+# everyone wants on the system drive. Before that it asks whom the game is for; "only me" is the
+# choice it comes with and needs no administrator rights (then the folder offered is
+# %LOCALAPPDATA%\Programs\Fog Chess). It makes shortcuts on the desktop and in the Start menu, and
+# its last page offers to open the game. Removing the game leaves saved games and settings
+# (userData) alone.
+nsis:
+  artifactName: FogChess-${version}-setup.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Fog Chess
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  # No updates are downloaded, so the block map for them is not made.
+  differentialPackage: false
+
+linux:
+  target:
+    - AppImage
+  category: Game
+  # Also the name of the program in the package; scripts/lib/appimage.mjs reads it.
+  executableName: fog-chess
+
+appImage:
+  artifactName: FogChess-${version}.${ext}
+
+# The AppImage runtime that brings its own FUSE: the default one needs libfuse2, which Ubuntu 22.04
+# and later no longer install, and the file would not start there.
+toolsets:
+  appimage: "1.0.3"

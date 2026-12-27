@@ -1,0 +1,14 @@
+id = "side_mover"
+name = "Side Mover"
+symbol = "S"
+glyph = "横"
+value = 350
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0]]
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [0, -1]]

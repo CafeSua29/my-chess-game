@@ -1,0 +1,22 @@
+# Moves like a queen; captures by jumping over enemy pieces along a line, each with an empty square
+# right behind, landing on any empty square beyond (the Long Leaper of Ultima).
+id = "long_leaper"
+name = "Long Leaper"
+symbol = "L"
+glyph = "LL"
+value = 500
+family = "legion"
+icon = "frog"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+multi = true

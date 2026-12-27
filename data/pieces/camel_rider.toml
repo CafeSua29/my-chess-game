@@ -1,0 +1,12 @@
+# Repeats the camel jump in a straight line.
+id = "camel_rider"
+name = "Camelrider"
+symbol = "C"
+value = 350
+family = "fairy"
+icon = "camel"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 3]]
+symmetry = "all8"

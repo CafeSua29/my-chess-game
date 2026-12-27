@@ -1,0 +1,19 @@
+# Leaps like a knight or slides up to two squares along its file.
+id = "cavalier"
+name = "Kỵ binh nặng"
+name_en = "Cavalier"
+symbol = "C"
+glyph = "Cy"
+value = 450
+family = "original"
+icon = "horse"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+max = 2

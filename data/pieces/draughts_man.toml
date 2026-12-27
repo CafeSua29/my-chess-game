@@ -1,0 +1,24 @@
+# The man of international draughts: steps one square diagonally forward, takes by jumping over an
+# enemy piece next to it on any diagonal, and becomes a flying king on the last rank.
+id = "draughts_man"
+name = "Quân đam quốc tế"
+name_en = "Draughts Man"
+symbol = "M"
+glyph = "Đ"
+value = 100
+family = "draughts"
+icon = "checker"
+promotes_to = ["flying_king"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+max = 1

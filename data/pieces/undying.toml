@@ -1,0 +1,16 @@
+# Moves like a king, but only royal pieces can capture it, and it never captures a royal piece.
+id = "undying"
+name = "Undying"
+symbol = "U"
+glyph = "Ud"
+value = 300
+cost = 430
+family = "rogue"
+icon = "skull"
+only_royal_captures = true
+spares_royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

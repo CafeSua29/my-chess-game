@@ -1,0 +1,6 @@
+id = "chu-shogi"
+name = "Chu shogi 12×12"
+name_en = "Chu shogi 12×12"
+width = 12
+height = 12
+base = "chu-shogi"

@@ -1,0 +1,9 @@
+id = "andernach"
+layer = "rule"
+name = "Đổi phe khi ăn"
+name_en = "Andernach"
+description = "Quân ăn được quân thì đổi sang phe của quân vừa bị ăn (trừ Vua), như cờ Andernach. Ăn phụ (rút lui, kẹp, áp sát…) không đổi phe."
+description_en = "A piece that captures goes over to the side of the piece it took (kings excepted), as in Andernach chess. Side captures (withdrawing, pinching, advancing…) change no sides."
+order = 13
+win = "checkmate"
+andernach = true

@@ -1,0 +1,14 @@
+# One diagonal step, then on like a rook, away from where it started.
+id = "griffon"
+name = "Griffon"
+symbol = "G"
+glyph = "Gf"
+value = 830
+family = "fairy"
+icon = "griffon"
+
+[[moves]]
+kind = "bent"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+turn = "orthogonal"

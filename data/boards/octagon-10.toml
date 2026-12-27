@@ -1,0 +1,18 @@
+# An octagon of 88 squares for two players (roadmap 40): a 10x10 square whose corners are cut off
+# aslant. The army follows the outline: the rooks and the two pawns before them stand a rank ahead.
+id = "octagon-10"
+name = "Bát giác 10 · 2 người"
+name_en = "Octagon 10 · 2 players"
+width = 10
+height = 10
+shape = "octagon"
+players = 2
+corner = 2
+
+[army]
+knight = ["c1", "h1"]
+bishop = ["d1", "g1"]
+queen = ["e1"]
+king = ["f1"]
+rook = ["b2", "i2"]
+pawn = ["c2", "d2", "e2", "f2", "g2", "h2", "b3", "i3"]

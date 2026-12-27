@@ -1,0 +1,13 @@
+id = "extinction"
+name = "Cờ tuyệt chủng"
+name_en = "Extinction Chess"
+description = "Cờ vua 8x8 không sương, không có chiếu. Bên nào mất hết quân của một loại (Vua, Hậu, cả hai Xe, cả hai Tượng, cả hai Mã hoặc mọi Tốt) thì thua. Phong cấp Tốt cuối cùng cũng là mất hết Tốt."
+description_en = "8x8 chess without fog and without check. A side that loses every piece of one kind (the king, the queen, both rooks, both bishops, both knights or all its pawns) loses. Promoting the last pawn also leaves no pawn."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+extinction = true

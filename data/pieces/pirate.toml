@@ -1,0 +1,21 @@
+# Leaps like a knight or slides up to two squares straight. Swims: crosses water in one move.
+id = "pirate"
+name = "Cướp biển"
+name_en = "Pirate"
+symbol = "P"
+glyph = "Pa"
+value = 550
+family = "original"
+icon = "pirate"
+tags = ["swimming"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2

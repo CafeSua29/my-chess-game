@@ -1,0 +1,14 @@
+# The Advancer on hexagons: takes the piece it moves straight up to.
+id = "hex_advancer"
+name = "Kẻ xông tới lục giác"
+name_en = "Hex Advancer"
+symbol = "A"
+value = 430
+family = "hex_legion"
+icon = "spear"
+approaches = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "move"

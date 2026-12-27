@@ -1,0 +1,16 @@
+# Steps one square straight. Only royal pieces may capture it, and it breaks the rocks it steps on.
+id = "golem"
+name = "Người đá"
+name_en = "Golem"
+symbol = "O"
+glyph = "Go"
+value = 300
+family = "original"
+icon = "golem"
+tags = ["breaker"]
+only_royal_captures = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

@@ -1,0 +1,6 @@
+id = "current_west"
+name = "Dòng chảy về cột a"
+name_en = "Current towards the a-file"
+symbol = "<"
+# Like current_north, one file towards the a-file.
+drift = [-1, 0]

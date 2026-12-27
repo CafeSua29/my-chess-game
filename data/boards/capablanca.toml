@@ -1,0 +1,6 @@
+id = "capablanca"
+name = "Cờ 10×8 (Capablanca)"
+name_en = "Chess 10×8 (Capablanca)"
+width = 10
+height = 8
+base = "capablanca"

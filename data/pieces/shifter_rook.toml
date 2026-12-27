@@ -1,0 +1,14 @@
+# Moves like a rook, then turns into the shifter bishop; that one turns back after its move.
+id = "shifter_rook"
+name = "Shifter (Rook)"
+symbol = "H"
+glyph = "S+"
+value = 420
+family = "rogue"
+icon = "swirl"
+becomes = "shifter_bishop"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"

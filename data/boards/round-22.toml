@@ -1,0 +1,11 @@
+# A larger round board for two (roadmap 41): 11 sectors each and 5 rings, with the army of
+# Capablanca's chess. The gaps are three rings deep, so an army may stand in three ranks.
+id = "round-22"
+name = "Bàn tròn 22 múi · 2 người"
+name_en = "Round, 22 sectors · 2 players"
+width = 22
+height = 5
+shape = "round"
+players = 2
+moat = 3
+back = ["rook", "knight", "archbishop", "bishop", "queen", "king", "bishop", "chancellor", "knight", "rook"]

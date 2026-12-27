@@ -1,0 +1,18 @@
+# A king step, or a jump of two squares along queen lines.
+id = "mammoth"
+name = "Mammoth"
+symbol = "M"
+glyph = "Mm"
+value = 500
+family = "fairy"
+icon = "elephant"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 0], [2, 2]]
+symmetry = "rotate4"

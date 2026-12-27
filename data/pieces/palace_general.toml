@@ -1,0 +1,23 @@
+# The general of janggi: one step along the lines of its palace, diagonals included. It may face the
+# other general: see `bikjang` of the variant. Needs the zones "palace" and "palace_lines".
+id = "palace_general"
+name = "Tướng janggi (Gung)"
+name_en = "Janggi General (Gung)"
+symbol = "G"
+glyph = "楚"
+value = 0
+family = "janggi"
+royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+to_zone = "palace"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+from_zone = "palace_lines"
+to_zone = "palace_lines"

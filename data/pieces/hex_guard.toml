@@ -1,0 +1,12 @@
+# Hexagonal fairy piece (roadmap 33): moves like the hex king (a step to a neighbour or along a diagonal), but is not royal.
+id = "hex_guard"
+name = "Vệ binh lục giác"
+name_en = "Hex Guard"
+symbol = "G"
+value = 300
+family = "hex_fairy"
+icon = "shield"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

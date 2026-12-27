@@ -1,0 +1,22 @@
+# Slides up to two squares diagonally or steps one square straight. A piece that captures it
+# (unless royal) turns into a vampire.
+id = "vampire"
+name = "Ma cà rồng"
+name_en = "Vampire"
+symbol = "V"
+glyph = "Vp"
+value = 400
+family = "original"
+icon = "bat"
+infects = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

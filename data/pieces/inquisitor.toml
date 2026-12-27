@@ -1,0 +1,17 @@
+# Slides up to three squares in any direction. A non-royal piece it captures by landing joins
+# its side; it also captures by withdrawing.
+id = "inquisitor"
+name = "Inquisitor"
+symbol = "I"
+glyph = "Iq"
+value = 700
+family = "arcane"
+icon = "mitre"
+withdraws = true
+converts = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 3

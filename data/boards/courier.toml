@@ -1,0 +1,6 @@
+id = "courier"
+name = "Courier 12×8"
+name_en = "Courier 12×8"
+width = 12
+height = 8
+base = "courier"

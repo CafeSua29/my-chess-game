@@ -1,0 +1,13 @@
+id = "andernach"
+name = "Cờ Andernach"
+name_en = "Andernach Chess"
+description = "Cờ vua chuẩn, không sương, có chiếu hết, nhưng quân nào ăn quân xong thì đổi sang phe của quân vừa bị ăn (trừ Vua). Ăn một quân là trao cho đối thủ quân của mình: tính kỹ trước khi ăn. Nước ăn làm quân vừa đổi phe chiếu Vua mình thì không được đi."
+description_en = "Standard chess without fog, with checkmate, but a piece that captures goes over to the side of the piece it took (kings excepted). Every capture hands the opponent the capturing piece: think twice. A capture after which the piece that changed sides would check your own king is not allowed."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+max_plies = 0
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]
+andernach = true

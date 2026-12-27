@@ -1,0 +1,13 @@
+# Moves and captures only by jumping over exactly one piece. `palace_cannon` is the one with all
+# the rules of janggi: it leaves other cannons alone and uses the lines of the palace.
+id = "janggi_cannon"
+name = "Janggi Cannon"
+symbol = "C"
+glyph = "包"
+value = 400
+family = "janggi"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0]]
+symmetry = "rotate4"

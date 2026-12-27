@@ -1,0 +1,23 @@
+# Moves like a rook, captures like a cannon (over exactly one piece). When it dies it blows up:
+# every piece next to it dies.
+id = "bombardier"
+name = "Pháo thủ"
+name_en = "Bombardier"
+symbol = "B"
+glyph = "Bb"
+value = 500
+family = "original"
+icon = "cannon"
+explodes = 1
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"

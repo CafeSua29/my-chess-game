@@ -1,0 +1,18 @@
+# Bishop plus nightrider.
+id = "banshee"
+name = "Banshee"
+symbol = "B"
+glyph = "Bn"
+value = 750
+family = "fairy"
+icon = "ghost"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 2]]
+symmetry = "all8"

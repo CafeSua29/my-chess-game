@@ -1,0 +1,16 @@
+# Slides up to three squares like a queen. Flies: crosses rocks and water, and lands on rocks.
+id = "wyvern"
+name = "Phi long"
+name_en = "Wyvern"
+symbol = "Y"
+glyph = "Wv"
+value = 700
+family = "original"
+icon = "dragon"
+tags = ["flying"]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 3

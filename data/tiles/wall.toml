@@ -1,0 +1,7 @@
+id = "wall"
+name = "Tường"
+name_en = "Wall"
+symbol = "="
+# Nothing stands on a wall and nothing slides through it. Leapers still jump over.
+enter = "none"
+pass = "none"

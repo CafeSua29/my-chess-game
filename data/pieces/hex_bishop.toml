@@ -1,0 +1,12 @@
+# Bishop of hexagonal chess: slides along the six diagonals, slipping between two cells at each
+# step, so it always stays on cells of one of the three colours.
+id = "hex_bishop"
+name = "Tượng lục giác"
+name_en = "Hex Bishop"
+symbol = "B"
+value = 300
+family = "hex"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

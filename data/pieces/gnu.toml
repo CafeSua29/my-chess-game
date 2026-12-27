@@ -1,0 +1,12 @@
+# Knight plus camel.
+id = "gnu"
+name = "Gnu"
+symbol = "G"
+value = 520
+family = "fairy"
+icon = "bull"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2], [1, 3]]
+symmetry = "all8"

@@ -1,0 +1,14 @@
+# Moves like a king; stepping away from an enemy piece next to it captures that piece.
+id = "fugitive"
+name = "Fugitive"
+symbol = "F"
+glyph = "Fu"
+value = 280
+family = "arcane"
+icon = "squirrel"
+withdraws = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

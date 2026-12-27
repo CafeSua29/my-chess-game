@@ -1,0 +1,14 @@
+# Moves like a king. The other non-royal pieces of its side next to it cannot be captured.
+id = "guardian"
+name = "Guardian"
+symbol = "G"
+glyph = "Gu"
+value = 330
+family = "arcane"
+icon = "shield"
+guards = 1
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

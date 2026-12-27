@@ -1,0 +1,14 @@
+id = "standard-facedown"
+name = "Cờ vua úp"
+name_en = "Face-down chess"
+description = "Cờ úp trên bàn cờ vua: mọi quân trừ Vua, kể cả Tốt, được xáo rồi đặt úp. Quân úp đi như quân vốn đứng ở ô đó, đi xong nước đầu thì lật lên và là chính nó. Tốt lật lên ở hàng cuối thành Hậu ngay. Ăn một quân úp thì chỉ người ăn biết đó là quân gì. Chiếu hết để thắng."
+description_en = "Chess with every piece but the king, pawns included, shuffled and set face down. A piece that is face down moves like the one that usually stands on its square; its first move turns it up, and from then on it is what it really is. A pawn turned up on the last rank becomes a queen at once. When a piece is taken face down, only who took it learns what it was. Checkmate to win."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "checkmate"
+facedown = true
+# The fifty-move and repetition rules end every game, so there is no ply limit.
+max_plies = 0
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]

@@ -1,0 +1,14 @@
+id = "en-passant"
+group = "rules"
+order = 5
+title = "Bắt Tốt qua đường"
+title_en = "En Passant"
+piece = "pawn"
+variant = "standard"
+
+[[steps]]
+text = "Tốt đen vừa đi hai ô và đứng cạnh Tốt của bạn. Chỉ ngay nước này, bạn được ăn nó như thể nó mới đi một ô."
+text_en = "The black pawn has just gone two squares and stands beside yours. On this move only, you may take it as if it had gone one."
+fen = "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1"
+goal = "play"
+solution = "e5d6"

@@ -1,0 +1,14 @@
+# The lowest rank, and the only one that takes the general from next to it.
+id = "banqi_soldier"
+name = "Tốt (nửa bàn)"
+name_en = "Soldier (Banqi)"
+symbol = "S"
+glyph = "兵"
+value = 100
+family = "banqi"
+prey = ["banqi_general", "banqi_soldier"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

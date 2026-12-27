@@ -1,0 +1,12 @@
+# The cannon of janggi on hexagons: moves and takes only by jumping over exactly one piece.
+id = "hex_po"
+name = "Pháo Triều Tiên lục giác"
+name_en = "Hex Janggi Cannon"
+symbol = "O"
+value = 340
+family = "hex_eastern"
+icon = "cannon"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]

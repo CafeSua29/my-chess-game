@@ -1,0 +1,13 @@
+# A promoted drunk elephant: a second king. Its side only loses when it has neither left.
+id = "crown_prince"
+name = "Crown Prince"
+symbol = "C"
+glyph = "太"
+value = 0
+family = "shogi"
+royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

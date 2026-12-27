@@ -1,0 +1,12 @@
+# The Lion of the great shogi games on hexagons: jumps to any of the 18 cells within two steps.
+id = "hex_lion"
+name = "Sư tử lục giác"
+name_en = "Hex Lion"
+symbol = "N"
+value = 850
+family = "hex_eastern"
+icon = "lion"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2], [2, 0], [-2, 0], [0, 2], [0, -2], [2, -2], [-2, 2]]

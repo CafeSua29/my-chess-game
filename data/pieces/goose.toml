@@ -1,0 +1,16 @@
+# Jumps two squares diagonally forward or two squares straight back.
+id = "goose"
+name = "Goose"
+symbol = "G"
+glyph = "鴈"
+value = 120
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "mirror"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, -2]]

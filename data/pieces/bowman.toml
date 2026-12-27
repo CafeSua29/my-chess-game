@@ -1,0 +1,23 @@
+# Steps one square forward. Shoots a piece up to two squares ahead (straight or diagonal) and
+# stays where it is. It does not promote: it never reaches the last rank by shooting.
+id = "bowman"
+name = "Cung thủ"
+name_en = "Bowman"
+symbol = "A"
+glyph = "Bw"
+value = 220
+family = "original"
+icon = "bow"
+returns = true
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 1
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [1, 1], [-1, 1]]
+mode = "capture"
+max = 2

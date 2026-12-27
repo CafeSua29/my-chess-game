@@ -1,0 +1,13 @@
+# Jumps three squares diagonally.
+id = "tripper"
+name = "Tripper"
+symbol = "T"
+glyph = "Tr"
+value = 120
+family = "fairy"
+icon = "gem"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 3]]
+symmetry = "rotate4"

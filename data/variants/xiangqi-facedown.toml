@@ -1,0 +1,46 @@
+id = "xiangqi-facedown"
+name = "Cờ tướng úp"
+name_en = "Face-down xiangqi (Jieqi)"
+description = "Cờ úp: mọi quân trừ Tướng được xáo rồi đặt úp. Quân úp đi như quân vốn đứng ở ô đó, đi xong nước đầu thì lật lên và là chính nó. Sĩ, Tượng đã lật được ra khỏi cung và qua sông. Ăn một quân úp thì chỉ người ăn biết đó là quân gì. Chiếu hết để thắng; bên hết nước đi là thua; chiếu mãi hoặc đuổi mãi một quân là thua."
+description_en = "Jieqi: every piece but the General is shuffled and set face down. A piece that is face down moves like the one that usually stands on its square; its first move turns it up, and from then on it is what it really is. Advisors and Elephants that have been turned up may leave the palace and cross the river. When a piece is taken face down, only who took it learns what it was. Checkmate to win; a side left without a move loses, and so does one that keeps checking or chasing the same piece."
+width = 9
+height = 10
+pieces = ["general", "advisor", "elephant", "horse", "chariot", "cannon", "soldier"]
+fog = false
+win = "checkmate"
+facedown = true
+stalemate_loses = true
+max_plies = 0
+setup = [
+    "rheagaehr",
+    "9",
+    "1c5c1",
+    "s1s1s1s1s",
+    "9",
+    "9",
+    "S1S1S1S1S",
+    "1C5C1",
+    "9",
+    "RHEAGAEHR",
+]
+
+# When the position repeats, a side that checked, or threatened the same piece, with every move
+# loses. Soldiers (and the General) may chase; a protected chariot may not be chased by a lesser
+# piece either.
+[perpetual]
+chase = true
+free = ["soldier"]
+prized = ["chariot"]
+
+# Zones are written from White's side; Black gets the mirror image.
+[[zones]]
+id = "palace"
+squares = ["d1:f3"]
+
+[[zones]]
+id = "home_side"
+squares = ["a1:i5"]
+
+[[zones]]
+id = "far_side"
+squares = ["a6:i10"]

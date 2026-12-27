@@ -1,0 +1,18 @@
+# The cannon of xiangqi on the lines through the corners of the hexagons.
+id = "hex_vao"
+name = "Pháo chéo lục giác"
+name_en = "Hex Vao"
+symbol = "V"
+value = 320
+family = "hex_eastern"
+icon = "cannon"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "move"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "capture"

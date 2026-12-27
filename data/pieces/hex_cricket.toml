@@ -1,0 +1,19 @@
+# The Cricket on hexagons: a step, or jumps over enemy pieces along the lines through the corners.
+id = "hex_cricket"
+name = "Dế lục giác"
+name_en = "Hex Cricket"
+symbol = "K"
+value = 300
+family = "hex_legion"
+icon = "grasshopper"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "capture"
+multi = true

@@ -1,0 +1,17 @@
+# A hexagon of 91 cells, radius 5, for two players facing each other. White's army, in the
+# usual set-up of hexagonal chess; Black gets it turned half a turn.
+id = "hex-11"
+name = "Lục giác · 2 người"
+name_en = "Hexagon · 2 players"
+width = 11
+height = 11
+shape = "hexagon"
+players = 2
+
+[army]
+hex_king = ["g1"]
+hex_queen = ["e2"]
+hex_rook = ["c4", "i1"]
+hex_knight = ["d3", "h1"]
+hex_bishop = ["f1", "f2", "f3"]
+hex_pawn = ["b5", "c5", "d5", "e5", "f5", "g4", "h3", "i2", "j1"]

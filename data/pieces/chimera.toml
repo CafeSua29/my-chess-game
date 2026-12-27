@@ -1,0 +1,23 @@
+# Griffon plus manticore: one step in any direction, then it slides on, turning 45 degrees outward.
+# Teleport captures cannot take it.
+id = "chimera"
+name = "Chimera"
+symbol = "X"
+glyph = "Ch"
+value = 1300
+cost = 1190
+family = "rogue"
+icon = "griffon"
+warded = true
+
+[[moves]]
+kind = "bent"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+turn = "orthogonal"
+
+[[moves]]
+kind = "bent"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+turn = "diagonal"

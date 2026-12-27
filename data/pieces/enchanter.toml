@@ -1,0 +1,14 @@
+# Moves like a bishop. A non-royal piece it captures joins its side, on the square it left.
+id = "enchanter"
+name = "Enchanter"
+symbol = "E"
+glyph = "En"
+value = 650
+family = "arcane"
+icon = "wizard"
+converts = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"

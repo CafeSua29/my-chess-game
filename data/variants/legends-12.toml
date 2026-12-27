@@ -1,0 +1,44 @@
+id = "legends-12"
+name = "Huyền thoại"
+name_en = "Legends"
+description = "Bàn 12x12 có sương với 20 quân mới, Hoàng đế (E) làm quân royal (nhìn 2 ô). Ác mộng (X) đi như Hậu hoặc Mã chạy dài; Phi long (Y) bay; Bóng ma (G) xuyên đá; Xạ thủ (S) bắn từ xa rồi đứng yên; Thợ săn (H) nhảy Mã 2 lần một lượt; Cuồng chiến binh (Z) ăn xong phải đi tiếp; Kẻ trộm (T) hóa thành quân nó ăn; Kẻ lừa đảo (K) đổi chỗ với quân mình; Hề (J) bắt chước quân địch vừa đi; Bóng đêm (D) dịch chuyển; Người khổng lồ băng (F) làm đông cứng quân kề bên; Hiệp sĩ thánh (L) che cho Hoàng đế; Hiền giả (A) và Tay trống (U) cho quân bên cạnh đi thêm như Tượng, như Mã; Nhà tiên tri (O) nhìn xa; Kỵ binh nặng (C), Lính giáo (P), Cung thủ (W). Rừng và tháp canh giữa bàn. Bắt Hoàng đế đối thủ để thắng."
+description_en = "12x12 board with fog and 20 new pieces, with the Emperor (E) as the royal piece (it sees 2 squares around). The Nightmare (X) moves like a queen or a nightrider; the Wyvern (Y) flies; the Ghost (G) phases through rocks; the Sniper (S) shoots from afar and stays put; the Hunter (H) leaps like a knight twice a turn; the Berserker (Z) must move again after a capture; the Thief (T) turns into what it takes; the Trickster (K) changes places with its own pieces; the Jester (J) copies the enemy piece that moved last; the Shade (D) teleports; the Frost Giant (F) freezes its neighbours; the Paladin (L) shields the emperor; the Sage (A) and the Drummer (U) let their neighbours also move like a bishop or a knight; the Oracle (O) sees far; the Cavalier (C), the Spearman (P), the Bowman (W). Forests and watchtowers in the middle. Capture the enemy emperor to win."
+width = 12
+height = 12
+# Queen, knight and bishop: what the spearmen promote to, and what the drummer and the sage grant.
+pieces = [
+    "emperor", "queen", "knight", "bishop", "nightmare", "wyvern", "ghost", "paladin", "sniper", "hunter",
+    "berserker", "thief", "trickster", "jester", "frost_giant", "sage", "oracle", "shade", "drummer",
+    "cavalier", "bowman", "spearman",
+]
+fog = true
+win = "capture_royal"
+max_plies = 500
+setup = [
+    "chygsexodjtc",
+    "pwpkalufpzwp",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "PWPKALUFPZWP",
+    "CHYGSEXODJTC",
+]
+
+tiles = ["forest", "watchtower"]
+map = ["12", "12", "12", "12", "12", ".&..&...!.&.", ".&.!...&..&.", "12", "12", "12", "12", "12"]
+
+[symbols]
+nightmare = "X"
+paladin = "L"
+berserker = "Z"
+trickster = "K"
+sage = "A"
+shade = "D"
+drummer = "U"
+bowman = "W"
+spearman = "P"

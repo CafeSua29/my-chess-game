@@ -1,0 +1,14 @@
+# One diagonal step inside the palace. Needs the zone "palace".
+id = "advisor"
+name = "Sĩ (Advisor)"
+name_en = "Advisor"
+symbol = "A"
+glyph = "仕"
+value = 200
+family = "xiangqi"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+to_zone = "palace"

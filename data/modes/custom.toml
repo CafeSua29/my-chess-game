@@ -1,0 +1,9 @@
+id = "custom"
+layer = "army"
+name = "Quân tùy biến"
+name_en = "Custom pieces"
+description = "Mã, Tượng, Xe, Hậu được thay bằng quân tùy biến cùng tầm sức, bốc thăm mỗi ván. Xem cách đi của từng quân trong Thư viện quân, hoặc rê chuột lên quân trong ván."
+description_en = "Knights, bishops, rooks and queens are swapped for custom pieces of about the same strength, drawn for each game. See how each piece moves in the Piece library, or hover over a piece during the game."
+order = 2
+win = "checkmate"
+custom_pieces = true

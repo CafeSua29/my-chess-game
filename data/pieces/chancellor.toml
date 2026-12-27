@@ -1,0 +1,17 @@
+# Rook plus knight.
+id = "chancellor"
+name = "Chancellor"
+symbol = "C"
+value = 900
+family = "fairy"
+icon = "tower"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

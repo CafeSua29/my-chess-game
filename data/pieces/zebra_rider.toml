@@ -1,0 +1,13 @@
+# Repeats the zebra jump in a straight line.
+id = "zebra_rider"
+name = "Zebrarider"
+symbol = "Z"
+glyph = "Zr"
+value = 350
+family = "fairy"
+icon = "zebra"
+
+[[moves]]
+kind = "slide"
+vectors = [[2, 3]]
+symmetry = "all8"

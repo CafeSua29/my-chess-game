@@ -1,0 +1,45 @@
+# Cờ Tư Lệnh. Up to three steps in any direction; its shells fly over everything in between.
+# Heavy: between the two banks (zones "home" and "far") it only goes straight along a ford (zone
+# "ford"), or on board of an engineer. It captures across the river anywhere.
+id = "artillery"
+name = "Pháo binh"
+name_en = "Artillery"
+symbol = "A"
+value = 300
+family = "commander"
+icon = "artillery"
+tags = ["land", "heavy"]
+hero = "artillery_hero"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+max = 3
+from_zone = "home"
+to_zone = "home"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+max = 3
+from_zone = "far"
+to_zone = "far"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+mode = "move"
+max = 3
+from_zone = "ford"
+to_zone = "ford"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [3, 0], [1, 1], [2, 2], [3, 3]]
+symmetry = "rotate4"
+mode = "capture"
+remote = "when_barred"

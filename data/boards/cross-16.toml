@@ -1,0 +1,11 @@
+# A cross for four with corners of four squares, one more than on the smaller ones: the arms are deep
+# enough for armies of three ranks (roadmap 36).
+id = "cross-16"
+name = "Chữ thập 16 · 4 người"
+name_en = "Cross 16 · 4 players"
+width = 16
+height = 16
+shape = "cross"
+players = 4
+corner = 4
+back = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"]

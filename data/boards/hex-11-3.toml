@@ -1,0 +1,15 @@
+# The same hexagon for three players, on every other corner; a small army each.
+id = "hex-11-3"
+name = "Lục giác · 3 người"
+name_en = "Hexagon · 3 players"
+width = 11
+height = 11
+shape = "hexagon"
+players = 3
+
+[army]
+hex_king = ["g1"]
+hex_rook = ["f3"]
+hex_bishop = ["f1"]
+hex_knight = ["f2"]
+hex_pawn = ["h1", "e2", "g2", "d3", "e3"]

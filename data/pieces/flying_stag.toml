@@ -1,0 +1,15 @@
+# A vertical slide, and a king step in the other six directions.
+id = "flying_stag"
+name = "Flying Stag"
+symbol = "Y"
+glyph = "鹿"
+value = 450
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]

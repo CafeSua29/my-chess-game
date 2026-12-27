@@ -1,0 +1,10 @@
+# The 14x14 cross for three players: the fourth side stays empty (roadmap 24).
+id = "cross-14-3"
+name = "Chữ thập 14 · 3 người"
+name_en = "Cross 14 · 3 players"
+width = 14
+height = 14
+shape = "cross"
+players = 3
+corner = 3
+back = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"]

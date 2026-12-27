@@ -1,0 +1,14 @@
+# Queen lines, but never to a neighbouring square: at least two steps.
+id = "archer"
+name = "Archer"
+symbol = "A"
+glyph = "Ar"
+value = 750
+family = "rogue"
+icon = "bow"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+min = 2

@@ -1,0 +1,12 @@
+id = "lance"
+name = "Lance"
+symbol = "L"
+glyph = "香"
+value = 180
+family = "shogi"
+promotes_to = ["gold"]
+promotes_in = "promotion_zone"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]

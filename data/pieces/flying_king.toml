@@ -1,0 +1,23 @@
+# The king of international draughts: slides diagonally without capturing, and takes a piece
+# anywhere along a diagonal by jumping over it, landing on any empty square beyond.
+id = "flying_king"
+name = "Đam vương bay"
+name_en = "Flying King"
+symbol = "K"
+glyph = "ĐV"
+value = 350
+family = "draughts"
+icon = "checker_king"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+multi = true

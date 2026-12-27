@@ -1,0 +1,12 @@
+id = "shatranj"
+name = "Shatranj"
+description = "Cờ cổ Ba Tư trên bàn 8x8, không sương: Alfil (L) nhảy chéo 2 ô thay Tượng, Ferz (F) đi chéo 1 ô thay Hậu, không nhập thành, tốt chỉ đi 1 ô và phong thành Ferz. Chiếu hết để thắng; bên hết nước đi là thua, như luật gốc."
+description_en = "Old Persian chess on an 8x8 board without fog: the Alfil (L) jumps two squares diagonally instead of the bishop, the Ferz (F) moves one square diagonally instead of the queen, no castling, pawns move one square and promote to a Ferz. Checkmate to win; a side left without a move loses, as in the old rules."
+width = 8
+height = 8
+pieces = ["baidaq", "knight", "alfil", "rukh", "ferz", "shah"]
+fog = false
+win = "checkmate"
+stalemate_loses = true
+max_plies = 0
+setup = ["rnlfklnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNLFKLNR"]

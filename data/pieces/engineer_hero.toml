@@ -1,0 +1,19 @@
+# Cờ Tư Lệnh: what the Engineer becomes once it threatens the enemy Commander or is left alone.
+# A hero: one step further, and in every direction.
+id = "engineer_hero"
+name = "Công binh anh hùng"
+name_en = "Heroic Engineer"
+symbol = "K"
+value = 200
+family = "commander"
+icon = "engineer_hero"
+tags = ["land", "engineer"]
+carries = 1
+carries_tags = ["heavy"]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+max = 2
+remote = "when_barred"

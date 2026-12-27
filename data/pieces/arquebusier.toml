@@ -1,0 +1,19 @@
+# Slides along its file, or steps one square diagonally. After a capture it goes back to the
+# square it came from.
+id = "arquebusier"
+name = "Arquebusier"
+symbol = "A"
+glyph = "Aq"
+value = 450
+family = "rogue"
+icon = "musket"
+returns = true
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

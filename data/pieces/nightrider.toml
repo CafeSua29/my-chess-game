@@ -1,0 +1,12 @@
+# Repeats the knight jump in a straight line.
+id = "nightrider"
+name = "Nightrider"
+symbol = "N"
+value = 480
+family = "fairy"
+icon = "horse_moon"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 2]]
+symmetry = "all8"

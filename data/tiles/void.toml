@@ -1,0 +1,10 @@
+id = "void"
+name = "Ngoài bàn"
+name_en = "Off the board"
+symbol = "_"
+# Not part of the board: the cells of a hexagonal grid outside the hexagon, the cut corners of a
+# cross, an octagon or a diamond, the hole in a ring. Nothing stands there and nothing slides across;
+# a pawn in front of it promotes as at the edge. Hexagonal boards get it by themselves around the
+# hexagon.
+enter = "none"
+pass = "none"

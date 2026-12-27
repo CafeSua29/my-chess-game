@@ -1,0 +1,192 @@
+# Made by `chess-cli puzzles --variant racing-kings --count 45 --moves 3 --seed 1000`: positions with one
+# way to win in the fewest moves. Not written by hand.
+variant = "racing-kings"
+
+[[puzzles]]
+id = "racing-kings-3ab3e20f"
+fen = "1B5Q/1k3K2/8/8/2n5/8/5N2/8 b - - 0 31"
+moves = "b7a8"
+rating = 540
+themes = []
+
+[[puzzles]]
+id = "racing-kings-bcc11177"
+fen = "4q1R1/4kr2/6K1/8/8/8/8/8 b - - 19 32"
+moves = "e7d8"
+rating = 540
+themes = []
+
+[[puzzles]]
+id = "racing-kings-b5e21e1d"
+fen = "8/7K/1b4n1/1k6/8/4N3/8/8 w - - 0 23"
+moves = "h7g8"
+rating = 540
+themes = []
+
+[[puzzles]]
+id = "racing-kings-f6678efd"
+fen = "3R4/2k5/8/4r3/3n4/3q4/5K2/2b5 b - - 23 28"
+moves = "c7d8"
+rating = 560
+themes = []
+
+[[puzzles]]
+id = "racing-kings-c65eed16"
+fen = "r5N1/3R2K1/1b2k3/8/2n5/8/8/8 w - - 12 34"
+moves = "g7h8"
+rating = 560
+themes = []
+
+[[puzzles]]
+id = "racing-kings-2cb7c2fd"
+fen = "2q5/1k6/8/4Q3/8/8/6K1/8 b - - 12 19"
+moves = "b7a8"
+rating = 570
+themes = []
+
+[[puzzles]]
+id = "racing-kings-5057b2e0"
+fen = "5r1R/6K1/2Q5/kn2N3/3b4/6B1/8/5R2 w - - 10 23"
+moves = "g7f8"
+rating = 590
+themes = []
+
+[[puzzles]]
+id = "racing-kings-352b5112"
+fen = "8/7K/3n4/8/2k1nQ2/8/4N3/b7 w - - 9 26"
+moves = "h7g8"
+rating = 590
+themes = []
+
+[[puzzles]]
+id = "racing-kings-4c349474"
+fen = "8/3K4/r2n4/2Q5/2n3R1/2k5/8/8 w - - 0 16"
+moves = "d7d8"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "racing-kings-37311890"
+fen = "8/k2K4/8/3BN3/8/8/8/8 w - - 5 24"
+moves = "d7c8"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "racing-kings-ed0f550d"
+fen = "4R3/3K4/8/5Q2/8/1kq1B3/7r/8 w - - 31 32"
+moves = "d7d8"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "racing-kings-1b921df2"
+fen = "2b1R3/2k3K1/6n1/3qn3/8/8/8/8 b - - 10 36"
+moves = "c7b8"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "racing-kings-da1e9869"
+fen = "8/4R3/3k2K1/4b3/8/4N3/8/8 b - - 0 42"
+moves = "d6e7 e3c4 e7e8"
+rating = 1260
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-606fd4cb"
+fen = "6R1/4k3/4q3/8/7K/3B1R2/8/8 b - - 6 20"
+moves = "e6g8 d3e4 e7e8"
+rating = 1280
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-72a038b2"
+fen = "1R6/4k3/8/6K1/b7/1n1BB3/8/8 b - - 16 33"
+moves = "a4e8 b8b3 e7d8"
+rating = 1360
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-e5deee40"
+fen = "3n4/8/1k3b2/8/2Q5/8/7K/8 b - - 0 35"
+moves = "b6b7 h2h3 b7b8"
+rating = 1370
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-a104dfda"
+fen = "7Q/1k1q4/8/8/8/8/6K1/8 b - - 10 18"
+moves = "d7c8 g2h2 b7b8"
+rating = 1390
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-6656536d"
+fen = "8/8/1k2K3/3BN3/8/8/8/8 w - - 3 23"
+moves = "e6d7 b6b5 d7d8"
+rating = 1390
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-a3dba881"
+fen = "8/8/3n2K1/8/4nQ2/1k6/4N3/b7 w - - 7 25"
+moves = "g6h7 a1b2 h7g8"
+rating = 1390
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-1ed60be8"
+fen = "8/8/4k3/8/4r3/4bRK1/3n4/8 b - - 13 22"
+moves = "e6e7 f3e3 e7e8"
+rating = 1400
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-39e072c3"
+fen = "8/R7/3k1K2/3b4/3B4/8/8/8 w - - 15 27"
+moves = "f6g7 d5e4 g7g8"
+rating = 1400
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-705ab455"
+fen = "3q4/6K1/8/4R3/8/5R2/1k6/8 w - - 28 37"
+moves = "f3f8 b2c2 g7g8"
+rating = 1420
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-6d82ed63"
+fen = "8/8/4R1K1/2k5/8/5Q2/7r/8 w - - 23 29"
+moves = "g6g7 h2h1 g7g8"
+rating = 1430
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-3f3c7f86"
+fen = "3r4/1B5K/1b2N3/8/1k6/8/8/8 w - - 15 25"
+moves = "e6d8 b6d8 h7h8"
+rating = 1470
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "racing-kings-9fc935d7"
+fen = "2R4q/3K4/8/5Q2/8/1k2B3/7r/8 w - - 29 31"
+moves = "c8e8 h2h1 d7d8"
+rating = 1480
+themes = ["quiet"]
+
+[[puzzles]]
+id = "racing-kings-feedd5f8"
+fen = "7R/1k6/3n1K2/8/8/8/8/6N1 b - - 6 21"
+moves = "d6c8 h8c8 b7c8"
+rating = 1530
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "racing-kings-1c89071e"
+fen = "4r3/6K1/8/5R2/2k5/8/8/8 w - - 14 40"
+moves = "f5f8 e8f8 g7f8"
+rating = 1550
+themes = ["sacrifice", "quiet"]

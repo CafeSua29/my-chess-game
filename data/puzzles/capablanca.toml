@@ -1,0 +1,178 @@
+# Made by `chess-cli puzzles --variant capablanca --count 30 --moves 3 --seed 1000`: positions with one
+# way to win in the fewest moves. Not written by hand.
+variant = "capablanca"
+
+[[puzzles]]
+id = "capablanca-cf29a099"
+fen = "rn3k1r2/pR3p2p1/2ap3p1n/b2p2p1p1/P1p1P1P3/3P2qP2/1QP2C1BPP/5K2NR w Kq - 0 27"
+moves = "b2h8"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "capablanca-7049c341"
+fen = "1R8/4k2N2/4b1p3/4KpP3/Pp2pP1n2/1n8/2r4N2/10 b - - 1 54"
+moves = "c2c5"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "capablanca-c892f800"
+fen = "1nab1k1cn1/1p2p1pb1r/2p2p2p1/2ApP2pQp/1R1B1P4/2P1K1PNP1/3PB3P1/4r5 b - - 6 28"
+moves = "c8g4"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "capablanca-5e793a0f"
+fen = "5kb1nr/6pp1p/10/10/3p1N1q2/1R3K4/Pc2B1PPP1/R9 b k - 1 36"
+moves = "b2d2"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "capablanca-e820fd64"
+fen = "rn2Bkbc1r/apbpp1pppp/p9/2BN6/4pP1Q2/7N1P/PPPP2PPP1/R1A2K1C1R w KQkq - 1 11"
+moves = "h4e7"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "capablanca-a7b9f40d"
+fen = "B2bk1b1nr/2p1pc1p2/p3Cp3p/1n8/1P8/2R7/5PPPPP/3NK1B1NR w - - 6 30"
+moves = "a8c6"
+rating = 720
+themes = []
+
+[[puzzles]]
+id = "capablanca-e74f115f"
+fen = "1n8/4k5/2r2pc1p1/2p1p5/1p2P2P2/pP1P2Pb2/P1P6q/4B1K3 b - - 3 47"
+moves = "j2g2"
+rating = 730
+themes = []
+
+[[puzzles]]
+id = "capablanca-9801390c"
+fen = "rn1bqk2nr/ppp1pp2pp/6pc2/8B1/1P1aPP4/P8P/2PpB1PPb1/R4K3R b kq - 3 25"
+moves = "d4e3"
+rating = 730
+themes = []
+
+[[puzzles]]
+id = "capablanca-f4657b6e"
+fen = "rn1b1kb1n1/pp3p1pA1/3p6/2pN3p2/P3PKa3/3P4r1/2P3P3/1qB7 b q - 1 41"
+moves = "g4e6"
+rating = 740
+themes = []
+
+[[puzzles]]
+id = "capablanca-a8436465"
+fen = "r1abqk1c1r/7p2/1p1Pp1p2p/1N2Rp3R/1Q1P1A1PP1/1PP2P2K1/6C3/5N4 w kq - 0 36"
+moves = "f4h6"
+rating = 790
+themes = []
+
+[[puzzles]]
+id = "capablanca-25f22c12"
+fen = "rn1b1k4/2p1pbpR1p/1p3p4/1N1p6/3P2P3/P3aP4/1PP1P5/R2BK3Br b q - 2 24"
+moves = "j1i1 h7h1 i1h1"
+rating = 1140
+themes = []
+
+[[puzzles]]
+id = "capablanca-63b8c290"
+fen = "rn1b1kb1n1/pp3p1pA1/3p6/2pN3p2/P3P1a3/3P2K1Rr/2P3P3/1qB7 b q - 9 40"
+moves = "j3i3 g3f4 g4e6"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "capablanca-dd9afd00"
+fen = "r7nr/ppP2c2pp/4k2p2/P3P5/2PK3n2/1P8/5P2a1/10 b - - 0 51"
+moves = "f7f3 d4e4 i2f5"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "capablanca-23732cf1"
+fen = "rn1bqk2nr/ppp1pp2pp/6pc2/4a3B1/1P2PP4/P8P/2PpB1PPb1/R5K2R b kq - 1 24"
+moves = "e5d4 g1f1 d4e3"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "capablanca-b481cc7f"
+fen = "B2b1kb1nr/2p1pc1p2/p4p3p/10/1P1C6/n9/5PPPPP/2RNK1B1NR w k - 2 28"
+moves = "d4e6 f8e8 a8c6"
+rating = 1260
+themes = []
+
+[[puzzles]]
+id = "capablanca-cb95623a"
+fen = "5Q4/7k2/4K3p1/4p1pp2/6n3/6P3/PPPN6/9R w - - 0 40"
+moves = "j1j7 h7g6 f8g7"
+rating = 1280
+themes = []
+
+[[puzzles]]
+id = "capablanca-917c357f"
+fen = "1n7B/4k4p/2r2pc1B1/2p1p5/1p2P2Pb1/pP1P2P3/P1P4K2/9q b - - 0 43"
+moves = "j1j2 h2h1 g6g3"
+rating = 1290
+themes = []
+
+[[puzzles]]
+id = "capablanca-0a1e4f1c"
+fen = "9R/7p2/1p1kbNp3/2n2p4/3KpPPn2/PP6r1/2P4N2/10 b - - 4 48"
+moves = "c5b3 c2b3 i3d3"
+rating = 1300
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "capablanca-0ac6a6b6"
+fen = "rn6r1/1pp1b1k3/P6p1n/5p4/3q6/7a2/2K7/10 b - - 0 50"
+moves = "i8i2 c2c1 d4g1"
+rating = 1400
+themes = []
+
+[[puzzles]]
+id = "capablanca-90e5e8bc"
+fen = "6r3/1p1pk2p1p/pP3p4/2P2P1p2/3nb5/6b3/10/6K3 b - - 1 39"
+moves = "g8i8 g1f1 i8i1"
+rating = 1520
+themes = ["quiet"]
+
+[[puzzles]]
+id = "capablanca-370478ae"
+fen = "rn1b1k4/2p1pbpR1p/1p3p4/1N1p6/3P2P3/P3aP4/1PP1P2B1r/R2BK5 b q g3 0 23"
+moves = "j2j1 h2i1 j1i1 h7h1 i1h1"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "capablanca-3d0e2502"
+fen = "rn1b1kb1n1/pp3p1pA1/3p6/2pN3pR1/P3P1a3/3P2K3/2P3P3/1qB6r b q - 7 39"
+moves = "j1j3 i5i3 j3i3 g3f4 g4e6"
+rating = 1860
+themes = []
+
+[[puzzles]]
+id = "capablanca-fe540281"
+fen = "rnabq3r1/p1pp2pC1p/3k1p2p1/3Ap5/5P4/4B4N/1P1PP1PPPP/RN3K3R w KQ - 4 15"
+moves = "d5b4 c7c5 e3c5 d6e6 h7g7"
+rating = 1860
+themes = []
+
+[[puzzles]]
+id = "capablanca-7c0dfbdf"
+fen = "5k2r1/2Q2b3p/4p1pp2/p7p1/3B1P3N/P5P3/1P2K2PPP/2R6R w - - 1 35"
+moves = "c7d8 f7e8 d8f6 e8f7 c1c8"
+rating = 1870
+themes = []
+
+[[puzzles]]
+id = "capablanca-fb20c753"
+fen = "rn1b1kb1nr/1ppa1p2pp/1p2p2p1B/4P5/5c4/P1PPKB1P1P/2P3P3/7qN1 b kq - 1 20"
+moves = "h1c1 e3f2 d7c5 f2g3 c1i1"
+rating = 1880
+themes = []

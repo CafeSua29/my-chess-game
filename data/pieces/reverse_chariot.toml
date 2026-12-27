@@ -1,0 +1,11 @@
+# Slides straight forward and straight back.
+id = "reverse_chariot"
+name = "Reverse Chariot"
+symbol = "R"
+glyph = "反"
+value = 300
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]

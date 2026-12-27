@@ -1,0 +1,6 @@
+id = "current_south"
+name = "Dòng chảy về phía Trắng"
+name_en = "Current towards White"
+symbol = ","
+# Like current_north, towards White's side (rank 1).
+drift = [0, -1]

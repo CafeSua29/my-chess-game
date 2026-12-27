@@ -1,0 +1,6 @@
+id = "janggi"
+name = "Janggi (cờ Triều Tiên)"
+name_en = "Janggi (Korean chess)"
+width = 9
+height = 10
+base = "janggi"

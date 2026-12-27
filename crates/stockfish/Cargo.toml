@@ -1,0 +1,16 @@
+[package]
+name = "chess-stockfish"
+description = "Stockfish as an outside UCI engine for chess. It runs as its own process because it is GPL-3."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+chess-core = { workspace = true }
+chess-brain = { workspace = true }
+chess-fsf = { workspace = true }
+flate2 = { workspace = true }
+
+[dev-dependencies]
+chess-data = { workspace = true }

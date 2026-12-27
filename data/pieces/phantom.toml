@@ -1,0 +1,20 @@
+# Slides up to three squares diagonally or steps one square orthogonally. Stealth.
+id = "phantom"
+name = "Phantom"
+symbol = "P"
+glyph = "Ph"
+value = 330
+family = "arcane"
+icon = "ghost"
+stealth = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 3
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

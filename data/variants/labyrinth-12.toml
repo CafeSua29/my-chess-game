@@ -1,0 +1,30 @@
+id = "labyrinth-12"
+name = "Mê cung"
+name_en = "Labyrinth"
+description = "Bàn 12x12 không sương, cắt ngang bởi hai hàng tường có cửa. Quân bất kỳ dừng trên một cần gạt (d4, i9) thì mọi cửa đổi trạng thái: cửa mở thì đóng, cửa đóng thì mở (quân đứng ở cửa vừa đóng bị đẩy ra). Hai cổng một chiều: vào f3 thì ra f10, vào g10 thì ra g3. Quân (trừ Vua) tới kho báu (a9, l4) thì hóa thành Rồng. Bắt vua đối thủ để thắng."
+description_en = "12x12 board without fog, cut across by two rows of walls with gates. Any piece that stops on a lever (d4, i9) flips every gate: open gates close and closed gates open (a piece standing in a gate that closes is pushed out). Two one-way portals: step onto f3 to come out on f10, onto g10 to come out on g3. A piece (not the king) that reaches a treasure (a9, l4) becomes a Dragon. Capture the enemy king to win."
+width = 12
+height = 12
+pieces = ["king", "queen", "rook", "bishop", "knight", "pawn", "dragon"]
+fog = false
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "2rnbqkbnr2",
+    "2pppppppp2",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "12",
+    "2PPPPPPPP2",
+    "2RNBQKBNR2",
+]
+
+tiles = ["wall", "gate", "gate_open", "lever", "treasure"]
+map = ["12", "12", "12", "$7?3", "12", "=:==|==|==:=", "=:==|==|==:=", "12", "3?7$", "12", "12", "12"]
+# [entrance, exit]: only the entrance sends pieces on.
+one_way_portals = [["f3", "f10"], ["g10", "g3"]]

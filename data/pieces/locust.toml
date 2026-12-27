@@ -1,0 +1,22 @@
+# Moves like a queen without capturing. Captures by jumping over the first piece on a queen
+# line onto the empty square right behind it.
+id = "locust"
+name = "Châu chấu"
+name_en = "Locust"
+symbol = "L"
+glyph = "Lc"
+value = 550
+family = "original"
+icon = "grasshopper"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"

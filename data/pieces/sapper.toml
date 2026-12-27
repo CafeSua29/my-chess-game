@@ -1,0 +1,17 @@
+# Steps like a king and never captures by landing: it captures the piece right in front of the
+# square it steps to, and the enemy pieces on the corners of the rectangle it forms with its king.
+id = "sapper"
+name = "Sapper"
+symbol = "P"
+glyph = "Sa"
+value = 350
+family = "legion"
+icon = "axe"
+approaches = true
+coordinates = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"

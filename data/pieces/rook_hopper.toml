@@ -1,0 +1,14 @@
+# A grasshopper on rook lines only.
+id = "rook_hopper"
+name = "Rookhopper"
+symbol = "R"
+glyph = "Rh"
+value = 100
+family = "fairy"
+icon = "grasshopper"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 1

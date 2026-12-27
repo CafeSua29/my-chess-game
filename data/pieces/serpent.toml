@@ -1,0 +1,17 @@
+# Steps one square orthogonally, then may go on up to two squares diagonally, away from where it
+# started (a short Manticore).
+id = "serpent"
+name = "Serpent"
+symbol = "S"
+glyph = "Sv"
+value = 420
+cost = 560
+family = "arcane"
+icon = "snake"
+
+[[moves]]
+kind = "bent"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+turn = "diagonal"
+max = 3

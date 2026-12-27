@@ -1,0 +1,21 @@
+# Moves like a queen without capturing, and captures by hopping over one piece in any of the
+# eight directions (a cannon that also shoots diagonally).
+id = "catapult"
+name = "Catapult"
+symbol = "C"
+glyph = "Cq"
+value = 600
+family = "arcane"
+icon = "siege"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"

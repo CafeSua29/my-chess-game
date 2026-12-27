@@ -1,0 +1,9 @@
+id = "forced"
+layer = "rule"
+name = "Bắt buộc ăn"
+name_en = "Forced captures"
+description = "Có nước ăn quân thì phải ăn (được chọn nước ăn nào), như cờ đam."
+description_en = "When a capture is possible, a capture must be played (any of them), as in checkers."
+order = 8
+win = "checkmate"
+forced_capture = true

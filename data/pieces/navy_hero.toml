@@ -1,0 +1,39 @@
+# Cờ Tư Lệnh: what the Navy becomes once it threatens the enemy Commander or is left alone.
+# A hero: one step further, and in every direction.
+id = "navy_hero"
+name = "Hải quân anh hùng"
+name_en = "Heroic Navy"
+symbol = "V"
+value = 900
+family = "commander"
+icon = "navy_hero"
+tags = ["ship"]
+carries = 2
+carries_tags = ["foot", "tank", "aircraft"]
+flak = [1, 0]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+max = 5
+blocked_by = ["ship"]
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+max = 5
+blocked_by = ["ship"]
+targets = ["ship"]
+remote = "when_barred"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0], [3, 0], [4, 0], [1, 1], [2, 2], [3, 3], [4, 4]]
+symmetry = "rotate4"
+mode = "capture"
+targets = ["land", "aircraft"]
+remote = "when_barred"

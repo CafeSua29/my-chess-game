@@ -1,0 +1,15 @@
+# A bishop that must go at least two squares (Tamerlane chess).
+id = "picket"
+name = "Picket"
+symbol = "I"
+glyph = "Pk"
+value = 300
+cost = 170
+family = "historic"
+icon = "mitre"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+min = 2

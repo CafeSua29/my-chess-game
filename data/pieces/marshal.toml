@@ -1,0 +1,15 @@
+# Moves like a king. After its move it also captures the enemy pieces on the corners of the
+# rectangle it forms with its king.
+id = "marshal"
+name = "Marshal"
+symbol = "M"
+glyph = "Ms"
+value = 400
+family = "legion"
+icon = "coronet"
+coordinates = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

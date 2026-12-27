@@ -1,0 +1,21 @@
+id = "pin"
+group = "mates"
+order = 4
+title = "Ghim và xiên"
+title_en = "Pin and Skewer"
+piece = "bishop"
+variant = "standard"
+
+[[steps]]
+text = "Quân đứng chắn trước Vua thì không rời chỗ được: nó bị ghim. Ghim Xe đen bằng Tượng."
+text_en = "A piece that shields its king cannot leave: it is pinned. Pin the black rook with your bishop."
+fen = "6k1/8/8/3r4/8/8/6K1/1B6 w - - 0 1"
+goal = "play"
+solution = "b1a2"
+
+[[steps]]
+text = "Xiên là ngược lại: Vua phải tránh, để lộ quân phía sau. Chiếu Vua để ăn Hậu ở nước sau."
+text_en = "A skewer is the reverse: the king has to step aside and uncovers the piece behind. Give check to win the queen next move."
+fen = "3q4/8/8/3k4/8/8/7K/6R1 w - - 0 1"
+goal = "play"
+solution = "g1d1"

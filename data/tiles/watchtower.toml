@@ -1,0 +1,7 @@
+id = "watchtower"
+name = "Tháp canh"
+name_en = "Watchtower"
+symbol = "!"
+# Under fog, a piece standing here sees every square within 3 king steps (or its own sight, when
+# that is larger).
+sight = 3

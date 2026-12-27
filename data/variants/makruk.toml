@@ -1,0 +1,31 @@
+id = "makruk"
+name = "Makruk (cờ Thái)"
+name_en = "Makruk (Thai chess)"
+description = "Cờ Thái trên bàn 8x8, không sương: Khon (S) đi chéo hoặc tiến 1 ô, Met (M) đi chéo 1 ô, tốt Bia xuất phát ở hàng 3 và được phong thành Met từ hàng 6. Không nhập thành. Chiếu hết để thắng. Hết Bia trên bàn thì bên yếu hơn đếm nước của mình: quá 64 nước là hòa; khi bên đó chỉ còn Vua thì đếm từ số quân trên bàn và giới hạn theo quân mạnh nhất của bên kia (hai Xe 8, một Xe 16, hai Khon 22, một Khon 44, hai Mã 32, còn lại 64)."
+description_en = "Thai chess on an 8x8 board without fog: the Khon (S) moves one square diagonally or straight ahead, the Met (M) one square diagonally, the Bia pawns start on the third rank and promote to a Met from the sixth. No castling. Checkmate to win. Once no Bia is left, the weaker side counts its moves: past 64 the game is drawn; when that side has only its king, the count starts from the number of pieces on the board and the limit follows the strongest piece of the other side (two rooks 8, one rook 16, two Khon 22, one Khon 44, two knights 32, anything else 64)."
+width = 8
+height = 8
+pieces = ["bia", "knight", "khon", "rukh", "ferz", "shah"]
+fog = false
+win = "checkmate"
+max_plies = 0
+# Each king stands to the left of its met, seen from its own side.
+setup = ["rnsmksnr", "8", "pppppppp", "8", "8", "PPPPPPPP", "8", "RNSKMSNR"]
+
+[symbols]
+ferz = "M"
+
+# The counting rule: board is the limit while both sides have pieces; the others, with one and with
+# two or more of the piece, are the limits against a lone king.
+[counting]
+board = 64
+
+[counting.pieces]
+rukh = [16, 8]
+khon = [44, 22]
+knight = [64, 32]
+
+# A bia that moves into or inside the last three ranks may promote.
+[[zones]]
+id = "promotion_zone"
+squares = ["a6:h8"]

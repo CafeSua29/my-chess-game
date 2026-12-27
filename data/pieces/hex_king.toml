@@ -1,0 +1,14 @@
+# King of hexagonal chess: one step to any of the six neighbouring cells, or one step along a
+# diagonal (the six cells two edges away through a corner). Coordinates are axial: (1, 0) is the
+# neighbour up and to the right, (0, 1) straight up, (-1, 1) up and to the left.
+id = "hex_king"
+name = "Vua lục giác"
+name_en = "Hex King"
+symbol = "K"
+value = 0
+family = "hex"
+royal = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

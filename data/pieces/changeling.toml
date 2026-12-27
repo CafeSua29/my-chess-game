@@ -1,0 +1,22 @@
+# Steps like a king or a knight without capturing; captures each enemy piece only the way that
+# piece captures.
+id = "changeling"
+name = "Changeling"
+symbol = "N"
+glyph = "Cl"
+value = 400
+family = "legion"
+icon = "mask"
+copies = "victims"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "move"

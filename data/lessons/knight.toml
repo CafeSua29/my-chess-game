@@ -1,0 +1,31 @@
+id = "knight"
+group = "pieces"
+order = 5
+title = "Mã"
+title_en = "The Knight"
+piece = "knight"
+variant = "standard"
+
+[[steps]]
+text = "Mã đi hình chữ L: hai ô thẳng rồi một ô ngang. Tới ô có dấu."
+text_en = "The knight moves in an L: two squares straight, then one to the side. Reach the marked square."
+fen = "6k1/8/8/8/8/8/8/1N4K1 w - - 0 1"
+goal = "reach"
+targets = "c3"
+solution = "b1c3"
+
+[[steps]]
+text = "Mã nhảy qua đầu quân khác. Ăn Tốt đen."
+text_en = "The knight jumps over other pieces. Take the black pawn."
+fen = "6k1/8/8/8/8/2p5/PPP5/1N4K1 w - - 0 1"
+goal = "reach"
+targets = "c3"
+solution = "b1c3"
+
+[[steps]]
+text = "Ăn cả hai Tốt trong ba nước."
+text_en = "Take both pawns in three moves."
+fen = "6k1/8/8/3p4/5p2/8/8/1N4K1 w - - 0 1"
+goal = "reach"
+targets = "d5 f4"
+solution = "b1c3 c3d5 d5f4"

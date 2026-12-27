@@ -1,0 +1,17 @@
+{
+  "version": "Pikafish-2026-09-06",
+  "url": "https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2026-09-06/Pikafish.2026-09-06.7z",
+  "size": 53603424,
+  "sha256": "41952bbfe2520faceb5902c69e6ab4845cc999841d2b49a95cc1be7867a25e5b",
+  "home": "https://www.pikafish.com",
+  "source": "https://github.com/official-pikafish/Pikafish/tree/Pikafish-2026-09-06",
+  "notice": [
+    "Pikafish 2026-09-06, by the Pikafish developers (AUTHORS in this folder).",
+    "Engine: GNU General Public License, version 3 (Copying.txt in this folder).",
+    "Network (pikafish.nnue): NNUE-License.md in this folder; no commercial use without permission.",
+    "Fog Chess runs it as a separate program; it is not built into Fog Chess.",
+    "Source code of this exact version: https://github.com/official-pikafish/Pikafish/tree/Pikafish-2026-09-06",
+    "Downloaded from: https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2026-09-06/Pikafish.2026-09-06.7z",
+    ""
+  ]
+}

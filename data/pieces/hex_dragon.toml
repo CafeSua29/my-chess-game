@@ -1,0 +1,16 @@
+# Hexagonal fairy piece (roadmap 33): the hex rook's slides and one step along a diagonal, like the promoted rook of shogi.
+id = "hex_dragon"
+name = "Long vương lục giác"
+name_en = "Hex Dragon King"
+symbol = "D"
+value = 650
+family = "hex_fairy"
+icon = "dragon"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

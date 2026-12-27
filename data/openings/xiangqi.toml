@@ -1,0 +1,203 @@
+# Named openings of xiangqi (roadmap 47). Each line is the shortest usual one that shows the opening;
+# `crates/host/tests/study.rs` plays it through and checks that it is recognised by its own name.
+variant = "xiangqi"
+
+[[openings]]
+id = "central-cannon"
+name = "Đương Đầu Pháo"
+name_en = "Central Cannon"
+about = "Pháo vào giữa, nhắm thẳng Tốt giữa: khai cuộc tấn công phổ biến nhất."
+about_en = "The cannon goes to the middle and aims at the central soldier: the most common attacking opening."
+moves = "h3e3"
+
+[[openings]]
+id = "screen-horses"
+name = "Trung Pháo đối Bình Phong Mã"
+name_en = "Central Cannon against Screen Horses"
+about = "Đen lên hai Mã giữ Tốt giữa: thế trận vững nhất để chống Trung Pháo."
+about_en = "Black brings out both horses to guard the central soldier: the soundest defence against the central cannon."
+moves = "h3e3 h10g8 h1g3 i10h10 i1h1 b10c8"
+
+[[openings]]
+id = "chariot-crosses-river"
+name = "Trung Pháo Quá Hà Xa đối Bình Phong Mã"
+name_en = "Central Cannon with a Chariot across the River against Screen Horses"
+about = "Xe Đỏ qua sông ép cánh Mã của Đen."
+about_en = "Red's chariot crosses the river and presses the wing of Black's horse."
+moves = "h3e3 h10g8 h1g3 i10h10 i1h1 b10c8 c4c5 g7g6 h1h7"
+
+[[openings]]
+id = "chariot-on-river"
+name = "Trung Pháo Tuần Hà Xa đối Bình Phong Mã"
+name_en = "Central Cannon with a Chariot on the River against Screen Horses"
+about = "Xe Đỏ đứng ở bờ sông của mình, vừa thủ vừa chờ đổi Tốt."
+about_en = "Red's chariot stays on its own river bank, guarding and waiting to trade soldiers."
+moves = "h3e3 h10g8 h1g3 i10h10 i1h1 b10c8 g4g5 c7c6 h1h5"
+
+[[openings]]
+id = "fifth-seventh-cannons"
+name = "Ngũ Thất Pháo đối Bình Phong Mã"
+name_en = "Fifth and Seventh File Cannons against Screen Horses"
+about = "Pháo thứ hai sang cột 7, nhắm cánh Mã phải của Đen."
+about_en = "The second cannon goes to the seventh file and aims at Black's horse there."
+moves = "h3e3 h10g8 h1g3 i10h10 i1h1 b10c8 b1a3 g7g6 b3c3"
+
+[[openings]]
+id = "fifth-sixth-cannons"
+name = "Ngũ Lục Pháo đối Bình Phong Mã"
+name_en = "Fifth and Sixth File Cannons against Screen Horses"
+about = "Pháo thứ hai sang cột 6, dọn đường cho Xe ra nhanh mà vẫn chắc."
+about_en = "The second cannon goes to the sixth file and clears the way for the chariot, safely."
+moves = "h3e3 h10g8 h1g3 i10h10 i1h1 b10c8 g4g5 c7c6 b1a3 a7a6 b3d3"
+
+[[openings]]
+id = "fifth-eighth-cannons"
+name = "Ngũ Bát Pháo đối Bình Phong Mã"
+name_en = "Fifth and Eighth File Cannons against Screen Horses"
+about = "Pháo thứ hai qua sông ở cột 8, khóa cánh phải của Đen."
+about_en = "The second cannon crosses the river on the eighth file and ties up Black's right wing."
+moves = "h3e3 h10g8 h1g3 i10h10 i1h1 b10c8 g4g5 c7c6 b1a3 a7a6 b3b7"
+
+[[openings]]
+id = "fifth-ninth-cannons"
+name = "Ngũ Cửu Pháo đối Bình Phong Mã bình Pháo đổi Xe"
+name_en = "Fifth and Ninth File Cannons against Screen Horses trading Chariots"
+about = "Đen dời Pháo ra biên mời đổi Xe; Đỏ giữ Xe và đưa Pháo ra biên."
+about_en = "Black moves a cannon to the edge and offers to trade chariots; Red keeps his and puts a cannon on the other edge."
+moves = "h3e3 h10g8 h1g3 i10h10 i1h1 b10c8 c4c5 g7g6 h1h7 h8i8 h7g7 i8i9 b1c3 d10e9 b3a3"
+
+[[openings]]
+id = "sandwiched-horses"
+name = "Trung Pháo đối Phản Cung Mã"
+name_en = "Central Cannon against Sandwiched Horses"
+about = "Đen để một Pháo ở góc Sĩ giữa hai Mã, linh hoạt và nhiều phản công."
+about_en = "Black puts a cannon on the advisor's corner between his horses: flexible, with many counterattacks."
+moves = "h3e3 b10c8 h1g3 h8f8 i1h1 h10g8"
+
+[[openings]]
+id = "single-horse"
+name = "Trung Pháo đối Đơn Đề Mã"
+name_en = "Central Cannon against the Single Horse"
+about = "Một Mã giữ Tốt giữa, Mã kia ra biên: ra quân nhanh nhưng trung lộ mỏng."
+about_en = "One horse guards the central soldier and the other goes to the edge: quick, but thin in the middle."
+moves = "h3e3 b10c8 h1g3 h10i8"
+
+[[openings]]
+id = "three-step-tiger"
+name = "Trung Pháo đối Tam Bộ Hổ"
+name_en = "Central Cannon against the Three Step Tiger"
+about = "Đen ra Mã, ra Xe rồi dời Pháo ra biên: chỉ ba nước là cánh phải đã triển khai xong."
+about_en = "Black brings out a horse and a chariot and moves the cannon to the edge: one wing is ready in three moves."
+moves = "h3e3 h10g8 h1g3 i10h10 c4c5 h8i8"
+
+[[openings]]
+id = "same-direction-cannons"
+name = "Thuận Pháo"
+name_en = "Same Direction Cannons"
+about = "Đen cũng vào Pháo giữa ở cùng một cánh: hai bên đối công."
+about_en = "Black brings the cannon of the same wing to the middle too: both sides attack."
+moves = "h3e3 h8e8"
+
+[[openings]]
+id = "same-direction-straight-chariot"
+name = "Thuận Pháo Trực Xa đối Hoành Xa"
+name_en = "Same Direction Cannons, Straight against Sideways Chariot"
+about = "Xe Đỏ ra theo cột, Xe Đen ra theo hàng: thế cơ bản của Thuận Pháo."
+about_en = "Red's chariot comes out along the file and Black's along the rank: the basic line of this opening."
+moves = "h3e3 h8e8 h1g3 h10g8 i1h1 i10i9"
+
+[[openings]]
+id = "opposite-direction-cannons"
+name = "Nghịch Pháo"
+name_en = "Opposite Direction Cannons"
+about = "Đen vào Pháo giữa từ cánh kia (còn gọi Liệt Pháo): đối công quyết liệt nhất."
+about_en = "Black brings the cannon of the other wing to the middle: the sharpest of the attacking lines."
+moves = "h3e3 b8e8"
+
+[[openings]]
+id = "palace-corner-cannon"
+name = "Sĩ Giác Pháo"
+name_en = "Palace Corner Cannon"
+about = "Pháo sang góc Sĩ cùng cánh: kín đáo, chuyển được sang nhiều thế trận."
+about_en = "The cannon goes to the near corner of the palace: quiet, and it can turn into many formations."
+moves = "h3f3"
+
+[[openings]]
+id = "cross-palace-cannon"
+name = "Quá Cung Pháo"
+name_en = "Cross Palace Cannon"
+about = "Pháo qua cung sang góc Sĩ bên kia: dồn lực cho một cánh."
+about_en = "The cannon crosses the palace to its far corner: the forces gather on one wing."
+moves = "h3d3"
+
+[[openings]]
+id = "cross-palace-against-central"
+name = "Quá Cung Pháo đối Trung Pháo"
+name_en = "Cross Palace Cannon against the Central Cannon"
+about = "Đen vào Pháo giữa ngay, giành thế công khi Đỏ đi chậm."
+about_en = "Black takes the middle with a cannon at once and seizes the attack."
+moves = "h3d3 h8e8"
+
+[[openings]]
+id = "golden-hook-cannon"
+name = "Kim Câu Pháo"
+name_en = "Golden Hook Cannon"
+about = "Pháo sang cột 7, nhắm Tốt và Tượng của Đen; ít gặp."
+about_en = "The cannon goes to the seventh file and aims at a soldier and an elephant; seldom seen."
+moves = "h3c3"
+
+[[openings]]
+id = "elephant"
+name = "Phi Tượng Cuộc"
+name_en = "Elephant Opening"
+about = "Lên Tượng trước để thủ chắc, chờ đối thủ lộ thế trận."
+about_en = "An elephant comes first: a solid start that waits to see what the other side does."
+moves = "g1e3"
+
+[[openings]]
+id = "elephant-against-cannon"
+name = "Phi Tượng Cuộc đối Trung Pháo"
+name_en = "Elephant Opening against the Central Cannon"
+about = "Đen vào Pháo giữa để tấn công thế thủ của Đỏ."
+about_en = "Black takes the middle with a cannon to attack Red's solid formation."
+moves = "g1e3 h8e8"
+
+[[openings]]
+id = "horse"
+name = "Khởi Mã Cuộc"
+name_en = "Horse Opening"
+about = "Lên Mã trước, giữ kín ý đồ; hay chuyển thành Trung Pháo hay Bình Phong Mã."
+about_en = "A horse comes first and hides the plan; it often turns into a central cannon or screen horses."
+moves = "h1g3"
+
+[[openings]]
+id = "horse-against-soldier"
+name = "Khởi Mã đối Tiến Tốt 7"
+name_en = "Horse Opening against the Seventh Soldier"
+about = "Đen tiến Tốt chặn ngay đường Mã của Đỏ."
+about_en = "Black advances the soldier that stands in the way of Red's horse."
+moves = "h1g3 g7g6"
+
+[[openings]]
+id = "immortal-guides-the-way"
+name = "Tiên Nhân Chỉ Lộ"
+name_en = "Immortal Guides the Way"
+about = "Tiến Tốt cột 7 mở đường Mã và dò ý đối thủ."
+about_en = "The soldier of the seventh file opens the way for the horse and asks the other side what it wants."
+moves = "c4c5"
+
+[[openings]]
+id = "soldier-bottom-cannon"
+name = "Tiên Nhân Chỉ Lộ đối Tốt Để Pháo"
+name_en = "Immortal Guides the Way against the Cannon behind the Soldier"
+about = "Đen đặt Pháo sau Tốt cột 3, dọa đẩy Tốt đánh Tượng Đỏ."
+about_en = "Black puts a cannon behind the soldier facing Red's and threatens to push it at the elephant."
+moves = "c4c5 b8c8"
+
+[[openings]]
+id = "opposed-soldiers"
+name = "Đối Binh Cuộc"
+name_en = "Opposed Soldiers"
+about = "Hai bên cùng tiến Tốt ở hai cánh: thế trận còn mở, mỗi bên giữ một đường Mã."
+about_en = "Each side advances a soldier on the other wing: everything is still open, and each keeps a way for a horse."
+moves = "c4c5 g7g6"

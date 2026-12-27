@@ -1,0 +1,18 @@
+# The two steepest knight jumps forward and the two flattest backward.
+id = "crab"
+name = "Crab"
+symbol = "C"
+glyph = "Cr"
+value = 150
+family = "fairy"
+icon = "crab"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "mirror"
+
+[[moves]]
+kind = "leap"
+vectors = [[2, -1]]
+symmetry = "mirror"

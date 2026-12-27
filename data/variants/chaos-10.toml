@@ -1,0 +1,30 @@
+id = "chaos-10"
+name = "Hỗn chiến 10x10"
+name_en = "Chaos 10x10"
+description = "Bàn 10x10, mỗi bên có các quân kỹ năng: Shifter đổi Xe ↔ Tượng sau mỗi nước (H, Y), Squire Errant thành Hậu khi ăn (E), Undying chỉ Vua ăn được (U), Plaguebearer lây cho quân ăn nó (L), Reaver và Whirlwind phải đi thêm một nước sau khi ăn (A, W), Raider đi tối đa 3 ô ngang/dọc qua ô trống, rẽ được (V), Marauder đi 3 bước một lượt (Z), Mimic bắt chước quân địch vừa đi (I), Doppel đi như quân địch đang thấy (D), Blinker dịch chuyển (T). Bốn ô bom giữa bàn nổ khi có quân bước vào. Không sương. Bắt vua đối thủ để thắng."
+description_en = "10x10 board where each side has pieces with abilities: Shifters swap rook ↔ bishop after each move (H, Y), the Squire Errant becomes a queen when it captures (E), only a king can take the Undying (U), the Plaguebearer infects whoever takes it (L), the Reaver and the Whirlwind must move again after a capture (A, W), the Raider walks up to 3 orthogonal squares through empty ones and may turn (V), the Marauder takes 3 steps a turn (Z), the Mimic copies the enemy's last move (I), the Doppel moves like the enemy pieces it sees (D), the Blinker teleports (T). Four bombs in the middle explode when a piece stops on them. No fog. Capture the enemy king to win."
+fog = false
+width = 10
+height = 10
+pieces = [
+    "king", "queen", "marcher", "shifter_rook", "shifter_bishop", "squire_errant", "undying", "plaguebearer",
+    "reaver", "whirlwind", "raider", "marauder", "mimic", "doppel", "blinker",
+]
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "vhtikqduyw",
+    "mmealzaemm",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "MMEALZAEMM",
+    "VHTIKQDUYW",
+]
+
+tiles = ["bomb"]
+# Same row order as setup: the first row is rank 10.
+map = ["10", "10", "10", "10", "2*4*2", "2*4*2", "10", "10", "10", "10"]

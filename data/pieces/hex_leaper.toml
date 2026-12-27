@@ -1,0 +1,19 @@
+# The Long Leaper on hexagons: moves like a queen, takes by jumping over enemy pieces along a line.
+id = "hex_leaper"
+name = "Nhảy dài lục giác"
+name_en = "Hex Long Leaper"
+symbol = "L"
+value = 500
+family = "hex_legion"
+icon = "frog"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "capture"
+multi = true

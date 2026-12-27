@@ -1,0 +1,9 @@
+id = "checks"
+layer = "rule"
+name = "Chiếu ba lần"
+name_en = "Three-check"
+description = "Bên nào chiếu Vua đối thủ đủ ba lần thì thắng. Không chơi cùng sương mù hay mai phục được."
+description_en = "A side that checks the enemy king three times wins. It does not go with fog or ambush."
+order = 16
+win = "checkmate"
+checks_to_win = 3

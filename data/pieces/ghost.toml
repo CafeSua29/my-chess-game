@@ -1,0 +1,22 @@
+# Slides diagonally or steps one square straight. Phases through rocks, and teleport captures
+# cannot take it.
+id = "ghost"
+name = "Bóng ma"
+name_en = "Ghost"
+symbol = "G"
+glyph = "Gh"
+value = 500
+family = "original"
+icon = "ghost"
+tags = ["phasing"]
+warded = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "rotate4"

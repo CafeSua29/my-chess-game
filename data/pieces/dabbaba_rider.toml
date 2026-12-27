@@ -1,0 +1,12 @@
+# Repeats the dabbaba jump in a straight line.
+id = "dabbaba_rider"
+name = "Dabbabarider"
+symbol = "D"
+value = 250
+family = "fairy"
+icon = "siege"
+
+[[moves]]
+kind = "slide"
+vectors = [[2, 0]]
+symmetry = "rotate4"

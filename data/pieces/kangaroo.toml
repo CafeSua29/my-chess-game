@@ -1,0 +1,22 @@
+# Steps like a king without capturing; captures by jumping over enemy pieces along a file or rank,
+# each with an empty square right behind, landing on any empty square beyond.
+id = "kangaroo"
+name = "Kangaroo"
+symbol = "K"
+glyph = "Kg"
+value = 400
+family = "legion"
+icon = "grasshopper"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"
+multi = true

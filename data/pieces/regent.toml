@@ -1,0 +1,15 @@
+# Moves like a queen. After its move it also captures the enemy pieces on the corners of the
+# rectangle it forms with its king.
+id = "regent"
+name = "Regent"
+symbol = "Q"
+glyph = "Rg"
+value = 1000
+family = "legion"
+icon = "crown"
+coordinates = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

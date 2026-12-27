@@ -1,0 +1,26 @@
+# A promoted dragon horse: a queen that straight ahead steps like a lion instead of sliding. It takes
+# one or two steps that way, or one step out and back, or jumps to the second square.
+id = "horned_falcon"
+name = "Horned Falcon"
+symbol = "F"
+glyph = "鷹"
+value = 1000
+family = "shogi"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, -1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1]]
+again = "line"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 2]]

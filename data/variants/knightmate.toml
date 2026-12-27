@@ -1,0 +1,12 @@
+id = "knightmate"
+name = "Knightmate"
+description = "Cờ vua 8x8 không sương, nhưng quân phải bảo vệ là Vua-Mã (K): nó đi như Mã và nhập thành như Vua. Hai Mã được thay bằng hai Thường dân (M), đi như Vua mà không phải quân royal. Chiếu hết Vua-Mã để thắng."
+description_en = "8x8 chess without fog, but the piece to protect is the Royal Knight (K): it moves like a knight and castles like a king. The two knights are replaced by Commoners (M), which move like a king without being royal. Checkmate the Royal Knight to win."
+width = 8
+height = 8
+# The knight is listed so that pawns can still promote to it.
+pieces = ["pawn", "commoner", "bishop", "rook", "queen", "royal_knight", "knight"]
+fog = false
+win = "checkmate"
+max_plies = 0
+setup = ["rmbqkbmr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RMBQKBMR"]

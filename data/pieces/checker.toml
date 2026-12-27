@@ -1,0 +1,25 @@
+# Steps one square diagonally forward. Captures like a draughts man: jumps over an enemy piece
+# right next to it on a diagonal (forward or back) onto the empty square behind, and removes it.
+# Becomes a checker king on the last rank.
+id = "checker"
+name = "Quân đam"
+name_en = "Checker"
+symbol = "C"
+glyph = "Ck"
+value = 150
+family = "original"
+icon = "checker"
+promotes_to = ["checker_king"]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "move"
+
+[[moves]]
+kind = "jump"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "capture"
+max = 1

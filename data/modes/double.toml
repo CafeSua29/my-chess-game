@@ -1,0 +1,9 @@
+id = "double"
+layer = "rule"
+name = "Hai nước mỗi lượt"
+name_en = "Two moves a turn"
+description = "Mỗi lượt đi hai nước, bằng một hay hai quân (kiểu cờ Marseille); lượt đầu tiên của Trắng chỉ một nước."
+description_en = "Each turn is two moves, with one piece or two (as in Marseillais chess); White's first turn is a single move."
+order = 10
+win = "capture_royal"
+moves_per_turn = 2

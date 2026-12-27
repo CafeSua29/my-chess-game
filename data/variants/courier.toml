@@ -1,0 +1,14 @@
+id = "courier"
+name = "Courier 12x8"
+description = "Cờ Courier thời trung cổ trên bàn 12x8, không sương: Courier (B) đi như Tượng, Alfil (E) nhảy chéo 2 ô, Mann (M) đi như Vua, Ferz (F) chéo 1 ô, Schleich (W) ngang dọc 1 ô. Tốt đi 1 ô, phong thành Ferz. Chiếu hết để thắng."
+description_en = "Medieval Courier chess on a 12x8 board without fog: the Courier (B) moves like a bishop, the Alfil (E) jumps two squares diagonally, the Mann (M) moves like a king, the Ferz (F) one square diagonally, the Schleich (W) one square orthogonally. Pawns move one square and promote to a Ferz. Checkmate to win."
+width = 12
+height = 8
+pieces = ["baidaq", "knight", "alfil", "bishop", "commoner", "shah", "ferz", "wazir", "rukh"]
+fog = false
+win = "checkmate"
+max_plies = 0
+setup = ["rnebmkfwbenr", "pppppppppppp", "12", "12", "12", "12", "PPPPPPPPPPPP", "RNEBMKFWBENR"]
+
+[symbols]
+alfil = "E"

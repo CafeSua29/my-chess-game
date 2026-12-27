@@ -1,0 +1,17 @@
+[package]
+name = "chess-cli"
+description = "Command-line tools for Fog Chess: inspect data, play in text mode, run bot matches and perft."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+chess-core = { workspace = true }
+chess-data = { workspace = true }
+chess-brain = { workspace = true }
+chess-fsf = { workspace = true }
+chess-pikafish = { workspace = true }
+chess-stockfish = { workspace = true }
+chess-host = { workspace = true }
+clap = { workspace = true }

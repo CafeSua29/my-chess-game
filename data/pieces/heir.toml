@@ -1,0 +1,15 @@
+# Moves like a king. While it stands within three king steps of a royal piece of its side, that
+# royal piece cannot be captured.
+id = "heir"
+name = "Heir"
+symbol = "H"
+glyph = "He"
+value = 600
+family = "rogue"
+icon = "coronet"
+shields = 3
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

@@ -1,0 +1,31 @@
+id = "glacier-10"
+name = "Sông băng"
+name_en = "Glacier"
+description = "Bàn 10x10 không sương, giữa bàn là một mặt băng mỏng. Quân nào rời một ô băng thì ô đó nứt; lần rời tiếp theo, băng tan thành nước: vào nước là phải dừng lại, chỉ quân bơi hay quân bay mới lướt qua. Khổng lồ băng (G) đóng băng quân địch đứng cạnh, Thủy quái (X) bơi được. Không có chiếu: bắt Vua đối thủ để thắng."
+description_en = "10x10 board without fog, with a sheet of thin ice across the middle. When a piece leaves a square of ice, that square cracks; the next time, it melts into water: a piece that enters water stops there, and only swimmers and flyers glide across. The Frost Giant (G) freezes the enemy pieces next to it, the Kraken (X) swims. There is no check: capture the enemy king to win."
+width = 10
+height = 10
+pieces = ["king", "queen", "rook", "bishop", "knight", "pawn", "frost_giant", "kraken"]
+fog = false
+win = "capture_royal"
+max_plies = 400
+setup = [
+    "rnxbqkbgnr",
+    "pppppppppp",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "PPPPPPPPPP",
+    "RNXBQKBGNR",
+]
+
+tiles = ["thin_ice", "cracked_ice", "water"]
+# Same row order as setup: the first row is rank 10.
+map = ["10", "10", "10", "..//..//..", "//////////", "//////////", "..//..//..", "10", "10", "10"]
+
+[symbols]
+kraken = "X"
+frost_giant = "G"

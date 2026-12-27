@@ -1,0 +1,10 @@
+id = "commander"
+name = "Cờ Tư Lệnh 11×12"
+name_en = "Commander Chess 11×12"
+width = 11
+height = 12
+# Roadmap 30: the rules of a mode go on the mainland between the armies, over the ground.
+base = "commander-chess"
+# Roadmap 37: custom pieces, and those of other games in a mix, take the places of these troops. The
+# navy, the air force, the anti-air guns, the engineers and the headquarters stay.
+stand_ins = ["infantry", "militia", "tank", "artillery"]

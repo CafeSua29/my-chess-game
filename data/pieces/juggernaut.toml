@@ -1,0 +1,18 @@
+# Slides along its file or steps one square sideways. Breaks the rocks it stops on.
+id = "juggernaut"
+name = "Xe phá thành"
+name_en = "Juggernaut"
+symbol = "J"
+glyph = "Jg"
+value = 450
+family = "original"
+icon = "bull"
+tags = ["breaker"]
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [0, -1]]
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0]]

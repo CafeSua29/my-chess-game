@@ -1,0 +1,12 @@
+# A ring of 120 squares for two players (roadmap 40): a 12x12 octagon with a hole of twelve squares
+# in the middle. The middle files end at the hole: a pawn there has to capture its way round it.
+id = "ring-12"
+name = "Vành khuyên 12 · 2 người"
+name_en = "Ring 12 · 2 players"
+width = 12
+height = 12
+shape = "ring"
+players = 2
+corner = 2
+hole = 4
+back = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"]

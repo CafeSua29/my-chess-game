@@ -1,0 +1,16 @@
+# Moves like a queen but never captures by landing: it captures the enemy piece standing right
+# behind its start square when it moves straight away from it (the Withdrawer of Ultima).
+id = "withdrawer"
+name = "Withdrawer"
+symbol = "W"
+glyph = "Wd"
+value = 450
+family = "arcane"
+icon = "lantern"
+withdraws = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"

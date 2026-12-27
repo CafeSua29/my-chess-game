@@ -1,0 +1,21 @@
+# A pawn that may always advance two squares, and may also step diagonally forward without
+# capturing. Captures diagonally only; no en passant.
+id = "marcher"
+name = "Marcher"
+symbol = "M"
+glyph = "Ma"
+value = 130
+family = "rogue"
+icon = "helmet"
+promotes_to = ["queen"]
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"

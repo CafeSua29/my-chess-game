@@ -1,0 +1,18 @@
+# Slides like a bishop or leaps three squares orthogonally.
+id = "peregrine"
+name = "Peregrine"
+symbol = "P"
+glyph = "Pe"
+value = 480
+family = "arcane"
+icon = "bird"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[3, 0]]
+symmetry = "rotate4"

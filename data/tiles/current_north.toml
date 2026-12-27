@@ -1,0 +1,8 @@
+id = "current_north"
+name = "Dòng chảy về phía Đen"
+name_en = "Current towards Black"
+symbol = "'"
+# At the end of a side's turn, each of its pieces standing here drifts one square towards Black's
+# side (rank 8 on a standard board), when that square is free, it may stand there and it is
+# neither a portal entrance nor a bomb.
+drift = [0, 1]

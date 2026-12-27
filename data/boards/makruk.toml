@@ -1,0 +1,6 @@
+id = "makruk"
+name = "Makruk (cờ Thái)"
+name_en = "Makruk (Thai chess)"
+width = 8
+height = 8
+base = "makruk"

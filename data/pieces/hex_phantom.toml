@@ -1,0 +1,18 @@
+# The Phantom on hexagons: hidden until an enemy piece stands next to it.
+id = "hex_phantom"
+name = "Bóng ma lục giác"
+name_en = "Hex Phantom"
+symbol = "P"
+value = 400
+family = "hex_arcane"
+icon = "ghost"
+stealth = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+max = 3
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]

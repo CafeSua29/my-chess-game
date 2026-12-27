@@ -1,0 +1,18 @@
+# Queen plus knight. Teleport captures cannot take it.
+id = "amazon"
+name = "Amazon"
+symbol = "Z"
+value = 1150
+family = "fairy"
+icon = "winged_helm"
+warded = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"

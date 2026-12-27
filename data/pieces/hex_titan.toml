@@ -1,0 +1,13 @@
+# The Titan on hexagons: a queen that pushes the piece it runs into one cell on.
+id = "hex_titan"
+name = "Người khổng lồ lục giác"
+name_en = "Hex Titan"
+symbol = "T"
+value = 1000
+family = "hex_legion"
+icon = "hammer"
+pushes = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

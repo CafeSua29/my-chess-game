@@ -1,0 +1,15 @@
+id = "builders-fog"
+name = "Thợ xây trong sương"
+name_en = "Builders in the fog"
+description = "Sương mù 8x8 với các quân thay đổi bản đồ: Thợ xây (M) đi như Vua và để lại đá ở ô bằng nó rời đi, Tu sĩ rừng (D) để lại rừng (quân đứng trong rừng thì đối thủ không thấy), Phù thủy đầm lầy (W) để lại bùn (quân đứng trong bùn chỉ đi được 1 ô). Người đá (O) chỉ bị quân royal ăn và đập vỡ đá nó bước lên. Sẵn có đá, rừng và bùn giữa bàn. Bắt vua đối thủ để thắng."
+description_en = "8x8 fog of war with pieces that reshape the map: the Mason (M) moves like a king and leaves a rock on every plain square it leaves, the Druid (D) leaves forest (a piece in a forest is hidden from the opponent), the Swamp Witch (W) leaves mud (a piece in mud only moves one square). The Golem (O) can only be taken by royal pieces and breaks the rocks it steps on. Rocks, forest and mud already lie in the middle. Capture the enemy king to win."
+width = 8
+height = 8
+pieces = ["king", "queen", "rook", "bishop", "knight", "pawn", "mason", "druid", "swamp_witch", "golem"]
+fog = true
+win = "capture_royal"
+max_plies = 300
+setup = ["rndqkwmr", "pppooppp", "8", "8", "8", "8", "PPPOOPPP", "RNDQKWMR"]
+
+tiles = ["rock", "forest", "mud"]
+map = ["8", "8", "8", "..#.%.&.", ".&.%.#..", "8", "8", "8"]

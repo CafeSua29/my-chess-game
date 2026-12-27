@@ -1,0 +1,22 @@
+# Slides up to two squares straight or steps one square diagonally. When it dies it comes back
+# in its side's corner.
+id = "hydra"
+name = "Thủy xà"
+name_en = "Hydra"
+symbol = "H"
+glyph = "Hy"
+value = 500
+family = "original"
+icon = "hydra"
+respawns = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 2
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

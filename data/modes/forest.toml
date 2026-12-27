@@ -1,0 +1,11 @@
+id = "forest"
+layer = "rule"
+name = "Rừng"
+name_en = "Forests"
+description = "Rừng mọc ở chỗ ngẫu nhiên khắp bàn: quân đứng trong rừng (trừ Vua) bị che khỏi mắt đối thủ cho tới khi bị dò ra. Rừng đi cùng sương mù (chọn Rừng là có cả Sương mù)."
+description_en = "Forests grow in random places all over the board: a piece standing in a forest (but the king) is hidden from the opponent until it is found. Forests come with the fog of war (choosing Forests turns the fog on)."
+order = 3
+win = "capture_royal"
+fog = true
+terrain = ["forest"]
+terrain_percent = 10

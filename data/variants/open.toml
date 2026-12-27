@@ -1,0 +1,11 @@
+id = "open"
+name = "Open Board"
+description = "Giống Fog of War nhưng không có sương: thấy toàn bộ bàn cờ. Dùng để luyện tập, debug và đo engine."
+description_en = "Like Fog of War but without fog: the whole board is in sight. For practice, debugging and measuring engines."
+width = 8
+height = 8
+pieces = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+fog = false
+win = "capture_royal"
+max_plies = 300
+setup = ["rnbqkbnr", "pppppppp", "8", "8", "8", "8", "PPPPPPPP", "RNBQKBNR"]

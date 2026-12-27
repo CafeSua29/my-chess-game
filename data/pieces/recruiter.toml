@@ -1,0 +1,16 @@
+# Moves like a king. After its move it turns into a marcher, and another marcher stands on the
+# square it left.
+id = "recruiter"
+name = "Recruiter"
+symbol = "C"
+glyph = "Re"
+value = 300
+family = "rogue"
+icon = "flag"
+leaves = "marcher"
+becomes = "marcher"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"

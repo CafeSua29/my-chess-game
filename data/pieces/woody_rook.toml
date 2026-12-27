@@ -1,0 +1,12 @@
+# Wazir plus dabbaba.
+id = "woody_rook"
+name = "Woody Rook"
+symbol = "W"
+value = 280
+family = "fairy"
+icon = "tower"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [2, 0]]
+symmetry = "rotate4"

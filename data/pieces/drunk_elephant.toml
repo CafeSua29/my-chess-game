@@ -1,0 +1,11 @@
+# A king step in every direction except straight back.
+id = "drunk_elephant"
+name = "Drunk Elephant"
+symbol = "E"
+glyph = "酔"
+value = 300
+family = "shogi"
+
+[[moves]]
+kind = "leap"
+vectors = [[0, 1], [1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]

@@ -1,0 +1,16 @@
+# A rook forward and sideways; a king step backward.
+id = "charging_rook"
+name = "Charging Rook"
+symbol = "R"
+glyph = "CR"
+value = 480
+family = "fairy"
+icon = "tower"
+
+[[moves]]
+kind = "slide"
+vectors = [[0, 1], [1, 0], [-1, 0]]
+
+[[moves]]
+kind = "leap"
+vectors = [[0, -1], [1, -1], [-1, -1]]

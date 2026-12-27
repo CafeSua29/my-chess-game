@@ -1,0 +1,20 @@
+# Slides up to three squares orthogonally or steps one square diagonally. Stealth.
+id = "stalker"
+name = "Stalker"
+symbol = "S"
+glyph = "St"
+value = 450
+family = "arcane"
+icon = "cat"
+stealth = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+max = 3
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

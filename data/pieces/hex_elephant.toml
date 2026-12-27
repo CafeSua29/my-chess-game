@@ -1,0 +1,12 @@
+# Hexagonal fairy piece (roadmap 33): one or two steps along a diagonal, jumping over the first cell, so it stays on cells of one colour like the hex bishop.
+id = "hex_elephant"
+name = "Voi lục giác"
+name_en = "Hex Elephant"
+symbol = "E"
+value = 250
+family = "hex_fairy"
+icon = "elephant"
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2], [2, 2], [-2, -2], [4, -2], [-4, 2], [2, -4], [-2, 4]]

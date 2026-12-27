@@ -1,0 +1,14 @@
+# The Comet on hexagons: two to four cells along any line, never one.
+id = "hex_comet"
+name = "Sao chổi lục giác"
+name_en = "Hex Comet"
+symbol = "T"
+value = 420
+family = "hex_arcane"
+icon = "star"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+min = 2
+max = 4

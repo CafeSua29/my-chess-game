@@ -1,0 +1,11 @@
+id = "rook"
+name = "Rook"
+symbol = "R"
+value = 500
+family = "chess"
+castle_partner = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"

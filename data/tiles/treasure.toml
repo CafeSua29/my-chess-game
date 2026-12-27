@@ -1,0 +1,7 @@
+id = "treasure"
+name = "Kho báu"
+name_en = "Treasure"
+symbol = "$"
+# The first non-royal piece to end a move here becomes a dragon, and the treasure is gone (the
+# square turns plain). The variant must have the dragon.
+transforms_to = "dragon"

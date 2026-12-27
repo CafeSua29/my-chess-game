@@ -1,0 +1,9 @@
+id = "facedown"
+layer = "rule"
+name = "Cờ úp"
+name_en = "Face-down pieces"
+description = "Mỗi bên xáo quân của mình rồi đặt úp, trừ Vua (Tướng). Quân úp đi như quân vốn đứng ở ô đó; đi xong nước đầu thì lật lên và từ đó là chính nó. Không ai biết dưới quân úp là gì; ăn một quân úp thì chỉ người ăn được xem."
+description_en = "Every side shuffles its pieces and sets them face down, all but the king (the General). A piece that is face down moves like the one that usually stands on its square; its first move turns it up, and from then on it is what it really is. Nobody knows what lies under a piece; when one is taken face down, only who took it gets to see it."
+order = 31
+win = "checkmate"
+facedown = true

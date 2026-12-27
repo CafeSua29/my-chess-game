@@ -1,0 +1,14 @@
+# The Phalanx on hexagons: one step straight; takes what it steps up to and what it pins.
+id = "hex_phalanx"
+name = "Đội hình kẹp lục giác"
+name_en = "Hex Phalanx"
+symbol = "P"
+value = 300
+family = "hex_legion"
+icon = "helmet_plume"
+approaches = true
+pinches = true
+
+[[moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]

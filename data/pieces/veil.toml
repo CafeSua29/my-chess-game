@@ -1,0 +1,14 @@
+# Moves like a bishop. Under fog the pieces of its side next to it are hidden from the enemy.
+id = "veil"
+name = "Veil"
+symbol = "V"
+glyph = "Ve"
+value = 350
+family = "legion"
+icon = "mask"
+cloaks = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"

@@ -1,0 +1,83 @@
+id = "janggi"
+name = "Janggi (cờ tướng Triều Tiên)"
+name_en = "Janggi (Korean chess)"
+description = "Cờ tướng của người Triều Tiên trên bàn 9x10, không sông, không sương. Tướng đứng giữa cung; Tướng, Sĩ, Xe, Pháo, Tốt đi được theo đường chéo kẻ trong cung. Pháo phải nhảy qua một quân cả khi đi lẫn khi ăn, nhưng không nhảy qua Pháo và không ăn Pháo. Tượng đi một bước thẳng rồi hai bước chéo, Mã bị cản chân, Tốt đi ngang được ngay từ đầu. Được bỏ lượt khi không bị chiếu. Hai Tướng đối mặt thì bên tới lượt phải tránh, hoặc bỏ lượt để kết thúc ván (bikjang). Trước ván mỗi bên chọn chỗ cho Mã và Tượng, bên đi sau chọn trước. Chiếu hết để thắng; ván đáng lẽ hòa thì tính điểm quân còn lại: Xe 13, Pháo 7, Mã 5, Tượng 3, Sĩ 3, Tốt 2, bên đi sau cộng 1,5."
+description_en = "Korean chess on a 9x10 board, without a river and without fog. The General starts in the middle of the palace; Generals, Guards, Chariots, Cannons and Soldiers may follow the diagonals drawn in the palaces. Cannons jump over one piece both to move and to capture, but never over a cannon, and never capture one. Elephants go one step straight and two diagonally, Horses can be blocked, Soldiers move sideways from the start. You may pass when not in check. When the two Generals face each other, the side to move must part them, or pass and end the game (bikjang). Before the game each side chooses where its Horses and Elephants stand; the player who moves second chooses first. Checkmate to win; a game that would be drawn goes by the pieces left: Chariot 13, Cannon 7, Horse 5, Elephant 3, Guard 3, Soldier 2, and 1.5 more for the player who moves second."
+width = 9
+height = 10
+pieces = [
+    "palace_general", "palace_guard", "palace_chariot", "palace_cannon", "palace_soldier",
+    "horse", "janggi_elephant",
+]
+fog = false
+win = "checkmate"
+max_plies = 400
+pass = true
+bikjang = true
+setup = [
+    "rhea1aehr",
+    "4g4",
+    "1c5c1",
+    "s1s1s1s1s",
+    "9",
+    "9",
+    "S1S1S1S1S",
+    "1C5C1",
+    "4G4",
+    "RHEA1AEHR",
+]
+
+# A side that repeats the position by checking for ever loses.
+[perpetual]
+
+# A game that would be drawn (the generals face each other, both pass, the position repeats, 400
+# plies) goes to the side whose pieces left are worth more. Black, who moves second, gets 1.5 more,
+# so nobody ends level.
+[points]
+counts = "kept"
+second_tenths = 15
+
+[points.pieces]
+palace_general = 0
+palace_guard = 3
+palace_chariot = 13
+palace_cannon = 7
+palace_soldier = 2
+horse = 5
+janggi_elephant = 3
+
+# Where the horses and elephants stand, left to right as their own player sees them. Black chooses
+# before White.
+[[lineups]]
+id = "inner"
+name = "Hai Tượng ở trong"
+name_en = "Elephants inside"
+squares = { b1 = "horse", c1 = "janggi_elephant", g1 = "janggi_elephant", h1 = "horse" }
+
+[[lineups]]
+id = "outer"
+name = "Hai Tượng ở ngoài"
+name_en = "Elephants outside"
+squares = { b1 = "janggi_elephant", c1 = "horse", g1 = "horse", h1 = "janggi_elephant" }
+
+[[lineups]]
+id = "left"
+name = "Hai Tượng bên trái Mã"
+name_en = "Elephants left of the Horses"
+squares = { b1 = "janggi_elephant", c1 = "horse", g1 = "janggi_elephant", h1 = "horse" }
+
+[[lineups]]
+id = "right"
+name = "Hai Tượng bên phải Mã"
+name_en = "Elephants right of the Horses"
+squares = { b1 = "horse", c1 = "janggi_elephant", g1 = "horse", h1 = "janggi_elephant" }
+
+# Zones are written from White's side; Black gets the mirror image.
+[[zones]]
+id = "palace"
+squares = ["d1:f3"]
+
+# The points of both palaces that the drawn diagonals join.
+[[zones]]
+id = "palace_lines"
+squares = ["d1", "f1", "e2", "d3", "f3", "d10", "f10", "e9", "d8", "f8"]

@@ -1,0 +1,15 @@
+# The Inquisitor on hexagons: up to three cells along any line; what it takes joins its side.
+id = "hex_inquisitor"
+name = "Phán quan lục giác"
+name_en = "Hex Inquisitor"
+symbol = "Q"
+value = 800
+family = "hex_arcane"
+icon = "mitre_cross"
+withdraws = true
+converts = true
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+max = 3

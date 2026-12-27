@@ -1,0 +1,15 @@
+# Slides two to four squares in any direction: it cannot stop next to where it started.
+id = "comet"
+name = "Comet"
+symbol = "C"
+glyph = "Ct"
+value = 500
+family = "arcane"
+icon = "star"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+min = 2
+max = 4

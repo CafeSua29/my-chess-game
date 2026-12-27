@@ -1,0 +1,11 @@
+# Never moves. Pieces of its side next to it may also move like a rook.
+id = "totem"
+name = "Vật tổ"
+name_en = "Totem"
+symbol = "T"
+glyph = "To"
+value = 250
+family = "original"
+icon = "totem"
+immobile = true
+grants = "rook"

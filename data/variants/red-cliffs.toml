@@ -1,0 +1,94 @@
+id = "red-cliffs"
+name = "Trận Xích Bích"
+name_en = "Red Cliffs"
+description = "Cờ Tam Quốc có con nước lên xuống. Cứ 30 lượt đi, bờ sông của ba nước ngập rồi lại cạn: lần đầu nước từ ngã ba chảy ra ba nhánh, lần sau gió đổi chiều, nước đổ ngược về ngã ba. Quân trượt vào nước thì phải dừng lại, và cuối lượt quân của nước vừa đi đang đứng trong nước trôi một điểm theo dòng. Các đường b, e và h luôn cạn. Bắt Chúa công của một nước thì thu phục mọi quân còn lại của nước đó; nước cuối cùng còn Chúa công thắng."
+description_en = "Three Kingdoms with a tide. Every 30 moves the banks of the three kingdoms are flooded, then fall dry again: the first time the water runs out of the fork along the three arms, the next time the wind turns and it runs back into the fork. A sliding piece that enters the water has to stop, and at the end of each turn the pieces of the kingdom that moved drift one point downstream. The files b, e and h always stay dry. Taking a kingdom's Lord wins over all of its remaining pieces; the last kingdom with a Lord wins."
+width = 9
+height = 15
+players = 3
+geometry = "kingdoms"
+pieces = ["kingdom_general", "advisor", "elephant", "horse", "chariot", "cannon", "soldier", "kingdom_banner"]
+fog = false
+win = "capture_royal"
+annex = true
+max_plies = 600
+repetition = 3
+tiles = ["river_east", "river_west"]
+# Shu's half (ranks 1-5); Wei and Wu get theirs in ranks 6-10 and 11-15.
+setup = [
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "9",
+    "S1S1S1S1S",
+    "9",
+    "1CF3FC1",
+    "9",
+    "RHEAGAEHR",
+]
+
+# A position that occurs three times is a draw, unless somebody kept checking or kept chasing the
+# same piece: that player is out, and the others play on.
+[perpetual]
+chase = true
+free = ["soldier"]
+prized = ["chariot"]
+
+# Zones are written for Shu and go round to the others: the far side is both other halves.
+[[zones]]
+id = "palace"
+squares = ["d1:f3"]
+
+[[zones]]
+id = "home_side"
+squares = ["a1:i5"]
+
+[[zones]]
+id = "far_side"
+squares = ["a6:i15"]
+
+# Roadmap 39. The water rises at ply 30, 150, 270... and runs out of the fork: away from the middle
+# file on every bank, whose owner sees file a on the left.
+[[events]]
+every = 120
+first = 30
+set = [
+    ["a5", "river_west"], ["c5", "river_west"], ["d5", "river_west"], ["f5", "river_east"], ["g5", "river_east"], ["i5", "river_east"],
+    ["a10", "river_west"], ["c10", "river_west"], ["d10", "river_west"], ["f10", "river_east"], ["g10", "river_east"], ["i10", "river_east"],
+    ["a15", "river_west"], ["c15", "river_west"], ["d15", "river_west"], ["f15", "river_east"], ["g15", "river_east"], ["i15", "river_east"],
+]
+
+# It falls at ply 60...
+[[events]]
+every = 120
+first = 60
+set = [
+    ["a5", "plain"], ["c5", "plain"], ["d5", "plain"], ["f5", "plain"], ["g5", "plain"], ["i5", "plain"],
+    ["a10", "plain"], ["c10", "plain"], ["d10", "plain"], ["f10", "plain"], ["g10", "plain"], ["i10", "plain"],
+    ["a15", "plain"], ["c15", "plain"], ["d15", "plain"], ["f15", "plain"], ["g15", "plain"], ["i15", "plain"],
+]
+
+# ...rises again at ply 90 with the wind turned: towards the fork...
+[[events]]
+every = 120
+first = 90
+set = [
+    ["a5", "river_east"], ["c5", "river_east"], ["d5", "river_east"], ["f5", "river_west"], ["g5", "river_west"], ["i5", "river_west"],
+    ["a10", "river_east"], ["c10", "river_east"], ["d10", "river_east"], ["f10", "river_west"], ["g10", "river_west"], ["i10", "river_west"],
+    ["a15", "river_east"], ["c15", "river_east"], ["d15", "river_east"], ["f15", "river_west"], ["g15", "river_west"], ["i15", "river_west"],
+]
+
+# ...and falls at ply 120, before it all starts again.
+[[events]]
+every = 120
+set = [
+    ["a5", "plain"], ["c5", "plain"], ["d5", "plain"], ["f5", "plain"], ["g5", "plain"], ["i5", "plain"],
+    ["a10", "plain"], ["c10", "plain"], ["d10", "plain"], ["f10", "plain"], ["g10", "plain"], ["i10", "plain"],
+    ["a15", "plain"], ["c15", "plain"], ["d15", "plain"], ["f15", "plain"], ["g15", "plain"], ["i15", "plain"],
+]

@@ -1,0 +1,19 @@
+# A cannon on queen lines: moves like a queen, captures by jumping over one piece.
+id = "leo"
+name = "Leo"
+symbol = "L"
+value = 650
+family = "fairy"
+icon = "lion"
+
+[[moves]]
+kind = "slide"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[moves]]
+kind = "hop"
+vectors = [[1, 0], [1, 1]]
+symmetry = "rotate4"
+mode = "capture"
