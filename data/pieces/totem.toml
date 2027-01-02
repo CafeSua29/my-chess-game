@@ -6,6 +6,7 @@ symbol = "T"
 glyph = "To"
 value = 250
 family = "original"
+traits = ["spirit", "guardian"]
 icon = "totem"
 immobile = true
 grants = "rook"

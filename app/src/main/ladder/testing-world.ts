@@ -3,7 +3,7 @@
 import { expect, vi } from 'vitest';
 import { type BoardSpan, type LadderEvent, type MatchInfo, type PastGame, NEW_STANDING } from '../../shared/ladder';
 import type { AppEvent, NetCommand } from '../../shared/online';
-import type { Request, Response } from '../../shared/protocol';
+import type { Request, Response } from '../../shared/protocol/index';
 import type { HostClient } from '../host';
 import { Online } from '../online';
 import { LadderService } from './service';
@@ -32,6 +32,19 @@ export class World {
         if (Math.random() >= this.loss) setTimeout(() => app.hear(topic, text), 20 + Math.random() * 200);
       }
     }
+  }
+
+  /**
+   * The ones of `secrets` that somebody at the brokers could read; the cards of the players are public.
+   * A secret is read when it stands as a whole string, also as a string inside a string (`\"An\"`).
+   * Its first letters alone prove nothing: a key or a sealed text is random base64, and one in 4096
+   * begins with "An".
+   */
+  overheard(secrets: string[]): string[] {
+    const texts = this.traffic.filter(({ topic }) => !topic.includes('/card/')).map(({ text }) => text);
+    const shows = (text: string, secret: string): boolean =>
+      text.includes(`"${secret}"`) || text.includes(`"${secret}\\`);
+    return secrets.filter((secret) => texts.some((text) => shows(text, secret)));
   }
 }
 
@@ -105,7 +118,8 @@ export class App {
         this.topics = command.topics;
         if (this.offline) break;
         if (was === 0 && command.topics.length > 0) setTimeout(() => this.service.onBusState(1), 50);
-        for (const [topic, text] of this.world.retained) if (added.some((filter) => matches(filter, topic))) setTimeout(() => this.hear(topic, text), 60);
+        for (const [topic, text] of this.world.retained)
+          if (added.some((filter) => matches(filter, topic))) setTimeout(() => this.hear(topic, text), 60);
         break;
       }
       case 'bus-publish':
@@ -139,12 +153,17 @@ export class App {
         }, 500);
         break;
       case 'send':
-        if (command.peer !== undefined) this.guests.get(command.peer)?.online.onNetMessage({ type: 'line', line: command.line });
-        else if (this.room) this.room.host.online.onNetMessage({ type: 'peer-line', peer: this.room.peer, line: command.line });
+        if (command.peer !== undefined)
+          this.guests.get(command.peer)?.online.onNetMessage({ type: 'line', line: command.line });
+        else if (this.room)
+          this.room.host.online.onNetMessage({ type: 'peer-line', peer: this.room.peer, line: command.line });
         break;
       case 'close':
         this.cut();
         for (const [code, app] of this.world.rooms) if (app === this) this.world.rooms.delete(code);
+        break;
+      // The apps of this world never ask for a relay server to be tried.
+      case 'check-turn':
         break;
     }
   }
@@ -246,12 +265,16 @@ export class App {
   }
 
   get counted(): PastGame[] {
-    return this.events.flatMap((event) => (event.type === 'ladder' && event.event.type === 'counted' ? [event.event.game] : []));
+    return this.events.flatMap((event) =>
+      event.type === 'ladder' && event.event.type === 'counted' ? [event.event.game] : [],
+    );
   }
 
   /** Why games of this app did not count. */
   get off(): string[] {
-    return this.events.flatMap((event) => (event.type === 'ladder' && event.event.type === 'off' ? [event.event.why] : []));
+    return this.events.flatMap((event) =>
+      event.type === 'ladder' && event.event.type === 'off' ? [event.event.why] : [],
+    );
   }
 
   get unmatched(): number {
@@ -260,7 +283,9 @@ export class App {
 
   /** How the challenges of this app came to nothing. */
   get ends(): string[] {
-    return this.events.flatMap((event) => (event.type === 'ladder' && event.event.type === 'duel-over' ? [event.event.why] : []));
+    return this.events.flatMap((event) =>
+      event.type === 'ladder' && event.event.type === 'duel-over' ? [event.event.why] : [],
+    );
   }
 
   get key(): string {
@@ -275,12 +300,16 @@ export class App {
   /** Waits until `other` can be challenged and asks them for a game. */
   async challenge(other: App, ladder = 'standard', tempo = '10+5', direct = false): Promise<void> {
     await until(() => this.service.state().here.includes(other.key));
-    expect(await this.service.command({ type: 'challenge', player: other.key, name: other.name, ladder, tempo, direct })).toMatchObject({ ok: true });
+    expect(
+      await this.service.command({ type: 'challenge', player: other.key, name: other.name, ladder, tempo, direct }),
+    ).toMatchObject({ ok: true });
   }
 
   async answer(accept: boolean, direct = false): Promise<void> {
     await until(() => this.service.state().offers.length > 0);
-    expect(await this.service.command({ type: 'answer', id: this.service.state().offers[0].id, accept, direct })).toMatchObject({ ok: true });
+    expect(
+      await this.service.command({ type: 'answer', id: this.service.state().offers[0].id, accept, direct }),
+    ).toMatchObject({ ok: true });
   }
 
   rating(ladder = 'standard'): number {
@@ -302,7 +331,9 @@ export async function until(what: () => boolean, most = 120 * SECOND): Promise<v
 }
 
 /** Two apps with accounts in the middle of a rated game. */
-export async function atPlay(world = new World()): Promise<{ world: World; host: App; guest: App; white: App; black: App }> {
+export async function atPlay(
+  world = new World(),
+): Promise<{ world: World; host: App; guest: App; white: App; black: App }> {
   const [ann, bob] = [await new App(world, 'An').create(), await new App(world, 'Bình').create()];
   await ann.search();
   await bob.search();
@@ -312,4 +343,8 @@ export async function atPlay(world = new World()): Promise<{ world: World; host:
   return { world, host, guest, white, black };
 }
 
-export const won = (app: App) => ({ type: 'Win', winner: app.match!.side === 'white' ? 'White' : 'Black', reason: 'checkmate' });
+export const won = (app: App) => ({
+  type: 'Win',
+  winner: app.match!.side === 'white' ? 'White' : 'Black',
+  reason: 'checkmate',
+});

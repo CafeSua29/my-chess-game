@@ -5,6 +5,7 @@ name_en = "Hex Archbishop"
 symbol = "A"
 value = 650
 family = "hex_fairy"
+traits = ["human", "mage"]
 icon = "mitre"
 
 [[moves]]

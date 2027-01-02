@@ -3,6 +3,7 @@ name = "King"
 symbol = "K"
 value = 0
 family = "chess"
+traits = ["human", "leader"]
 royal = true
 # While unmoved, castles with an unmoved castle_partner on the same rank.
 castling = true

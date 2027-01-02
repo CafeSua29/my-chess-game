@@ -5,6 +5,7 @@ symbol = "R"
 glyph = "右鶉"
 value = 250
 family = "shogi"
+traits = ["avian", "assassin"]
 
 [[moves]]
 kind = "slide"

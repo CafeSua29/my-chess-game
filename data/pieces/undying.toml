@@ -6,6 +6,7 @@ glyph = "Ud"
 value = 300
 cost = 430
 family = "rogue"
+traits = ["undead", "guardian"]
 icon = "skull"
 only_royal_captures = true
 spares_royal = true

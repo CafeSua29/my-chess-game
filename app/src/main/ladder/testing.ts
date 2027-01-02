@@ -50,12 +50,27 @@ export function playFrom(at: number): void {
 }
 
 export function contractOf(white: Book, black: Book, ladder = 'standard'): Contract {
-  const side = (book: Book): Contract['white'] => ({ player: book.me!.player, name: book.name, standing: book.standing(ladder) });
+  const side = (book: Book): Contract['white'] => ({
+    player: book.me!.player,
+    name: book.name,
+    standing: book.standing(ladder),
+  });
   clock += 60_000;
-  return { v: 1, id: crypto.randomBytes(16).toString('hex'), ladder, tempo: '10+5', white: side(white), black: side(black), at: clock };
+  return {
+    v: 1,
+    id: crypto.randomBytes(16).toString('hex'),
+    ladder,
+    tempo: '10+5',
+    white: side(white),
+    black: side(black),
+    at: clock,
+  };
 }
 
-export const startOf = (contract: Contract, white: Account, black: Account) => ({ white: signContract(white, contract), black: signContract(black, contract) });
+export const startOf = (contract: Contract, white: Account, black: Account) => ({
+  white: signContract(white, contract),
+  black: signContract(black, contract),
+});
 
 /** A whole game between two books, signed by both. */
 export function play(white: Book, black: Book, result: LadderResult, ladder = 'standard'): Contract {

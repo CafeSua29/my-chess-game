@@ -146,7 +146,9 @@ fn a_watcher_sees_an_open_game_and_touches_nothing() {
             "{label}: {message}"
         );
     }
-    let start = host.handle_from(WATCHER, Request::GetPosition { turn: 0 }).0;
+    let start = host
+        .handle_from(WATCHER, Request::GetPosition { turn: 0, eyes: None })
+        .0;
     assert!(matches!(start, Response::Position { .. }));
     assert!(matches!(
         host.handle_from(WATCHER, Request::GameStart).0,
@@ -237,7 +239,9 @@ fn a_hidden_game_tells_a_watcher_nothing_new_until_it_is_over() {
             }
             check_nothing_new(&mut host, &watched, &format!("{mode}, ply {ply}"));
             let turn = u32::try_from(watched.moves.len()).unwrap();
-            let Response::Position { view, .. } = host.handle_from(WATCHER, Request::GetPosition { turn }).0 else {
+            let Response::Position { view, .. } =
+                host.handle_from(WATCHER, Request::GetPosition { turn, eyes: None }).0
+            else {
                 panic!("the watcher goes over the game")
             };
             let mut again = watched.clone();
@@ -256,7 +260,9 @@ fn a_hidden_game_tells_a_watcher_nothing_new_until_it_is_over() {
         ));
         assert!(!end.view.cells.contains(&ViewCell::Fog), "{mode}");
         assert!(end.moves.iter().all(|record| record.notation.is_some()), "{mode}");
-        let start = host.handle_from(WATCHER, Request::GetPosition { turn: 1 }).0;
+        let start = host
+            .handle_from(WATCHER, Request::GetPosition { turn: 1, eyes: None })
+            .0;
         assert!(matches!(start, Response::Position { view, .. } if !view.cells.contains(&ViewCell::Fog)));
     }
 }

@@ -3,7 +3,8 @@ name = "Scout"
 symbol = "S"
 value = 250
 family = "original"
-icon = "eye"
+traits = ["human", "ranger"]
+icon = "spyglass"
 # Notices enemy pieces in ambush two squares away; every other piece only sees its neighbours.
 detect = 2
 

@@ -6,6 +6,7 @@ symbol = "H"
 glyph = "傌"
 value = 270
 family = "xiangqi"
+traits = ["beast", "rider"]
 
 [[moves]]
 kind = "leap"

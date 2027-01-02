@@ -1,0 +1,53 @@
+# The apps that only a Mac can build and start: the disk image for each kind of Mac, and the app for iOS.
+# Run by hand on GitHub: Actions, Apple, "Run workflow". What it made is at the bottom of the page of the run.
+name: Apple
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Apple's processor, and Intel's.
+        os: [macos-26, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run setup
+      # Opens the app it made and plays against each bot (app/e2e/packaged.mjs).
+      - run: npm run dist -- --mac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: app/dist/*.dmg
+          if-no-files-found: error
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run setup
+      - run: npm run e2e:ios
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-picture
+          path: app/e2e/out/ios
+      - run: npm run dist -- --ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: app/dist/*.ipa
+          if-no-files-found: error

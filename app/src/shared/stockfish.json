@@ -13,6 +13,21 @@
       "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz",
       "size": 81388977,
       "sha256": "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f"
+    },
+    "darwin-x64": {
+      "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-macos-universal.tar.gz",
+      "size": 82323876,
+      "sha256": "a1f0e3bcc5a6927a11fe6fc8e54a779754645f3c2bae2cf13420fd1957adaa77"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-macos-universal.tar.gz",
+      "size": 82323876,
+      "sha256": "a1f0e3bcc5a6927a11fe6fc8e54a779754645f3c2bae2cf13420fd1957adaa77"
+    },
+    "android-arm64": {
+      "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-android-arm64-universal.tar.gz",
+      "size": 80233187,
+      "sha256": "ebb24051aa4a222b4daaf049b882ecf1163d370c128fe02316602643f4d5e426"
     }
   },
   "notice": [
@@ -25,6 +40,10 @@
     "           SHA-256 3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7",
     "  Linux:   https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz",
     "           SHA-256 9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f",
+    "  macOS:   https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-macos-universal.tar.gz",
+    "           SHA-256 a1f0e3bcc5a6927a11fe6fc8e54a779754645f3c2bae2cf13420fd1957adaa77",
+    "  Android: https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-android-arm64-universal.tar.gz",
+    "           SHA-256 ebb24051aa4a222b4daaf049b882ecf1163d370c128fe02316602643f4d5e426",
     ""
   ]
 }

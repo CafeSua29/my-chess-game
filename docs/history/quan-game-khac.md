@@ -60,7 +60,7 @@ Yêu cầu của user: "thêm toàn bộ các quân còn thiếu, cái nào đan
 
 - **Đọc file của game** theo cho phép của user (15/12/2026), chỉ để lấy luật đi. Không chép tên, hình, chữ của game vào repo: quân mang tên riêng của Fog Chess.
 - Giữ cách làm "dùng quân có sẵn khi cách đi trùng": thêm Xe + Vua = `dragon_king`, Tượng + Mã = `archbishop`, quân cờ vua; quân game ghi là Vua, Hậu với luật chỉ có ý nghĩa giữa các trận (mất hẳn sau khi chết) dùng `king`, `queen`.
-- **Còn khác gốc** (liệt kê đầy đủ ở `docs/rules/pieces.md`, mục "Quân lấy từ game khác"): Mimic chưa có nước địch thì đi như Vua; quân bắt chước không mượn quân dịch chuyển hay quân bắt chước; một bên bị đóng băng hết thì hòa `no_moves`; đồ vật và bùa không phải quân; quân để lại của quân ẩn cũng ẩn; hồi sinh đè quân địch bên đó không thấy; Basilisk/Heir trong sương chặn nước khi gửi; nổ giết mọi quân trong bán kính.
+- **Còn khác gốc** (liệt kê đầy đủ ở `docs/rules/pieces-sources.md`, mục "Quân lấy từ game khác"): Mimic chưa có nước địch thì đi như Vua; quân bắt chước không mượn quân dịch chuyển hay quân bắt chước; một bên bị đóng băng hết thì hòa `no_moves`; đồ vật và bùa không phải quân; quân để lại của quân ẩn cũng ẩn; hồi sinh đè quân địch bên đó không thấy; Basilisk/Heir trong sương chặn nước khi gửi; nổ giết mọi quân trong bán kính.
 - Bố cục `dungeon-12`: Wraith ăn được ngay 18 quân ở nước đầu, Basilisk đóng băng 5 quân bên cạnh, hai tốt kề Standard Bearer đi như Hậu: giữ vì đó là luật của quân, không phải lỗi setup.
 - Giá trị (`value`) của 24 quân mới là ước lượng cho bot.
 - Hai glyph trùng (`sphinx` và `shifter_bishop` cùng "Sx") được đổi: `sphinx` dùng "Sp".
@@ -124,3 +124,16 @@ Bot trong sương:
   - `dungeon-fog`, 96 000 nút/nước, 40 ván: trước khi sửa không đo được (mỗi nước vài giây); sau khi sửa tốc độ +36 −0 =4 (95,0%, 124,7 ply); sau hai luật trong sương **+39 −1 =0 (97,5%, 95,4 ply)**.
   - `dungeon-fog`, 100 ms/nước, 40 ván: trước **+28 −12 =0 (70,0%, 750 s)**; bản đầu tiên chỉ sửa tốc độ +35 −4 =1 (88,8%, 294 s); bản cuối **+39 −1 =0 (97,5%, 260 s)**. Cả ba lần máy đều bận vì chương trình khác. Bản cuối: 15% số nước còn rơi về bàn nhìn thấy, trung bình 8,7 lần đoán (trước: 54%, 3,4).
   - Đo lại cả bảng sương (`docs/rules/bots.md`): cùng số thắng thua ở 6 biến thể, ±1–2 ván ở 4 biến thể; `fog` vẫn +188 −12 (94,0%; 8/200 ván khác, đều là ván thắng dài). Bản trước hai luật trong sương chơi lại `fog` ra đúng dòng cũ của bảng (+188 −12, 27,6 ply).
+
+## Chuyển từ `docs/progress.md` (27/12/2026)
+
+### Cách hiểu của Claude (đổi được)
+
+- **Đủ quân của game roguelike, cách hiểu của Claude** (15/12/2026, đổi được bằng dữ liệu; chi tiết ở `docs/history/quan-game-khac.md` và `docs/rules/pieces-sources.md`, mục "Quân lấy từ game khác"):
+  - 57/57 quân có quân tương ứng (7 tên trước đây chưa rõ cách đi đã có luật từ log của game). Tên riêng của Fog Chess cho 24 quân mới; giá trị là ước lượng.
+  - Còn khác gốc: Mimic chưa có nước địch thì đi như Vua; quân bắt chước không mượn quân dịch chuyển (cả Wraith) hay quân bắt chước; một bên bị đóng băng hết thì hòa; đồ vật, bùa không phải quân; Recruiter đang ẩn để lại quân cũng ẩn (có thể vượt `max_hidden`); hồi sinh đè quân địch không thấy ở ô hồi sinh; trong sương Basilisk/Heir mình không thấy làm nước bị chặn khi gửi (mất lượt, lộ quân đó); nổ giết mọi quân trong bán kính, kể cả Undying và Vua.
+  - Reaver, Whirlwind nay **phải** đi thêm sau khi ăn, chỉ một lần mỗi lượt (trước: được dừng, ăn bao nhiêu đi bấy nhiêu); Raider nay là một nước đi vòng qua ô trống (trước: 3 nước bước, ăn giữa đường; cách đó giờ là Marauder). Các ván lưu cũ có lượt kiểu cũ có thể không nạp lại được.
+  - Bố cục `dungeon-12` (Wraith ăn được ngay nước đầu, Basilisk đóng băng 5 quân) và `dungeon-fog`.
+  - Bot `alphabeta` yếu ở `dungeon-fog` (70%): **đã sửa ngày 16/12/2026**, nay 97,5%. Hai luật mới của bot trong sương (phạt 2% mỗi lần đi lại một nước từ cùng một cảnh; tin có quân địch ở ô chặn nước) áp dụng cho mọi biến thể sương; đổi được, chi tiết ở `docs/history/quan-game-khac.md`, phần 16/12/2026. Còn một ván `mega-16` hòa vì hết 800 ply, chưa xem kỹ. Perft `standard` d5 đo lại: 11,3 s khi máy bận, không chậm đi.
+- Quân của Musketeer chess (Fortress, Spider…) chưa thêm vì không đọc được luật.
+- **Quân từ game khác, cách hiểu của Claude** (đổi được bằng dữ liệu, xem `docs/history/quan-game-khac.md`): Trebuchet nhảy tới mọi ô trong cột; Sentinel chỉ ăn, không đi; Marcher không bị bắt qua đường; tên và giá trị các quân `rogue`; bố cục `mythic-fog`, `bestiary-12`.

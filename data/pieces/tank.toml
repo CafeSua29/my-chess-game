@@ -5,6 +5,7 @@ name_en = "Tank"
 symbol = "T"
 value = 200
 family = "commander"
+traits = ["construct", "rider"]
 icon = "tank"
 tags = ["land", "tank"]
 carries = 1

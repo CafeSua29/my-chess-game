@@ -22,8 +22,8 @@ pub const DEFAULT_VARIANT: &str = "standard";
 /// draws, how a game ends or how a board lies (38: the sea of Cờ Tư Lệnh is on White's right; 39: no
 /// drawn army can take a king with its first move; 40: pieces with ways of their own are drawn for the
 /// board of Cờ Tư Lệnh; 43: every piece is drawn for round boards, and Byzantine chess has its bare
-/// king and lifts blocked pawns).
-pub const EDITION: u32 = 43;
+/// king and lifts blocked pawns; 50: the mode with ambush is won by checkmate).
+pub const EDITION: u32 = 50;
 
 /// What a text says, before the variant is looked up.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -633,7 +633,7 @@ fn by_squares(variant: &Variant, legal: &[Move], written: &str) -> Option<Result
                 letter
                     .chars()
                     .next()
-                    .is_some_and(|letter| variant.kind(kind).symbol.eq_ignore_ascii_case(&letter))
+                    .is_some_and(|letter| variant.kind(kind).letter.eq_ignore_ascii_case(&letter))
             }),
             (None, _) => false,
         })

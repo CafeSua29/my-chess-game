@@ -1,5 +1,8 @@
 //! Racing kings, horde and duck chess (roadmap 45).
 
+// Only src/ has to be pure (crates/core/clippy.toml): these tests use the shipped files.
+#![allow(clippy::disallowed_methods)]
+
 mod common;
 
 use chess_core::{

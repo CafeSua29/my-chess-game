@@ -41,7 +41,7 @@ fn mark_of(glyph: u32) -> Option<&'static str> {
 }
 
 /// `text` cut into games: a header after moves begins the next one.
-fn games(text: &str) -> Vec<(Vec<RecordTag>, String)> {
+pub fn games(text: &str) -> Vec<(Vec<RecordTag>, String)> {
     let mut games: Vec<(Vec<RecordTag>, String)> = Vec::new();
     let mut open = false;
     let mut in_comment = false;

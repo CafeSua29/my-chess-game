@@ -44,6 +44,8 @@ pub enum ObstacleKind {
     GoOn,
     /// The trade the variant forbids (the lions of chu shogi).
     Trade,
+    /// No royal piece is taken in this turn: an item made it longer (roadmap 63).
+    TurnSparesRoyals,
     /// The piece has no square to go to.
     NoMove,
 }
@@ -107,6 +109,12 @@ impl GameState {
             .filter(|candidate| to.is_none_or(|to| candidate.to == to))
             .collect();
         if !open.is_empty() {
+            if open
+                .iter()
+                .all(|candidate| self.turn_spares(variant, &believed, candidate))
+            {
+                return Some(Obstacle::new(ObstacleKind::TurnSparesRoyals));
+            }
             if open.iter().any(|candidate| self.is_legal(variant, candidate)) {
                 // Legal by itself, yet not in the list: another piece has to capture.
                 return Some(Obstacle::new(ObstacleKind::MustCapture));

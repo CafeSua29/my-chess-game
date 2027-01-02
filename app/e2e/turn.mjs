@@ -10,7 +10,15 @@ const COOKIE = 0x2112a442;
 const REALM = 'fog-chess.test';
 const LIFETIME_S = 600;
 
-const METHOD = { binding: 0x001, allocate: 0x003, refresh: 0x004, send: 0x006, data: 0x007, permission: 0x008, channel: 0x009 };
+const METHOD = {
+  binding: 0x001,
+  allocate: 0x003,
+  refresh: 0x004,
+  send: 0x006,
+  data: 0x007,
+  permission: 0x008,
+  channel: 0x009,
+};
 const ATTR = {
   username: 0x0006,
   integrity: 0x0008,
@@ -51,7 +59,10 @@ function xorAddress(address, port) {
 function readAddress(value) {
   if (value.length !== 8 || value[1] !== 1) return null;
   const ip = (value.readUInt32BE(4) ^ COOKIE) >>> 0;
-  return { port: value.readUInt16BE(2) ^ (COOKIE >>> 16), address: [24, 16, 8, 0].map((shift) => (ip >>> shift) & 255).join('.') };
+  return {
+    port: value.readUInt16BE(2) ^ (COOKIE >>> 16),
+    address: [24, 16, 8, 0].map((shift) => (ip >>> shift) & 255).join('.'),
+  };
 }
 
 function message(type, id, attributes, key) {
@@ -63,18 +74,21 @@ function message(type, id, attributes, key) {
   // The length counts the integrity attribute (24 bytes) before its value is known.
   head.writeUInt16BE(body.length + (key ? 24 : 0), 2);
   const text = Buffer.concat([head, body]);
-  return key ? Buffer.concat([text, attribute(ATTR.integrity, crypto.createHmac('sha1', key).update(text).digest())]) : text;
+  return key
+    ? Buffer.concat([text, attribute(ATTR.integrity, crypto.createHmac('sha1', key).update(text).digest())])
+    : text;
 }
 
 function parse(text) {
   const attributes = new Map();
   let integrityAt = -1;
-  for (let at = 20; at + 4 <= text.length; ) {
+  for (let at = 20; at + 4 <= text.length;) {
     const type = text.readUInt16BE(at);
     const length = text.readUInt16BE(at + 2);
     if (type === ATTR.integrity) integrityAt = at;
     // What follows the integrity is not covered by it.
-    if (integrityAt < 0 || type === ATTR.integrity) attributes.set(type, [...(attributes.get(type) ?? []), text.subarray(at + 4, at + 4 + length)]);
+    if (integrityAt < 0 || type === ATTR.integrity)
+      attributes.set(type, [...(attributes.get(type) ?? []), text.subarray(at + 4, at + 4 + length)]);
     at += 4 + pad(length);
   }
   const type = text.readUInt16BE(0);
@@ -135,7 +149,10 @@ export function startTurn({ username = 'fog', credential = 'chess' } = {}) {
       reply(message(request.method | FAILURE, request.id, [attribute(ATTR.error, value), ...extra]));
     };
     const challenge = (request) =>
-      fail(request, 401, 'Unauthorized', [attribute(ATTR.realm, Buffer.from(REALM)), attribute(ATTR.nonce, Buffer.from(nonce))]);
+      fail(request, 401, 'Unauthorized', [
+        attribute(ATTR.realm, Buffer.from(REALM)),
+        attribute(ATTR.nonce, Buffer.from(nonce)),
+      ]);
     const known = (request, text) => {
       const given = request.attributes.get(ATTR.integrity)?.[0];
       if (!given || request.attributes.get(ATTR.username)?.[0]?.toString() !== username) return false;
@@ -154,7 +171,10 @@ export function startTurn({ username = 'fog', credential = 'chess' } = {}) {
       }
       if (request.kind !== 0) return;
       const done = (attributes) => reply(message(request.method | SUCCESS, request.id, attributes, key));
-      const seen = attribute(ATTR.mapped, xorAddress((client.remoteAddress ?? '127.0.0.1').replace('::ffff:', ''), client.remotePort ?? 1));
+      const seen = attribute(
+        ATTR.mapped,
+        xorAddress((client.remoteAddress ?? '127.0.0.1').replace('::ffff:', ''), client.remotePort ?? 1),
+      );
       if (request.method === METHOD.binding) {
         reply(message(METHOD.binding | SUCCESS, request.id, [seen]));
         return;

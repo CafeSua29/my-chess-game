@@ -171,7 +171,7 @@ set = [["d4", "plain"]]
 
 Roadmap 34 (user yêu cầu "portal, địa hình… không cần đối xứng cho hai bên, cũng đừng đặt giữa bàn, đặt random"): ván của các cách chơi `objects`, `wander` bốc **cả hai đầu cổng** ở bất kỳ ô nào của bàn, kể cả dưới chân quân lúc bắt đầu (trừ hàng của Vua), cách nhau ít nhất 3 bước vua khi còn chỗ. Không có cổng gương: số cổng bằng `portals` × số người, mỗi cổng một chỗ riêng. Ô cổng đang có quân đứng là ô thường, nên cổng dưới chân quân chỉ mở khi quân đó đi khỏi.
 
-Lúc bắt đầu không bên nào **ăn được quân qua cổng** ở nước đầu tiên: bản đồ như thế bị bỏ và vẽ lại (`starts_fairly`, [game.md](game.md#cách-ghép)).
+Lúc bắt đầu không bên nào **ăn được quân qua cổng** ở nước đầu tiên: bản đồ như thế bị bỏ và vẽ lại (`starts_fairly`, [game.md](modes.md#cách-ghép)).
 
 Trước đó: roadmap 28 đặt cổng giữa hai đội quân, kèm ảnh gương của nó; trước nữa đầu ra luôn đối diện đầu vào qua giữa bàn. Ván lưu giữ cách của lúc lưu (`Choices.legacy_maps` trước `version` 7, `legacy_portals` trước `version` 4). Biến thể viết tay thì cổng vẫn ở chỗ file ghi.
 
@@ -179,8 +179,8 @@ Trước đó: roadmap 28 đặt cổng giữa hai đội quân, kèm ảnh gư�
 
 Roadmap 33 (user yêu cầu "sông, cần gạt và cửa thành cách chơi"):
 
-- **Sông** (cách chơi `river`, `ModeDef.river`): hai hàng nước liền nhau ở **bất kỳ đâu giữa hai đội quân** (roadmap 34; trước đó luôn là hai hàng giữa bàn), chừa một hàng khô mỗi bên khi còn chỗ (`lay::river_ranks`), chảy cùng một hướng bốc theo seed (`river_east` hay `river_west`). Khoảng trống dưới bốn hàng (khi có thêm hàng quân) thì sông chỉ còn một hàng. Chừa `max(1, width / 4)` chỗ **cạn** (ô thường) ở các cột bốc theo seed, không hai chỗ cạn kề nhau, và hai hàng cạn ở cùng cột. Bàn Tam Quốc có con sông riêng của nó (mục [Bàn Tam Quốc](#bàn-tam-quốc)). Ngoài bàn đó chỉ có trên bàn vuông, hai người, từ `RIVER_RANKS` = 9 hàng (bàn nhỏ hơn không còn chỗ cho phần còn lại), và các ô sông phải đang trống; bàn 9 hàng (shogi, roadmap 40) có sông một hàng, hàng 5, ngay giữa hai đội quân; không thì `compose` từ chối ("a river flows between two armies…"). Sông được đặt **trước** mọi thứ khác; khi có sông, cổng, vật thể, địa hình xếp vào phần còn lại.
-- **Cửa và cần gạt** (cách chơi `gates`): vật thể `lever` và `gate_open` (mỗi thứ một ô mỗi nửa), rồi cửa đóng `gate` bằng 15% số ô trống giữa hai đội quân, đặt ở chỗ ngẫu nhiên như mọi địa hình của ván ghép ([game.md](game.md#cách-ghép)). Bắt vua để thắng, vì cần gạt không đi với chiếu hết ([Validate](#validate)).
+- **Sông** (cách chơi `river`, `ModeDef.river`): hai hàng nước liền nhau ở **bất kỳ đâu giữa hai đội quân** (roadmap 34; trước đó luôn là hai hàng giữa bàn), chừa một hàng khô mỗi bên khi còn chỗ (`lay::river_ranks`), chảy cùng một hướng bốc theo seed (`river_east` hay `river_west`). Khoảng trống dưới bốn hàng (khi có thêm hàng quân) thì sông chỉ còn một hàng. Chừa `max(1, width / 4)` chỗ **cạn** (ô thường) ở các cột bốc theo seed, không hai chỗ cạn kề nhau, và hai hàng cạn ở cùng cột. Bàn Tam Quốc có con sông riêng của nó (mục [Bàn Tam Quốc](map-boards.md#bàn-tam-quốc)). Ngoài bàn đó chỉ có trên bàn vuông, hai người, từ `RIVER_RANKS` = 9 hàng (bàn nhỏ hơn không còn chỗ cho phần còn lại), và các ô sông phải đang trống; bàn 9 hàng (shogi, roadmap 40) có sông một hàng, hàng 5, ngay giữa hai đội quân; không thì `compose` từ chối ("a river flows between two armies…"). Sông được đặt **trước** mọi thứ khác; khi có sông, cổng, vật thể, địa hình xếp vào phần còn lại.
+- **Cửa và cần gạt** (cách chơi `gates`): vật thể `lever` và `gate_open` (mỗi thứ một ô mỗi nửa), rồi cửa đóng `gate` bằng 15% số ô trống giữa hai đội quân, đặt ở chỗ ngẫu nhiên như mọi địa hình của ván ghép ([game.md](modes.md#cách-ghép)). Bắt vua để thắng, vì cần gạt không đi với chiếu hết ([Validate](#validate)).
 
 ### Chỉnh lượng từng thứ
 
@@ -210,13 +210,13 @@ Roadmap 24, bảng `[portal_cycle]`. Các cổng **hai chiều** lần lượt �
 - Mọi đầu cổng ở **mọi** chỗ phải là ô thường và không sự kiện nào được đổi nó. Trong một chỗ các đầu cổng không trùng nhau; hai chỗ khác nhau được dùng chung ô.
 - Ở `checkmate`, nước đi xét trên bàn sau khi cổng dời: không được đi nước mà cổng vừa mở ra cho quân địch bắn trúng vua mình.
 - Hash lặp thế và bảng băm của bot gồm cả chỗ đang đứng của cổng.
-- Chế độ chơi: `portal_stops`, `portal_every` ([game.md](game.md#chế-độ-datamodesidtoml)).
+- Chế độ chơi: `portal_stops`, `portal_every` ([game.md](modes.md#chế-độ-datamodesidtoml)).
 
 **Sương**: nước vào cổng làm thấy cả ô cổng lẫn ô ra, đúng một ô, không thấy gì quanh ô ra. Hệ quả của định nghĩa "thấy ô mình đi tới được": nếu đầu ra đang có quân mình thì nước vào cổng không tồn tại, nên ô cổng trống đó là sương dù nằm ngay trước mặt quân trượt.
 
 ## Vùng (zone)
 
-Vùng là tập ô có tên, khai báo trong biến thể theo phía Trắng; vùng của Đen là ảnh lật theo hàng (`d1:f3` của Trắng là `d8:f10` của Đen trên bàn cao 10). Ván nhiều người (roadmap 15): vùng của mỗi người là ảnh qua frame của người đó ([game.md](game.md#nhiều-người-chơi-bàn-nhiều-hình)); `ZoneInfo.squares` có một danh sách ô cho mỗi người theo thứ tự lượt. Vùng không có tác dụng gì cho tới khi một quân tham chiếu tới nó:
+Vùng là tập ô có tên, khai báo trong biến thể theo phía Trắng; vùng của Đen là ảnh lật theo hàng (`d1:f3` của Trắng là `d8:f10` của Đen trên bàn cao 10). Ván nhiều người (roadmap 15): vùng của mỗi người là ảnh qua frame của người đó ([game.md](players.md#nhiều-người-chơi-bàn-nhiều-hình)); `ZoneInfo.squares` có một danh sách ô cho mỗi người theo thứ tự lượt. Vùng không có tác dụng gì cho tới khi một quân tham chiếu tới nó:
 
 | Ở đâu | Field | Ý nghĩa |
 |---|---|---|
@@ -240,103 +240,6 @@ Quân tham chiếu một vùng mà biến thể không khai báo thì biến th�
 
 Đổi ô theo bước chân của quân là field của loại ô (`trodden_to`, `crumbles_to`, `fatal`, mục "Ô hiệu ứng"), không phải `[[events]]`. Sự kiện ở ô bốc theo seed: `[[scatter.events]]`, mục dưới. File biến thể dùng field lạ bị từ chối.
 
-## Rải địa hình theo seed: `[scatter]`
-
-Roadmap 33: biến thể viết tay cũng có bản đồ mới mỗi ván, như ván ghép. Bản đồ bốc từ seed của ván (`Catalog::variant_for(id, seed)`; host dùng seed của `NewGame`, `OpenRoom`), nên cùng seed thì cùng bản đồ, ván lưu và ván xem lại dựng lại đúng bản đồ đó.
-
-```toml
-[scatter]
-objects = ["watchtower"]                       # mỗi người chơi một ô của mỗi loại, đặt trước
-terrain = ["rock", "water", "mud", "forest"]   # mỗi ô bốc một loại trong danh sách
-percent = 30                                   # số ô terrain, theo phần trăm ô trống (1..=40)
-# Roadmap 40:
-portals = 1                                    # số cặp cổng hai chiều cho mỗi người (tối đa 4)
-portal_stops = 3                               # số chỗ cổng lần lượt đứng, gồm chỗ đầu (2 tới 6)…
-portal_every = 10                              # …và cứ mấy ply thì dời; đặt cả hai hoặc bỏ cả hai
-
-[[scatter.events]]                             # lặp lại được: ô thường bốc theo seed rồi biến đổi
-tile = "rock"                                  # biến thành loại ô này
-count = 2                                      # số ô của mỗi người (tối đa 8)
-every = 24                                     # lặp lại; hoặc at_ply = N (một lần)
-first = 12                                     # tùy chọn, chỉ đi với every: lần đầu
-lasts = 12                                     # sau ngần ấy ply thì thành ô thường; 0 = giữ luôn
-```
-
-- **Ô được rải** (roadmap 34): ô thường bất kỳ trên cả bàn, trừ đầu cổng và ô mà `[[events]]` đổi, theo đúng luật của ván ghép ([game.md](game.md#cách-ghép)): thứ chặn, giữ hay giết quân chỉ ở ô trống và không kề Vua, thứ vô hại (rừng, tháp canh) nằm được cả dưới chân quân, hàng của Vua để trống. Không có ảnh gương. Trước đó ô rải nằm giữa hai hàng quân trước nhất, nửa bên Đen là ảnh gương nửa bên Trắng; ván lưu trước `version` 7 giữ bản đồ ấy (`scatter::mirrored`).
-- **Hai người trên bàn vuông**, số ô địa hình: `2 × (ô trống của nửa bàn Trắng, giữa hai hàng quân trước nhất, × percent / 100)`, ít nhất một ô mỗi nửa. Không đủ chỗ thì biến thể bị từ chối kèm số ô trống và số ô cần.
-- **Hơn hai người, bàn chữ thập, lục giác, Tam Quốc** (roadmap 37): phần bàn của một người là các ô gần quân royal của họ nhất (bàn Tam Quốc: nửa bàn của họ); ai cũng có một ô của mỗi `objects` và số ô địa hình bằng nhau: `(mọi ô trống / số người) × percent / 100`, ít nhất một. Hàng của Vua mỗi người để trống trên bàn ô vuông, hàng cuối mỗi nửa để trống trên bàn Tam Quốc; bàn lục giác không có hàng nào như vậy (không nhập thành). Ai cũng phải có quân royal, để biết ô nào là phần của ai. Bàn Tam Quốc vẫn từ chối các loại ô nó không có (mục "Bàn Tam Quốc").
-- **Cùng `[[events]]` và `[portal_cycle]`** (roadmap 37): không rải gì lên ô mà một sự kiện đổi, và lên đầu cổng ở **mọi** chặng, nên lịch của biến thể chạy đúng như viết và không xóa thứ đã rải.
-- **Cổng và sự kiện bốc theo seed** (roadmap 40): seed chọn **ở đâu**, file nói **khi nào**. Mọi ván của biến thể vì thế có cùng lịch, và lịch của ván đang chơi vẫn công khai từ đầu (`VariantInfo.events`, `portal_cycle`).
-  - Cổng đặt như cổng của ván ghép: đầu nào cũng ở bất kỳ đâu, hai đầu cách nhau ít nhất 3 bước vua khi còn chỗ. Không bên nào ăn được gì **qua cổng** ở nước đầu tiên: bản đồ như thế bị vẽ lại, tối đa 32 lần (`PORTAL_TRIES`), vẫn vướng thì biến thể bị từ chối.
-  - Ô sẽ biến đổi là ô thường, trống lúc đầu, mỗi người `count` ô ở phần bàn của mình; không trùng ô địa hình, vật thể hay đầu cổng ở bất kỳ chặng nào.
-  - Dùng được trên mọi hình bàn và mọi số người. Không đi cùng `[portal_cycle]` viết tay ("portals do not go with a [portal_cycle] of the file"); `[[events]]` viết tay thì đi cùng được.
-- `map` trong file vẫn dùng được: ô đã có loại ô thì không bị rải đè; `tiles` tự thêm các loại ô được rải.
-- `chess-data` kiểm biến thể với các seed `0, 1, 2, u64::MAX` khi nạp (`SCATTER_SEEDS`), nên một `[scatter]` không dựng được ván bị báo ngay. `VariantInfo` và `PreviewVariant` không seed cho bản đồ của seed 0; `Variant::has_map` bật khi có `[scatter]`.
-- **Bị từ chối** khi: không rải gì ("lays nothing"); chỉ có một trong `portal_stops`, `portal_every`, hay có chúng mà không có `portals`; sự kiện có cả `at_ply` lẫn `every`, `first` mà không có `every`, `lasts` không nhỏ hơn `every` (ô sẽ không bao giờ trở lại); có `terrain` mà không `percent` hay ngược lại ("go together"); `percent` trên 40; loại ô không tồn tại; `void` ("a hole is the shape of the board"); ô có `drift` (dòng chảy kéo quân về một bên). Bản đồ rải xong qua mọi kiểm tra của mục "Validate" như bản đồ viết tay (rừng cần sương, bom và cần gạt không đi với chiếu hết…).
-
-## Bàn Tam Quốc
-
-Roadmap 33, 35: bàn `kingdoms` (Cờ Tam Quốc, [game.md](game.md#cờ-tam-quốc)) nhận ô của cách chơi. Từ roadmap 34 các ô rơi vào chỗ ngẫu nhiên **khác nhau trong ba nửa bàn**: mỗi nửa một ô của mỗi vật thể và phần địa hình bằng nhau, ở bất kỳ ô nào trừ hàng cuối của mỗi nửa; thứ chặn hay giữ quân không kề Tướng; số ô như trước. (Trước đó ô chọn cho nửa của Thục, ở hàng 4–5, được đặt lại ở đúng chỗ đó trong nửa của Ngụy và Ngô.) Đường nối giữa ba nửa (`Variant::step`) dùng chung luật ô như bàn vuông: quân đi qua bờ sông sang nửa khác vẫn bị đá, nước, cửa chặn; bùn giữ quân đi tới các ô kề theo đường nối.
-
-Từ roadmap 35 ô và luật có tác dụng **lan ra xung quanh** cũng dùng được: rừng, tháp canh, bom, nguyên tử, cổng (hai chiều, một chiều, dời chỗ), tầm dò của mai phục. Khoảng cách đo bằng bước Vua qua sông (`Variant::apart`), nên vụ nổ ở bờ sông của Thục lan sang cả Ngụy và Ngô, và tháp canh ở đó nhìn sang hai nước.
-
-Từ roadmap 39 có cả **dòng chảy, sông và sự kiện địa hình**; bàn này không còn từ chối loại ô nào:
-
-- **Hướng của `drift` tính theo chủ của nửa bàn** chứa ô đó: `[1, 0]` là từ cột a sang cột i của nửa ấy, `[0, 1]` là tiến về bờ sông. Ba nửa bàn vì thế trôi giống hệt nhau khi quay bàn. Trôi qua bờ sông thì sang nước láng giềng theo đường nối (`Variant::step`); ở đường giữa, nơi bước tới rẽ sang **hai** ô, quân đứng yên.
-- **Sông** (cách chơi `river`): mỗi nửa một hàng nước, cùng một hàng ở cả ba nửa: bờ sông hoặc hàng ngay sau nó (`KINGDOM_FRONT`), hàng nào không có quân đứng; với bộ quân thường đó là hàng ngay **sau** lưng Tốt, vì Tốt đứng ngay trên bờ. Nước chảy từ cột giữa ra hai bên hoặc từ hai bên về giữa, bốc theo seed. Cạn ở cột e và một cặp cột đối xứng (a–i, b–h hay c–g). Đi với `ranks5` thì không hàng nào trống: nước chảy ngay **dưới chân hàng tốt** đứng trên bờ (mọi cặp cột đối xứng có quân, trừ Vua), các điểm xen giữa vẫn khô cho phần còn lại của bản đồ; tốt đứng trong nước thì trôi như mọi quân khác.
-- **Sự kiện** (`[[events]]`) viết ô như mọi biến thể, theo ô thật của lưới 9x15. Biến thể `red-cliffs` dùng nó: bờ sông của ba nước ngập rồi cạn mỗi 30 lượt đi.
-- Giao diện quay mũi tên của mỗi ô nước theo nửa bàn (`halfTurn`), vẽ ô thành điểm tròn có màu của loại ô.
-
-## Bàn lục giác
-
-Roadmap 35: "quanh nó" và "cách n bước" đếm theo ô lục giác, sáu ô kề (`Variant::apart`, `Variant::neighbours`): vụ nổ, tháp canh, dò, hào quang. Bùn cho quân đi tới ô nào Vua lục giác tới được trong một nước, kể cả theo sáu đường chéo (`Variant::is_king_move`). Ván lưu trước `version` 8 đo trên lưới vuông lưu bàn, như lúc chúng được chơi.
-
-## Bản đồ và mai phục
-
-Nước đi tính trên bàn mình tin rồi đối chiếu với bàn thật ([ambush.md](ambush.md)). Thêm các ca của bản đồ:
-
-- Quân trượt bị quân ẩn chặn thì dừng ở ô cuối cùng **nó đứng được** trước quân ẩn (không dừng trên vực hay trên đá).
-- Quân ẩn đứng trên **ô cổng**: quân đi vào ăn nó tại ô cổng và không được dịch chuyển.
-- Quân ẩn đứng ở **đầu ra**: bị ăn nếu rule được phép ăn; không thì nước đi không xảy ra, quân ẩn lộ ra.
-- Nước `hop` mà trên đường bắn có quân ẩn (số ngòi thật khác số ngòi mình tin): nước đi không xảy ra, quân ẩn lộ ra.
-- Nước `lame` mà chân bị quân ẩn chặn: nước đi không xảy ra, quân ẩn lộ ra.
-- Nước `bent` mà quân ẩn đứng ở ô chặng đầu: nước đi không xảy ra (trừ khi nhắm đúng ô đó thì ăn nó). Quân ẩn trên chặng trượt: dừng như nước trượt, không dừng trước `min` bước.
-- `PlayerView.my_last_landing` luôn cho biết quân mình thật sự đứng ở đâu sau nước vừa đi.
-
-**Suy luận được chấp nhận**: quân bị địa hình đẩy sẽ bỏ qua ô gần hơn đang có quân ẩn của đối thủ đứng, nên người chơi tinh ý có thể đoán ô đó không trống. Việc này chỉ xảy ra với quân đứng sát ô đổi địa hình vào đúng ply đổi.
-
-## Biến thể mẫu
-
-| id | Bàn | Có gì |
-|---|---|---|
-| `rocks-fog` | 8x8 | 4 ô đá c4, f4, c5, f5; cổng a4–h5; quân của `fantasy-fog` |
-| `quake-fog` | 8x8 | 4 ô giữa bàn thành đá ở ply 12, 36, 60…, thành ô thường ở ply 24, 48… |
-| `river-10` | 10x10 | sông (nước) hai hàng 5–6, cầu ở cột c và h; thêm Scout, Dragon, Mage |
-| `wild-12` | 12x12 | 8 ô đá, hai cặp cổng a5–l8 và l5–a8, mai phục 2 quân, Pháo và Grasshopper |
-| `mega-16` | 16x16 | đủ 4 loại ô, hai cặp cổng a5–p12 và p5–a12, cầu ngập ở ply 24, 48… và cạn lại ở ply 36, 60… |
-| `chaos-10`, `chaos-fog` | 10x10 | 4 ô bom c5, c6, h5, h6; các quân có kỹ năng |
-| `dungeon-fog` | 10x10 | 4 ô đá c5, c6, h5, h6 mà Prowler phá được; mai phục 1 quân |
-| `dungeon-12` | 12x12 | 4 ô đá c6, c7, j6, j7 và 4 ô bom f6, g6, f7, g7; Zealot chịu được bom |
-| `forest-fog` | 10x10 | rừng và tháp canh giữa bàn; Kiểm lâm, Druid (để lại rừng), Nhà tiên tri, Người cầm đuốc |
-| `sanctum-10` | 10x10 | chiếu hết; thánh địa và kho báu (thành Rồng) |
-| `marsh-fog` | 10x10 | dòng chảy hai hàng giữa (hàng 6 trôi về cột a, hàng 5 trôi ra cột cuối), 4 ô sông, bùn; Kraken, Pirate bơi qua sông |
-| `builders-fog` | 8x8 | Thợ xây, Druid, Phù thủy đầm lầy để lại đá, rừng, bùn; Golem phá đá |
-| `labyrinth-12` | 12x12 | tường, cửa và hai cần gạt (d4, i9), kho báu a9 và l4, hai cổng một chiều f3 → f10 và g10 → g3 |
-| `necropolis-fog` | 10x10 | thánh địa; Pháp sư gọi hồn để lại Bộ xương, Kamikaze |
-| `legends-12` | 12x12 | rừng và tháp canh; 20 quân mới quanh Hoàng đế |
-| `beasts-10` | 10x10 | chiếu hết; đá d5, g6; Châu chấu, Báo đen, Juggernaut |
-| `glacier-10` | 10x10 | mặt băng mỏng giữa bàn (hàng 4–7), nứt rồi tan thành nước; Khổng lồ băng, Thủy quái bơi qua nước |
-| `ruins-fog` | 10x10 | 4 bẫy, 4 mầm cây, 4 đá; một cặp cổng dời mỗi 12 ply qua 4 chỗ; Zealot thoát được bẫy |
-| `commander-chess`, `commander-fog`, `commander-total`, `commander-total-fog` | 11x12 | biển, đất liền, bờ biển, sông có hai ngầm (Cờ Tư Lệnh) |
-| `scattered`, `scattered-fog` | 8x8 | roadmap 33: bản đồ rải theo seed mỗi ván (`[scatter]`): đá, nước, bùn; bản sương thêm rừng và một tháp canh mỗi bên |
-| `scattered-cross` | chữ thập 12x12, 4 người | roadmap 37: `[scatter]` cho bốn người, có sương: đá, nước, bùn, rừng, mỗi người một tháp canh |
-| `scattered-hex` | lục giác 91 ô, 3 người | roadmap 37: `[scatter]` trên bàn lục giác: đá, nước, bùn |
-| `scattered-quake` | 10x10 | roadmap 37: `[scatter]` cùng bốn ô giữa trồi sụt theo lịch và một cặp cổng dời chỗ |
-| `scattered-gates` | 8x8 | roadmap 40: hai cặp cổng qua ba chỗ, hai ô bùn hay nước, bốn ô trồi thành đá rồi sụt, tất cả ở ô bốc theo seed |
-| `scattered-gates-hex` | lục giác 91 ô, 3 người | roadmap 40: ba cặp cổng, mỗi người một tháp canh và hai ô nước dâng, tất cả ở ô bốc theo seed |
-
-Bảng đầy đủ các biến thể: [game.md](game.md).
-
 ## Ô `void`: ngoài bàn
 
 Roadmap 15. `data/tiles/void.toml` (`symbol = "_"`, `enter = "none"`, `pass = "none"`) đánh dấu ô **không thuộc bàn**: góc bị cắt của bàn chữ thập, bát giác, kim cương, vành khuyên (roadmap 40), lỗ ở giữa vành khuyên, phần ngoài hình lục giác, kẽ hở giữa hai đội quân trên bàn tròn (`moat`, roadmap 41) và các vòng trong của vành khăn. Không quân nào đứng hay trượt qua; quân phong cấp đứng trước ô `void` thì coi như ở mép bàn (`Variant::at_far_end`). Biến thể lục giác tự đặt `void` ngoài hình lục giác (catalog phải có loại ô này). Giao diện không vẽ ô `void` (ô ẩn trên bàn vuông, không có ô trên bàn lục giác và bàn tròn); trang Hướng dẫn có mục riêng cho nó.
@@ -356,7 +259,7 @@ Biến thể bị từ chối (thông báo chỉ rõ chỗ sai) khi:
 - Vùng: `id` trùng hoặc sai dạng, không có ô nào, ô ngoài bàn; quân tham chiếu vùng không khai báo.
 - Sự kiện: có cả `at_ply` lẫn `every` hoặc không có cái nào; `first` mà không có `every`; giá trị 0; `set` rỗng; loại ô không có trong `tiles`; ô ngoài bàn; một ô đổi hai lần trong cùng sự kiện; đổi ô là đầu cổng; đặt bom, bẫy; đặt `void` hay đổi một ô `void`.
 - Bàn lục giác: ô ngoài hình lục giác có loại ô khác ô thường trong `map` (nó sẽ thành `void`); catalog không có `void`.
-- `[scatter]`: mục "Rải địa hình theo seed".
+- `[scatter]`: mục "Rải địa hình theo seed" của [map-boards.md](map-boards.md).
 
 File loại ô bị từ chối khi: `sight` lớn hơn 16; `drift` không phải một bước vua hoặc là `[0, 0]`; `transforms_to`, `flips_to` sai dạng id; `flips_to` là chính nó hoặc `plain`; cần gạt có `flips_to` ("cannot flip itself"); có hơn một trong `explodes`, `broken_by`, `transforms_to`, `switch`, `fatal`, `trodden_to`; `trodden_to`, `crumbles_to` sai dạng id hay là chính nó; bom có hiệu ứng khác ("no other effect"); hiệu ứng khi đứng cùng `enter = "none"`; `id` sai dạng hoặc là `plain`; `symbol` không phải đúng một ký tự, là chữ, số hoặc `.`; `enter = "tags"` mà `enter_tags` rỗng, hoặc có `enter_tags` khi `enter` không phải `"tags"` (tương tự với `pass`); tag lặp lại; `explodes` lớn hơn 16; bom mà `enter = "none"` (không bao giờ nổ được); `broken_by` có tag sai dạng hoặc lặp lại; bom có `broken_by` (bom nổ chứ không bị phá); field lạ.
 

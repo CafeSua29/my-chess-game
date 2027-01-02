@@ -56,7 +56,8 @@ export class EngineInstaller {
   }
 
   status(): EngineStatus {
-    if (!this.running) this.current = { ...this.look(), ...(this.current.problem ? { problem: this.current.problem } : {}) };
+    if (!this.running)
+      this.current = { ...this.look(), ...(this.current.problem ? { problem: this.current.problem } : {}) };
     return this.current;
   }
 
@@ -181,9 +182,12 @@ export class EngineInstaller {
     const { bundled } = this.options;
     // The copy of the package comes first, as it does for the host (`places`): it is the one of this
     // version of the app, and one the player got before may be older.
-    if (bundled && this.options.elsewhere.includes(bundled) && fs.existsSync(bundled)) return { state: 'ready', size, bundled: true };
+    if (bundled && this.options.elsewhere.includes(bundled) && fs.existsSync(bundled))
+      return { state: 'ready', size, bundled: true };
     if (fs.existsSync(this.target)) return { state: 'ready', size };
-    return this.options.elsewhere.some((place) => fs.existsSync(place)) ? { state: 'ready', size, foreign: true } : { state: 'absent', size };
+    return this.options.elsewhere.some((place) => fs.existsSync(place))
+      ? { state: 'ready', size, foreign: true }
+      : { state: 'absent', size };
   }
 
   private tell(status: EngineStatus): void {

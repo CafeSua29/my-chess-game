@@ -5,7 +5,7 @@
 // Usage: node app/e2e/learn.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { launchApp, outDir, rerunUnderXvfb } from './launch.mjs';
+import { launchApp, openPage, outDir, rerunUnderXvfb, openSettings, unfold } from './launch.mjs';
 
 const TIMEOUT_MS = 240_000;
 const shotsDir = path.join(outDir, 'learn');
@@ -29,7 +29,10 @@ const GAMES = `[Event "Giải thử"]
 
 /** A game as XQStudio writes it: the cannon to the centre, the horse, the horse, the chariot. */
 function xqfFile() {
-  const start = 'a1 b1 c1 d1 e1 f1 g1 h1 i1 b3 h3 a4 c4 e4 g4 i4 a10 b10 c10 d10 e10 f10 g10 h10 i10 b8 h8 a7 c7 e7 g7 i7'.split(' ');
+  const start =
+    'a1 b1 c1 d1 e1 f1 g1 h1 i1 b3 h3 a4 c4 e4 g4 i4 a10 b10 c10 d10 e10 f10 g10 h10 i10 b8 h8 a7 c7 e7 g7 i7'.split(
+      ' ',
+    );
   const point = (square) => (square.charCodeAt(0) - 97) * 10 + Number(square.slice(1)) - 1;
   const head = Buffer.alloc(0x400);
   head.write('XQ\n', 0, 'latin1');
@@ -42,7 +45,9 @@ function xqfFile() {
   field(0x50, 'From a file');
   field(0x130, 'Red Player');
   const moves = ['a1 a1', 'h3 e3', 'h10 g8', 'h1 g3', 'i10 h10'].map((move) => move.split(' '));
-  const body = moves.map(([from, to], index) => Buffer.from([point(from) + 0x18, point(to) + 0x20, index < moves.length - 1 ? 0xf0 : 0, 0, 0, 0, 0, 0]));
+  const body = moves.map(([from, to], index) =>
+    Buffer.from([point(from) + 0x18, point(to) + 0x20, index < moves.length - 1 ? 0xf0 : 0, 0, 0, 0, 0, 0]),
+  );
   return Buffer.concat([head, ...body]);
 }
 
@@ -94,11 +99,11 @@ async function scenario(app) {
     await page.click(`${board} [data-square="${to}"]`);
   };
   const explorer = '.study-explorer';
-  await page.waitForSelector('[data-menu="study"]', { timeout: 30_000 });
+  await page.waitForSelector('[data-menu="games"]', { timeout: 30_000 });
   page.setDefaultTimeout(15_000);
 
   // ---------- the openings of chess ----------
-  await page.click('[data-menu="study"]');
+  await openPage(page, 'study');
   await page.click('[data-study-kind="standard"]');
   await page.waitForFunction(() => document.querySelectorAll('[data-opening-card]').length >= 120);
   await page.fill('[name="opening-search"]', 'phong thu sicilia');
@@ -161,7 +166,11 @@ async function scenario(app) {
   await page.click('[data-study-kind="xiangqi"]');
   await page.click('[data-study-tab="games"]');
   await page.click('[data-study-import]');
-  await page.setInputFiles('[name="study-file"]', { name: 'game.xqf', mimeType: 'application/octet-stream', buffer: xqfFile() });
+  await page.setInputFiles('[name="study-file"]', {
+    name: 'game.xqf',
+    mimeType: 'application/octet-stream',
+    buffer: xqfFile(),
+  });
   await page.waitForSelector('[data-docs="1"]');
   check((await text('.doc-open')).includes('From a file'), 'files: the game of the XQF file has its name');
   await page.click('[data-study-import]');
@@ -180,14 +189,14 @@ async function scenario(app) {
   step('read a game out of an XQF file and looked at the games of one player');
 
   // ---------- the long run of endings ----------
-  await page.click('[data-nav="practice"]');
+  await openPage(page, 'practice');
   await page.waitForSelector('[data-endgame-run="none"]');
   await page.click('[data-run-next]');
   await page.waitForSelector('.stage .board .piece', { timeout: 30_000 });
   await settled();
   await page.click('button.hint-move');
   await page.waitForSelector('.hint-note', { timeout: 60_000 });
-  await page.click('[data-nav="practice"]');
+  await openPage(page, 'practice');
   await page.waitForSelector('[data-endgame-run="9"]');
   await page.locator('.endgame-run').scrollIntoViewIfNeeded();
   await shot('05-long-run.png');
@@ -195,7 +204,7 @@ async function scenario(app) {
 
   // ---------- moves before the game ----------
   const openLevel = async (game) => {
-    await page.click('[data-nav="play"]');
+    await openPage(page, 'play');
     if ((await count('[data-tab="setup"]')) > 0) await page.click('[data-tab="setup"]');
     await page.click('button[data-step="game"]');
     await page.click(`[data-game="${game}"]`);
@@ -204,7 +213,11 @@ async function scenario(app) {
   await openLevel('xiangqi');
   await page.selectOption('select[name="bot"]', 'random');
   await page.click('.setup button[data-color="White"]');
-  check((await text('.setup button[data-color="White"]')).includes('Đỏ'), 'xiangqi: the side that begins is called red');
+  check(
+    (await text('.setup button[data-color="White"]')).includes('Đỏ'),
+    'xiangqi: the side that begins is called red',
+  );
+  await unfold(page, 'details.advanced:not(.seat-bots)');
   await page.selectOption('select[name="handicap"]', 'tempo*2');
   await page.click('[data-handicap-by="them"]');
   await page.click('button.start-game');
@@ -214,7 +227,11 @@ async function scenario(app) {
   // The cannon could take the horse behind the river, but not yet.
   await page.click(`${tempo} [data-square="h3"]`);
   await page.waitForSelector(`${tempo} [data-square="h3"].selected`);
-  check((await count(`${tempo} [data-square="h10"].capture`)) === 0 && (await count(`${tempo} [data-square="h6"].target`)) === 0, 'moves before the game: nothing beyond the river');
+  check(
+    (await count(`${tempo} [data-square="h10"].capture`)) === 0 &&
+      (await count(`${tempo} [data-square="h6"].target`)) === 0,
+    'moves before the game: nothing beyond the river',
+  );
   await page.click(`${tempo} [data-square="e3"]`);
   await page.waitForSelector(`${tempo}[data-tempo-left="1"]`);
   await page.click('button.tempo-back');
@@ -228,56 +245,140 @@ async function scenario(app) {
   await page.waitForSelector(tempo, { state: 'detached', timeout: 30_000 });
   await page.waitForSelector('.stage .board');
   await settled();
-  check((await stands('e3')) === 1 && (await stands('g3')) === 1 && (await stands('h3')) === 0, 'moves before the game: both stand');
-  check((await count('.move-list .move')) === 0 && (await count('.stage .square.movable')) > 0, 'moves before the game: then red begins');
+  check(
+    (await stands('e3')) === 1 && (await stands('g3')) === 1 && (await stands('h3')) === 0,
+    'moves before the game: both stand',
+  );
+  check(
+    (await count('.move-list .move')) === 0 && (await count('.stage .square.movable')) > 0,
+    'moves before the game: then red begins',
+  );
   step('red made two moves before the game against a bot');
 
   // ---------- help for a whole game ----------
+  await unfold(page, 'details.game-tools');
   await page.click('[data-help="hints"]');
   await page.waitForSelector('.hint-note', { timeout: 60_000 });
   await page.click('[data-help="plays"]');
-  await page.waitForFunction(() => document.querySelectorAll('.move-list .move').length >= 4, undefined, { timeout: 60_000 });
+  await page.waitForFunction(() => document.querySelectorAll('.move-list .move').length >= 4, undefined, {
+    timeout: 60_000,
+  });
   await page.click('[data-help="none"]');
   await settled();
   await shot('07-help.png');
   step('the computer played some moves for the player');
 
   // ---------- how the pieces look ----------
-  await page.click('[data-nav="settings"]');
+  await openSettings(page, 'sound');
+  await page.click('[data-setting="music"] [data-choice="strings"]');
+  await page.waitForSelector('[data-setting="musicVolume"]');
+  await page.click('[data-settings-section="play"]');
+  await page.click('[data-setting="blindLevel"] [data-choice="kinds"]');
+  await page.click('[data-settings-section="board"]');
   await page.locator('[data-setting="pieceSize"] input').fill('80');
   await page.click('[data-setting="letterWeight"] [data-choice="heavy"]');
   await page.click('[data-setting="hintColour"] [data-choice="blue"]');
-  await page.click('[data-setting="music"] [data-choice="strings"]');
-  await page.waitForSelector('[data-setting="musicVolume"]');
-  await page.click('[data-setting="blindLevel"] [data-choice="kinds"]');
   await shot('08-settings.png');
-  await page.click('[data-nav="play"]');
+  await openPage(page, 'play');
   await page.waitForSelector('.app[data-letters="heavy"][data-hint-colour="blue"] .stage .board .piece');
   await shot('09-small-pieces.png');
-  const wide = () => page.evaluate(() => document.querySelector('.stage .board .square .piece').getBoundingClientRect().width / document.querySelector('.stage .board .square').getBoundingClientRect().width);
+  const wide = () =>
+    page.evaluate(
+      () =>
+        document.querySelector('.stage .board .square .piece').getBoundingClientRect().width /
+        document.querySelector('.stage .board .square').getBoundingClientRect().width,
+    );
   const small = await wide();
   check(small > 0.5 && small < 0.75, `settings: the pieces are drawn smaller, found ${small}`);
   // The easiest blindfold: which piece it is cannot be seen, whose it is can.
-  await page.locator('.stage .board').focus().catch(() => {});
+  await page
+    .locator('.stage .board')
+    .focus()
+    .catch(() => {});
   await page.keyboard.press('b');
   await page.waitForSelector('.app[data-blindfold="kinds"]');
   const seen = await page.evaluate(() => {
-    const [mine, theirs] = ['white', 'black'].map((side) => document.querySelector(`.stage .board .square .piece.${side}`));
-    const told = (piece) => [getComputedStyle(piece).color, piece.firstElementChild ? getComputedStyle(piece.firstElementChild).visibility : 'hidden'].join(' ');
-    return { mine: told(mine), theirs: told(theirs), backs: [mine, theirs].map((piece) => getComputedStyle(piece).backgroundImage) };
+    const [mine, theirs] = ['white', 'black'].map((side) =>
+      document.querySelector(`.stage .board .square .piece.${side}`),
+    );
+    const told = (piece) =>
+      [
+        getComputedStyle(piece).color,
+        piece.firstElementChild ? getComputedStyle(piece.firstElementChild).visibility : 'hidden',
+      ].join(' ');
+    return {
+      mine: told(mine),
+      theirs: told(theirs),
+      backs: [mine, theirs].map((piece) => getComputedStyle(piece).backgroundImage),
+    };
   });
-  check(seen.mine === 'rgba(0, 0, 0, 0) hidden' && seen.theirs === seen.mine, `blindfold: no letters, found ${JSON.stringify(seen)}`);
+  check(
+    seen.mine === 'rgba(0, 0, 0, 0) hidden' && seen.theirs === seen.mine,
+    `blindfold: no letters, found ${JSON.stringify(seen)}`,
+  );
   check(seen.backs[0] !== seen.backs[1], 'blindfold: the sides can be told apart');
   await shot('10-blindfold-kinds.png');
-  await page.click('[data-nav="settings"]');
+  await openSettings(page, 'play');
   await page.click('[data-setting="blindLevel"] [data-choice="sides"]');
+  await page.click('[data-settings-section="sound"]');
   await page.click('[data-setting="music"] [data-choice="none"]');
-  await page.click('[data-nav="play"]');
+  await openPage(page, 'play');
   await page.waitForSelector('.app[data-blindfold="sides"]');
-  const backs = await page.evaluate(() => ['white', 'black'].map((side) => getComputedStyle(document.querySelector(`.stage .board .square .piece.${side}`)).backgroundImage));
+  const backs = await page.evaluate(() =>
+    ['white', 'black'].map(
+      (side) => getComputedStyle(document.querySelector(`.stage .board .square .piece.${side}`)).backgroundImage,
+    ),
+  );
   check(backs[0] === backs[1], 'blindfold: the harder level shows no side');
   await shot('11-blindfold-sides.png');
   step('changed the size and the letters of the pieces, and tried two kinds of blindfold chess');
+
+  // ---------- roadmap 65: the last move, the wheel, focus mode, the list of keys ----------
+  await page.keyboard.press('b');
+  await page.waitForSelector('.app:not([data-blindfold])');
+  check((await count('.stage .square.last-mine')) > 0, 'last move: its squares are coloured to begin with');
+  await openSettings(page, 'board');
+  await page.click('[data-setting="showLastMove"] input');
+  await page.click('[data-setting="flightSpeed"] [data-choice="slow"]');
+  await page.waitForSelector('[data-setting="flightSpeed"] [data-choice="slow"].active');
+  await shot('12-board-settings.png');
+  await openPage(page, 'play');
+  await page.waitForSelector('.stage .board .piece');
+  check(
+    (await count('.stage .square:is(.last-mine, .last-opponent, .check)')) === 0,
+    'last move: no square is coloured once that is switched off',
+  );
+  const played = await count('.move-list .move');
+  await page.locator('.stage .board-frame').hover();
+  await page.mouse.wheel(0, -100);
+  await page.waitForSelector(`.review-note[data-review="${played - 1}"]`);
+  await page.mouse.wheel(0, 100);
+  await page.waitForFunction(() => !document.querySelector('.review-note'));
+  step('switched the colours of the last move off, and went back a move and on with the mouse wheel');
+
+  await page.keyboard.press('z');
+  await page.waitForSelector('.app[data-focus]');
+  check(
+    !(await page.locator('.rail').isVisible()) && !(await page.locator('.move-list').isVisible()),
+    'focus mode: neither the rail nor the move list',
+  );
+  check(
+    (await page.locator('.stage .player-bar').first().isVisible()) && (await count('.stage .board .piece')) > 0,
+    'focus mode: the board and the players stay',
+  );
+  await shot('13-focus.png');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.app:not([data-focus])');
+  check((await count('.modal-backdrop')) === 0, 'focus mode: Esc leaves it without opening the menu');
+  await page.keyboard.press('?');
+  await page.waitForSelector('.shortcuts-dialog kbd');
+  await shot('14-keys.png');
+  await page.keyboard.press('z');
+  check((await count('.app[data-focus]')) === 0, 'list of keys: no key goes through to the game under it');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.shortcuts-dialog', { state: 'detached' });
+  check((await count('.modal-backdrop')) === 0, 'list of keys: Esc closes it and nothing else opens');
+  step('hid everything but the board with Z, and opened the list of keys with ?');
 
   check(errors.length === 0, `no errors in the console, found:\n${errors.join('\n')}`);
 }

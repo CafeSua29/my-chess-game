@@ -6,6 +6,7 @@ name_en = "Hex Lance"
 symbol = "L"
 value = 300
 family = "hex_eastern"
+traits = ["eastern", "soldier"]
 icon = "flag"
 
 [[moves]]

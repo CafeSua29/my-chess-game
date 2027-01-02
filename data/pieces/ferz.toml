@@ -3,6 +3,7 @@ name = "Ferz"
 symbol = "F"
 value = 130
 family = "fairy"
+traits = ["human", "soldier"]
 icon = "turban"
 
 [[moves]]

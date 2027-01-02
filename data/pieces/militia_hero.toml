@@ -6,6 +6,7 @@ name_en = "Heroic Militia"
 symbol = "L"
 value = 200
 family = "commander"
+traits = ["human", "soldier"]
 icon = "militia_hero"
 tags = ["land", "foot"]
 

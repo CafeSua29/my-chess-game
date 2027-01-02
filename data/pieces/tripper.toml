@@ -5,6 +5,7 @@ symbol = "T"
 glyph = "Tr"
 value = 120
 family = "fairy"
+traits = ["spirit", "soldier"]
 icon = "gem"
 
 [[moves]]

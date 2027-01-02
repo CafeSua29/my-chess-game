@@ -4,7 +4,8 @@ name = "Bison"
 symbol = "B"
 value = 420
 family = "fairy"
-icon = "bull"
+traits = ["beast", "warrior"]
+icon = "bison"
 
 [[moves]]
 kind = "leap"

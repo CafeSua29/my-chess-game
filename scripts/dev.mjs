@@ -23,5 +23,11 @@ try {
 const command = 'npm --prefix app run dev';
 console.log(`> ${command}`);
 // npm is a .cmd file on Windows and needs a shell; the command has no user-controlled parts.
-const res = spawnSync(command, { cwd: repoRoot, env: toolEnv(), stdio: 'inherit', shell: true, windowsHide: isWindows });
+const res = spawnSync(command, {
+  cwd: repoRoot,
+  env: toolEnv(),
+  stdio: 'inherit',
+  shell: true,
+  windowsHide: isWindows,
+});
 process.exit(res.status ?? 1);

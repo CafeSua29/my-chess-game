@@ -1,0 +1,7 @@
+---
+description: "Quy tắc khi sửa màn chọn ván và chuẩn bị ván"
+globs: app/src/renderer/src/features/setup/**,app/src/renderer/src/features/library/**
+alwaysApply: false
+---
+
+Trước khi sửa các file này, đọc `.claude/rules/app-setup.md` và làm theo: đó là quy tắc và bẫy của vùng code này.

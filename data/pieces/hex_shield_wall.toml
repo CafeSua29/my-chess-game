@@ -5,6 +5,7 @@ name_en = "Hex Shield Wall"
 symbol = "W"
 value = 320
 family = "hex_legion"
+traits = ["construct", "guardian"]
 icon = "wall"
 guards = 1
 pushes = true

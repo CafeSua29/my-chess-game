@@ -6,6 +6,7 @@ name_en = "Horde Pawn"
 symbol = "P"
 value = 100
 family = "chess"
+traits = ["human", "soldier"]
 promotes_to = ["queen", "rook", "bishop", "knight"]
 en_passant = true
 # A double step off the first rank cannot be captured in passing.

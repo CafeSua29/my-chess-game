@@ -373,7 +373,7 @@ fn a_game_with_departures_people_and_bots_is_saved_and_gone_over() {
     }));
     assert_eq!(played.view.to_move, Color::White);
     // Going over the game passes the resignation the way it happened.
-    let Response::Position { view, .. } = host.handle(Request::GetPosition { turn: 3 }) else {
+    let Response::Position { view, .. } = host.handle(Request::GetPosition { turn: 3, eyes: None }) else {
         panic!("expected Position")
     };
     assert_eq!(view.out, [Color::Black]);
@@ -651,4 +651,53 @@ fn a_room_of_four_people_keeps_each_secret() {
             assert_eq!(snapshot(asked).view, game.view);
         }
     }
+}
+
+/// Plays `moves` in turn, White first, each by the person whose turn it is, and gives what both of them
+/// then have as the last line of the move list, with whether they are told of a check: the one who
+/// moved, then the one to move.
+fn last_line(host: &mut Host, moves: &[&str]) -> [(Option<String>, bool); 2] {
+    let line = |game: &Snapshot| {
+        let last = game.moves.last().expect("a move was made");
+        (last.notation.clone(), game.view.in_check)
+    };
+    let mut colors = [Color::White, Color::Black].into_iter().cycle();
+    let mut moved = None;
+    for text in moves {
+        snapshot(host.handle(Request::TakeSeat {
+            color: colors.next().expect("it goes round"),
+        }));
+        moved = Some(snapshot(host.handle(make_move(text))));
+    }
+    let other = snapshot(host.handle(Request::TakeSeat {
+        color: colors.next().expect("it goes round"),
+    }));
+    [line(&moved.expect("some moves were given")), line(&other)]
+}
+
+/// Under `[ambush]` with checkmate (roadmap 50) a "+" in the move list is news like any other: each
+/// player reads the checks they know of.
+#[test]
+fn the_move_list_tells_nobody_of_a_check_they_cannot_see() {
+    let two = [Color::White, Color::Black];
+    let ambush = What::Mode("classic+ambush", "square-8");
+
+    // The knight leaves the file on which White's hidden queen looks at the black king.
+    let mut host = host();
+    snapshot(host.handle(new_game(&ambush, &two, None)));
+    let opening = ["e2e4", "d7d5", "e4d5", "e7e5", "g1f3", "a7a6", "f3e5"];
+    let hidden_queen = ["a6a5", "d1d1*ambush", "a5a4", "d1e2", "a4a3", "e5c4"];
+    let [white, black] = last_line(&mut host, &[&opening[..], &hidden_queen[..]].concat());
+    assert_eq!(white.0.as_deref(), Some("Nc4+"));
+    assert_eq!(black, (Some("Nc4".to_string()), false));
+
+    // The same with the queen in sight and a hidden bishop of Black's in between: White thinks that it is
+    // check, and the list does not say otherwise.
+    let mut host = self::host();
+    snapshot(host.handle(new_game(&ambush, &two, None)));
+    let opening = ["e2e4", "d7d5", "e4d5", "e7e5", "g1f3", "f8f8*ambush", "f3e5"];
+    let hidden_bishop = ["f8e7", "d1e2", "a7a6", "e5c4"];
+    let [white, black] = last_line(&mut host, &[&opening[..], &hidden_bishop[..]].concat());
+    assert_eq!(white.0.as_deref(), Some("Nc4+"));
+    assert_eq!(black, (Some("Nc4".to_string()), false));
 }

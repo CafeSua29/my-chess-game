@@ -6,6 +6,7 @@ symbol = "W"
 glyph = "SW"
 value = 300
 family = "legion"
+traits = ["construct", "guardian"]
 icon = "wall"
 pushes = true
 guards = 1

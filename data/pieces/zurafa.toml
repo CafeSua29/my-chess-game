@@ -6,6 +6,7 @@ glyph = "Zu"
 value = 350
 cost = 180
 family = "historic"
+traits = ["beast", "ranger"]
 icon = "giraffe"
 
 [[moves]]

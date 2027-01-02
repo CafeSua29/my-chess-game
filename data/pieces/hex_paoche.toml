@@ -5,6 +5,7 @@ name_en = "Hex Chariot Cannon"
 symbol = "P"
 value = 750
 family = "hex_eastern"
+traits = ["eastern", "ranger"]
 icon = "siege"
 
 [[moves]]

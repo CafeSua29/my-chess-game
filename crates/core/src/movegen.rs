@@ -10,13 +10,17 @@ use std::cell::{Cell, OnceCell};
 
 use serde::{Deserialize, Serialize};
 
-use crate::board::{Board, KindId, LastEnemy, Piece};
+use crate::board::{Board, KindId, LastEnemy, Piece, Squares};
 use crate::corps::{self, Unit};
 use crate::error::CoreError;
 use crate::piece::{Copies, MAX_PATH, MoveKind, MoveMode, Turn};
 use crate::players::{self, Geometry, HEX_DIAGONALS, HEX_STEPS};
+use crate::quick;
 use crate::types::{Color, MAX_BOARD_SIZE, Move, Square};
 use crate::variant::{CompiledRule, PieceKind, Variant};
+
+/// Room for the moves of most positions: a list that starts with it seldom has to grow.
+pub(crate) const USUAL_MOVES: usize = 48;
 
 /// Set for one ply after a piece with `en_passant = true` advances two ranks: `target` is the
 /// square it skipped, `victim` the square it now stands on.
@@ -368,10 +372,7 @@ pub fn captures_for(variant: &Variant, board: &Board, color: Color) -> Vec<Move>
     };
     let mut moves = Vec::new();
     let mut candidates = Vec::new();
-    for (from, piece) in board.pieces() {
-        if piece.color != color {
-            continue;
-        }
+    for (from, piece) in board.pieces_of(color) {
         let promotes = !variant.kind(piece.kind).promotes_to.is_empty();
         candidates.clear();
         push_candidates(
@@ -519,13 +520,11 @@ pub fn play(variant: &Variant, board: &mut Board, mv: &Move) -> Result<Option<Pi
 pub fn mobility(variant: &Variant, board: &Board, color: Color) -> usize {
     let setup = Walk::moves(variant, board, None, None);
     let mut count = 0;
-    for (from, piece) in board.pieces() {
-        if piece.color == color {
-            walk(&setup, from, piece, &mut |_| {
-                count += 1;
-                false
-            });
-        }
+    for (from, piece) in board.pieces_of(color) {
+        walk(&setup, from, piece, &mut |_| {
+            count += 1;
+            false
+        });
     }
     count
 }
@@ -545,8 +544,8 @@ pub(crate) fn has_any_candidate(
 ) -> bool {
     let setup = Walk::moves(variant, board, en_passant, unseen);
     board
-        .pieces()
-        .any(|(from, piece)| piece.color == color && walk(&setup, from, piece, &mut |_| true))
+        .pieces_of(color)
+        .any(|(from, piece)| walk(&setup, from, piece, &mut |_| true))
 }
 
 /// True when a piece of `by` could capture on `target`. An empty `target` is treated as if a
@@ -557,11 +556,9 @@ pub fn is_attacked(variant: &Variant, board: &Board, target: Square, by: Color) 
         captures_only: true,
         ..Walk::moves(variant, board, None, None)
     };
-    board.pieces().any(|(from, piece)| {
-        piece.color == by
-            && may_capture_at(variant, board, from, piece, target)
-            && walk(&setup, from, piece, &mut |candidate| candidate.taken_on() == target)
-    })
+    board
+        .standing_of(by)
+        .any(|(from, piece)| attacks(&setup, from, piece, target))
 }
 
 /// For each square: whether a piece stands there that one of `by` could take. The same as asking
@@ -572,7 +569,7 @@ pub fn takeable(variant: &Variant, board: &Board, by: Color) -> Vec<bool> {
         ..Walk::moves(variant, board, None, None)
     };
     let mut out = vec![false; board.area()];
-    for (from, piece) in board.pieces().filter(|(_, piece)| piece.color == by) {
+    for (from, piece) in board.pieces_of(by) {
         walk(&setup, from, piece, &mut |candidate| {
             let square = candidate.taken_on();
             if board.get(square).is_some_and(|other| other.color != by) {
@@ -673,7 +670,7 @@ pub fn threats(variant: &Variant, board: &Board, by: Color, target: Square) -> (
             let hits = if opened {
                 is_attacked(variant, &scratch, target, by)
             } else {
-                attacks(variant, &scratch, landing, target)
+                attacks_from(variant, &scratch, landing, target)
             };
             scratch.set(landing, before);
             if hits {
@@ -695,7 +692,7 @@ fn unit_threats(variant: &Variant, board: &Board, by: Color, target: Square) -> 
     let near: Vec<(Square, bool)> = board
         .pieces()
         .filter(|&(from, piece)| piece.color == by && may_capture_at(variant, board, from, piece, target))
-        .map(|(from, _)| (from, attacks(variant, board, from, target)))
+        .map(|(from, _)| (from, attacks_from(variant, board, from, target)))
         .collect();
     let between = |square: Square, from: Square| {
         let within = |at: u8, a: u8, b: u8| (a.min(b)..=a.max(b)).contains(&at);
@@ -719,7 +716,8 @@ fn unit_threats(variant: &Variant, board: &Board, by: Color, target: Square) -> 
                     .get(went)
                     .is_some_and(|taken| variant.kind(taken.kind).flak != [0, 0]);
             let ours_attacks = |square: Square| {
-                after.get(square).is_some_and(|piece| piece.color == by) && attacks(variant, &after, square, target)
+                after.get(square).is_some_and(|piece| piece.color == by)
+                    && attacks_from(variant, &after, square, target)
             };
             let hits = ours_attacks(went)
                 || ours_attacks(left)
@@ -745,17 +743,24 @@ fn unit_threats(variant: &Variant, board: &Board, by: Color, target: Square) -> 
     (candidates.len(), found)
 }
 
+/// Whether `piece` on `from` could capture on `target`, the phantom of `setup`.
+fn attacks(setup: &Walk, from: Square, piece: &Piece, target: Square) -> bool {
+    let (variant, board) = (setup.variant, setup.board);
+    if variant.quick(piece.kind).walks {
+        return quick::attacks(variant, board, from, piece, target);
+    }
+    may_capture_at(variant, board, from, *piece, target)
+        && walk(setup, from, *piece, &mut |candidate| candidate.taken_on() == target)
+}
+
 /// True when the piece on `from` could capture on `target` (see [`is_attacked`]).
-fn attacks(variant: &Variant, board: &Board, from: Square, target: Square) -> bool {
+fn attacks_from(variant: &Variant, board: &Board, from: Square, target: Square) -> bool {
     let setup = Walk {
         phantom: Some(target),
         captures_only: true,
         ..Walk::moves(variant, board, None, None)
     };
-    board.get(from).is_some_and(|piece| {
-        may_capture_at(variant, board, from, piece, target)
-            && walk(&setup, from, piece, &mut |candidate| candidate.taken_on() == target)
-    })
+    board.at(from).is_some_and(|piece| attacks(&setup, from, piece, target))
 }
 
 /// Every move of `color`. `unseen` marks the squares `color` cannot see under fog: a teleport
@@ -769,11 +774,9 @@ pub(crate) fn candidates_for(
     color: Color,
 ) -> Vec<Candidate> {
     let setup = Walk::moves(variant, board, en_passant, unseen);
-    let mut out = Vec::new();
-    for (from, piece) in board.pieces() {
-        if piece.color == color {
-            push_candidates(&setup, from, piece, &mut out);
-        }
+    let mut out = Vec::with_capacity(USUAL_MOVES);
+    for (from, piece) in board.pieces_of(color) {
+        push_candidates(&setup, from, piece, &mut out);
     }
     out
 }
@@ -790,13 +793,11 @@ pub(crate) fn any_candidate_for(
 ) -> bool {
     let setup = Walk::moves(variant, board, en_passant, unseen);
     let mut out = Vec::new();
-    for (from, piece) in board.pieces() {
-        if piece.color == color {
-            out.clear();
-            push_candidates(&setup, from, piece, &mut out);
-            if out.iter().any(&mut *found) {
-                return true;
-            }
+    for (from, piece) in board.pieces_of(color) {
+        out.clear();
+        push_candidates(&setup, from, piece, &mut out);
+        if out.iter().any(&mut *found) {
+            return true;
         }
     }
     false
@@ -862,11 +863,9 @@ fn push_candidates(setup: &Walk, from: Square, piece: Piece, out: &mut Vec<Candi
     // square by two ways (roadmap 43): the jump, which takes a piece, is the move then.
     let round = setup.variant.geometry() == Geometry::Round;
     let first = out.len();
-    let mut seen = vec![false; board.area()];
+    let mut seen = Squares::default();
     walk(setup, from, piece, &mut |candidate| {
-        let index = board.index(candidate.to);
-        if !seen[index] {
-            seen[index] = true;
+        if seen.insert(board.index(candidate.to)) {
             out.push(candidate);
         } else if round
             && matches!(candidate.how, How::Jump { .. })
@@ -1185,8 +1184,21 @@ impl<'a> Walk<'a> {
 /// Generates the moves of `piece` on `from` and hands them to `visit` until it returns `true`.
 /// Returns whether it was stopped that way. The same square may be visited more than once when
 /// rules overlap.
-fn walk(setup: &Walk, from: Square, piece: Piece, visit: &mut dyn FnMut(Candidate) -> bool) -> bool {
+///
+/// The kinds that move in ordinary ways take the short way of [`crate::quick`], which gives the same.
+fn walk<F: FnMut(Candidate) -> bool>(setup: &Walk, from: Square, piece: Piece, visit: &mut F) -> bool {
     let variant = setup.variant;
+    if setup.phantom.is_none() && setup.crossed.is_none() && variant.quick(piece.kind).walks {
+        return quick::walk(
+            variant,
+            setup.board,
+            setup.en_passant,
+            setup.captures_only,
+            from,
+            piece,
+            visit,
+        ) || castles(setup, from, piece, visit);
+    }
     // Units of combined arms stuck in mud still shoot: their walker sees to it (roadmap 30).
     if variant.has_slow_tiles()
         && !variant.moves_as_a_unit(piece.kind)
@@ -2225,7 +2237,18 @@ fn walk_unslowed(setup: &Walk, from: Square, piece: Piece, visit: &mut dyn FnMut
         }
     }
 
-    if kind.castling && !piece.moved && !captures_only && variant.fischer_castling {
+    castles(setup, from, piece, visit)
+}
+
+/// The castling moves of `piece` on `from`, if it has any.
+fn castles(setup: &Walk, from: Square, piece: Piece, visit: &mut dyn FnMut(Candidate) -> bool) -> bool {
+    let (variant, board) = (setup.variant, setup.board);
+    let kind = variant.kind(piece.kind);
+    if !kind.castling || piece.moved || setup.captures_only {
+        return false;
+    }
+    let in_fog = |square: Square| setup.unseen.is_some_and(|unseen| unseen.contains(square));
+    if variant.fischer_castling {
         for (partner_from, partner) in board.pieces() {
             if partner_from.rank == from.rank
                 && partner.color == piece.color
@@ -2239,7 +2262,7 @@ fn walk_unslowed(setup: &Walk, from: Square, piece: Piece, visit: &mut dyn FnMut
                 return true;
             }
         }
-    } else if kind.castling && !piece.moved && !captures_only {
+    } else {
         for direction in [-1i8, 1] {
             if let Some(candidate) = castle(variant, board, kind, from, piece, direction)
                 && visit(candidate)

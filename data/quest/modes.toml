@@ -1,0 +1,363 @@
+# The ways of playing a run (roadmap 51). `layout = "branch"`: floors of steps to choose between,
+# a boss above them. `layout = "line"`: the steps of `pattern`, one after the other.
+# `detours` (roadmap 67): how often, in percent, a plain battle may be passed by for a gift.
+
+[[mode]]
+id = "tower"
+order = 1
+icon = "tower"
+name = "Leo tháp"
+name_en = "The Tower"
+description = "Ba hồi, mỗi hồi sáu tầng và một trùm. Chọn đường đi qua trận đánh, cửa hàng, trại nghỉ và sự kiện; quân bị ăn trong trận thắng phải nghỉ trận kế tiếp. Ba mạng."
+description_en = "Three acts of six floors and a boss. Choose your way through battles, shops, camps and events; units taken in a battle you win sit out the next one. Three lives."
+acts = 3
+layout = "branch"
+trials = 8
+puzzles = 7
+detours = 25
+floors = 6
+lives = 3
+casualties = "wound"
+gold = 50
+
+[[mode]]
+id = "sprint"
+order = 2
+icon = "bolt"
+name = "Đột kích"
+name_en = "Raid"
+description = "Một hồi ngắn bốn tầng và một trùm, cho một buổi chơi nhanh. Hai mạng."
+description_en = "One short act of four floors and a boss, for a quick session. Two lives."
+acts = 1
+layout = "branch"
+trials = 8
+puzzles = 7
+detours = 25
+floors = 4
+lives = 2
+casualties = "wound"
+gold = 60
+
+[[mode]]
+id = "mist"
+order = 3
+icon = "fog"
+name = "Tháp sương mù"
+name_en = "Tower of Mist"
+description = "Leo tháp mà trận nào cũng chìm trong sương: bạn chỉ thấy những ô quân mình đi tới được, và kẻ địch có thể đang mai phục."
+description_en = "The tower with every battle under fog: you only see the squares your pieces can reach, and the enemy may lie in ambush."
+acts = 3
+layout = "branch"
+trials = 8
+puzzles = 7
+detours = 25
+floors = 6
+lives = 3
+casualties = "wound"
+gold = 50
+arenas = ["mist", "ambush", "woods", "fogrocks", "fogruins"]
+
+[[mode]]
+id = "ironman"
+order = 4
+icon = "skull"
+name = "Sinh tử"
+name_en = "Do or Die"
+description = "Leo tháp với một mạng duy nhất, quân bị ăn là mất hẳn, và bot địch nghĩ sâu hơn một bậc. Bù lại, bạn khởi đầu với nhiều vàng hơn."
+description_en = "The tower with a single life: units taken are gone for good, and the enemy thinks a level deeper. You start with more gold."
+acts = 3
+layout = "branch"
+trials = 8
+puzzles = 7
+detours = 20
+floors = 6
+lives = 1
+casualties = "death"
+gold = 120
+level = 1
+unlock = { kind = "wins", mode = "tower", count = 1 }
+
+[[mode]]
+id = "endless"
+order = 5
+icon = "infinity"
+name = "Vô tận"
+name_en = "Endless"
+description = "Hết hồi này tới hồi khác, kẻ địch mạnh dần không có điểm dừng. Bạn trụ được bao lâu?"
+description_en = "Act after act with no end, the enemies growing stronger. How long can you last?"
+acts = 0
+layout = "line"
+pattern = ["battle", "puzzle", "battle", "event", "trial", "shop", "elite", "camp", "boss"]
+lives = 3
+gold = 50
+
+[[mode]]
+id = "bossrush"
+order = 6
+icon = "crown"
+name = "Săn trùm"
+name_en = "Boss Rush"
+description = "Sáu trùm liên tiếp, giữa các trận chỉ có cửa hàng và trại nghỉ. Chọn thêm ba quân trước khi lên đường."
+description_en = "Six bosses in a row, with only shops and camps between them. Choose three more units before you set out."
+acts = 1
+layout = "line"
+pattern = [
+    "treasure", "boss:tyrant", "shop", "boss:archmage", "camp", "boss:khan",
+    "shop", "boss:shogun", "camp", "boss:dragonlord", "shop", "boss:nightmare_king",
+]
+lives = 3
+gold = 150
+draft = 3
+
+[[mode]]
+id = "draft"
+order = 7
+icon = "cards"
+name = "Đấu trường tuyển quân"
+name_en = "Draft Arena"
+description = "Khởi đầu chỉ có thủ lĩnh và hai lính: chọn sáu lần, mỗi lần một trong ba quân, rồi đánh một chuỗi trận tới trùm. Ba mạng."
+description_en = "You start with a leader and two soldiers: choose one unit out of three, six times, then fight a row of battles up to a boss. Three lives."
+acts = 1
+layout = "line"
+pattern = ["battle", "battle", "shop", "elite", "battle", "camp", "battle", "elite", "shop", "boss"]
+lives = 3
+gold = 30
+draft = 6
+warbands = ["lone_king", "lone_emperor", "lone_warlord"]
+
+[[mode]]
+id = "siege"
+order = 8
+icon = "castle"
+name = "Thủ thành"
+name_en = "Last Stand"
+description = "Kẻ địch đông gấp đôi. Bạn không cần hạ thủ lĩnh của chúng: chỉ cần giữ được thủ lĩnh của mình cho tới hết số lượt của mỗi trận."
+description_en = "The enemy comes with twice your numbers. You need not take its leader: keep your own alive until the turns of each battle run out."
+acts = 1
+layout = "line"
+pattern = [
+    "battle:besiegers", "event", "battle:besiegers", "shop", "elite:warhost", "camp",
+    "battle:besiegers", "shop", "elite:warhost", "camp", "boss:doom",
+]
+lives = 2
+casualties = "wound"
+gold = 80
+
+[[mode]]
+id = "daily"
+order = 9
+icon = "calendar"
+name = "Thử thách hằng ngày"
+name_en = "Daily Challenge"
+description = "Mỗi ngày một hành trình hai hồi, giống nhau cho mọi người: cùng bản đồ, cùng kẻ địch, cùng phần thưởng. Hai mạng."
+description_en = "One run of two acts a day, the same for everybody: the same map, enemies and rewards. Two lives."
+acts = 2
+layout = "branch"
+floors = 5
+lives = 2
+casualties = "wound"
+gold = 50
+daily = true
+
+[[mode]]
+id = "clans"
+order = 10
+icon = "cards"
+name = "Hội tộc"
+name_en = "The Clans"
+description = "Quân được mời luôn thuộc tộc, hệ bạn đang gom, và ba quân giống nhau ghép được thành một quân mạnh hơn. Hai hồi, nhiều cửa hàng hơn mọi chế độ khác."
+description_en = "The units offered always belong to the races and classes you are gathering, and three units of a kind merge into a stronger one. Two acts, with more shops than any other mode."
+acts = 2
+layout = "line"
+pattern = ["battle", "shop", "battle", "event", "shop", "elite", "camp", "battle", "shop", "boss"]
+lives = 3
+gold = 90
+draft = 2
+leaning = 100
+merge = true
+
+# --- roadmap 60 ---
+
+[[mode]]
+id = "blitz"
+order = 11
+icon = "hourglass"
+name = "Chớp nhoáng"
+name_en = "Blitz"
+description = "Mỗi trận phải hạ thủ lĩnh địch trong 30 lượt: hết lượt mà chưa xong là thua trận. Kẻ địch yếu hơn thường lệ, nhưng không chờ bạn. Ba mạng."
+description_en = "Every battle is to be won within 30 turns: when they run out, the battle is lost. The enemies are weaker than usual, but they do not wait. Three lives."
+acts = 1
+layout = "line"
+pattern = ["battle", "battle", "shop", "elite", "camp", "battle", "battle", "shop", "elite", "camp", "boss"]
+lives = 3
+gold = 70
+strength = 85
+deadline = 30
+
+[[mode]]
+id = "melee"
+order = 12
+icon = "cross"
+name = "Hỗn chiến"
+name_en = "Free-for-All"
+description = "Trận nào cũng có ba đạo quân trên bàn chữ thập: hai toán địch đánh cả lẫn nhau, ai còn thủ lĩnh cuối cùng thì thắng. Thuốc không dùng được. Hai hồi, ba mạng."
+description_en = "Three armies in every battle, on a cross: the two enemy bands fight each other too, and whoever keeps a leader last wins. No potion works. Two acts, three lives."
+acts = 2
+layout = "branch"
+floors = 5
+lives = 3
+casualties = "wound"
+gold = 60
+arenas = ["crossroads", "greatcross", "mistcross", "stonecross"]
+
+[[mode]]
+id = "grand"
+order = 13
+icon = "field"
+name = "Đại chiến trường"
+name_en = "Grand Battlefield"
+description = "Chỉ đánh trên bàn rộng từ 10×10 tới 14×14, và kẻ địch nào cũng kéo tới ba hàng quân. Chọn thêm hai quân trước khi lên đường. Hai hồi, ba mạng."
+description_en = "Only wide boards, from 10×10 to 14×14, and every enemy comes three ranks deep. Choose two more units before you set out. Two acts, three lives."
+acts = 2
+layout = "branch"
+floors = 5
+lives = 3
+casualties = "wound"
+gold = 80
+draft = 2
+horde = true
+arenas = ["plain", "moor", "highlands", "steppe"]
+
+[[mode]]
+id = "squad"
+order = 14
+icon = "shield"
+name = "Biệt đội"
+name_en = "The Squad"
+description = "Đội quân của bạn không bao giờ quá năm quân, tính cả thủ lĩnh: muốn nhận quân mới phải cho một quân cũ ra đi. Ít mà tinh; kẻ địch cũng nhẹ hơn. Hai hồi, ba mạng."
+description_en = "Your army never has more than five units, its leader too: to take a new one you let an old one go. Few and good; the enemies are lighter too. Two acts, three lives."
+acts = 2
+layout = "branch"
+floors = 5
+lives = 3
+gold = 80
+strength = 60
+roster = 5
+warbands = ["vanguard", "hunters", "circle"]
+
+[[mode]]
+id = "auto"
+order = 15
+icon = "gear"
+name = "Cờ tự hành"
+name_en = "Auto Battler"
+description = "Bạn chỉ lo tuyển quân, xếp đội hình, ghép ba quân giống nhau và gom tộc hệ: vào trận, quân của bạn tự đánh. Rất nhiều cửa hàng. Ba mạng."
+description_en = "You enlist, place your units, merge three of a kind and gather races and classes: in battle your army plays by itself. Shops everywhere. Three lives."
+acts = 1
+layout = "line"
+pattern = [
+    "battle", "shop", "battle", "shop", "elite", "camp", "battle",
+    "shop", "battle", "shop", "elite", "camp", "boss",
+]
+lives = 3
+gold = 100
+draft = 3
+leaning = 100
+merge = true
+auto = true
+
+[[mode]]
+id = "chaos"
+order = 16
+icon = "die"
+name = "Loạn thế"
+name_en = "Age of Chaos"
+description = "Mỗi trận bốc thêm một luật lạ: ăn quân là nổ, quân bị ăn hồi sinh, có thể ăn thì phải ăn, bắn mà không rời chỗ, quân ăn quân thì đổi phe. Đọc kỹ luật của trận trước khi bấm đánh. Hai hồi, ba mạng."
+description_en = "Every battle draws a strange rule: captures explode, the taken come back, whoever can capture must, pieces shoot without moving, capturers change sides. Read the rule of a battle before you start it. Two acts, three lives."
+acts = 2
+layout = "branch"
+trials = 8
+puzzles = 7
+detours = 35
+floors = 6
+lives = 3
+casualties = "wound"
+gold = 60
+twists = ["atomic", "circe", "forced", "rifle", "andernach"]
+
+[[mode]]
+id = "league"
+order = 17
+icon = "trophy"
+name = "Giải đấu"
+name_en = "The League"
+description = "Năm vòng đấu với năm đối thủ, tính điểm như một giải vô địch: thắng 3, hòa 1. Thua một trận không mất mạng, nhưng hết giải bạn phải đứng đầu bảng mới là vô địch."
+description_en = "Five rounds against five rivals, scored like a championship: 3 for a win, 1 for a draw. A game lost costs no life, but you are champion only if you lead the table at the end."
+acts = 1
+layout = "line"
+pattern = [
+    "battle:rival_wardens", "shop", "elite:rival_hawks", "camp", "battle:rival_monks",
+    "shop", "elite:rival_dragons", "camp", "boss:rival_crown",
+]
+lives = 3
+casualties = "wound"
+gold = 90
+draft = 2
+league = true
+
+[[mode]]
+id = "gamble"
+order = 18
+icon = "coin"
+name = "Canh bạc"
+name_en = "High Stakes"
+description = "Trước mỗi trận bạn được nâng cược tới hai lần: mỗi lần kẻ địch mạnh thêm, vàng và chiến lợi phẩm cũng lớn thêm. Khởi đầu nghèo, chỉ hai mạng."
+description_en = "Before each battle you may raise the stake, twice at most: a stronger enemy each time, and more gold and better spoils. You start poor, with two lives."
+acts = 2
+layout = "branch"
+trials = 8
+puzzles = 7
+detours = 30
+floors = 5
+lives = 2
+casualties = "wound"
+gold = 30
+stakes = true
+
+[[mode]]
+id = "weekly"
+order = 19
+icon = "calendar"
+name = "Thử thách tuần"
+name_en = "Weekly Trial"
+description = "Mỗi tuần một hành trình ba hồi giống nhau cho mọi người, kèm hai lời nguyền bốc sẵn. Ba mạng."
+description_en = "One run of three acts a week, the same for everybody, under two curses drawn for it. Three lives."
+acts = 3
+layout = "branch"
+floors = 5
+lives = 3
+casualties = "wound"
+gold = 60
+weekly = true
+curses = 2
+
+[[mode]]
+id = "gauntlet"
+order = 20
+icon = "sword"
+name = "Võ đài tinh nhuệ"
+name_en = "The Gauntlet"
+description = "Toàn tinh binh, không có trận thường: năm toán tinh nhuệ, trong đó có chính cái bóng của đội quân bạn, rồi một trùm. Bot địch nghĩ sâu hơn một bậc. Chọn thêm ba quân trước khi lên đường. Hai mạng."
+description_en = "Picked troops only: five elite bands, the shadow of your own army among them, then a boss. The enemy thinks a level deeper. Choose three more units before you set out. Two lives."
+acts = 1
+layout = "line"
+pattern = [
+    "treasure", "elite", "shop", "elite", "camp", "elite:shadow",
+    "shop", "elite", "camp", "elite:shadow", "shop", "boss",
+]
+lives = 2
+casualties = "wound"
+gold = 120
+draft = 3
+level = 1
+unlock = { kind = "wins", mode = "sprint", count = 1 }

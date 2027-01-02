@@ -6,6 +6,7 @@ symbol = "B"
 glyph = "Be"
 value = 150
 family = "original"
+traits = ["construct", "ranger"]
 icon = "flame"
 sight = 4
 immobile = true

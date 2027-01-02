@@ -6,6 +6,7 @@ symbol = "N"
 glyph = "Nm"
 value = 1500
 family = "original"
+traits = ["undead", "rider"]
 icon = "horse_moon"
 
 [[moves]]

@@ -5,6 +5,7 @@ name_en = "Hex Flying Ox"
 symbol = "F"
 value = 560
 family = "hex_eastern"
+traits = ["beast", "rider"]
 icon = "antlers"
 
 [[moves]]

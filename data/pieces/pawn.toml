@@ -3,6 +3,7 @@ name = "Pawn"
 symbol = "P"
 value = 100
 family = "chess"
+traits = ["human", "soldier"]
 promotes_to = ["queen", "rook", "bishop", "knight"]
 # Can be captured en passant right after a two-step advance, and captures that way itself.
 en_passant = true

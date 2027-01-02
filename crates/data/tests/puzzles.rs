@@ -54,6 +54,30 @@ fn every_puzzle_is_solved_by_its_line() {
     }
 }
 
+/// Roadmap 61: a position of a game shipped with the app says which game, and nothing else does.
+#[test]
+fn a_puzzle_of_a_shipped_game_names_that_game() {
+    let catalog = catalog();
+    let mut found = 0;
+    for puzzle in catalog.puzzles() {
+        let id = &puzzle.id;
+        let told = puzzle.themes.iter().any(|theme| theme == "master");
+        assert_eq!(
+            told,
+            puzzle.source.is_some(),
+            "{id}: the theme and the source go together"
+        );
+        if let Some(source) = &puzzle.source {
+            assert!(
+                source.contains(" – "),
+                "{id}: the source names two players, found '{source}'"
+            );
+            found += 1;
+        }
+    }
+    assert!(found >= 200, "only {found} puzzles of shipped games");
+}
+
 /// The page shows one card per kind of chess: the games of the first setup step.
 #[test]
 fn there_are_puzzles_for_the_well_known_games() {

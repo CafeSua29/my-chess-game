@@ -917,8 +917,35 @@ fn fsf_is_listed_with_the_variants_it_plays() {
         Response::Brains { brains } => {
             assert_eq!(brains[0].id, "alphabeta", "the default bot stays first");
             let fsf = brains.iter().find(|brain| brain.id == "fsf").expect("fsf is listed");
+            // The games of the menu come after them (roadmap 50).
+            let (composed, ready_made): (Vec<&String>, Vec<&String>) =
+                fsf.variants.iter().flatten().partition(|id| id.starts_with("classic"));
+            for id in [
+                "classic-square-8",
+                "classic-square-10",
+                "classic_shuffle-square-8",
+                "classic_fog-square-8",
+                "classic_fog_shuffle-square-10",
+                "classic_drops-shogi",
+                "classic_stalemate_checks_drops-square-8",
+            ] {
+                assert!(
+                    composed.iter().any(|other| *other == id),
+                    "{id} is missing in {composed:?}"
+                );
+            }
+            // What the engine does not know, what depends on the seed, and what it plays by its own name.
+            for id in [
+                "classic_ambush-square-8",
+                "classic_terrain-square-8",
+                "classic_front-square-10",
+                "classic-hex-11",
+                "classic-xiangqi",
+            ] {
+                assert!(composed.iter().all(|other| *other != id), "{id} is offered");
+            }
             assert_eq!(
-                fsf.variants.as_deref().unwrap(),
+                ready_made,
                 [
                     "antichess",
                     "bughouse",
@@ -1080,10 +1107,15 @@ fn fsf_judges_the_variants_it_plays() {
 #[test]
 fn the_library_and_the_guide_are_served_to_the_local_player_only() {
     let mut host = host();
-    let Response::Pieces { pieces } = host.handle(Request::ListPieces) else {
+    let Response::Pieces { pieces, traits } = host.handle(Request::ListPieces) else {
         panic!("expected Pieces")
     };
     assert_eq!(pieces.len(), 412, "one entry per piece of the catalog");
+    // Roadmap 52: every race and class a piece names is told with it.
+    assert_eq!(traits.len(), 18);
+    for id in pieces.iter().flat_map(|entry| &entry.card.info.traits) {
+        assert!(traits.iter().any(|entry| entry.id == *id), "nothing is said of '{id}'");
+    }
     let knight = pieces.iter().find(|entry| entry.card.info.id == "knight").unwrap();
     assert!(knight.variants.iter().any(|id| id == "standard"));
     assert!(knight.card.related.is_empty() && knight.card.tiles.is_empty());
@@ -1180,5 +1212,32 @@ fn the_library_and_the_guide_are_served_to_the_local_player_only() {
     ] {
         let (response, _) = host.handle_from(chess_host::Client::Peer(1), request);
         assert!(error_of(response).contains("not allowed for a remote player"));
+    }
+}
+
+/// Roadmap 50: the games the menu composes are offered to it by the names they get, and played.
+#[test]
+fn fsf_plays_the_games_of_the_menu() {
+    let Some(mut host) = host_with_fsf() else { return };
+    for (mode, board) in [
+        ("classic", "square-8"),
+        ("classic+shuffle", "square-10"),
+        ("classic+drops", "square-8"),
+    ] {
+        let view = view_of(host.handle(Request::NewGame {
+            variant: String::new(),
+            mode: Some(mode.to_string()),
+            board: Some(board.to_string()),
+            human: Color::Black,
+            bot: "fsf".to_string(),
+            seed: 3,
+            level: 1,
+            clock: None,
+            people: None,
+            bots: None,
+            prepare: None,
+            series: false,
+        }));
+        assert_eq!((view.ply, view.to_move), (1, Color::Black), "{mode} on {board}");
     }
 }

@@ -22,12 +22,15 @@ import { type Account, hash, sign, verify } from './keys';
 const resultOf = (contract: Contract, result: LadderResult): unknown => ({ contract: hash(contract), result });
 
 export const signContract = (account: Account, contract: Contract): string => sign(account, 'contract', contract);
-export const signResult = (account: Account, contract: Contract, result: LadderResult): string => sign(account, 'result', resultOf(contract, result));
+export const signResult = (account: Account, contract: Contract, result: LadderResult): string =>
+  sign(account, 'result', resultOf(contract, result));
 
 /** Agrees that the game of the contract does not count. */
-export const signOff = (account: Account, contract: Contract): string => sign(account, 'off', { contract: hash(contract) });
+export const signOff = (account: Account, contract: Contract): string =>
+  sign(account, 'off', { contract: hash(contract) });
 
-export const contractSigned = (contract: Contract, side: SideName, signature: string): boolean => verify(contract[side].player, 'contract', contract, signature);
+export const contractSigned = (contract: Contract, side: SideName, signature: string): boolean =>
+  verify(contract[side].player, 'contract', contract, signature);
 export const resultSigned = (contract: Contract, side: SideName, result: LadderResult, signature: string): boolean =>
   verify(contract[side].player, 'result', resultOf(contract, result), signature);
 
@@ -71,7 +74,12 @@ export function standingFrom(player: string, ladder: string, games: readonly Lad
 /** Where the player of `games` (the oldest first, each going on from the one before) stood after the
  * last of them that belongs to `season`, and which those are. `now`: where they stand after all of
  * them. Null when none belongs to it. */
-export function standingIn(player: string, games: readonly LadderGame[], now: Standing, season: string): { standing: Standing; games: LadderGame[] } | null {
+export function standingIn(
+  player: string,
+  games: readonly LadderGame[],
+  now: Standing,
+  season: string,
+): { standing: Standing; games: LadderGame[] } | null {
   const last = games.findLastIndex((game) => seasonOf(game.contract.at) === season);
   if (last < 0) return null;
   const next = games[last + 1]?.contract;

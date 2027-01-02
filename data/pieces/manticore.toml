@@ -5,6 +5,7 @@ symbol = "M"
 glyph = "Mc"
 value = 700
 family = "fairy"
+traits = ["beast", "warrior"]
 icon = "lion"
 
 [[moves]]

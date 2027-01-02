@@ -12,7 +12,9 @@ import { fetchVerified, intact } from './download.mjs';
 import { isWindows, repoRoot, toolEnv } from './proc.mjs';
 
 /** The release, shared with the app. */
-export const release = JSON.parse(fs.readFileSync(path.join(repoRoot, 'app', 'src', 'shared', 'pikafish.json'), 'utf8'));
+export const release = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, 'app', 'src', 'shared', 'pikafish.json'), 'utf8'),
+);
 
 export const pikafishDir = path.join(repoRoot, 'engines', 'pikafish');
 export const pikafishBinary = path.join(pikafishDir, `pikafish${isWindows ? '.exe' : ''}`);
@@ -33,7 +35,20 @@ export function hasPikafish() {
 
 /** Runs chess-host to take the engine of `target` out of `archive` into `into`. */
 function unpackFor(flag, archive, into, target) {
-  const args = ['run', '--release', '--quiet', '-p', 'chess-host', '--', flag, archive, '--into', into, '--for', target];
+  const args = [
+    'run',
+    '--release',
+    '--quiet',
+    '-p',
+    'chess-host',
+    '--',
+    flag,
+    archive,
+    '--into',
+    into,
+    '--for',
+    target,
+  ];
   const res = spawnSync('cargo', args, { cwd: repoRoot, env: toolEnv(), stdio: 'inherit', windowsHide: true });
   if (res.error) throw new Error(`could not run cargo: ${res.error.message}`);
   if (res.status !== 0) throw new Error(`${archive} could not be unpacked`);
@@ -49,9 +64,16 @@ async function cachedArchive() {
   return file;
 }
 
-/** The files of Pikafish in a package of `target` ("win32" or "linux"). */
+/** The files of Pikafish in a package of `target` ("win32", "linux", "darwin" or "android"). */
 export function pikafishFiles(target) {
-  return [`pikafish${target === 'win32' ? '.exe' : ''}`, 'pikafish.nnue', 'Copying.txt', 'NNUE-License.md', 'AUTHORS', 'SOURCE.txt'];
+  return [
+    `pikafish${target === 'win32' ? '.exe' : ''}`,
+    'pikafish.nnue',
+    'Copying.txt',
+    'NNUE-License.md',
+    'AUTHORS',
+    'SOURCE.txt',
+  ];
 }
 
 /** Puts Pikafish for a package of `target` into the empty folder `into`: program, network, licences. */
@@ -82,7 +104,18 @@ export async function installPikafish(archive) {
   try {
     const actual = sha256(fs.readFileSync(file));
     if (actual !== release.sha256) throw new Error(`${file} does not have the expected SHA-256 (got ${actual})`);
-    const args = ['run', '--release', '--quiet', '-p', 'chess-host', '--', '--install-pikafish', file, '--into', pikafishDir];
+    const args = [
+      'run',
+      '--release',
+      '--quiet',
+      '-p',
+      'chess-host',
+      '--',
+      '--install-pikafish',
+      file,
+      '--into',
+      pikafishDir,
+    ];
     const res = spawnSync('cargo', args, { cwd: repoRoot, env: toolEnv(), stdio: 'inherit', windowsHide: true });
     if (res.error) throw new Error(`could not run cargo: ${res.error.message}`);
     if (res.status !== 0) throw new Error('the archive could not be unpacked');

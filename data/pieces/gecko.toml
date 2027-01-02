@@ -5,7 +5,8 @@ symbol = "E"
 glyph = "Gk"
 value = 300
 family = "legion"
-icon = "snake"
+traits = ["dragon", "assassin"]
+icon = "lizard"
 copies = "victims"
 
 [[moves]]

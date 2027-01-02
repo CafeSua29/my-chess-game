@@ -6,7 +6,8 @@ glyph = "Mn"
 value = 480
 cost = 600
 family = "arcane"
-icon = "bull"
+traits = ["giant", "warrior"]
+icon = "minotaur"
 
 [[moves]]
 kind = "leap"

@@ -5,6 +5,7 @@ symbol = "V"
 glyph = "竪兵"
 value = 330
 family = "shogi"
+traits = ["eastern", "soldier"]
 
 [[moves]]
 kind = "slide"

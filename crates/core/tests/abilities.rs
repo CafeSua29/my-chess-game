@@ -238,6 +238,7 @@ fn the_reaver_must_move_once_more_after_its_first_capture() {
             deploy: false,
             again: None,
             duck: false,
+            spares_royals: false,
             spent: Vec::new(),
         })
     );

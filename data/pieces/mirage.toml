@@ -5,6 +5,7 @@ symbol = "M"
 glyph = "Mg"
 value = 950
 family = "rogue"
+traits = ["fae", "mage"]
 icon = "mask"
 mirrors = true
 

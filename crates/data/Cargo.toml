@@ -8,5 +8,6 @@ publish.workspace = true
 
 [dependencies]
 chess-core = { workspace = true }
+chess-quest = { workspace = true }
 serde = { workspace = true }
 toml = { workspace = true }

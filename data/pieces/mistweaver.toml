@@ -6,6 +6,7 @@ symbol = "M"
 glyph = "Mw"
 value = 250
 family = "legion"
+traits = ["fae", "mage"]
 icon = "hood"
 cloaks = true
 

@@ -6,6 +6,7 @@ symbol = "T"
 glyph = "Ti"
 value = 950
 family = "legion"
+traits = ["giant", "warrior"]
 icon = "helmet"
 pushes = true
 

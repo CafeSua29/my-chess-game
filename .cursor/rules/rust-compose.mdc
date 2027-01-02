@@ -1,0 +1,7 @@
+---
+description: "Quy tắc khi sửa ghép ván: chế độ, bàn, bản đồ theo seed, chuẩn bị ván"
+globs: crates/core/src/compose.rs,crates/core/src/compose/*.rs,crates/core/src/lay.rs,crates/core/src/amounts.rs,crates/core/src/choices.rs,crates/core/src/scatter.rs,crates/core/src/flip.rs,crates/data/**,crates/host/src/saves.rs,crates/host/src/prepare.rs,crates/host/src/room_draft.rs,crates/host/src/import.rs,data/modes/**,data/boards/**,data/variants/**
+alwaysApply: false
+---
+
+Trước khi sửa các file này, đọc `.claude/rules/rust-compose.md` và làm theo: đó là quy tắc và bẫy của vùng code này.

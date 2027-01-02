@@ -1,0 +1,4611 @@
+# Made by `chess-cli puzzles --variant xiangqi --games --count 600 --moves 4`: positions of the games in
+# data/games/xiangqi with one way to win in the fewest moves. Not written by hand.
+variant = "xiangqi"
+
+[[puzzles]]
+id = "xiangqi-game-0cbf8be0"
+fen = "2e1ga3/4a4/4e1h2/s4RC1s/2s1C4/6S2/S1h1S3S/2r5R/9/2EG1AE2 b - - 0 21"
+moves = "c3c1"
+rating = 490
+themes = ["master", "high_horse"]
+source = "Tôn Lệ (Sun Li) – Hoàng Tử Quân (Huang Zijun), Giải cá nhân toàn quốc Trung Quốc 1982"
+
+[[puzzles]]
+id = "xiangqi-game-1ed89c86"
+fen = "5ge2/C2HR4/4e4/s3s3s/9/7r1/S3c1c1S/6H2/5s3/2EAGAER1 w - - 1 34"
+moves = "e9e8"
+rating = 500
+themes = ["master"]
+source = "Bradler Stephan – Matsuno Yoichiro, Giải vô địch cờ tướng thế giới 2009"
+
+[[puzzles]]
+id = "xiangqi-game-0e3cb5b9"
+fen = "5g3/6H2/5a3/5R3/2s6/8r/4S3S/4E4/4A4/4GAE2 w - - 2 56"
+moves = "f7f8"
+rating = 510
+themes = ["master", "trough_horse"]
+source = "Quách Lợi Bình (Guo Liping) – Cheng Simeng, Giải đồng đội toàn quốc Trung Quốc 2007"
+
+[[puzzles]]
+id = "xiangqi-game-0b62fcdd"
+fen = "C4ae2/3g2c2/2H1ea3/5C2s/4c1s2/S3s4/6S2/E3h4/4G4/3A1A3 b - - 1 40"
+moves = "e3g4"
+rating = 510
+themes = ["master", "high_horse", "face_to_face"]
+source = "Lý Lâm (Li Lin) – Đào Hán Minh (Tao Hanming), Giải cá nhân toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-265058b1"
+fen = "2R6/3gaH3/5a3/8s/9/2S1h4/9/4EA3/1r7/2C1GAE2 b - - 0 54"
+moves = "e5f3"
+rating = 520
+themes = ["master", "corner_horse", "face_to_face"]
+source = "Chein Kvi – Sternman Olavi, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0d93ae60"
+fen = "2eag4/4a4/8e/H3R3s/9/2E2R2S/S3S1S2/5G3/cr4h2/2EA1Ar2 b - - 4 31"
+moves = "g1f1"
+rating = 520
+themes = ["master", "trough_horse"]
+source = "Đổng Húc Bân (Dong Xubin) – Hứa Ngân Xuyên (Xu Yinchuan), Giải cá nhân toàn quốc Trung Quốc 2000"
+
+[[puzzles]]
+id = "xiangqi-game-14da6a91"
+fen = "2eaH4/9/2H1gr1R1/s1C5s/2s1c1s2/S8/2S3S1S/4E4/4A4/4GAE2 w - - 28 39"
+moves = "h8f8"
+rating = 530
+themes = ["master", "angler_horse"]
+source = "Arnout De Leeuw – Arto Vaara, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-22b828bb"
+fen = "2c1gae2/4a4/6S2/7H1/2e1H1h2/C8/S5C2/9/4A4/2EAG1Ehc b - - 8 45"
+moves = "c10c1"
+rating = 540
+themes = ["master", "smothered"]
+source = "Yu Kuai – Lau Keicheong, Cúp Bắc Mỹ 2011"
+
+[[puzzles]]
+id = "xiangqi-game-2d259dae"
+fen = "2e1ga3/4a4/4ec3/s3R3s/3S2S2/9/S7S/2HAE4/4GC1r1/2EA1rh1R b - - 6 31"
+moves = "h2f2"
+rating = 540
+themes = ["master", "double_chariot"]
+source = "Lý Hiên (Li Xuan) – Tiết Văn Cường (Xue Wenqiang), Giải cá nhân toàn quốc Trung Quốc 2001"
+
+[[puzzles]]
+id = "xiangqi-game-2a05e1eb"
+fen = "2eag4/4a4/3Re4/1r4h1s/s4H3/9/S7S/4Cs3/4A4/2EG1AE2 w - - 5 30"
+moves = "d8d10"
+rating = 540
+themes = ["master", "iron_bolt", "face_to_face"]
+source = "Chen De – Ho Wing Kit, Giải cá nhân Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-0a444b3c"
+fen = "3g1ae2/4R4/2haC4/3RhH2s/2r6/1s2S4/6s1S/4E4/9/2EAGA1r1 w - - 3 34"
+moves = "d7d8"
+rating = 540
+themes = ["master"]
+source = "Atlan Olivier – Moullier Igor, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-211ed1ac"
+fen = "r1ecg4/4aRH2/4ea3/s1h5s/2s4C1/6S2/S3S3S/H3E4/4A4/4GAE2 w - - 1 25"
+moves = "f9f8"
+rating = 540
+themes = ["master", "trough_horse"]
+source = "Ngô Tử Thông (Wu Zicong) – Wong Shu Kai, Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-06ec0c20"
+fen = "2ea1g3/4a4/4e4/4h1s1s/4sr3/C3cHS2/S3r3S/6R1E/3sH2R1/2EAGA3 b - - 0 27"
+moves = "e4e2"
+rating = 550
+themes = ["master"]
+source = "Zheng Wanxian – Nhậm Ái Dĩnh (Ren Aiying), Giải thiếu niên toàn quốc Trung Quốc 2010"
+
+[[puzzles]]
+id = "xiangqi-game-0fb20d4c"
+fen = "3rgae2/4a4/4e4/sRC5s/6s2/2s6/S3S3S/4Erc2/5Rh2/2EA1G3 b - - 1 22"
+moves = "d10d1"
+rating = 550
+themes = ["master"]
+source = "Lâm Tấn Hiền (Lin Jinxian) – Gan Yuanfeng, Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-1d7ce334"
+fen = "5a3/3g5/3a2HCh/s1s5s/1c7/2S3s2/S2R4S/8E/H1c6/3AGAE2 w - - 2 32"
+moves = "d4d8"
+rating = 550
+themes = ["master"]
+source = "Vương Định (Wang Ding) – Li Wanzhen, Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-1eef6d50"
+fen = "2Cg1ae2/4a1c2/6h2/CH2s3s/1R2c4/9/S7S/9/3r5/2E1GAE2 b - - 3 25"
+moves = "g9g1"
+rating = 560
+themes = ["master", "smothered", "heaven_earth"]
+source = "Hu Xiangyu – Wang Jinrong, Đại hội thể thao quần chúng tỉnh Giang Tô 2004"
+
+[[puzzles]]
+id = "xiangqi-game-1f645267"
+fen = "3cgae2/hr2a4/6h2/2R1s1C1s/s1S3e2/5H3/S3S3S/1rHRE4/4A4/4GAE2 w - - 0 22"
+moves = "g7g10"
+rating = 560
+themes = ["master", "smothered"]
+source = "Leong Sioman – Chen Fazuo, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-14fc44aa"
+fen = "3g1a3/3h2S2/e4a3/2H6/2e6/2E6/9/9/4G4/9 w - - 0 74"
+moves = "c7b9"
+rating = 560
+themes = ["master", "face_to_face"]
+source = "Yu Xiong Wei – Âu Chí Cường (Ou Zhiqiang), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-19c47513"
+fen = "4gae2/4a4/3ce1H1h/s1S2R3/3r1S2s/9/S7S/4C4/9/2EAGAE2 w - - 8 33"
+moves = "f7f10"
+rating = 560
+themes = ["master", "iron_bolt", "angler_horse"]
+source = "Fung Stephen – Bakra Anuar Bin, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-196a47f8"
+fen = "5ge2/7R1/2H1c4/s8/3H1rs2/S7c/9/4E4/4A4/2E1GA3 b - - 2 37"
+moves = "f6f1"
+rating = 560
+themes = ["master", "iron_bolt", "face_to_face"]
+source = "Wu Caifang – Dian Fitry Yani, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-21a7ad6d"
+fen = "2e1ga3/4a4/2R1e1h2/s3s1s1s/9/2S6/S3S1S1S/E8/3r2c2/c1rAGAE2 b - - 5 24"
+moves = "c1d1"
+rating = 570
+themes = ["master", "double_chariot"]
+source = "Vương Vĩ Phong (Wang Weifeng) – Viên Chí Cường (Yuan Zhiqiang), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0e0cf123"
+fen = "1H2R4/9/3g5/9/9/2Ec1s3/3r5/9/9/4G1E2 w - - 25 127"
+moves = "e10e8"
+rating = 580
+themes = ["master", "face_to_face"]
+source = "Xu Bingkui – Chen Yaolin, Giải cá nhân Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-0ee9198d"
+fen = "2e2a3/9/4g4/s3s3s/4c4/9/S1r5S/3Rr1h2/4A4/3AG3R b - - 3 45"
+moves = "e3e2"
+rating = 580
+themes = ["master", "angler_horse"]
+source = "Doãn Kiến Bang (Yin Jianbang) – Trần Chấn Kiệt (Chen Zhenjie), Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-09fcbd5f"
+fen = "2ea3C1/4a3C/h1cg4c/s2hS4/1r7/3R5/S7S/H8/4A4/4GAE2 w - - 2 36"
+moves = "d5d7"
+rating = 580
+themes = ["master"]
+source = "Lý Hồng Gia (Li Hongjia) – Lý Hiên (Li Xuan), Giải đồng đội toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-28bccab4"
+fen = "2eaga3/9/e1c6/3HC1S2/s8/6S2/SH2S4/E2A5/4A4/1c2G4 b - - 14 41"
+moves = "c8c1"
+rating = 580
+themes = ["master", "double_cannon"]
+source = "Lu Baocheng – Thái Nghiệp Lâm (Cai Yelin), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-0fb2e0e8"
+fen = "3aga3/9/4e4/5c1C1/5S3/9/9/4s4/5s3/3AG4 b - - 10 63"
+moves = "f2f1"
+rating = 580
+themes = ["master"]
+source = "Tan Wei Tat – Dang Thanh Trung, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-2b578112"
+fen = "3g1ae2/4a4/2h1e4/s3s3s/9/2S1Sr3/S3c2CS/3rE4/4A2R1/2EAG4 b - - 1 27"
+moves = "d3d1"
+rating = 580
+themes = ["master", "iron_bolt", "face_to_face"]
+source = "Zhu Rizheng – Lưu Vĩ Thành (Liu Weicheng), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1db09e81"
+fen = "4gae2/4a4/2c1e4/R3s4/c6rs/2sh5/4S3S/H2C2H2/4A4/2EAG1E2 b - - 2 26"
+moves = "c8c1"
+rating = 580
+themes = ["master", "smothered"]
+source = "Chieng Hie Mee – Le Thi Huong, Giải cá nhân cờ tướng châu Á 2001"
+
+[[puzzles]]
+id = "xiangqi-game-164f2e25"
+fen = "C1Ragaeh1/3R5/3c4r/s3s1s2/8s/S5S2/4S3S/E3C1H1E/4A4/4GA3 w - - 1 31"
+moves = "c10d10"
+rating = 580
+themes = ["master", "iron_bolt", "heaven_earth", "double_chariot"]
+source = "Jiang Qingming – Duy Đề Tháp Nhĩ (Wei Titaer), Giải cá nhân cờ tướng châu Á 2011"
+
+[[puzzles]]
+id = "xiangqi-game-13da250c"
+fen = "1r3ae2/2Rhg1H2/3ae4/4s3s/5Cs2/2E6/s5S1S/3C5/4A4/3AG1E2 w - - 10 37"
+moves = "c9d9"
+rating = 590
+themes = ["master", "trough_horse"]
+source = "Lại La Bình (Robin Lai) – Peng Wen Xin, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-1aa13998"
+fen = "2e1ga3/4a4/4e4/3RS4/9/9/9/2sA5/3G5/4r4 b - - 27 83"
+moves = "c3c2"
+rating = 590
+themes = ["master"]
+source = "Lữ Khâm (Lv Qin) – Hồ Vinh Hoa (Hu Ronghua), Giải đồng đội toàn quốc Trung Quốc 1986"
+
+[[puzzles]]
+id = "xiangqi-game-1d1a7bc2"
+fen = "3R1ae2/4aH3/4g4/9/6s2/9/9/4E3E/4r1s2/3s1G3 w - - 2 62"
+moves = "f9g7"
+rating = 590
+themes = ["master", "high_horse", "face_to_face"]
+source = "Ye Hui – Truong Chanh Huynh, Giải mời Bắc Mỹ 2009"
+
+[[puzzles]]
+id = "xiangqi-game-078e11cb"
+fen = "3ag1e2/4a4/4e4/3H4s/9/9/9/1RH3h2/2r1AG3/3A2E2 w - - 4 34"
+moves = "d7c9"
+rating = 590
+themes = ["master", "trough_horse", "face_to_face"]
+source = "Wu Caifang – Schmidt Daniela, Giải vô địch cờ tướng thế giới 2015"
+
+[[puzzles]]
+id = "xiangqi-game-15b17318"
+fen = "3g1ae2/4a4/9/s2C4s/4H1h2/9/4c4/4E4/4A4/2E1GA3 w - - 2 38"
+moves = "e6d8"
+rating = 590
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Từ Thiên Hồng (Xu Tianhong) – Kim Ba (Jin Bo), Giải cá nhân toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-07215296"
+fen = "3g2e2/4a4/5a3/6S2/6e2/2E2cH2/6h2/4EA3/3s1s3/3AG2C1 b - - 46 73"
+moves = "f2f1"
+rating = 590
+themes = ["master"]
+source = "Từ Bân (Xu Bin) – Gao Pinggui, Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-0b5e7448"
+fen = "4gae2/3S2S1C/4ea3/5c3/9/9/9/4EA2E/3GA4/9 w - - 39 74"
+moves = "d9d10"
+rating = 590
+themes = ["master", "face_to_face"]
+source = "Trần Phú Kiệt (Chen Fujie) – Vạn Xuân Lâm (Wan Chunlin), Giải Giáp cấp liên tái Trung Quốc 2005"
+
+[[puzzles]]
+id = "xiangqi-game-1afdff1f"
+fen = "9/5g3/4S4/9/9/6E2/9/2h2A3/2C1C4/4GcE2 w - - 4 111"
+moves = "e2f2"
+rating = 590
+themes = ["master"]
+source = "Lữ Khâm (Lv Qin) – Khâu Đông (Qiu Dong), Giải Giáp cấp liên tái Trung Quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-051fee45"
+fen = "1re1R4/4R4/3g5/8s/2s1s4/6S2/S6cS/4E4/9/2EAGA1r1 w - - 9 29"
+moves = "e10d10"
+rating = 600
+themes = ["master", "double_chariot"]
+source = "Woo Weicheung – Dekker Alian, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-0e4e92ca"
+fen = "2R2ae2/1H1g5/5a2h/s2h4s/4c2r1/2S6/S5S1S/4C1H2/4A4/2EAG1E2 w - - 1 28"
+moves = "c10d10"
+rating = 600
+themes = ["master"]
+source = "Trần Ngư (Chen Yu) – Zhang Shixing, Giải đồng đội toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-14aff8bf"
+fen = "2eC1ge2/4R4/9/2s5s/9/6s2/1h2S3S/4r4/4A4/3AGH3 b - - 1 31"
+moves = "b4d3"
+rating = 600
+themes = ["master", "corner_horse"]
+source = "Chen Hanhua – Từ Nhất Phàm (Xu Yifan), Giải mở rộng Cúp Gia Hòa Thịnh Thế - Trung Chính Hoa Viên lần 3 (Tuấn Huyện, Hạc Bích, Hà Nam) 2014"
+
+[[puzzles]]
+id = "xiangqi-game-2b425bca"
+fen = "2ea1ae2/5g3/9/9/s7r/9/9/4RA3/4s4/2E2G3 b - - 9 78"
+moves = "i6i1"
+rating = 600
+themes = ["master"]
+source = "Trương Tấn Quốc (Zhang Xunguo) – Zhang Min, Giải mở rộng Phượng Cương, Đông Hoản - Quý 3 2009"
+
+[[puzzles]]
+id = "xiangqi-game-17a8e146"
+fen = "2eaga3/1R1S5/4C1h2/s3h1s1s/2s6/S8/8S/E2r5/9/3AG4 w - - 0 36"
+moves = "d9e9"
+rating = 600
+themes = ["master"]
+source = "Ng Junming – Wong Ah Heng, Giải cá nhân ICCS 2000"
+
+[[puzzles]]
+id = "xiangqi-game-31ff07ca"
+fen = "3g1ae2/1R2a4/4e4/s1s2S1Hs/9/2S2rE2/S4c2S/5A2h/4A3C/4G3c b - - 23 41"
+moves = "i3g2"
+rating = 600
+themes = ["master", "trough_horse", "face_to_face"]
+source = "Xia Gang – Trịnh Tân Niên (Zheng Xinnian), Giải đồng đội toàn quốc Trung Quốc 1999"
+
+[[puzzles]]
+id = "xiangqi-game-285d5e8b"
+fen = "3g2e2/4H4/3Se4/6H2/9/3c5/5hs2/4E4/4A4/3G5 b - - 0 64"
+moves = "f4d3"
+rating = 600
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Lâm Văn Hạn (Lin Wenxian) – Lục Vĩ Thao (Lu Weitao), Giải đồng đội toàn quốc Trung Quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-1a16004d"
+fen = "4g4/4a4/4ea3/5C3/6e2/9/4h1H2/5s3/6h2/2E2G3 b - - 9 67"
+moves = "e4d2"
+rating = 600
+themes = ["master", "trough_horse"]
+source = "Trình Tuấn Siêu (Cheng Junchao) – Lý Tuyết Tùng (Li Xuesong), Đại hội Thể thao trí tuệ toàn quốc lần 1 - Cá nhân nam chuyên nghiệp 2009"
+
+[[puzzles]]
+id = "xiangqi-game-222a06e1"
+fen = "4ga3/4a4/9/s4S2s/3r5/9/S3R2hS/4C4/4A4/2E1GAE2 b - - 0 28"
+moves = "h4g2"
+rating = 600
+themes = ["master", "trough_horse"]
+source = "La Hạo Quang (Luo Haoguang) – Cam Kính Vũ (Gan Jingyu), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-0848492a"
+fen = "4gae2/4a4/2h1e4/s1s1s3s/9/2S6/S3S4/E2C2HC1/4AG1h1/3A4c b - - 0 23"
+moves = "i1i2"
+rating = 600
+themes = ["master", "horse_cannon"]
+source = "Trần Trấn Phong (Chen Zhenfeng) – Lương Kiện (Liang Jian), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-2db3355b"
+fen = "4gae2/4a4/2h1e4/s3c1H1s/2c2S3/S1E6/8S/3A5/9/3CGAE2 b - - 0 29"
+moves = "c6e6"
+rating = 600
+themes = ["master", "double_cannon"]
+source = "Phùng Gia Tuấn (Feng Jiajun) – Chu Thế Kiệt (Zhou Shijie), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-125e0b9a"
+fen = "4gae2/4a4/4e4/s2R4s/9/9/S7S/3G1hRC1/2r1A4/2E2A3 b - - 0 57"
+moves = "c2c3"
+rating = 600
+themes = ["master", "corner_horse"]
+source = "Gu Yiqing – Ma Yunrun, Cúp Bắc Mỹ 2012"
+
+[[puzzles]]
+id = "xiangqi-game-18d936f1"
+fen = "4gae2/9/3R5/9/5Hs1s/S8/9/4r4/9/1h1G5 b - - 2 74"
+moves = "e3e1"
+rating = 600
+themes = ["master", "face_to_face"]
+source = "Cai Qiu Sheng – Zheng Zi Qiang, Giải cá nhân Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-2503ac68"
+fen = "7r1/4R4/C4ghH1/4s3s/2e3sc1/s8/h1S1S3S/4EC1R1/2HG5/5r3 w - - 5 35"
+moves = "h8g6"
+rating = 600
+themes = ["master"]
+source = "Trương Quốc Phượng (Zhang Guofeng) – Hầu Triết Quân (Hou Zhejun), Giải mở rộng Cúp Tam Hoàn Chiết Giang 2005"
+
+[[puzzles]]
+id = "xiangqi-game-16ec17cb"
+fen = "1re1ga3/CH7/4ea3/S2R4s/6s2/9/3s2h1S/4E4/4A4/4GAE2 w - - 9 36"
+moves = "d7d10"
+rating = 610
+themes = ["master"]
+source = "Zhu Peichen – Trần Gia Lãng (Chen Jialang), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-0b117412"
+fen = "2e1ga3/4a4/7H1/s6Rs/9/9/S5h1S/3C1G3/6r2/3A1Ac2 b - - 3 43"
+moves = "g2f2"
+rating = 610
+themes = ["master", "high_horse"]
+source = "Ngô Thanh Hòa (Wu Qinghe) – Tao Lei, 2010 Long-kun Cup Zhejiang and Anhui city Xiangqi Tournament"
+
+[[puzzles]]
+id = "xiangqi-game-14b4be38"
+fen = "2e1ga3/4a4/h3ec3/2R2R3/C8/S8/4S1S1S/9/2r1r4/3G5 b - - 1 37"
+moves = "c2d2"
+rating = 610
+themes = ["master", "double_chariot"]
+source = "Arto Vaara – Schmidt Brauns Joachim, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-135434ee"
+fen = "2e2g3/2Hca4/5H3/9/9/3C5/5s1s1/3A5/2h1G4/3A2E2 w - - 1 56"
+moves = "d5f5"
+rating = 610
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Lei Xong Cai – Lý Cẩm Hoa (Li Jinhua), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-2b67eca7"
+fen = "2ea1ge2/3ha4/9/3H1C2s/4S4/3c2S2/3s5/4E4/4A4/2EAG4 w - - 9 32"
+moves = "d7f8"
+rating = 610
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Tang Haowen – Cam Kính Vũ (Gan Jingyu), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-2f0a68b8"
+fen = "2eg5/9/3H1a3/2Hc5/2h1h4/2E5S/4C4/3A5/9/3A1G3 w - - 17 61"
+moves = "d8b9"
+rating = 610
+themes = ["master", "high_horse"]
+source = "Hồ Vinh Hoa (Hu Ronghua) – Phó Quang Minh (Fu Guangming), Đại hội Thể thao toàn quốc Trung Quốc 1979"
+
+[[puzzles]]
+id = "xiangqi-game-091c85c8"
+fen = "3H2C2/4g1c2/3ae1c2/sr6s/4R4/5sr2/S3S1hRS/3C2H2/9/2EAGAE2 w - - 1 23"
+moves = "e6e8"
+rating = 610
+themes = ["master"]
+source = "Shoshi Kazuharo – Lin Shixiong, Cúp Dương Quan Lân"
+
+[[puzzles]]
+id = "xiangqi-game-0064caa6"
+fen = "3a1g3/2C1a3h/e3eH3/3SC4/8s/4c4/5c3/4E4/4A4/2EAG4 w - - 12 53"
+moves = "e7f7"
+rating = 610
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Hồ Vinh Hoa (Hu Ronghua) – Lý Lai Quần (Li Laiqun), Không rõ giải 1982"
+
+[[puzzles]]
+id = "xiangqi-game-0b3731a0"
+fen = "3a2e1R/4a2R1/4eg3/s8/2s3S2/6c1S/5r3/E8/3G5/9 w - - 9 74"
+moves = "i10i8"
+rating = 610
+themes = ["master", "double_chariot"]
+source = "Sun Guoping – Li Shouqian, Giải đồng đội toàn quốc Trung Quốc 1993"
+
+[[puzzles]]
+id = "xiangqi-game-19e128b7"
+fen = "3a5/5g1H1/3a5/8C/2S3e2/5c2S/S3S4/4E4/4A4/2EAG4 w - - 4 36"
+moves = "i7i9"
+rating = 610
+themes = ["master", "horse_cannon"]
+source = "Hoàng Học Khiêm (Wong Hok Him) – Đàm Tử Ninh (Tan Zining), Giải mở rộng hằng quý Phượng Cương, Đông Hoản 2010"
+
+[[puzzles]]
+id = "xiangqi-game-0ab6da6c"
+fen = "3agae2/9/4e4/9/9/4R4/9/E1s1h1R2/3G5/5rE2 b - - 0 71"
+moves = "f1f2"
+rating = 610
+themes = ["master"]
+source = "Li Shouqian – Hầu Chiêu Trung (Hou Zhaozhong), Giải đồng đội toàn quốc Trung Quốc 2005"
+
+[[puzzles]]
+id = "xiangqi-game-179b846a"
+fen = "5a3/2Hg1S3/5a3/9/2e6/6R2/5s3/4E4/9/2EAGA1r1 w - - 27 67"
+moves = "g5d5"
+rating = 610
+themes = ["master"]
+source = "Zheng Yanlong – Điền Hạo Sân (Tian Haoshen), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-0d5fada8"
+fen = "9/5g3/4Ca3/s2c5/9/3H3R1/S3S3S/3rEh3/4G4/9 b - - 1 70"
+moves = "d3d2"
+rating = 610
+themes = ["master", "corner_horse"]
+source = "Nhan Thành Long (Yan Chenglong) – Hoàng Trúc Phong (Huang Zhufeng), Giải đồng đội toàn quốc Trung Quốc 2005"
+
+[[puzzles]]
+id = "xiangqi-game-0da96f97"
+fen = "2e6/3g1S3/7h1/9/2H4h1/9/9/3AE4/5C3/2EA1G3 w - - 23 93"
+moves = "f2d2"
+rating = 620
+themes = ["master"]
+source = "Gollmar Bastian – Li Quy Cuong, Giải vô địch cờ tướng thế giới 2015"
+
+[[puzzles]]
+id = "xiangqi-game-3156f547"
+fen = "2eag4/4a4/4e4/4H1s1s/9/6S2/S3r4/2C1h1C2/4A4/3RGAE1c b - - 2 30"
+moves = "e3g2"
+rating = 620
+themes = ["master", "trough_horse"]
+source = "Wang Yan – Tạ Khuy (Xie Kui), Không rõ giải 2008"
+
+[[puzzles]]
+id = "xiangqi-game-00768b89"
+fen = "3a1g3/4h2R1/4Hah2/s2R4s/2s2r3/6S2/S1r5S/5C3/4A4/2EAG1E2 w - - 1 26"
+moves = "d7d10"
+rating = 620
+themes = ["master", "double_chariot"]
+source = "Thi Tuấn An (Shi Junan) – Trần Gia Lãng (Chen Jialang), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-2e3d6b15"
+fen = "3aga3/3h5/5c3/s4H3/3SC4/2hC3s1/S8/2s5E/4A4/2EAG4 w - - 5 40"
+moves = "d5e5"
+rating = 620
+themes = ["master", "double_cannon"]
+source = "Trần Ngư (Chen Yu) – Cát Duy Bồ (Ge Weipu), Giải đồng đội toàn quốc Trung Quốc 1994"
+
+[[puzzles]]
+id = "xiangqi-game-29e8b5f9"
+fen = "3agae2/9/4e4/s3s4/8S/9/S1S2s3/H3G2RE/6r2/2E1hA3 b - - 7 35"
+moves = "f4e4"
+rating = 620
+themes = ["master"]
+source = "Byway Paul – Ng Junming, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-2283f553"
+fen = "3g1a3/2H1a2r1/2h1R4/s3s3s/6s2/9/c3S3S/3CE1c2/4A4/2EAG4 w - - 3 23"
+moves = "e8d8"
+rating = 620
+themes = ["master", "trough_horse"]
+source = "Ding Wa Chong – Lộ Dịch Âu (Lu Yiou), Cúp Forshang - Giải vô địch thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-0c3fccb5"
+fen = "4R4/3g5/9/s2r1c2s/9/4R4/S7S/3A5/4s3r/3A1GE2 b - - 18 51"
+moves = "i2f2"
+rating = 620
+themes = ["master"]
+source = "Quản Chí Niên (Guan Zhinian) – Lãnh Dịch Văn (Leng Yiwen), 2010 Long-kun Cup Zhejiang and Anhui city Xiangqi Tournament"
+
+[[puzzles]]
+id = "xiangqi-game-15f7304d"
+fen = "4ga2H/r2R3c1/4e4/s1H1s3s/5h3/2S6/S3S3S/9/2hCA4/2E1GA3 w - - 2 44"
+moves = "i10g9"
+rating = 620
+themes = ["master", "trough_horse"]
+source = "Lý Lai Quần (Li Laiqun) – Vạn Xuân Lâm (Wan Chunlin), Giải cá nhân toàn quốc Trung Quốc 1988"
+
+[[puzzles]]
+id = "xiangqi-game-11a5d2a3"
+fen = "9/5g1H1/2H1e4/9/s5e2/4C4/h6cs/9/4A4/2E1GAE2 w - - 6 54"
+moves = "c8d10"
+rating = 620
+themes = ["master"]
+source = "Liang Yuan Zhong – Li Yutao, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-1d470e1e"
+fen = "1Rea1achC/4g1H2/2c1e4/9/s8/6s2/S3S3S/H2sE4/9/2EAGA3 w - - 4 21"
+moves = "i10i9"
+rating = 630
+themes = ["master", "horse_cannon", "trough_horse"]
+source = "Chow Keng Wa – Duy Đề Tháp Nhĩ (Wei Titaer), Giải cá nhân cờ tướng châu Á 2011"
+
+[[puzzles]]
+id = "xiangqi-game-237a444f"
+fen = "2Ca1ae2/4g4/h8/4s1Hh1/s1S5s/c5S2/4c4/H3E2r1/4A4/2EAGR1C1 w - - 2 24"
+moves = "f1f9"
+rating = 630
+themes = ["master", "high_horse"]
+source = "Atlan Olivier – Sirci Gianluca, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-2b1bfdca"
+fen = "2ea1ae2/4g4/2R2H1c1/s1s1r3s/9/2S6/S7S/4r3E/3RA4/4GA3 w - - 4 28"
+moves = "d2d9"
+rating = 630
+themes = ["master", "double_chariot", "corner_horse"]
+source = "Phan Sĩ Cường (Pan Shiqiang) – Chi Xiaofang, Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-0d6ed9b5"
+fen = "2eag1e2/4a4/9/sr6s/3SH1r2/1C3R2S/5ss2/8E/9/3AGAE2 w - - 36 50"
+moves = "e6d8"
+rating = 630
+themes = ["master", "corner_horse"]
+source = "Hu Wangying – Yao Jie Lai, Giải cá nhân ICCS 2000"
+
+[[puzzles]]
+id = "xiangqi-game-2ad0262f"
+fen = "2eaga3/9/3c5/s8/9/2SH5/3s5/E4A3/3G5/4rA2R b - - 9 30"
+moves = "d4d3"
+rating = 630
+themes = ["master"]
+source = "Zheng Jinwei – Hoàng Dục Lân (Huang Yulin), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-03d863c3"
+fen = "2eagae2/9/2hc5/s1s3s1s/9/2SH2S2/S1Rh2r1S/9/4A4/2E1G4 b - - 0 20"
+moves = "g4g1"
+rating = 630
+themes = ["master"]
+source = "Schmidt Daniela – Giả Đan (Jia Dan), Giải vô địch cờ tướng thế giới 2015"
+
+[[puzzles]]
+id = "xiangqi-game-0d2ea4b8"
+fen = "3a1ge2/4a4/6h2/s8/2s3e1s/9/S1S5S/2H6/3s1rH2/4G1ERc b - - 11 36"
+moves = "f2f1"
+rating = 630
+themes = ["master", "face_to_face"]
+source = "Liên Hạo Uy (Lian Haowei) – Liang Yuan Zhong, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-0c540510"
+fen = "4g4/4a4/3RH4/s7s/4C4/6S2/S7S/4E4/2c1s2r1/5GE2 w - - 3 41"
+moves = "e8g9"
+rating = 630
+themes = ["master", "smothered", "trough_horse", "face_to_face"]
+source = "Wu Qiang – Lo Jun Lin, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-2cc992ac"
+fen = "4gae2/4a4/4e4/4C3s/R8/6S2/Sr7/4E4/5G2H/2EA2hc1 b - - 3 43"
+moves = "b4f4"
+rating = 630
+themes = ["master"]
+source = "Hsieh His Kuan – Sun Rulin, Cúp Bắc Mỹ 2011"
+
+[[puzzles]]
+id = "xiangqi-game-1cd51ab8"
+fen = "4gae2/4a4/4e4/5S3/2s5s/S1C1c4/6c1S/3AE4/4C4/2E1GA3 b - - 0 37"
+moves = "g4g1"
+rating = 630
+themes = ["master", "smothered", "heaven_earth"]
+source = "Chen Hongaheng – Tôn Dật Dương (Sun Yiyang), Cúp Bác Thụy - Giải vô địch thanh niên toàn quốc lần 3 2010"
+
+[[puzzles]]
+id = "xiangqi-game-1f6cd3ca"
+fen = "CH1cg4/4a4/5a3/9/1S2H2h1/7s1/9/4E4/4A4/2E1G4 w - - 14 72"
+moves = "b10d9"
+rating = 630
+themes = ["master"]
+source = "Ha Mai Hoa – Chieng Ming Chuo, Giải cá nhân cờ tướng châu Á 2003"
+
+[[puzzles]]
+id = "xiangqi-game-28ce56dc"
+fen = "R2a1a3/3g5/2S1e4/8s/9/2S1s3S/4r4/3CE4/4A4/2E1GA3 w - - 22 36"
+moves = "a10a9"
+rating = 630
+themes = ["master"]
+source = "Teo Sim Hua – Ho Li Pheng, Giải cá nhân cờ tướng châu Á 2003"
+
+[[puzzles]]
+id = "xiangqi-game-18990ecf"
+fen = "1C1a5/2Cra4/1c1H1gh1e/4s3s/4c1s2/3h5/3R2S2/4E1H2/4A4/2EAG4 w - - 12 30"
+moves = "c9c8"
+rating = 640
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Liêu Nhị Bình (Liao Erping) – Trang Ngọc Đình (Zhuang Yuting), Giải cá nhân toàn quốc Trung Quốc 2002"
+
+[[puzzles]]
+id = "xiangqi-game-29f62e79"
+fen = "1R3ae2/4a4/3ge3h/s1H2cs2/2s2r3/4C4/S3S1S2/9/9/2rAGAE2 w - - 4 32"
+moves = "b10b8"
+rating = 640
+themes = ["master", "high_horse"]
+source = "Ngô Chấn Hy (Ng Chun Hei) – Li Jin Can, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-2f896e8b"
+fen = "2e1gHe1C/9/1c5R1/4s4/4r1s2/8S/S8/E8/4A1r2/3AG4 b - - 0 38"
+moves = "g2g1"
+rating = 640
+themes = ["master"]
+source = "Lin Sen-rong – Tran Bachien, Giải vô địch cờ tướng thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-0caa0474"
+fen = "2e3e2/4R4/3g2C2/s3S3s/9/6S2/S2r4S/4E1H2/3cA4/2EAG4 w - - 19 35"
+moves = "e7e8"
+rating = 640
+themes = ["master"]
+source = "Tô Tuấn Cường (Su Junqiang) – Lý Triển Nghiêu (Li Zhanyao), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-16ff47c9"
+fen = "2e4R1/1C1rag3/5a3/1H7/8s/2S6/4S3S/2h1E4/4A4/2EAG4 w - - 15 37"
+moves = "b7d8"
+rating = 640
+themes = ["master", "corner_horse"]
+source = "Yao Shuozhang – Wen Huiqiang, Giải đồng đội Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-2c47f351"
+fen = "2ea1g3/2H1a4/3ce4/5r2s/s8/1C1R5/S3S3S/4E4/3sA4/c3GAE2 b - - 29 32"
+moves = "d2d1"
+rating = 640
+themes = ["master"]
+source = "Zhang Yukun – Du Qishun, Giải đồng đội toàn quốc Trung Quốc 2002"
+
+[[puzzles]]
+id = "xiangqi-game-31c06379"
+fen = "2eag1c2/4a4/4e4/R8/4s4/9/3rc4/4E4/4A4/2E1GA3 b - - 0 38"
+moves = "g10g1"
+rating = 640
+themes = ["master", "smothered", "heaven_earth"]
+source = "Zhang Jiahui – Hu Zhiwen, Giải đồng đội Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-0e64802c"
+fen = "2eg1a3/4a4/4e4/8s/1h7/3rc3S/1H2s2C1/H4C3/4Ah3/2E1GAE2 b - - 24 38"
+moves = "d5d1"
+rating = 640
+themes = ["master", "iron_bolt", "face_to_face"]
+source = "Wu Caifang – Vương Lâm Na (Wang Linna), Giải vô địch cờ tướng thế giới 2015"
+
+[[puzzles]]
+id = "xiangqi-game-1ba767e7"
+fen = "2eg1ae2/4a4/6H2/s4R2s/6S2/9/4h3S/c1C1CG3/6r2/5A3 b - - 6 38"
+moves = "e4g5"
+rating = 640
+themes = ["master"]
+source = "Trương Quốc Phượng (Zhang Guofeng) – Cương Thu Anh (Gang Qiuying), Giải cá nhân toàn quốc Trung Quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-1dbfd8ed"
+fen = "2ha1a3/5R1C1/1c1ge4/s1sr4s/4s1s2/2S6/S3S3S/4E4/4A4/2EA1G3 w - - 2 25"
+moves = "h9h8"
+rating = 640
+themes = ["master", "smothered"]
+source = "Lý Tuyết Tùng (Li Xuesong) – Lương Quân (Liang Jun), Giải Giáp cấp liên tái Trung Quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-089f5f45"
+fen = "3a2C2/2c2C1R1/3aeg3/s5s1s/9/4c1r2/S5r1S/3RE4/4A4/2E1GA3 w - - 1 32"
+moves = "g10f10"
+rating = 640
+themes = ["master", "double_cannon"]
+source = "Hor Weng Yeow – Yamazaki Hideo, Giải vô địch cờ tướng thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-3043d53e"
+fen = "3g2e2/4RR3/2C1e4/s3s3s/2sS5/S8/2S5S/9/1r6r/1cEcG1E2 b - - 2 37"
+moves = "d1d2"
+rating = 640
+themes = ["master"]
+source = "Hạng Dương Hồng (Xiang Yanghong) – Tôn Dũng Chinh (Sun Yongzheng), Giải đồng đội toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-0d8b6149"
+fen = "4gae2/4a4/4e4/5R3/4s1S2/3s4S/6h2/7r1/2C1A4/2EA1G3 b - - 9 49"
+moves = "h3h1"
+rating = 640
+themes = ["master", "high_horse"]
+source = "Tan Ming – Zheng Zhengming, Cúp Bắc Mỹ 2011"
+
+[[puzzles]]
+id = "xiangqi-game-2c9c42a4"
+fen = "4gae2/4aR3/1ch1e4/s1s1s3s/6s2/2S6/S3S1S1S/C1H1C1H2/Rcr6/2EG1AE2 b - - 0 13"
+moves = "b2b1"
+rating = 640
+themes = ["master", "smothered"]
+source = "Hong Yun – Ngô Dịch (Wu Yi), Giải đồng đội toàn quốc Trung Quốc 1997"
+
+[[puzzles]]
+id = "xiangqi-game-00ef3d9d"
+fen = "5a3/r3ar1C1/e2g5/8s/s3R1s2/9/S1S3S1S/H2s5/9/2EAGAE2 w - - 0 33"
+moves = "e6d6"
+rating = 640
+themes = ["master", "face_to_face"]
+source = "Viên Duy Nghiêu (Yuan Weiyao) – Trương Học Hoàng (Zhang Xuehuang), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-2e173a3d"
+fen = "1r1g1aeh1/3cS4/3H5/8s/1h4c2/4C4/s1s5S/4C3E/9/1HEAGA3 w - - 1 33"
+moves = "e9e10"
+rating = 650
+themes = ["master"]
+source = "Truong Chanh Huynh – Zhang Yunfeng, Cúp Bắc Mỹ 2008"
+
+[[puzzles]]
+id = "xiangqi-game-1fb56eb8"
+fen = "2ea1g3/4a4/1c4h2/4s1C1s/2s3e2/5r3/3RS1S1S/H3E4/7rC/R2hGAE2 b - - 4 21"
+moves = "f5f1"
+rating = 650
+themes = ["master", "double_chariot", "face_to_face"]
+source = "Tạ Trần (Xie Chen) – Ngô Gia Vĩ (Wu Jiawei), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-1b1293b8"
+fen = "2eag4/4a4/4e4/4r3s/9/3R2H2/h1s1c4/H3EC3/4A1c2/2E1GA3 b - - 4 36"
+moves = "g2g1"
+rating = 650
+themes = ["master", "smothered", "heaven_earth"]
+source = "He Guanglei – Chu Đào (Zhou Tao), Cúp Tuyết Hoa tỉnh Liêu Ninh 2009"
+
+[[puzzles]]
+id = "xiangqi-game-2b8f882a"
+fen = "3ag4/1C2ah3/9/s3r3s/2e3s2/2S6/c5S1S/E4AH2/7R1/c2G1AE2 w - - 0 30"
+moves = "b9b10"
+rating = 650
+themes = ["master", "smothered"]
+source = "Yang Jinxian – Schaefer Nobert, Giải vô địch cờ tướng thế giới 1997"
+
+[[puzzles]]
+id = "xiangqi-game-117f9282"
+fen = "3g1ae2/4a4/8e/s3R1C1s/9/2Hr5/S7S/E7h/1r2A4/R3GAC2 b - - 0 33"
+moves = "i3g2"
+rating = 650
+themes = ["master", "trough_horse"]
+source = "Deng Huidong – Ly Tomas, Cúp Bắc Mỹ 2014"
+
+[[puzzles]]
+id = "xiangqi-game-23032422"
+fen = "4ga3/4a4/7R1/s3h4/3S5/6E2/5r3/4E3C/4A4/3AG4 w - - 0 40"
+moves = "i3i10"
+rating = 650
+themes = ["master", "smothered"]
+source = "Wu Shi En – Ngụy Trác Minh (Wei Zhuoming), Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-2812f405"
+fen = "4gae2/9/9/4c4/2e2c3/3s5/3s5/1H1A3CE/5G3/3A2E2 b - - 20 51"
+moves = "e7f7"
+rating = 650
+themes = ["master", "double_cannon", "face_to_face"]
+source = "Zhen Qihua – Weng Guoli, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-07b9d32b"
+fen = "C4g3/3RR4/e1c1e4/9/s4r3/2s3S1S/S1c1S2r1/2H1E4/4A4/4GAE2 w - - 9 42"
+moves = "d9d10"
+rating = 650
+themes = ["master", "double_chariot"]
+source = "Zheng Weicheng – Lý Chí Vĩ (Li Zhiwei), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-064c1fdb"
+fen = "r1c1ga3/1R1R1HhH1/8e/s3s3s/3h2e2/2c1S4/S7S/9/4G1C2/2Er1AE2 w - - 12 32"
+moves = "d9d10"
+rating = 650
+themes = ["master", "double_chariot"]
+source = "Trương Quốc Phượng (Zhang Guofeng) – Sun Sufang, Không rõ giải 1993"
+
+[[puzzles]]
+id = "xiangqi-game-1d9064bf"
+fen = "1r2ga3/4a4/ech1c4/sRCrh1R1C/4s1s2/2S6/S3S1S1S/H3E1H2/9/2EAGA3 w - - 1 16"
+moves = "i7i10"
+rating = 660
+themes = ["master", "smothered"]
+source = "Dai Rong – Đổng Ba (Dong Bo), Giải cá nhân toàn quốc Trung Quốc 1985"
+
+[[puzzles]]
+id = "xiangqi-game-191ead6c"
+fen = "2R2Ce2/4g4/4c4/1r7/s8/4h4/6r2/4E4/4A4/2R1GAE2 w - - 3 45"
+moves = "c1c9"
+rating = 660
+themes = ["master", "double_chariot"]
+source = "Gregus Laslo – Ramo Juoni, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-1fd63188"
+fen = "2R3e2/5g3/4H4/s8/9/4C4/S3S1s1S/4E4/3rArc2/4GAE2 w - - 2 38"
+moves = "c10f10"
+rating = 660
+themes = ["master"]
+source = "Chu Thế Kiệt (Zhou Shijie) – Chen Yaolin, Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-04a2d128"
+fen = "2c2g3/1CC6/4ea3/s2R1c2s/9/2S6/S3S3S/9/9/2EAGAr2 w - - 6 29"
+moves = "d7d10"
+rating = 660
+themes = ["master"]
+source = "Lay Kan Hock – Matsuno Yoichiro, Giải vô địch cờ tướng thế giới 2015"
+
+[[puzzles]]
+id = "xiangqi-game-2627185f"
+fen = "2e2Re2/CC7/4g4/2r5s/4s4/6h2/c3S4/H5c2/4A4/3A1G3 w - - 0 40"
+moves = "f10f8"
+rating = 660
+themes = ["master", "face_to_face"]
+source = "Vũ Tuấn Cường (Wu Junqiang) – Chen Hongaheng, Giải Giáp cấp liên tái Trung Quốc 2014"
+
+[[puzzles]]
+id = "xiangqi-game-2ec78aec"
+fen = "2eg1ae2/3c5/5a3/s7s/1c4s2/9/S3S1S1S/3AEAH2/2h1G4/2E6 b - - 11 33"
+moves = "b6b2"
+rating = 660
+themes = ["master", "horse_cannon", "trough_horse"]
+source = "Feby Eunike Regina – Feby Eunike Regina, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0f26b55b"
+fen = "2eg5/1CH6/3ae4/s4R2s/6sh1/2E3S2/S3S1r1S/9/4AG3/3A4c w - - 3 34"
+moves = "f7f10"
+rating = 660
+themes = ["master"]
+source = "Zhang Wanying – Li Chao, Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-1791edac"
+fen = "3ag4/4a2r1/4e4/sr4s1s/1h7/2s6/ScS1C1S1S/5R3/5R3/2EAGAE2 w - - 0 20"
+moves = "f3f10"
+rating = 660
+themes = ["master", "iron_bolt", "double_chariot"]
+source = "Lâm Dịch Tiên (Lin Yixian) – Vương Hạo Nhiên (Wang Haoran), Không rõ giải"
+
+[[puzzles]]
+id = "xiangqi-game-16887a38"
+fen = "3agae2/3C5/4e1c2/s3s4/9/3r5/6s1S/2R6/4A3H/r1E1GA2h b - - 3 28"
+moves = "i1g2"
+rating = 660
+themes = ["master", "trough_horse"]
+source = "Hapchina Irimia – Byway Paul, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-2cbea0fa"
+fen = "3g3r1/4S4/3S5/s3R3s/8c/3H2s2/3cS4/4E4/4G1h2/2EA1C3 w - - 3 44"
+moves = "e9d9"
+rating = 660
+themes = ["master"]
+source = "Nhậm Kiến (Ren Jian) – Tài Dật (Cai Yi), Giải cá nhân toàn quốc Trung Quốc 2001"
+
+[[puzzles]]
+id = "xiangqi-game-1e4bcc18"
+fen = "4ga3/4a4/4eSH2/3R5/s8/9/6r1S/h3C4/3G5/3A2E2 w - - 1 57"
+moves = "d7d10"
+rating = 660
+themes = ["master", "iron_bolt", "face_to_face"]
+source = "Macgregor Angua – Gollmar Bastian, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-2b66cc8e"
+fen = "4gae2/4a4/1c2ec3/s3C4/5hs1s/C1R6/S5r1S/3AE1H2/4A4/2E1G4 w - - 2 36"
+moves = "c5c10"
+rating = 660
+themes = ["master"]
+source = "Zhang Yunfeng – Mo Laijiu, Cúp Bắc Mỹ 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0692ae93"
+fen = "4gaer1/4a4/4e1h1c/s3s1s1s/6S2/4S4/Sh2C1C1S/9/1r4H2/3AGAE2 b - - 7 21"
+moves = "b4d3"
+rating = 660
+themes = ["master", "corner_horse"]
+source = "Duy Đề Tháp Nhĩ (Wei Titaer) – Kuang Jinguang, Giải cá nhân cờ tướng châu Á 2011"
+
+[[puzzles]]
+id = "xiangqi-game-18835a59"
+fen = "5a3/4a4/1h1g4C/2H1h4/3cH4/9/1c3s3/7CE/4A4/2EG1A3 w - - 9 56"
+moves = "h3h8"
+rating = 660
+themes = ["master", "double_cannon", "high_horse"]
+source = "Cận Ngọc Nghiễn (Jin Yuyan) – Tưởng Phượng Sơn (Jiang Fengshan), Giải đồng đội toàn quốc Trung Quốc 2002"
+
+[[puzzles]]
+id = "xiangqi-game-0616fb9a"
+fen = "9/C1C1a4/1R1a1gh2/8s/2S1S1s2/c8/6S1S/3HEr3/9/2EAG2c1 w - - 7 40"
+moves = "c9c8"
+rating = 660
+themes = ["master"]
+source = "Vương Vân Báo (Wang Yunbao) – Hác Minh Vũ (Hao Mingwu), Jinan - Weifang Cup Xiangqi Challenge 2007"
+
+[[puzzles]]
+id = "xiangqi-game-2374423b"
+fen = "C3gae2/4a4/2h1e4/s1s1s3s/4c4/9/1h1r2s1S/4E3H/4A4/1R2GAE2 b - - 9 34"
+moves = "b4c2"
+rating = 660
+themes = ["master", "trough_horse"]
+source = "Zhang Wanghou – Hồ Vinh Hoa (Hu Ronghua), Giải vô địch cờ tướng thế giới 2001"
+
+[[puzzles]]
+id = "xiangqi-game-2e6e315f"
+fen = "C3gae2/7C1/4e2c1/s3s3s/2c3s2/S1E6/2hR4S/3G5/4A4/1r3AE2 b - - 29 43"
+moves = "b1b3"
+rating = 660
+themes = ["master", "high_horse"]
+source = "Zou Weixun – Từ Cần Hoa (Xu Qinhua), Giải mở rộng hằng quý Phượng Cương, Đông Hoản 2010"
+
+[[puzzles]]
+id = "xiangqi-game-2c0ad3bb"
+fen = "r1eag2c1/4a2C1/4c3e/6R1s/sh2C4/2s2HS2/S3S3S/9/9/2EAGAE2 w - - 5 21"
+moves = "g7g10"
+rating = 660
+themes = ["master"]
+source = "Viên Duy Nghiêu (Yuan Weiyao) – Zhou Kepeng, Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0317e51f"
+fen = "1R1agae2/5R3/4e1h2/s3s3s/6s2/9/S3S1S1S/5GH2/7r1/2r2A3 b - - 7 35"
+moves = "c1c3"
+rating = 670
+themes = ["master", "double_chariot"]
+source = "Tang Fangyun – Yan Yusuo, Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-15d201c4"
+fen = "1R3a2r/3ga4/4e3h/8s/2e1C1s2/9/S3S1S1S/3C2H2/4A1c2/2E1GAE2 w - - 2 21"
+moves = "e6d6"
+rating = 670
+themes = ["master", "double_cannon"]
+source = "Huang Bifu – Akiyoshi Kazuyoshi, Cúp Dương Quan Lân"
+
+[[puzzles]]
+id = "xiangqi-game-07bbdb08"
+fen = "1Reg1ae2/4aC3/3H3r1/s4Ss2/7hs/6S2/S1sc4S/4C4/4A4/2c1GAE2 w - - 12 26"
+moves = "d8b9"
+rating = 670
+themes = ["master"]
+source = "Bành Thuật Thánh (Peng Shusheng) – Từ Từ Hải (Xu Cihai), Không rõ giải"
+
+[[puzzles]]
+id = "xiangqi-game-3023b416"
+fen = "2eagae2/9/6h2/1Cs1h1s1s/4s4/2S6/S3S1S1S/6cR1/5r3/4GH3 b - - 0 30"
+moves = "g3g1"
+rating = 670
+themes = ["master"]
+source = "Kiok Angie Tan – Chang Diana, Giải cá nhân cờ tướng châu Á 2003"
+
+[[puzzles]]
+id = "xiangqi-game-08cdf830"
+fen = "2eagae2/9/9/s1r5s/4ccs2/1C1s4S/S5S2/4EC3/4A4/4GAE2 b - - 4 25"
+moves = "c7c1"
+rating = 670
+themes = ["master"]
+source = "Lavallade Carin – Soh Ying Ying, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-1a4ec44f"
+fen = "2eg1ae2/3CaR3/1c7/s2R4s/2s2H3/9/S1S5S/2H2A3/6sr1/2EAG3c b - - 0 26"
+moves = "g2g1"
+rating = 670
+themes = ["master"]
+source = "Ngô Chấn Hy (Ng Chun Hei) – Triệu Nhữ Quyền (Chiu Yu Kuen), Giải cá nhân Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-2bf4f7de"
+fen = "4gae2/4a4/4e1h2/4s1s1s/9/3RS1S1S/2r6/1hsAEC3/9/c3GAE2 b - - 11 40"
+moves = "b3c1"
+rating = 670
+themes = ["master", "horse_cannon"]
+source = "Wagner Norbert – Arnout De Leeuw, Giải vô địch cờ tướng thế giới 2015"
+
+[[puzzles]]
+id = "xiangqi-game-2ee39a4e"
+fen = "4gae2/h3a4/4e2c1/s1S1CR1Hs/4S4/4c2r1/Sr2H3S/4E4/3R5/2EAGA3 w - - 1 21"
+moves = "h7f8"
+rating = 670
+themes = ["master", "corner_horse"]
+source = "Triệu Quốc Vinh (Zhao Guorong) – Lưu Điện Trung (Liu Dianzhong), Giải cá nhân toàn quốc Trung Quốc 1980"
+
+[[puzzles]]
+id = "xiangqi-game-25fac925"
+fen = "1CeR5/4gc2r/5H3/7rC/6s2/9/s1S5S/H1h1E4/c3A4/4G1E2 w - - 1 38"
+moves = "d10e10"
+rating = 680
+themes = ["master", "corner_horse"]
+source = "Từ Thiên Hồng (Xu Tianhong) – Lý Lai Quần (Li Laiqun), Cúp Ngũ Dương 1990"
+
+[[puzzles]]
+id = "xiangqi-game-0b85990f"
+fen = "2eag1e2/4a4/4rhh2/5H2s/2s6/4CC3/S2cS1s1S/9/1R7/2EAGAE2 w - - 4 25"
+moves = "f7d8"
+rating = 680
+themes = ["master", "corner_horse"]
+source = "Quách Thụy Hà (Guo Ruixia) – Ngũ Hà (Wu Xia), Giải cá nhân toàn quốc Trung Quốc 1997"
+
+[[puzzles]]
+id = "xiangqi-game-321d5b4f"
+fen = "2eaga3/4h4/5c3/7r1/s5R2/4S4/S2h2S1S/3A2H2/5G3/1HE2AE2 b - - 0 32"
+moves = "h7h2"
+rating = 680
+themes = ["master"]
+source = "Hoàng Địch Duy (Huang Diwei) – Chu Dập (Zhou Yi), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-09e5da14"
+fen = "3rga3/1R2a4/4H1h2/h1s5s/s3s1s2/2c3S2/S2c5/2H2C3/9/2EAGAE2 w - - 1 19"
+moves = "e8g9"
+rating = 680
+themes = ["master", "trough_horse"]
+source = "Chen Zheng – Lu Baocheng, Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-04753413"
+fen = "4ga3/3Ra4/eR2e4/s7s/9/S7S/5r3/9/9/1cECGAr2 b - - 1 40"
+moves = "f4e4"
+rating = 680
+themes = ["master"]
+source = "Ng Junming – He Guoping, Cúp Tai Lee Cheong - Giải đồng đội 2003"
+
+[[puzzles]]
+id = "xiangqi-game-02e8bb81"
+fen = "4gae2/2R1aR3/6H2/s7s/4s1S2/4ch3/S3r3S/5A3/3r5/5GE2 b - - 3 37"
+moves = "f5g3"
+rating = 680
+themes = ["master", "angler_horse"]
+source = "Song Daoxin – Bốc Phượng Ba (Bu Fengbo), Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-2265eccc"
+fen = "CC3a3/4g4/3a2h2/4s1H1s/2eS2e2/2E1h1S2/S7c/1R7/4GH1r1/2EA1A1c1 w - - 11 32"
+moves = "b3b9"
+rating = 680
+themes = ["master", "high_horse"]
+source = "Quách Dục Vĩ (Guo Yuwei) – Chen Bohui, Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-15954f90"
+fen = "1r2gae2/4a4/4e4/8s/5c3/C4R2S/S3S4/9/3cAsh2/3AG4 b - - 25 40"
+moves = "f2f1"
+rating = 690
+themes = ["master", "trough_horse"]
+source = "Lương Duy (Liang Wei) – Khâu Dĩ Nhạc (Qiu Yiyue), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-02ae6a6d"
+fen = "3a1a3/2R3S2/3c1g3/s7s/5Hh2/6E2/S2r4S/1C7/4A4/4GAE2 w - - 34 56"
+moves = "c9f9"
+rating = 690
+themes = ["master"]
+source = "Sung Peter – Lin Sen-rong, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-0db59e32"
+fen = "3g1aer1/4a4/2cHe4/s5s1s/4C4/2Sc2S2/S4R2S/3C5/9/2EAGAE2 w - - 7 25"
+moves = "e6d6"
+rating = 700
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Tempelmann Claus – Omata Mitsuo, Giải vô địch cờ tướng thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-01da2b3a"
+fen = "4gae2/4a4/4e4/s3R3s/2s3c2/9/S1S2c1CS/Hr7/4A4/2E1GA3 b - - 6 30"
+moves = "g6g1"
+rating = 700
+themes = ["master", "smothered"]
+source = "Ngô Dĩ Lâm (Wu Yilin) – Hoàng Học Khiêm (Wong Hok Him), Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-09dd67de"
+fen = "C1eR2eh1/4R4/5g2r/8s/2s3s2/9/2S3S1S/E1H3H2/9/3AGAE2 w - - 1 24"
+moves = "d10f10"
+rating = 710
+themes = ["master"]
+source = "Chieng Ming Chuo – Ho Li Pheng, Giải cá nhân cờ tướng châu Á 2003"
+
+[[puzzles]]
+id = "xiangqi-game-21d0e14e"
+fen = "2e1gae2/4a4/1ch3h2/s1s1S1R1s/3rH1s2/2S6/S3c1S2/4CG2E/4r4/R1E6 b - - 1 22"
+moves = "b8b3"
+rating = 720
+themes = ["master"]
+source = "Li Wanzhen – Hà Tĩnh (He Jing), Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-0ead392a"
+fen = "2eagae2/9/2c5h/sr2s1s2/9/3R1cS2/S5H2/4E4/4AG3/R1EA4r b - - 7 21"
+moves = "c8f8"
+rating = 720
+themes = ["master", "double_cannon"]
+source = "Tero Riskula – Liu Dongming, Cúp Tai Lee Cheong - Giải đồng đội 2003"
+
+[[puzzles]]
+id = "xiangqi-game-1c604111"
+fen = "2eagae2/5r3/6h2/s3s1H1s/2sh5/S3S1S1S/2SRc4/4C3E/1c2Ar3/1HEAG4 b - - 11 15"
+moves = "f2f1"
+rating = 740
+themes = ["master", "iron_bolt", "double_chariot"]
+source = "Như Điệp (Ru Die) – Sơn Gia Ái Mỹ (Shan Jiaaimei), Giải cá nhân cờ tướng châu Á 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0e472c81"
+fen = "6e2/4g4/3a5/9/5c1C1/6E2/2h6/5H3/3sA4/4G4 b - - 0 63"
+moves = "d2e2 e1d1 c4b2"
+rating = 1060
+themes = ["master"]
+source = "Trần Lợi Xương (Chen Lichang) – Long Guangming, Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-0d86cb27"
+fen = "3a1a3/3g5/6H2/8s/4R4/3r1s3/4S1c1S/4E4/4A4/4GAE2 w - - 23 42"
+moves = "g8f10 d9d8 e6e8"
+rating = 1070
+themes = ["master"]
+source = "Lý Khánh Toàn (Li Qingquan) – Lưu Thọ Bành (Liu Shoupeng), Không rõ giải"
+
+[[puzzles]]
+id = "xiangqi-game-0dae0380"
+fen = "3a5/4c4/3S1g3/9/9/4R3s/9/2h1E4/9/2E1G4 w - - 13 70"
+moves = "d8e8 f8f9 e5f5"
+rating = 1080
+themes = ["master"]
+source = "Long Guangming – Chen Yaolin, Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-24c320c5"
+fen = "5a3/4g1H2/1R6e/4s3s/s8/9/2S1S3S/4EC3/3r5/c1hA1G3 b - - 5 42"
+moves = "d2d1 f1f2 d1d2"
+rating = 1080
+themes = ["master"]
+source = "Phùng Bách Sân (Feng Baishen) – Trần Chấn Kiệt (Chen Zhenjie), Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-0b390f00"
+fen = "R1eg1a3/4a4/4H4/9/s1s6/9/9/4EC3/1ch1AG3/2EA3r1 b - - 6 60"
+moves = "c2e3 e2d3 h1h2"
+rating = 1080
+themes = ["master"]
+source = "Liang Shuren – Hong Haifeng, Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-020527b4"
+fen = "1Cea1g3/4R4/9/S7s/6c2/9/8S/2r3h2/9/3AGAE2 b - - 4 45"
+moves = "g6g1 f1e2 g3f1"
+rating = 1090
+themes = ["master", "face_to_face"]
+source = "Huang Bingwei – Chu Thế Kiệt (Zhou Shijie), Giải cá nhân Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-01321155"
+fen = "3g2e2/3c5/4e1H2/3R5/3r5/3C2S2/4h4/4E4/4A4/2EAG4 w - - 9 49"
+moves = "d7d9 d10e10 d9e9"
+rating = 1090
+themes = ["master", "angler_horse"]
+source = "Lương Đạt Dân (Leung Tatman) – Zheng Xiangfu, Giải đồng đội Hồng Kông 2000"
+
+[[puzzles]]
+id = "xiangqi-game-02bbe44b"
+fen = "3rga3/4a4/e3e4/7CR/4c4/4C1S2/S3h3S/4E4/2c6/3AGAE2 w - - 3 31"
+moves = "e5e8 e9f8 h7e7"
+rating = 1090
+themes = ["master", "double_cannon"]
+source = "Mã Tĩnh (Ma Jing) – Quan Duy Chính (Guan Weizheng), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1cb04ef4"
+fen = "5a3/4g4/9/s3s3s/9/9/S3S3S/3R1A3/2r4c1/1hEG1AC2 b - - 4 38"
+moves = "c2c1 d1d2 c1e1"
+rating = 1090
+themes = ["master"]
+source = "Trịnh Sở Phương (Zheng Chufang) – Kim Hải Anh (Jin Haiying), Giải cá nhân toàn quốc Trung Quốc 2002"
+
+[[puzzles]]
+id = "xiangqi-game-0a11e9f6"
+fen = "2eag4/5R3/4c4/s3H3s/2e3s2/2S6/S7S/4C3c/4AG1h1/3A5 w - - 10 41"
+moves = "e7c6 e8e2 c6d8"
+rating = 1100
+themes = ["master", "corner_horse"]
+source = "Shen Hao – Hu Yunxi, Giải vô địch cờ tướng thế giới 2009"
+
+[[puzzles]]
+id = "xiangqi-game-03405e90"
+fen = "3g1a3/4a4/3rH4/s7s/3R5/9/S5r1S/4C4/4A4/2E1GA3 w - - 2 29"
+moves = "d6d8 d10e10 e8g9"
+rating = 1100
+themes = ["master", "smothered", "trough_horse"]
+source = "Xu Bingkui – Zhou Zida, Giải cá nhân Hồng Kông 1998"
+
+[[puzzles]]
+id = "xiangqi-game-09400291"
+fen = "2eagaS1C/9/e7H/9/5h1h1/9/5s3/3AE4/4A4/4G1E2 w - - 2 63"
+moves = "i8g9 e10e9 i10i9"
+rating = 1110
+themes = ["master", "horse_cannon", "trough_horse"]
+source = "Trần Trác (Chen Zhuo) – Zhao Zitong, Cúp Bác Thụy - Giải vô địch thanh niên toàn quốc lần 3 2010"
+
+[[puzzles]]
+id = "xiangqi-game-26aacaa8"
+fen = "3g5/4a4/e3e1H2/5R3/9/8S/S2C5/2C1E4/3r1s3/4G1E2 b - - 5 42"
+moves = "f2e2 e1f1 d2d1"
+rating = 1120
+themes = ["master"]
+source = "Lâm Duy (Lin Wei) – Từ Sùng Phong (Xu Chongfeng), Giải mời quốc tế Nam Ninh lần 6 - Bảng mở 2014"
+
+[[puzzles]]
+id = "xiangqi-game-18f0042b"
+fen = "3rga3/1R2a2R1/2c1e2ce/s1s4Cs/5r1h1/4S4/S7S/4C3E/H3A4/2E1GA3 w - - 20 31"
+moves = "e3e8 e9f8 h7e7"
+rating = 1120
+themes = ["master", "double_cannon"]
+source = "Fung Stephen – Truong Wen, Giải vô địch Canada 2000"
+
+[[puzzles]]
+id = "xiangqi-game-28255177"
+fen = "CcRH5/4g4/3a5/2s3r1s/9/7s1/S1h5S/2H6/4A4/4GAEc1 w - - 1 44"
+moves = "c10c9 e9e10 d10b9"
+rating = 1120
+themes = ["master"]
+source = "Li Zhongyu – Ngôn Mục Giang (Yan Mujiang), Giải cá nhân toàn quốc Trung Quốc 1978"
+
+[[puzzles]]
+id = "xiangqi-game-05a03222"
+fen = "3a1ae2/9/1c1g2H2/s1H3s2/7cs/9/S7S/4G4/3r5/2E2AE2 w - - 0 35"
+moves = "c7b9 d8d9 g8f10"
+rating = 1130
+themes = ["master", "face_to_face"]
+source = "Ông Đức Cường (Yung Tak Keung) – Yi Shunhua, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-02cdbbe1"
+fen = "3agaeh1/9/9/8s/4r1e2/9/9/9/4A4/3G1A3 b - - 1 28"
+moves = "e6d6 d1e1 d6d5"
+rating = 1130
+themes = ["master", "stalemate"]
+source = "Đái Gia Hòa (Dai Jiahe) – Lư Vĩ Cường (Lu Weiqiang), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-03b7335a"
+fen = "3g1HeC1/4R4/9/s7s/9/9/S3S3S/5A3/c3G4/1r1h5 b - - 1 47"
+moves = "b1b2 e2e1 a2a1"
+rating = 1130
+themes = ["master", "face_to_face"]
+source = "Vạn Xuân Lâm (Wan Chunlin) – Đào Hán Minh (Tao Hanming), Giải cá nhân toàn quốc Trung Quốc 2002"
+
+[[puzzles]]
+id = "xiangqi-game-00ee392b"
+fen = "3g1a3/c3a4/4H4/8s/3H1S3/9/3h5/4E4/2hCA4/4GAE2 w - - 3 49"
+moves = "d6c8 d10e10 e8c9"
+rating = 1130
+themes = ["master", "trough_horse"]
+source = "Tưởng Xuyên (Jiang Chuan) – Bốc Phượng Ba (Bu Fengbo), Cúp Vòng bi 2006"
+
+[[puzzles]]
+id = "xiangqi-game-0ea49bdd"
+fen = "5aC2/3g5/3a1S3/4c4/2e1H1h1s/9/S8/E8/4A4/3A1G3 w - - 17 48"
+moves = "e6c7 d9e9 f8f9"
+rating = 1130
+themes = ["master", "high_horse", "face_to_face"]
+source = "Dương Quan Lân (Yang Guanlin) – Lưu Ức Từ (Liu Yici), Giải cá nhân toàn quốc Trung Quốc 1956"
+
+[[puzzles]]
+id = "xiangqi-game-016f6cdf"
+fen = "5ae2/5C3/2Hg1a1R1/s7s/9/5h3/S7S/Ec1rC3E/4G4/5A3 w - - 26 42"
+moves = "h8f8 d8d9 e3e9"
+rating = 1130
+themes = ["master", "double_cannon", "angler_horse"]
+source = "Liu Hong Shiou – Cao Ý Bình (Gao Yiping), Giải vô địch cờ tướng thế giới 1997"
+
+[[puzzles]]
+id = "xiangqi-game-10591464"
+fen = "9/4g4/5a3/8s/9/2hR5/7C1/3A1r3/3G5/9 b - - 3 55"
+moves = "c5b3 d2d1 f3f1"
+rating = 1130
+themes = ["master"]
+source = "Zhang Gao Yang – Từ Hạo Hoa (Xu Haohua), Đại hội Thể thao trí tuệ thế giới 2008"
+
+[[puzzles]]
+id = "xiangqi-game-214f3f83"
+fen = "9/9/4g4/9/9/9/9/3A5/7c1/3G1s3 b - - 4 56"
+moves = "f1e1 d1d2 h2i2"
+rating = 1130
+themes = ["master", "stalemate"]
+source = "Chen Run Xiang – Cam Kính Vũ (Gan Jingyu), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-0b2a2449"
+fen = "2e6/5g3/8c/5S3/2e1r4/5R3/9/4C4/6s2/2E1GAE2 w - - 58 89"
+moves = "f7f8 f9f10 f8f9"
+rating = 1140
+themes = ["master"]
+source = "La Trung Tài (Luo Zhongcai) – Guo Jiping, Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-0286b537"
+fen = "3g1ae2/4a1H2/6c2/9/s3c4/1H5s1/S8/3C1A3/9/4GA3 w - - 7 49"
+moves = "b5d6 g8d8 d6c8"
+rating = 1140
+themes = ["master", "trough_horse", "angler_horse"]
+source = "Phạm Việt (Fan Yue) – Giả Triệu Phát (Jia Zhaofa), 2010 Long-kun Cup Zhejiang and Anhui city Xiangqi Tournament"
+
+[[puzzles]]
+id = "xiangqi-game-0132ac01"
+fen = "4g4/4a4/5a3/5C3/5HS2/4c1E2/5s3/3s5/4G4/3h1AE2 b - - 14 66"
+moves = "f4e4 g1e3 e4e3"
+rating = 1140
+themes = ["master"]
+source = "Nguyen Vu Quan – Liễu Đại Hoa (Liu Dahua), Giải mở rộng Cúp Phương Trang lần 4 2009"
+
+[[puzzles]]
+id = "xiangqi-game-05da5fe1"
+fen = "4ga3/4a4/9/s8/9/SH7/2S5S/5R1rE/4A1s2/3A1G1c1 b - - 4 46"
+moves = "g2g1 f1f2 h3h2"
+rating = 1140
+themes = ["master"]
+source = "Hồ Khánh Dương (Hu Qingyang) – Trần Ngư (Chen Yu), Giải cá nhân toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-2112b62b"
+fen = "4gae2/4a4/2h1e4/s1H1s3s/9/2S6/Sc1rS3H/E3CR3/1C7/R2AGAr1c b - - 4 24"
+moves = "b4e4 e3e7 g1g2"
+rating = 1140
+themes = ["master", "smothered", "heaven_earth"]
+source = "Liêu Diễm Lợi (Liao Yanli) – Vương Lâm Na (Wang Linna), Giải đồng đội toàn quốc Trung Quốc 1996"
+
+[[puzzles]]
+id = "xiangqi-game-1963c26a"
+fen = "C4ae2/3ga4/2R1e4/1rH6/2s6/5c2s/S3S3S/9/4A4/3A1G3 w - - 1 34"
+moves = "c8c9 d9d8 c9d9"
+rating = 1140
+themes = ["master", "high_horse"]
+source = "Ramo Juoni – Geremy Xavier, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-20e863f4"
+fen = "1Cecga3/3RaR3/2H1e2r1/s1C5s/2S6/6s2/S7S/4r1c2/4A4/4GA3 w - - 2 31"
+moves = "c7c10 d10b10 c8d10"
+rating = 1150
+themes = ["master"]
+source = "Vu Ấu Hoa (Yu Youhua) – Liễu Đại Hoa (Liu Dahua), Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-1c8ca600"
+fen = "2e1gae2/9/3a5/9/9/4r4/3R5/9/h2G5/9 b - - 33 94"
+moves = "e5e2 d2d3 a2c1"
+rating = 1150
+themes = ["master"]
+source = "Trần Triệu Huy (Chen Zhaohui) – Trần Quán Hằng (Chen Guanheng), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-1298caf8"
+fen = "2ea1ge2/4a4/5H2S/5R1H1/3h5/s8/9/3A1A3/4G4/9 w - - 1 46"
+moves = "f8h9 f10e10 f7f10"
+rating = 1150
+themes = ["master"]
+source = "Yan Andrew – Taguchi F., Giải vô địch cờ tướng châu Á 2002"
+
+[[puzzles]]
+id = "xiangqi-game-22a9ba31"
+fen = "2eaga3/9/4e4/s3R3s/3S5/2E3S2/S1H1S3S/3C1A1h1/3G3c1/5r3 b - - 1 37"
+moves = "h3f2 f3e2 f2e4"
+rating = 1150
+themes = ["master", "smothered"]
+source = "Trương Thân Hoành (Zhang Shenhong) – Lâm Hoành Mẫn (Lin Hongmin), Giải cá nhân toàn quốc Trung Quốc 2000"
+
+[[puzzles]]
+id = "xiangqi-game-0939a919"
+fen = "3g1a3/4a4/4e4/s4r2s/3rH2R1/4C1S2/S1C1S3S/2c1E4/9/1cEAGA3 b - - 2 27"
+moves = "d6d1 e1e2 d1e1"
+rating = 1150
+themes = ["master", "double_chariot", "face_to_face"]
+source = "Sone Toshihiko – Haikola Petri, Giải vô địch cờ tướng thế giới 2015"
+
+[[puzzles]]
+id = "xiangqi-game-04c57398"
+fen = "3g4C/5S1R1/3a5/9/9/2E1c1E2/3r4s/9/9/4G4 w - - 6 58"
+moves = "f9f10 e5e10 f10e10"
+rating = 1150
+themes = ["master", "face_to_face"]
+source = "Lý Nghĩa Đình (Li Yiting) – Ma Kuan, Giải cá nhân toàn quốc Trung Quốc 1964"
+
+[[puzzles]]
+id = "xiangqi-game-17f2e6f9"
+fen = "4ga3/9/e5S2/9/9/4r4/9/5R3/9/3h1G3 b - - 9 67"
+moves = "e5e1 f1f2 e1g1"
+rating = 1150
+themes = ["master", "face_to_face"]
+source = "Li Gui – Tăng Triển Hùng (Zeng Zhanxiong), Không rõ giải"
+
+[[puzzles]]
+id = "xiangqi-game-18396d3d"
+fen = "4gae1C/4a4/9/9/3R5/s7S/3h5/4E4/9/2EAGA1r1 b - - 6 40"
+moves = "d4f3 e1e2 h1h2"
+rating = 1150
+themes = ["master", "corner_horse"]
+source = "Trần Hy Văn (Chen Xiwen) – Kha Dụ (Ke Yu), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-06843ad9"
+fen = "5ae2/2Cga4/CRh6/s5s1s/9/6S2/4S3S/4E2c1/4Ar3/4GA3 w - - 7 35"
+moves = "a8a9 d9d8 b8c8"
+rating = 1150
+themes = ["master"]
+source = "Zhou Jiahong – Lương Thắng Tuyền (Liang Shengquan), Giải giao hữu Hồng Kông - Phiên Ngung - Thuận Đức 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1a527c85"
+fen = "2RR2e2/2C2g3/2c6/s7s/6s2/2E6/S1r1Hr2S/3G5/4A4/1h3AE2 w - - 6 33"
+moves = "d10f10 f9e9 c10e10"
+rating = 1160
+themes = ["master", "double_chariot", "face_to_face"]
+source = "Triệu Quốc Vinh (Zhao Guorong) – Hoàng Hải Lâm (Huang Hailin), Giải xếp hạng truyền hình 2001"
+
+[[puzzles]]
+id = "xiangqi-game-09b90476"
+fen = "2ea1a2C/9/4g4/s3s3H/3R5/4S1r2/S7S/1h1A5/1c3G3/3A2E2 b - - 19 39"
+moves = "b3d2 d1e2 g5f5"
+rating = 1160
+themes = ["master"]
+source = "Gong Xiaoming – Trần Hàn Phong (Chen Hanfeng), Giải cá nhân toàn quốc Trung Quốc 2000"
+
+[[puzzles]]
+id = "xiangqi-game-06a6f2d9"
+fen = "3R1a3/1H3c3/2H1g4/9/5S3/9/8S/4EA3/5Gh2/2E1r4 w - - 3 46"
+moves = "b9c7 e8f8 d10d8"
+rating = 1160
+themes = ["master"]
+source = "Yamazaki Hideo – Sour Samphy, Giải vô địch cờ tướng châu Á 2008"
+
+[[puzzles]]
+id = "xiangqi-game-14882d71"
+fen = "3g1a3/4a4/4c4/s3CH2s/6S2/4c4/S8/4hA3/4A4/1H2G1E2 b - - 2 31"
+moves = "e3c2 e1f1 e5f5"
+rating = 1160
+themes = ["master", "trough_horse"]
+source = "Lê Đức Chí (Li Dezhi) – Zhao Weijie, Giải cá nhân IXPA 2001"
+
+[[puzzles]]
+id = "xiangqi-game-22f6f5f3"
+fen = "3g1ae2/4c4/5a3/9/2e6/5h3/9/4E2C1/9/5GE2 b - - 13 79"
+moves = "f5g3 f1f2 e9f9"
+rating = 1160
+themes = ["master", "angler_horse"]
+source = "Tan Qiming – Liu Yongyao, Giải vô địch cờ tướng châu Á 2008"
+
+[[puzzles]]
+id = "xiangqi-game-080af062"
+fen = "4g4/4a4/4e4/S8/9/4c4/9/3Rh4/4h4/3G5 b - - 1 75"
+moves = "e2c3 d1d2 c3b1"
+rating = 1160
+themes = ["master"]
+source = "Tiêu Cách Liên (Xiao Gelian) – Tạ Tịnh (Xie Jing), Cúp Bàn An Vĩ Nghiệp - Giải đại sư toàn quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-07af9918"
+fen = "4ga3/2R2C3/5a3/s1s1s3s/9/6r2/S1S1s3S/H2C5/5G3/2EA1Ah2 b - - 6 35"
+moves = "g5g2 f2f3 g2h2"
+rating = 1160
+themes = ["master"]
+source = "Lý Hồng Tân (Li Hongbin) – Lưu Quân (Liu Jun), Giải đồng đội toàn quốc Trung Quốc 1991"
+
+[[puzzles]]
+id = "xiangqi-game-0af11cf0"
+fen = "4gae2/4a4/4e4/9/s8/9/3r3R1/3hEH3/5s3/2EG1A3 b - - 3 54"
+moves = "d3b2 d1e1 d4d1"
+rating = 1160
+themes = ["master"]
+source = "Ma Guoqiang – Lin Zhi Yuan, Giải cá nhân Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-1179ff26"
+fen = "4gae2/4aC2h/4S4/6S1C/s8/5c3/5H3/E8/9/3AGA1hc b - - 4 50"
+moves = "h1g3 f1e2 g3f1"
+rating = 1160
+themes = ["master"]
+source = "Sun Chang Ching – Wong Chen Wei, Giải vô địch cờ tướng châu Á 2002"
+
+[[puzzles]]
+id = "xiangqi-game-00c38cc6"
+fen = "5g3/4a2R1/h3e4/s3H3s/9/6E2/S4r3/4E4/4A4/3G1A3 w - - 6 49"
+moves = "e7g8 f10e10 h9e9"
+rating = 1160
+themes = ["master", "angler_horse", "face_to_face"]
+source = "Lê Đức Chí (Li Dezhi) – Hoàng Hải Lâm (Huang Hailin), Cúp Thái Luân Trúc Hải - Giải tinh anh toàn quốc 2009"
+
+[[puzzles]]
+id = "xiangqi-game-122ad4c0"
+fen = "5ge2/4a4/2cHe4/5S3/6h2/4C4/2s6/3AE4/4A4/2E1G4 w - - 15 74"
+moves = "e5f5 g6f8 f7f8"
+rating = 1160
+themes = ["master", "corner_horse"]
+source = "Bốc Phượng Ba (Bu Fengbo) – Ngưu Chí Phong (Niu Zhifeng), Cúp Bắc Võ Đang Sơn - Giải tinh anh toàn quốc 2010"
+
+[[puzzles]]
+id = "xiangqi-game-22741b28"
+fen = "2C1g1e2/9/3a5/S8/6e2/9/9/2c2R3/1c2A4/2E1G4 b - - 0 90"
+moves = "b2b1 c1e3 c3c1"
+rating = 1170
+themes = ["master", "double_cannon"]
+source = "Tài Dật (Cai Yi) – Hác Kế Siêu (Hao Jichao), Giải Giáp cấp liên tái Trung Quốc 2011"
+
+[[puzzles]]
+id = "xiangqi-game-132cbe41"
+fen = "2e1g1c2/9/4S4/3H5/3r5/9/5R3/4E4/4A4/4GAE2 w - - 31 78"
+moves = "e8e9 e10d10 f4f10"
+rating = 1170
+themes = ["master"]
+source = "Phan Ngạn Văn (Pan Yanwen) – Ceng Xianwei, Cúp Dương Quan Lân"
+
+[[puzzles]]
+id = "xiangqi-game-0834fa75"
+fen = "2e1gae2/4a4/1ch3h2/s1s1S1R1s/3rH1s2/2S6/S3c1S2/4C3E/1r2AG3/R1E6 b - - 3 21"
+moves = "b2e2 f2f3 b8b3"
+rating = 1170
+themes = ["master"]
+source = "Li Wanzhen – Hà Tĩnh (He Jing), Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-08d2b0c8"
+fen = "2eag4/4a4/4e4/4s3s/3Hc2h1/1H4R2/4C2r1/9/1h2A4/2EA1G3 b - - 9 43"
+moves = "h4f4 f1e1 b2d3"
+rating = 1170
+themes = ["master", "corner_horse"]
+source = "Trần Chấn Kiệt (Chen Zhenjie) – Lại Lý Huynh, Đại hội Thể thao châu Á trong nhà 2009"
+
+[[puzzles]]
+id = "xiangqi-game-086885fb"
+fen = "2eaga3/7c1/4e4/s1H5s/7H1/1CS2s3/S4s2S/9/4A4/3A1GEhc b - - 3 34"
+moves = "h1g3 f1f2 g3e4"
+rating = 1170
+themes = ["master"]
+source = "Wang Baoxian – Hoàng Gia Vĩ (Huang Jiawei), Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-209f821b"
+fen = "3ag4/1C1R1c3/4eH3/s8/9/S8/5r3/5A3/3G5/c4A3 w - - 8 63"
+moves = "b9b10 d10e9 d9d10"
+rating = 1170
+themes = ["master", "face_to_face"]
+source = "Triệu Dần (Zhao Yin) – Trương Mai (Zhang Mei), Đại hội Thể thao trí tuệ toàn quốc lần 1 - Cờ nhanh cá nhân nữ chuyên nghiệp 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1ba9d467"
+fen = "3agaR2/9/h3h4/2s2H2s/s1S4r1/1r7/S7S/9/9/2EAGAE2 w - - 2 26"
+moves = "f7d8 e10e9 g10g9"
+rating = 1170
+themes = ["master", "corner_horse"]
+source = "Ngô Gia Lượng (Wu Jialiang) – Hoàng Chấn Cường (Huang Zhenqiang), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-15a86931"
+fen = "3g1ae2/1R2a4/4e4/s1s2S1Hs/9/2S2rE2/S3c3S/5A2h/4A3C/5G2c b - - 21 40"
+moves = "e4f4 f1e1 i3g2"
+rating = 1170
+themes = ["master", "trough_horse", "face_to_face"]
+source = "Xia Gang – Trịnh Tân Niên (Zheng Xinnian), Giải đồng đội toàn quốc Trung Quốc 1999"
+
+[[puzzles]]
+id = "xiangqi-game-0e09c27e"
+fen = "3g1ae2/4a4/4e4/s7s/4H1s2/3hc4/2S4RS/9/1CCr5/2E1GAE2 b - - 5 27"
+moves = "d5e3 f1e2 d2d1"
+rating = 1170
+themes = ["master", "iron_bolt", "face_to_face"]
+source = "Liễu Đại Hoa (Liu Dahua) – Lý Lai Quần (Li Laiqun), Cúp Ngũ Dương 1986"
+
+[[puzzles]]
+id = "xiangqi-game-19f7b986"
+fen = "3rg1e2/9/6H2/s1R3c1s/2S6/9/S3s1s1S/4E4/4A1c1H/2EAG4 w - - 2 34"
+moves = "c7e7 g10e8 e7e8"
+rating = 1170
+themes = ["master", "angler_horse"]
+source = "Bakra Anuar Bin – Sone Toshihiko, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-1b164170"
+fen = "4ga3/4ac3/4e4/s5h1s/4H4/1C2Ch3/3s4S/4E4/H3A2c1/2EAG4 w - - 0 29"
+moves = "e6d8 e10d10 b5d5"
+rating = 1170
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Tanaka Atsushi – Moullier Igor, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-11d8a10b"
+fen = "4gae1C/3ca4/9/s2R3H1/9/3h2E2/S7S/9/3G5/5rE2 b - - 9 42"
+moves = "d5c3 d7d9 f1d1"
+rating = 1170
+themes = ["master", "angler_horse"]
+source = "Quách Lợi Bình (Guo Liping) – Lệ Nhàn (Li Xian), Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-1f5de1dc"
+fen = "5a3/4a1R2/3g5/2H6/9/9/r8/4E3E/4A4/4GA3 w - - 10 58"
+moves = "g9g8 e9f8 g8f8"
+rating = 1170
+themes = ["master", "high_horse"]
+source = "Dương Quan Lân (Yang Guanlin) – Lý Nghĩa Đình (Li Yiting), Giải cá nhân toàn quốc Trung Quốc 1962"
+
+[[puzzles]]
+id = "xiangqi-game-011449f4"
+fen = "5g3/4a4/2S2a3/3cH3s/s3C4/5HchS/S8/E4A3/4A1s2/4G4 w - - 2 57"
+moves = "e7g8 f10f9 f5e7"
+rating = 1170
+themes = ["master", "angler_horse"]
+source = "Zhang Wenchang – Chen Yequn, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-156c59d5"
+fen = "1Cea1g3/1R7/2c1cCh1e/s1s1s1s1s/7r1/S2R5/2S1S1S1S/6H2/4A4/2E1GAE2 w - - 1 19"
+moves = "d5d10 e8e10 d10e10"
+rating = 1180
+themes = ["master", "double_chariot"]
+source = "Trần Tử Hoằng (Chen Zihong) – Mã Tĩnh (Ma Jing), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1fac6376"
+fen = "1Cea1g3/2c1a4/2H1e4/4s3s/1c7/3hS4/8h/E4C2E/4A4/3AG4 b - - 7 39"
+moves = "b6b1 a3c1 c9c1"
+rating = 1180
+themes = ["master", "smothered"]
+source = "Hoàng Mẫn (Huang Min) – Li Chao, Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-1660a713"
+fen = "1Ceag1e2/1R2a4/6h2/s2R4s/4H4/2S1S4/S4h3/4G4/9/2E2rE1c b - - 3 28"
+moves = "f4g2 e3d3 f1d1"
+rating = 1180
+themes = ["master", "trough_horse"]
+source = "He Zhaoxiaong – Từ Siêu (Xu Chao), Giải đồng đội toàn quốc Trung Quốc 1997"
+
+[[puzzles]]
+id = "xiangqi-game-040bf0d0"
+fen = "1reH5/3h5/5g3/s6Rs/4s1r2/9/S3S1s1S/2H5E/4A4/2E1GA3 w - - 2 38"
+moves = "h7h8 g6g8 h8g8"
+rating = 1180
+themes = ["master"]
+source = "Quách Phúc Nhân (Guo Furen) – Bốc Phượng Ba (Bu Fengbo), Giải đồng đội toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-259ce3d9"
+fen = "2ca1g3/8C/3ae4/s2H2H1s/9/1c1h5/S8/4E4/4A4/4GAE2 w - - 0 49"
+moves = "g7h9 f10e10 d7f8"
+rating = 1180
+themes = ["master", "corner_horse"]
+source = "Xie Zhoumiao – Vũ Binh (Yu Bing), Giải đồng đội toàn quốc Trung Quốc 2007"
+
+[[puzzles]]
+id = "xiangqi-game-0f1f4e76"
+fen = "2e1ga1H1/4aS3/4e4/1R2c1r2/s1s5s/2h6/S8/3A1A3/9/3G5 b - - 31 53"
+moves = "g7g1 d1d2 c5e4"
+rating = 1180
+themes = ["master"]
+source = "Yu Juwang – Zhang Jincong, Giải đồng đội Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-0f7e4655"
+fen = "3a1a3/6R2/5g3/s3s3s/9/9/S3S3S/1C4Cc1/2r3s2/3G2E2 b - - 13 50"
+moves = "h3h1 g1i3 g2g1"
+rating = 1180
+themes = ["master"]
+source = "Ngưu Ái Bình (Niu Aiping) – Đường Thế Văn (Tang Shiwen), Giải mời danh thủ tỉnh Tứ Xuyên lần 4 2014"
+
+[[puzzles]]
+id = "xiangqi-game-11759508"
+fen = "3a2RC1/5g3/8C/7cs/9/S8/4S3S/3GE4/2r3h2/2EA1A3 w - - 5 47"
+moves = "g10g9 f9f8 h10h8"
+rating = 1180
+themes = ["master", "double_cannon"]
+source = "Lương Đạt Dân (Leung Tatman) – Lin Yaosen, Cúp Forshang - Giải vô địch thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-1586aea5"
+fen = "3a5/1c1g5/3H5/8s/R6S1/3ss4/8S/3C2c2/4r4/3h1GE2 w - - 0 42"
+moves = "d8f7 d5c5 a6d6"
+rating = 1180
+themes = ["master"]
+source = "Thượng Uy (Shang Wei) – Hứa Văn Học (Xu Wenxue), Giải Giáp cấp liên tái Trung Quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-1769423f"
+fen = "3hgae2/2Hc5/4e4/s1SR4s/6s2/4cH3/S2r1r2S/3C5/3G5/3A1AR2 b - - 6 40"
+moves = "f4f2 d1e2 d4d3"
+rating = 1180
+themes = ["master"]
+source = "Thái Phúc Như (Cai Furu) – Zhu Xuezeng, Giải cá nhân toàn quốc Trung Quốc 1966"
+
+[[puzzles]]
+id = "xiangqi-game-16d0b955"
+fen = "4g1Ch1/1R1r4r/2H1e4/9/s1s3e2/9/h1S1S4/H3E4/5G3/2EA5 w - - 2 36"
+moves = "b9b10 d9d10 b10d10"
+rating = 1180
+themes = ["master", "angler_horse"]
+source = "Lưu Dụ Tuấn (Liu Yujun) – Thái Thực Kiên (Cai Zhijian), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-186b2c09"
+fen = "5Re2/3ga1R2/3rc4/s1s5s/9/2S3S2/S2h5/C2AG4/4A3r/9 b - - 4 33"
+moves = "i2i3 e2f3 d4e6"
+rating = 1180
+themes = ["master"]
+source = "An Na (An Nuo) – Đường Tư Nam (Tang Sinan), Cúp Uy Khải - Giải kỳ thủ cấp 1 toàn quốc 2011"
+
+[[puzzles]]
+id = "xiangqi-game-1637eaac"
+fen = "C1rR1ae2/1c3g3/4e1c2/3H4s/6r2/9/S7S/4E4/C3A4/4GAE2 w - - 3 33"
+moves = "d10d9 f10e9 d9e9"
+rating = 1180
+themes = ["master"]
+source = "Leong Sioman – Lâm Di Bình (Lin Yiping), Giải vô địch cờ tướng châu Á 2006"
+
+[[puzzles]]
+id = "xiangqi-game-1fddd754"
+fen = "1C1g1ae2/2S2S3/3ce4/9/s3c4/1H2C1E2/S1H5S/E2G5/h3A4/5A3 w - - 5 50"
+moves = "c9c10 d10d9 b5c7"
+rating = 1190
+themes = ["master", "high_horse"]
+source = "Huang Bingwei – Zhang Zhifeng, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-15e3988b"
+fen = "1R3aer1/4gc3/9/s7s/2e6/4CH3/S4s2S/9/4A4/2EG1AE2 w - - 9 26"
+moves = "f5e7 c6e8 e7c8"
+rating = 1190
+themes = ["master", "smothered", "angler_horse", "face_to_face"]
+source = "Lương Huy Viễn (Liang Huiyuan) – Duan Mingliang, Jinshang Guo ji Cup Nation Challenge 2006"
+
+[[puzzles]]
+id = "xiangqi-game-1860ad8c"
+fen = "1r2gae2/4a4/4e4/s3C1s2/2HR4s/2s3S2/S3S3S/6H2/4Ah3/2cG1AE2 w - - 17 24"
+moves = "c6d8 e10d10 e7d7"
+rating = 1190
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Trombutton Andres – Ramo Juoni, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-048f24b5"
+fen = "2e1ga3/4a4/7H1/s6Rs/9/4h4/S7S/3CG4/6r2/3A1Ac2 b - - 1 42"
+moves = "e5g4 e3f3 g2f2"
+rating = 1190
+themes = ["master", "high_horse"]
+source = "Ngô Thanh Hòa (Wu Qinghe) – Tao Lei, 2010 Long-kun Cup Zhejiang and Anhui city Xiangqi Tournament"
+
+[[puzzles]]
+id = "xiangqi-game-14563c88"
+fen = "2e2a3/3g5/4eH3/R8/2sH2s1s/9/7rc/4E4/4A4/2EAG4 w - - 3 33"
+moves = "a7a9 d9d8 d6f7"
+rating = 1190
+themes = ["master"]
+source = "Zhang Lei – Trương Kiện (Zhang Jian), 2010 Long-kun Cup Zhejiang and Anhui city Xiangqi Tournament"
+
+[[puzzles]]
+id = "xiangqi-game-101febe1"
+fen = "2eag4/4a4/4e4/9/4S3s/c1R6/4r3S/5C3/3G4H/2h2A3 b - - 1 39"
+moves = "e4d4 f3d3 d4d3"
+rating = 1190
+themes = ["master"]
+source = "Hong Chia Chuan – Cheung Wingon, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-0b2347ed"
+fen = "2eagae2/4hc3/1H7/s3R1C1s/2S6/9/S5S1S/4C4/4G4/2E2rhc1 b - - 5 41"
+moves = "f1e1 e2f2 e1e2"
+rating = 1190
+themes = ["master"]
+source = "Ye Haifan – Lei Xong Cai, Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-20eb75bf"
+fen = "2eagah2/9/1R2H4/s1s3s1s/9/2S3S2/S5R1S/4r3E/4A2r1/2EAG2c1 w - - 0 28"
+moves = "e8g9 e10e9 b8b9"
+rating = 1190
+themes = ["master", "trough_horse"]
+source = "Ngô Quý Lâm (Wu Kuilin) – Macgregor Angua, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-1b85c2eb"
+fen = "3ag4/4a4/4e4/5R3/2e6/2h1C2H1/4c3S/5s2E/6r2/4G1E2 b - - 6 52"
+moves = "c5d3 e1f1 g2f2"
+rating = 1190
+themes = ["master", "corner_horse"]
+source = "Qing Chengyan – Zhu Yongkang, Giải cá nhân toàn quốc Trung Quốc 1976"
+
+[[puzzles]]
+id = "xiangqi-game-1c119ce6"
+fen = "3g2e2/4a1H2/2S1ea3/5c3/7h1/3C5/4cC3/4E4/4A4/2E1GA3 w - - 29 59"
+moves = "c8d8 f7d7 d8d9"
+rating = 1190
+themes = ["master", "trough_horse"]
+source = "Yao Shuozhang – Trần Linh Huy (Chan Ling Fai), Giải cá nhân Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-22272510"
+fen = "6e2/3ga4/4eaH2/9/7RC/4h1E2/9/E3G4/1r7/3s1A3 b - - 2 75"
+moves = "e5g4 e3f3 b2f2"
+rating = 1190
+themes = ["master", "high_horse"]
+source = "Yang Jinxian – Yamazaki Hideo, Giải vô địch cờ tướng châu Á 2008"
+
+[[puzzles]]
+id = "xiangqi-game-083bec0e"
+fen = "r1eag3r/4a4/4e4/s3C2Hs/4R4/9/S1s3s1c/4E4/9/R2AGAE2 w - - 0 20"
+moves = "h7f8 e10f10 e7f7"
+rating = 1190
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Qiu Liang – Duy Đề Tháp Nhĩ (Wei Titaer), Giải cá nhân cờ tướng châu Á 2011"
+
+[[puzzles]]
+id = "xiangqi-game-24cc1b8c"
+fen = "1C2gae2/4a4/9/s1H1S3s/2e6/2r6/S6rS/9/9/1R2GA3 b - - 4 40"
+moves = "c5e5 e1d1 h4d4"
+rating = 1200
+themes = ["master", "double_chariot"]
+source = "Trần Lệ Thuần (Chen Lichun) – Đường Đan (Tang Dan), Giải cá nhân toàn quốc Trung Quốc 2008"
+
+[[puzzles]]
+id = "xiangqi-game-2415d890"
+fen = "2eR4C/4hg3/4e4/4s1s1s/2s1c4/5r3/2S5S/H3E4/4A4/2E1GA1R1 w - - 3 32"
+moves = "h1h9 f9f8 d10f10"
+rating = 1200
+themes = ["master"]
+source = "Hung Wenwei – Liêu Thành (Liao Cheng), Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-0e234a4d"
+fen = "2eag4/4a4/4e4/4H3s/3r5/2S1S4/S8/3R5/3GAC1c1/5Ah2 b - - 5 39"
+moves = "g1f3 d2d1 h2h1"
+rating = 1200
+themes = ["master", "corner_horse"]
+source = "Đơn Hà Lệ (Shan Xiali) – Trương Quốc Phượng (Zhang Guofeng), Không rõ giải 2000"
+
+[[puzzles]]
+id = "xiangqi-game-13366979"
+fen = "3agaer1/3Shh3/4e4/C3c3s/2r3s2/4S4/S3H1S1S/H3C4/4A2c1/R1E1GAER1 w - - 1 18"
+moves = "a7a10 c6c10 d9d10"
+rating = 1200
+themes = ["master", "iron_bolt", "heaven_earth"]
+source = "Hu Jingbin – Muhammand Ali, Giải vô địch cờ tướng thế giới 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1a43a336"
+fen = "4gae2/3RaR3/4ec3/s1S1C4/2s6/2c6/S7S/r2C2s1E/3rA4/3A1G3 b - - 1 29"
+moves = "g3f3 f9f8 c5c1"
+rating = 1200
+themes = ["master"]
+source = "Lưu Hoan (Liu Huan) – Hồ Minh (Hu Ming), Giải đồng đội toàn quốc Trung Quốc 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1fbba2c0"
+fen = "4gae2/4a4/2S1e4/s8/8s/6S2/2RR4S/7r1/3r5/2EAGAEc1 b - - 5 32"
+moves = "h3e3 d1e2 e3e2"
+rating = 1200
+themes = ["master", "double_chariot"]
+source = "Chang Diana – Trần Lệ Thuần (Chen Lichun), Giải cá nhân cờ tướng châu Á 2011"
+
+[[puzzles]]
+id = "xiangqi-game-02b5f48b"
+fen = "4gae2/4a4/4e2Cc/s3r3s/5h3/2H3H2/S1c5S/9/3R1G3/3A1A3 b - - 3 32"
+moves = "f6g4 f2f3 e7e3"
+rating = 1200
+themes = ["master", "high_horse"]
+source = "Hứa Ba (Xu Bo) – Hứa Ngân Xuyên (Xu Yinchuan), Giải cá nhân toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-178b37d2"
+fen = "C3gae2/4a4/2h1e4/s1s1s3s/4c4/9/3r2s1S/3hE3H/4A4/1R1G1AE2 b - - 7 33"
+moves = "d3b4 d1e1 b4c2"
+rating = 1200
+themes = ["master", "trough_horse"]
+source = "Zhang Wanghou – Hồ Vinh Hoa (Hu Ronghua), Giải vô địch cờ tướng thế giới 2001"
+
+[[puzzles]]
+id = "xiangqi-game-05d790e1"
+fen = "R2ag1eR1/3Sa4/4e4/4s3s/4c1s2/s8/S5S1S/3GE1h2/2r6/2EA5 b - - 0 32"
+moves = "c2c3 d3d2 g3f1"
+rating = 1200
+themes = ["master"]
+source = "Hồ Chí Khải (Hu Zhikai) – Chu Tiểu Bình (Zhou Xiaoping), Shanxi Yuhong Cup Chess Grand Prix 2007"
+
+[[puzzles]]
+id = "xiangqi-game-1df3bbcd"
+fen = "1RCa2c2/4ag3/9/5r2s/2s1Hr1R1/4s3S/S1S6/H7E/4A4/2E1GA3 w - - 1 30"
+moves = "h6h9 g10g9 h9g9"
+rating = 1210
+themes = ["master"]
+source = "Trần Tinh Dụ (Chen Xingyu) – Lưu Minh Kha (Liu Mingke), National Collaboration District III tournament 2006"
+
+[[puzzles]]
+id = "xiangqi-game-095b9e80"
+fen = "1heaR4/5g3/3r1c3/s1s1s3s/5H3/2S6/4S3c/1C2EC3/9/2EAGA3 w - - 7 28"
+moves = "f6g8 f8f1 e10f10"
+rating = 1210
+themes = ["master", "angler_horse"]
+source = "Hung Wenwei – Thái Tư Mẫn (Cai Simin), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-089bf590"
+fen = "3R5/3R3h1/r4g3/4S4/7r1/6E2/S3S3S/6H2/4A4/4GAE2 w - - 1 33"
+moves = "e7f7 f8e8 d10e10"
+rating = 1210
+themes = ["master", "double_chariot"]
+source = "Giả Đan (Jia Dan) – Wu Caifang, Đại hội Thể thao trí tuệ thế giới SportAccord lần 2 2012"
+
+[[puzzles]]
+id = "xiangqi-game-118e0a62"
+fen = "3a1g2C/1c2a1Sc1/7C1/s4S2s/2e6/S1E2H3/4S3S/2hA5/2h1A4/5G3 w - - 12 43"
+moves = "g9g10 f10f9 f5g7"
+rating = 1210
+themes = ["master", "high_horse"]
+source = "Ke Yongqing – Thương Tư Nguyên (Shang Siyuan), Cúp Bột Hải Nam Khai, Thiên Tân 2007"
+
+[[puzzles]]
+id = "xiangqi-game-2760c4a3"
+fen = "3a5/5g3/5a3/5S3/1h2S3s/s4C3/2r2c1RS/4C3E/4A4/3AG4 w - - 10 39"
+moves = "h4h9 f9f10 f7f8"
+rating = 1210
+themes = ["master"]
+source = "Ông Đức Cường (Yung Tak Keung) – Chen Guowei, Giải cá nhân Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-17960148"
+fen = "4ga3/4a4/2R5e/2R4Hs/2s1s4/S8/2S5S/cr2EG3/6r2/3A1A3 b - - 10 35"
+moves = "b3b2 e3g5 g2g3"
+rating = 1210
+themes = ["master", "double_chariot"]
+source = "Hu Bin – Xie Zhoumiao, Cúp Uy Khải - Giải đại sư toàn quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-0d6013a4"
+fen = "1R1a1ge2/2C1a4/4c4/s2hH3s/9/4R4/S3S3S/4E1c2/4G4/2EA1r3 w - - 4 26"
+moves = "e7g8 f10e10 c9c10"
+rating = 1220
+themes = ["master", "smothered"]
+source = "Hứa Ngân Xuyên (Xu Yinchuan) – Lữ Khâm (Lv Qin), Giải cá nhân toàn quốc Trung Quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-0868a7a0"
+fen = "2ea1g3/3Ca4/2H1e1c2/s1s5s/9/2S3S2/S2C4c/4E4/5r3/1REAG4 b - - 2 27"
+moves = "i4e4 d1e2 f2f1"
+rating = 1220
+themes = ["master", "iron_bolt", "face_to_face"]
+source = "Trương Hồng Vũ (Zhang Hongwu) – Tô Cự Minh (Su Juming), Giải mở rộng Phượng Cương, Đông Hoản - Quý 2 2009"
+
+[[puzzles]]
+id = "xiangqi-game-15956218"
+fen = "5aC2/3gaH1C1/2h1ec3/s3sh3/2s5s/6R2/r3S3S/9/4A4/2E1GAE2 w - - 1 25"
+moves = "g5d5 c8d6 d5d6"
+rating = 1220
+themes = ["master"]
+source = "Zhang Wenchang – Cen Pei Shi, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-17670b2e"
+fen = "1C3a3/3ga4/C8/4s3s/2R6/6S1c/S3c4/4E4/4Ar3/2EAG4 w - - 0 34"
+moves = "c6c9 d9d8 b10b8"
+rating = 1230
+themes = ["master", "double_cannon"]
+source = "Liêu Vi Nghiêu (Liao Weiyao) – Hà Gia Bảo (He Jiabao), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-25da5fc0"
+fen = "1Cha2e2/2C2g3/4e3h/3R5/2s3s2/s3s2r1/2S4c1/H3E4/4A4/2E1GA3 w - - 3 41"
+moves = "b10b9 f9f8 d7f7"
+rating = 1230
+themes = ["master"]
+source = "Hồ Minh (Hu Ming) – Cương Thu Anh (Gang Qiuying), Cúp Ngân Lệ 2004"
+
+[[puzzles]]
+id = "xiangqi-game-19e6243f"
+fen = "C1ehga3/9/3aeh3/1HR5s/1S7/4S4/3R4S/5r3/9/3G1AE1c w - - 4 37"
+moves = "b7c9 e10e9 a10a9"
+rating = 1230
+themes = ["master", "horse_cannon", "trough_horse"]
+source = "Zhu Jiawei – Khâu Gia Bảo (Qiu Jiabao), Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-0c85b2fa"
+fen = "1CeR1ar2/2r1g4/2h1e1h2/s5R1s/2s3sc1/2S6/S3H1S1S/2H1c4/9/2EAGAE2 w - - 1 17"
+moves = "d10e10 e9f9 g7f7"
+rating = 1240
+themes = ["master", "double_chariot"]
+source = "Phạm Tư Viễn (Fan Siyuan) – Trương Lai Khánh (Zhang Laiqing), Cúp Điện tử Trường Thành toàn quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-0ad1b20c"
+fen = "4g1e2/4a4/4e1c2/s8/8s/2r6/S2R3HS/4s4/3GA4/2c2A3 b - - 1 31"
+moves = "c5c2 d2d1 g8g1"
+rating = 1240
+themes = ["master"]
+source = "Arto Vaara – Chein Kvi, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-204383fb"
+fen = "rR3ae2/3g5/3CeH3/C7s/9/9/S6rc/4E4/4A1h2/2EA1G3 w - - 4 34"
+moves = "b10b9 d9d8 f8e6"
+rating = 1240
+themes = ["master"]
+source = "Thượng Uy (Shang Wei) – Trương Cường (Zhang Qiang), Giải cá nhân toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-190820bf"
+fen = "2e1gae2/4ar3/3c2h2/8s/S8/4s4/1C5RS/2HAG4/6r2/2E2R3 b - - 8 36"
+moves = "d8e8 b4e4 e5e4"
+rating = 1250
+themes = ["master"]
+source = "Hapchina Irimia – Zorin Daniil, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-15244205"
+fen = "2eag3C/4a4/5c3/R7s/3rS4/2S3S2/4c4/5G3/4r4/2E5R b - - 1 28"
+moves = "d6d3 c1e3 d3e3"
+rating = 1250
+themes = ["master", "double_chariot"]
+source = "Thái Nghiệp Lâm (Cai Yelin) – Quảng Hải Tường (Kuang Haixiang), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-1974d442"
+fen = "3agae2/9/eR4h2/s3s3s/9/1H2hHS2/S2r1c2S/2R5E/4AG3/2EA3r1 b - - 3 23"
+moves = "h1h2 f2f1 e5f3"
+rating = 1250
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Lâm Phi Hổ (Lin Feihu) – Văn Lễ Sơn (Wen Lishan), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-13dc4eb2"
+fen = "6HC1/3gaR3/4e4/s1s6/3r2s2/4h4/S1S6/6h2/4A4/2EAG1E2 b - - 0 41"
+moves = "d6d1 e2d1 e5d3"
+rating = 1250
+themes = ["master", "sacrifice", "corner_horse", "angler_horse"]
+source = "Trần Khởi Phát (Chen Qifa) – Đàm Cảnh Thâm (Tan Jingshen), Giải cá nhân Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-192e47ae"
+fen = "1re1gae2/4a4/3Sc1h2/hHR1C3s/s2c2s2/5R3/S3S1S1S/4C1H2/1r7/2EAGAE2 w - - 7 22"
+moves = "b7c9 e10d10 e7d7"
+rating = 1270
+themes = ["master", "trough_horse"]
+source = "Tăng Vĩnh Cần (Zeng Yongqin) – Lương Duy (Liang Wei), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-030d6d41"
+fen = "2e2R3/4g4/4c4/8s/9/s8/5s2S/1r4H2/2h1CG3/c1EA1AE2 b - - 5 39"
+moves = "e8f8 f10f8 b3f3"
+rating = 1270
+themes = ["master", "sacrifice"]
+source = "Từ Thiên Hồng (Xu Tianhong) – Thang Trác Quang (Tang Zhuoguang), Cúp Jiafun toàn quốc 1996"
+
+[[puzzles]]
+id = "xiangqi-game-1ec6e0b8"
+fen = "2eR1ahr1/1C2g4/e5h2/s1s1s1s1s/7r1/6S2/S3S2cS/4C4/3R5/2EAGAE2 w - - 7 22"
+moves = "d10d9 e9e8 d2d8"
+rating = 1270
+themes = ["master", "double_chariot"]
+source = "Lưu Cường (Liu Qiang) – Zhu Shaojun, Cúp Dương Quan Lân 2008"
+
+[[puzzles]]
+id = "xiangqi-game-1aad02f1"
+fen = "2eagc1RC/4a4/4e4/8s/6s2/9/4S1S1S/3h2H2/c1rCG4/3A1A3 b - - 13 58"
+moves = "c2d2 e2d2 d3b2"
+rating = 1270
+themes = ["master", "sacrifice", "horse_cannon"]
+source = "Trịnh Duy Đồng (Zheng Weitong) – Thân Bằng (Shen Peng), Giải Giáp cấp liên tái Trung Quốc 2014"
+
+[[puzzles]]
+id = "xiangqi-game-10a17305"
+fen = "3ag4/1R2a4/S3e4/1R5S1/2e6/9/9/2r1C4/9/3AGAr2 w - - 1 41"
+moves = "b9e9 d10e9 b7b10"
+rating = 1270
+themes = ["master", "sacrifice"]
+source = "Hồng Trí (Hong Zhi) – Kim Tùng (Jin Song), Giải Giáp cấp liên tái Trung Quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-27874641"
+fen = "3agaR2/9/3r5/s7s/9/S8/5R2S/2r3H1E/4Ac3/2EAG4 b - - 0 31"
+moves = "d8d1 e1d1 c3c1"
+rating = 1290
+themes = ["master", "sacrifice"]
+source = "Ren Zhanquo – Hồ Vinh Hoa (Hu Ronghua), Giải đồng đội toàn quốc Trung Quốc 1988"
+
+[[puzzles]]
+id = "xiangqi-game-151c2ecd"
+fen = "4g4/9/3a5/9/9/9/9/h2CHA3/3sA4/c3G1s2 b - - 16 82"
+moves = "d2d1 e1d1 a3b1"
+rating = 1290
+themes = ["master", "sacrifice", "horse_cannon"]
+source = "Mâu Triển Vũ (Mou Zhanyu) – Zhuo Ruirong, Giải cá nhân Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-20ecca84"
+fen = "2e1g4/4a4/4e4/2S3R2/6c2/4C4/9/4E4/3GAs1c1/2r6 b - - 3 49"
+moves = "f2e2 d2e2 g6g2"
+rating = 1300
+themes = ["master", "sacrifice", "double_cannon"]
+source = "Li Zhongyu – Tôn Chí Vĩ (Sun Zhiwei), Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-23718efa"
+fen = "2eag2r1/hR2a4/3ce4/s3s3s/2s2h3/S5sH1/2C1S3S/c3E4/2C1A4/3AG2R1 w - - 4 23"
+moves = "c4c10 e8c10 c2c10"
+rating = 1310
+themes = ["master", "sacrifice", "smothered"]
+source = "Ding Wa Chong – Sloan Sam, Giải vô địch cờ tướng thế giới 2015"
+
+[[puzzles]]
+id = "xiangqi-game-0d0430da"
+fen = "4gae2/4a4/4e4/s3s3s/2s6/4S4/2S3R1S/2CRE4/2r1r4/2EG5 b - - 3 29"
+moves = "e2d2 d3d2 c2c1"
+rating = 1310
+themes = ["master", "sacrifice"]
+source = "Li Huiyuan – Vương Lâm Na (Wang Linna), Giải đồng đội toàn quốc Trung Quốc 2007"
+
+[[puzzles]]
+id = "xiangqi-game-1fccdf33"
+fen = "4gae2/4a4/4e4/C2S4s/1R4s2/S8/3H4S/2s1E4/3GAh3/2r6 b - - 2 45"
+moves = "c3d3 d2d3 c1d1"
+rating = 1320
+themes = ["master", "sacrifice"]
+source = "Zheng Zhengming – Lê Đức Chí (Li Dezhi), Cúp Movesky 2001"
+
+[[puzzles]]
+id = "xiangqi-game-182697b6"
+fen = "2e1g4/5S3/3a1a3/4r4/6e1H/9/3s5/E8/3G5/5A3 b - - 3 63"
+moves = "d4d3 d2d3 e7d7"
+rating = 1330
+themes = ["master", "sacrifice", "face_to_face"]
+source = "Lý Văn Kiệt (Li Wenjie) – Dương Huệ Hùng (Yang Huixiong), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-1c76a582"
+fen = "3a1ae2/9/e3g4/3C5/5c3/2E6/5s3/1C1A1A3/3s1G3/9 b - - 2 77"
+moves = "d2e2 d3e2 f4g4"
+rating = 1330
+themes = ["master", "sacrifice", "smothered"]
+source = "Từ Siêu (Xu Chao) – Vu Ấu Hoa (Yu Youhua), Cúp Hậu Tiêu lần 5 - Giải đại sư tinh anh 2010"
+
+[[puzzles]]
+id = "xiangqi-game-19e6c207"
+fen = "3g5/4a4/5a3/1CH6/2e3e2/9/7s1/E2A1sh2/4G4/5A2c b - - 54 91"
+moves = "f3e3 e2e3 i1i3"
+rating = 1340
+themes = ["master", "sacrifice", "horse_cannon", "angler_horse"]
+source = "Thang Trác Quang (Tang Zhuoguang) – Tạ Khuy (Xie Kui), Giải Giáp cấp liên tái Trung Quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-10d042c6"
+fen = "3hgaer1/4aR3/1r4H2/s1C5s/2e1s1s2/c3S4/5R2h/6HcE/9/2EAGA3 w - - 0 21"
+moves = "f9f10 e9f10 f4f10"
+rating = 1340
+themes = ["master", "sacrifice", "angler_horse"]
+source = "Du Vân Đào (Yu Yuntao) – Tiêu Cách Liên (Xiao Gelian), Cúp Vòng bi 2006"
+
+[[puzzles]]
+id = "xiangqi-game-043df2a1"
+fen = "7c1/3g5/9/s1s1R4/3S4s/2S6/1c2C1r1S/9/9/2EAGA3 w - - 7 43"
+moves = "e4d4 g4d4 e7d7"
+rating = 1340
+themes = ["master", "sacrifice", "face_to_face"]
+source = "Hứa Ngân Xuyên (Xu Yinchuan) – Liễu Đại Hoa (Liu Dahua), Cúp Gia Châu - Giải đặc cấp đại sư 2000"
+
+[[puzzles]]
+id = "xiangqi-game-042c1623"
+fen = "2e1ga3/4a3R/4e4/s2H2r1s/3R5/5s3/S7S/2s6/3G5/2cA1AE2 w - - 5 34"
+moves = "d7f8 e9f8 d6d10"
+rating = 1350
+themes = ["master", "sacrifice", "double_chariot", "face_to_face"]
+source = "Vương Lâm Na (Wang Linna) – Chương Văn Đồng (Zhang Wentong), Giải cá nhân toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-25709514"
+fen = "H3gae2/4ac3/4e1S2/9/5C3/1sS3E2/9/E1h1sA3/5s3/4G4 b - - 2 51"
+moves = "e3e2 f3e2 f2e2"
+rating = 1350
+themes = ["master", "sacrifice", "angler_horse"]
+source = "Vương Dược Phi (Wang Yuefei) – Đổng Húc Bân (Dong Xubin), Cúp Kỳ Thánh - Giải xếp hạng siêu cấp 2004"
+
+[[puzzles]]
+id = "xiangqi-game-07dc79ea"
+fen = "2eR5/2H2g3/4S4/7S1/6S2/9/9/4E4/2s6/2EAGA1rc w - - 5 56"
+moves = "e8f8 f9f8 d10f10"
+rating = 1360
+themes = ["master", "sacrifice", "trough_horse"]
+source = "Trang Ngọc Đình (Zhuang Yuting) – Thang Trác Quang (Tang Zhuoguang), Giải cá nhân toàn quốc Trung Quốc 2000"
+
+[[puzzles]]
+id = "xiangqi-game-00696ee1"
+fen = "5g3/1C1CS1H2/e4h3/s7s/9/3s5/S3c3S/3HE4/4A4/4GAE2 w - - 4 38"
+moves = "e9e10 f8e10 g9e8"
+rating = 1360
+themes = ["master", "sacrifice"]
+source = "Trương Tụy Lân (Zhang Cuilin) – Trần Thụy Cường (Chen Ruiqiang), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-1d622d82"
+fen = "2eg1ae2/4a4/3Hc4/4C4/s2c1h2s/2SC5/S7S/4E4/4A4/2EAG4 w - - 6 32"
+moves = "e7d7 f6d7 d5d7"
+rating = 1370
+themes = ["master", "sacrifice", "horse_cannon", "corner_horse"]
+source = "Huo Xianyong – Lục Hoành Vĩ (Lu Hongwei), Cúp Điện tử Trường Thành toàn quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-05dd496e"
+fen = "3aga3/4c4/h3e1h2/s1C2H2s/2e3s2/4R4/S5S1S/3AE4/4G4/c4AE2 w - - 24 43"
+moves = "c7c10 e8c10 f7g9"
+rating = 1370
+themes = ["master", "sacrifice", "trough_horse"]
+source = "Huang Haoyi – Mo Zhantu, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-0682eb90"
+fen = "3g2e2/4a4/3ae3c/C1R6/1r2Ch2s/2S1S4/8S/2H1E4/4A4/c3GAE2 w - - 1 37"
+moves = "c7c10 e8c10 a7d7"
+rating = 1370
+themes = ["master", "sacrifice"]
+source = "Vu Ấu Hoa (Yu Youhua) – Hồ Vinh Hoa (Hu Ronghua), Giải đồng đội toàn quốc Trung Quốc 1987"
+
+[[puzzles]]
+id = "xiangqi-game-2289bbfa"
+fen = "4ga3/4a2c1/4H2C1/s2S4s/2e1h1s2/S2C2c2/8S/9/4A4/2EAG4 w - - 7 35"
+moves = "e8c9 h9c9 h8h10"
+rating = 1370
+themes = ["master", "sacrifice", "smothered"]
+source = "Li Bo – Trương Cường (Zhang Qiang), Giải đồng đội toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-1ece9aa7"
+fen = "4gae2/3Ha4/4e4/s8/4s3s/4h4/S2h5/2R6/4A4/2EAGCrHc b - - 1 33"
+moves = "e5f3 e2f3 g1f1"
+rating = 1370
+themes = ["master", "sacrifice"]
+source = "Dương Đức Kỳ (Yang Deqi) – Lữ Khâm (Lv Qin), Giải Giáp cấp liên tái Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-123d0fca"
+fen = "CR1ag1e2/6h2/4e3c/9/r8/9/9/H8/4As3/2rRGAEc1 b - - 3 54"
+moves = "f2f1 e2f1 a6e6"
+rating = 1370
+themes = ["master", "sacrifice"]
+source = "Ling Leekiong – Lu George, Giải vô địch cờ tướng châu Á 2002"
+
+[[puzzles]]
+id = "xiangqi-game-120992ee"
+fen = "2eag1c2/4a4/hR2e1h2/s1H1s3s/9/2SR5/S3S3S/2C1E2C1/2r2r3/2EGHA3 b - - 4 19"
+moves = "f2d2 d5d2 c2c1"
+rating = 1380
+themes = ["master", "sacrifice"]
+source = "Hii Kong Ming – Dao Cao Khoa, Giải vô địch cờ tướng thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-259b472f"
+fen = "3hga3/2c1a4/2r1e4/1R3R2s/6Ch1/2s2H1r1/S3H3S/4C4/9/2EAGAE2 w - - 0 24"
+moves = "e3e8 c8e8 g6g10"
+rating = 1390
+themes = ["master", "sacrifice", "smothered"]
+source = "Từ Gia Văn (Xu Jiawen) – Cao Wenjie, National Collaboration District III tournament 2006"
+
+[[puzzles]]
+id = "xiangqi-game-01cc1a5a"
+fen = "1c1agh3/4a4/4e3e/2C3S1s/2h1H4/C8/5c2S/H8/9/2EAGAE2 w - - 3 28"
+moves = "c7c10 e8c10 e6f8"
+rating = 1400
+themes = ["master", "sacrifice", "corner_horse"]
+source = "Mã Trọng Uy (Ma Zhongwei) – Jiang Qingming, Giải cá nhân cờ tướng châu Á 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0aebc7d0"
+fen = "4gae2/4a4/1Rh1e4/s1s1sR2s/6S2/2Sch4/S2r4S/C3CH3/4A1r2/2E1GAE2 b - - 16 24"
+moves = "d4d1 e1d1 e5d3"
+rating = 1400
+themes = ["master", "sacrifice", "horse_cannon", "corner_horse"]
+source = "Lý Quần (Li Qun) – Lữ Khâm (Lv Qin), Giải cá nhân toàn quốc Trung Quốc 2008"
+
+[[puzzles]]
+id = "xiangqi-game-1783162b"
+fen = "1reaga3/9/h1c1e1h2/s3s1s1s/2S2R3/5C3/S3S1S1S/C1c1E4/3rH4/R2AGAE2 b - - 5 14"
+moves = "c3c1 a1c1 c8c1"
+rating = 1410
+themes = ["master", "sacrifice", "smothered"]
+source = "Frischmuth Uwe – 吕沧海, Pao Yueng Cup 1991"
+
+[[puzzles]]
+id = "xiangqi-game-192716f3"
+fen = "3ag4/4a4/e3Rrc1h/s1C1s1s1s/9/SH7/2c1S1S1S/2C3H2/9/2EAGAER1 w - - 1 18"
+moves = "c7c10 a8c10 c3c10"
+rating = 1420
+themes = ["master", "sacrifice", "smothered"]
+source = "Hoàng Tử Quân (Huang Zijun) – Liang Yuexia, Giải Quảng Châu - Hồng Kông - Ma Cao 1985"
+
+[[puzzles]]
+id = "xiangqi-game-06547e97"
+fen = "1reag4/1C1Ra2r1/2h1H4/s3HR2s/9/2S4h1/S3S1s1S/4CA3/3G4c/c4A3 w - - 1 23"
+moves = "e8c9 c8e7 d9e9"
+rating = 1500
+themes = ["master", "quiet", "double_chariot", "trough_horse"]
+source = "Ngô Khánh Đức (Wu Qingde) – Bai Tianxiao, Giải mở rộng Cúp Dịch Kiệt Nam Kinh lần 6 2010"
+
+[[puzzles]]
+id = "xiangqi-game-1f894d9e"
+fen = "3a2R2/3hag1H1/4e4/s2S5/9/9/4rsr2/4C3C/4A4/2E1GAE2 w - - 1 49"
+moves = "g10g4 e4e3 i3i9"
+rating = 1560
+themes = ["master", "sacrifice", "quiet", "horse_cannon"]
+source = "Tiền Hồng Phát (Qian Hongfa) – Thái Phúc Như (Cai Furu), Giải cá nhân toàn quốc Trung Quốc 1982"
+
+[[puzzles]]
+id = "xiangqi-game-184f3178"
+fen = "2e1ga3/2cR5/3ae4/s6Hs/2s1s4/9/S7S/E2A4r/5s1Hc/3G5 b - - 3 43"
+moves = "i3d3 d1e1 f2e2 e1f1 d3d1"
+rating = 1590
+themes = ["master"]
+source = "Tang Như Ý (Zang Ruyi) – Wang Xianqiang, Giải cá nhân toàn quốc Trung Quốc 1988"
+
+[[puzzles]]
+id = "xiangqi-game-1dcc36b7"
+fen = "9/4g4/3Se4/9/4R4/2E6/9/1r4s2/4A4/2EAG4 w - - 0 57"
+moves = "d8e8 e9e10 e8e9 e10f10 e6f6"
+rating = 1590
+themes = ["master"]
+source = "Ngô Cúc Hoa (Wu Juhua) – Hua Rui, Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-26fa7582"
+fen = "5aC2/4ac3/4g4/sR1S5/2e6/4c4/S2rH3S/9/4C4/2EA1GE2 b - - 0 38"
+moves = "d4d1 e2e1 d1e1 f1f2 e9f8"
+rating = 1600
+themes = ["master"]
+source = "Triệu Quốc Vinh (Zhao Guorong) – Vương Bân (Wang Bin), Giải Giáp cấp liên tái Trung Quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-1d783a80"
+fen = "2ea5/5gH2/h4a3/s3CR2s/2e4r1/6Ec1/S3S3S/9/4A4/2EA1G3 w - - 9 26"
+moves = "f7f8 f9e9 f8f9 e9e8 f9d9"
+rating = 1620
+themes = ["master", "trough_horse", "face_to_face"]
+source = "Trần Bích Ái (Chen Biai) – Lâm Duyệt (Lin Yue), Cúp Ngọc Quế - Đại hội thể thao quần chúng tỉnh Phúc Kiến, nữ 2014"
+
+[[puzzles]]
+id = "xiangqi-game-0a8532a1"
+fen = "2eg1ae2/2S1a4/8c/3H4s/1R2C1s2/4S4/3h2S1S/9/5G3/r2A1AE2 w - - 5 34"
+moves = "c9c10 d10d9 e6d6 i8d8 b6b9"
+rating = 1620
+themes = ["master"]
+source = "Hứa Ngân Xuyên (Xu Yinchuan) – Yang Huisheng, Giải đồng đội toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-0eb3dd2f"
+fen = "1he1g1e2/4a4/4ha3/S3S2Hs/2s6/9/6R1S/9/3G5/2EA1A2c w - - 8 40"
+moves = "g4g10 e9f10 h7f8 e10e9 g10g9"
+rating = 1630
+themes = ["master", "corner_horse"]
+source = "La Trung Tài (Luo Zhongcai) – Jin Hua, Giải đồng đội toàn quốc Trung Quốc 1999"
+
+[[puzzles]]
+id = "xiangqi-game-20493035"
+fen = "3g5/4a1CC1/4Hc3/s7s/4s4/2S6/1cH2h1hS/4EA3/9/2EAG4 b - - 2 41"
+moves = "h4f3 e1f1 f4d3 e8f6 f3h2"
+rating = 1630
+themes = ["master", "corner_horse"]
+source = "Phùng Minh Quang (Feng Mingguang) – Trần Hàn Phong (Chen Hanfeng), Giải cá nhân toàn quốc Trung Quốc 2002"
+
+[[puzzles]]
+id = "xiangqi-game-219b58be"
+fen = "4gae2/4a4/4e4/R1R5s/6S2/3C5/S3S3S/4E4/2hr5/1r1AGAE2 b - - 5 33"
+moves = "d2d1 e1e2 c2d4 e2f2 d1f1"
+rating = 1630
+themes = ["master", "double_chariot"]
+source = "Ding Xiaohei – Zhu Xuezeng, Giải cá nhân toàn quốc Trung Quốc 1964"
+
+[[puzzles]]
+id = "xiangqi-game-2d8d1d18"
+fen = "5a3/2c1g4/1R2e4/3rH3s/4C4/2s1S2s1/2c5S/4EA3/4A4/4G4 w - - 13 42"
+moves = "b8e8 e9f9 e8e9 f9f8 e9f9"
+rating = 1630
+themes = ["master"]
+source = "Đào Hán Minh (Tao Hanming) – Lâm Hoành Mẫn (Lin Hongmin), Giải cá nhân toàn quốc Trung Quốc 1994"
+
+[[puzzles]]
+id = "xiangqi-game-2e369a77"
+fen = "9/1c2g4/4eR3/4H3s/s8/2E6/S7S/3rC4/5G3/5AE2 w - - 1 59"
+moves = "f8e8 e9d9 e8f8 d9d10 f8f10"
+rating = 1630
+themes = ["master"]
+source = "Ngọc Tư Nguyên (Yu Siyuan) – Dương Phi (Yang Fei), Cúp Uy Khải - Giải kỳ thủ cấp 1 toàn quốc 2010"
+
+[[puzzles]]
+id = "xiangqi-game-0d5bcf29"
+fen = "9/1CSh1gH2/3a5/4R3s/4s4/9/5rscS/8E/4A4/2EAG4 w - - 9 41"
+moves = "c9d9 d8e9 e7e9 f9f8 e9e8"
+rating = 1640
+themes = ["master", "trough_horse"]
+source = "Cao Ý Bình (Gao Yiping) – Đơn Hà Lệ (Shan Xiali), Cúp Ngân Lệ 2000"
+
+[[puzzles]]
+id = "xiangqi-game-04a9137b"
+fen = "1c2gae2/4aR3/4S1h2/8s/shs6/6r2/S1S5S/H3C1H2/4c4/2EAGAE2 w - - 1 25"
+moves = "e8e9 e10d10 e9d9 d10e10 f9e9"
+rating = 1650
+themes = ["master"]
+source = "Trịnh Sở Phương (Zheng Chufang) – Văn Tĩnh (Wen Jing), Giải cá nhân toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-1ca91a5e"
+fen = "2ea1g2r/6Hc1/h1c1eah2/2s1s3s/s4H3/2S6/S3S3S/2C1EC3/5R3/2EAGA3 w - - 14 19"
+moves = "f6e8 f8e9 f3g3 g8f6 f2f6"
+rating = 1650
+themes = ["master", "trough_horse"]
+source = "Tam Shaoyi – Arnout De Leeuw, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-32c22d69"
+fen = "3g1a3/9/3a5/s1H5s/4C4/3R2S2/S7S/4E4/2c1s2r1/5GE2 w - - 5 39"
+moves = "d5d8 d10e10 c7e8 f10e9 e8g9"
+rating = 1650
+themes = ["master", "smothered", "trough_horse", "face_to_face"]
+source = "Wu Qiang – Lo Jun Lin, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-1dc2b623"
+fen = "5ae1H/1H1ga4/2S1e4/3S5/9/9/4c4/4E4/4A2h1/2EAG4 w - - 48 69"
+moves = "c8c9 d9d10 c9c10 d10e10 i10g9"
+rating = 1650
+themes = ["master", "trough_horse"]
+source = "Zhou Jirong – Xie Sichi, Giải Kỳ vương Malaysia 1998"
+
+[[puzzles]]
+id = "xiangqi-game-0735b9f2"
+fen = "2ea1a3/5gc2/4e4/2CHh1C1s/5r3/4H1S2/4S3S/1R7/9/2EAGAEr1 b - - 24 28"
+moves = "f6f1 e1e2 h1h2 e2e3 f1f3"
+rating = 1660
+themes = ["master", "double_chariot", "face_to_face"]
+source = "Trần Tử Kiệt (Chen Zijie) – Chen Bingquan, Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-22d66d55"
+fen = "3ag1e2/1R2a2c1/2r3c2/s7s/4R1s2/2S1C4/S3S3S/6HrE/9/2EAGA3 w - - 11 21"
+moves = "e6e9 e10f10 e9f9 f10e10 b9e9"
+rating = 1660
+themes = ["master", "double_chariot"]
+source = "Hoàng Học Khiêm (Wong Hok Him) – Zhang Guotai, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-17269883"
+fen = "C2a1a3/1R2cg3/2H6/8s/7h1/5rE2/S3S3S/1C2E4/9/4Gc3 w - - 5 36"
+moves = "c8d10 f9f8 b9b8 e9e8 b8e8"
+rating = 1660
+themes = ["master"]
+source = "Cai Qiu Sheng – Zheng Yingkang, Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-106fc37e"
+fen = "5g3/4a4/3aC3e/s5R1s/1h7/9/S3S3S/7R1/5r3/2rCGAEc1 b - - 2 54"
+moves = "f2f1 e1e2 f1e1 e2d2 c1d1"
+rating = 1670
+themes = ["master", "double_chariot"]
+source = "Lữ Khâm (Lv Qin) – Hồ Vinh Hoa (Hu Ronghua), 2001-2002 Send Viagra Super Chess Cup qualifying interactive television blitz tournament"
+
+[[puzzles]]
+id = "xiangqi-game-1980722e"
+fen = "9/3g5/3HSS2c/4h4/9/4C1E2/9/3G5/2s6/6E2 w - - 1 77"
+moves = "e8e9 d9d10 e5d5 e7d5 d8b9"
+rating = 1670
+themes = ["master"]
+source = "Ngô Tông Tư (Wu Zongzi) – Tôn Kiến Quân (Sun Jianjun), Giải mở rộng hằng quý Phượng Cương, Đông Hoản 2010"
+
+[[puzzles]]
+id = "xiangqi-game-1c8d386e"
+fen = "1R4e2/5gH2/3aSa3/s7s/9/2E6/S1c5S/9/rh2A4/4GA3 b - - 0 40"
+moves = "c4e4 e2f3 b2d3 e1d1 e4d4"
+rating = 1680
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Trì Tân Đức (Chi Xinde) – La Trung Tài (Luo Zhongcai), Giải đồng đội toàn quốc Trung Quốc 1991"
+
+[[puzzles]]
+id = "xiangqi-game-2fd3547a"
+fen = "1Rc1gae2/4a4/2r6/4S3s/4R1s2/2E6/S5S1S/4EG3/9/9 b - - 3 53"
+moves = "c8f8 e7f7 f8f7 e6f6 f7f6"
+rating = 1680
+themes = ["master"]
+source = "Trịnh Tân Niên (Zheng Xinnian) – Song Daoxin, Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-1f9dc7e8"
+fen = "2e1ga3/4a4/4e4/sR6R/9/S8/5r2S/4E4/4c4/1H1G1A1r1 b - - 1 35"
+moves = "f4f1 d1d2 f1d1 d2e2 h1h2"
+rating = 1680
+themes = ["master", "double_chariot"]
+source = "Jing Yulei – Hoàng Dũng (Huang Yong), Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-339a989c"
+fen = "2rag2r1/4a4/e3e1R2/s3C3s/7c1/3H5/S3S1S1S/2Ch2h2/3G5/2EA1AE2 b - - 0 22"
+moves = "g3f1 d2d3 h6d6 d5b6 c10c3"
+rating = 1680
+themes = ["master"]
+source = "Knab Reinhard – Demin Aleksandr, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-2db8cc9c"
+fen = "5a3/1H1ga4/4e4/3C5/3S1S3/8s/4s4/3Gh4/4A2c1/2E2A3 b - - 5 41"
+moves = "h2h3 e2f3 e3f1 c1e3 e4e3"
+rating = 1680
+themes = ["master"]
+source = "Quách Phúc Nhân (Guo Furen) – Liêu Nhị Bình (Liao Erping), Cúp Cửu Thiên - Giải đại sư 2001"
+
+[[puzzles]]
+id = "xiangqi-game-160ad704"
+fen = "5g3/3S5/9/s8/5h2s/9/3r5/4RA3/9/3AGCE2 w - - 27 81"
+moves = "e3e10 f10f9 d9e9 f9f8 e10f10"
+rating = 1680
+themes = ["master", "face_to_face"]
+source = "Lu Baocheng – Ngô Vĩ Hào (Wu Weihao), Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-1b58e65a"
+fen = "2eag4/4a4/1S2e4/2C5R/8s/9/1hr1s4/9/4A4/4GA3 b - - 27 48"
+moves = "c4c1 e2d1 b4d3 e1e2 c1c2"
+rating = 1690
+themes = ["master", "corner_horse"]
+source = "Lyuu Yin San – Vittaya P.b., Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-07a2246a"
+fen = "2eag4/4a4/4e4/9/9/9/S8/1C2ER3/2r2hs2/2EAG4 b - - 0 74"
+moves = "f2d3 e1f1 c2f2 f3f2 g2g1"
+rating = 1690
+themes = ["master", "corner_horse"]
+source = "Tào Lâm (Cao Lin) – Vương Bỉnh Quốc (Wang Bingguo), Giải cá nhân toàn quốc Trung Quốc 1986"
+
+[[puzzles]]
+id = "xiangqi-game-067b7c58"
+fen = "2eagaer1/4h4/4c4/s1s1s3s/2r6/3C5/S2C2R1S/R1H1EA3/9/2E1GAhc1 b - - 4 21"
+moves = "g1f3 e1e2 h10h2 g4g2 h2g2"
+rating = 1690
+themes = ["master"]
+source = "Mã Chí Dương (Ma Zhiyang) – Chen Run Xiang, Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-08fc6cd8"
+fen = "3a5/3Sag1H1/8e/9/4S1e2/2E6/2h2C3/2H6/4s1cc1/3G1A3 b - - 1 48"
+moves = "e2d2 d1e1 g2g1 f1e2 h2h1"
+rating = 1690
+themes = ["master", "double_cannon"]
+source = "Lu Zihao – Lu Baocheng, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-30f1cdd8"
+fen = "3g1ae2/4aH1C1/2h1ec3/s3sh3/2s5s/6R2/r3S3S/6C2/4A4/2E1GAE2 w - - 6 24"
+moves = "g3g10 d10d9 g5d5 c8d6 d5d6"
+rating = 1690
+themes = ["master"]
+source = "Zhang Wenchang – Cen Pei Shi, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-0b1cac14"
+fen = "C2g1ae2/2R6/1r1a2h2/s3s3s/9/3R5/Src5S/E2C5/4A4/3G1AE2 w - - 6 35"
+moves = "d5d8 d10e10 d3e3 c4e4 d8d10"
+rating = 1690
+themes = ["master", "iron_bolt", "heaven_earth", "double_chariot", "face_to_face"]
+source = "Xu Bingkui – Hoàng Học Khiêm (Wong Hok Him), Giải đồng đội Hồng Kông 2000"
+
+[[puzzles]]
+id = "xiangqi-game-2e05bc0d"
+fen = "2eaga3/3S5/4e4/9/9/3s5/1r7/2sAR4/3GH4/5A3 b - - 0 66"
+moves = "c3c2 d2d1 b4b1 e2c1 b1c1"
+rating = 1700
+themes = ["master"]
+source = "Thái Thực Kiên (Cai Zhijian) – Tào Nham Lỗi (Cao Yanlei), Giải mở rộng Phượng Cương, Đông Hoản - Quý 2 2009"
+
+[[puzzles]]
+id = "xiangqi-game-0f1f5899"
+fen = "3a1g3/2H1a4/9/s6Rs/7h1/2S2s3/S7S/9/4A4/3G1Rcr1 w - - 1 35"
+moves = "f1f5 h6f5 h7f7 e9f8 f7f8"
+rating = 1700
+themes = ["master", "sacrifice", "trough_horse"]
+source = "Lưu Tinh (Liu Xing) – Lại La Bình (Robin Lai), Cúp Tai Lee Cheong - Giải đồng đội 2003"
+
+[[puzzles]]
+id = "xiangqi-game-162e5508"
+fen = "3a1g3/4a4/4S4/3Hc4/6S2/1s3Ch2/9/9/4A4/3G5 w - - 21 84"
+moves = "e8f8 e7f7 f8f9 f10e10 d7c9"
+rating = 1700
+themes = ["master", "trough_horse"]
+source = "Nhậm Kiến (Ren Jian) – Ngô Chấn Hy (Ng Chun Hei), Giải cá nhân toàn quốc Trung Quốc 2001"
+
+[[puzzles]]
+id = "xiangqi-game-287ade94"
+fen = "9/3R5/c3gH3/4s3s/2e6/6E2/1r6S/9/2s1A1h2/3G1A3 w - - 8 54"
+moves = "d9d8 e8e9 f8g10 e9f9 d8f8"
+rating = 1700
+themes = ["master"]
+source = "Phó Quang Minh (Fu Guangming) – Chung Đào (Zhong Tao), Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-17a6af5d"
+fen = "1C2gae2/9/4e4/s1s5s/6s2/3s5/S5r1S/1R2h4/4A4/3G1A3 b - - 1 32"
+moves = "g4d4 b3d3 d4d3 d1e1 e3g2"
+rating = 1710
+themes = ["master", "trough_horse"]
+source = "Tiêu Nghiệp Thông (Xiao Yetong) – Chen Jiasheng, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-121db0a2"
+fen = "1heag2h1/CC1H5/3ac4/s7s/4H1e2/2Ec5/S8/8E/4A4/3G1A3 w - - 20 38"
+moves = "d9f8 e10f10 f8h9 f10e10 e6d8"
+rating = 1710
+themes = ["master", "corner_horse"]
+source = "Trịnh Nhất Hoằng (Zheng Yihong) – Trần Hàn Phong (Chen Hanfeng), Giải Giáp cấp liên tái Trung Quốc 2008"
+
+[[puzzles]]
+id = "xiangqi-game-2ffbd473"
+fen = "2R2ae2/3ga4/3H5/2sr4c/9/2SC5/S3S4/9/9/2rAGAE2 w - - 10 41"
+moves = "d8b9 d7d5 c10c9 d9d8 c9e9"
+rating = 1710
+themes = ["master"]
+source = "Liu Xinhua – Lu Jian, Giải đồng đội toàn quốc Trung Quốc 1997"
+
+[[puzzles]]
+id = "xiangqi-game-18fac3c8"
+fen = "2eag4/9/2hae3h/s1H3s2/8s/2SC1RS2/8S/8E/4A4/c1rA1G3 w - - 0 31"
+moves = "d5e5 e8g6 c7e6 g6e8 e6d8"
+rating = 1710
+themes = ["master", "corner_horse"]
+source = "Jiang Chucheng – Hoàng Ngọc Oánh (Huang Yuying), Cúp Forshang - Giải vô địch thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-13c16c7d"
+fen = "2eagc3/4a4/4e4/s7s/2s1CS3/8S/S1S3H2/9/3Gh4/1r4ER1 b - - 7 46"
+moves = "b1b2 d2d3 e2c1 d3e3 b2b3"
+rating = 1710
+themes = ["master"]
+source = "Vương Gia Lương (Wang Jialiang) – Lữ Khâm (Lv Qin), Beifang Cup 1982"
+
+[[puzzles]]
+id = "xiangqi-game-229d1b6c"
+fen = "3g1a3/4a1H2/9/s3r2hs/9/1R7/S7S/9/4A4/3AG1E2 w - - 1 35"
+moves = "b5d5 e7d7 d5d7 e9d8 d7d8"
+rating = 1710
+themes = ["master", "trough_horse"]
+source = "Liang Yuan Zhong – Âu Chí Cường (Ou Zhiqiang), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-03374b4c"
+fen = "4g4/9/2c1Sh3/s7C/8S/6E2/S4h3/3A4H/3C5/2EAG4 w - - 2 37"
+moves = "i7e7 e10f10 e7f7 f8e10 e8f8"
+rating = 1710
+themes = ["master"]
+source = "Lương Đạt Dân (Leung Tatman) – Lei Xong Cai, Cúp Dương Quan Lân"
+
+[[puzzles]]
+id = "xiangqi-game-14ab9107"
+fen = "1h2gae2/9/3Re4/2s3s1s/s2H5/9/S3S1S1S/3C2c2/9/1r1cG1E2 w - - 0 26"
+moves = "d8d10 e10e9 d6f7 e9f9 d3f3"
+rating = 1720
+themes = ["master", "horse_cannon"]
+source = "Khương Hiểu (Jiang Xiao) – Lâm Xuyên Bác (Lin Chuanbo), Cúp Đại Địa 2011"
+
+[[puzzles]]
+id = "xiangqi-game-10daa2c6"
+fen = "2e1ga3/4a4/4e4/2S5C/9/5R2S/5h3/3A5/4A4/1rc1G4 b - - 3 66"
+moves = "c1c3 e2d1 f4d3 e1f1 b1d1"
+rating = 1720
+themes = ["master", "corner_horse"]
+source = "Dương Quan Lân (Yang Guanlin) – Liễu Đại Hoa (Liu Dahua), Giải cá nhân toàn quốc Trung Quốc 1981"
+
+[[puzzles]]
+id = "xiangqi-game-22cc1691"
+fen = "2e1ga3/4a4/4e4/s3c4/2s1H1C2/S5R2/9/4E3r/9/5G3 b - - 0 44"
+moves = "i3f3 f1e1 f3e3 e1f1 e3f3"
+rating = 1720
+themes = ["master"]
+source = "Trịnh Nhất Hoằng (Zheng Yihong) – Triệu Quốc Vinh (Zhao Guorong), Cúp Kỳ Thánh - Giải xếp hạng siêu cấp 2004"
+
+[[puzzles]]
+id = "xiangqi-game-08f72c4a"
+fen = "2ea1g3/9/cr3ah2/s4HR2/6s2/5C3/S5S1S/4E4/4A4/4GAE2 w - - 7 33"
+moves = "f7d8 f8e9 g7f7 e9f8 f7f8"
+rating = 1720
+themes = ["master", "corner_horse"]
+source = "Cương Thu Anh (Gang Qiuying) – Diêu Thiến (Yao Qian), Đại hội Thể thao trí tuệ toàn quốc lần 1 - Cờ nhanh cá nhân nữ chuyên nghiệp 2009"
+
+[[puzzles]]
+id = "xiangqi-game-0d0ff151"
+fen = "2eag2h1/4ac3/4e4/s2H2C1s/6S2/5R3/5s2S/8C/3rAG3/6E2 b - - 0 38"
+moves = "f4f3 f2f1 f3f2 f1e1 f2e2"
+rating = 1720
+themes = ["master"]
+source = "Lý Hiên (Li Xuan) – Dương Y (Yang Yi), Giải đồng đội toàn quốc Trung Quốc 2001"
+
+[[puzzles]]
+id = "xiangqi-game-1ccd75be"
+fen = "2eag3C/5R1H1/8e/s7s/9/6S2/c1r5S/3A5/9/2cG1AE2 w - - 6 26"
+moves = "f9f10 e10e9 i10i9 e9e8 f10f8"
+rating = 1720
+themes = ["master"]
+source = "Lại Trác Tân (Lai Zhuoxin) – Hà Thế Bằng (He Shipeng), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1c5db116"
+fen = "3ag1e2/4a4/4e4/s2R4s/2s1C4/4S1E2/S1S5S/4Eh1r1/8c/3G5 b - - 9 35"
+moves = "h3h1 d1d2 f3h2 d2d3 h1d1"
+rating = 1720
+themes = ["master"]
+source = "Wu Qiang – Trần Nguyên Huân (Chen Yuanxun), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-29f2db48"
+fen = "Creag2c1/3R2R2/3c1ahr1/2H5s/S1e6/4S4/6s2/4E4/9/2EAGA3 w - - 0 50"
+moves = "g9g10 g8f10 d9d10 e10d10 g10f10"
+rating = 1720
+themes = ["master", "high_horse"]
+source = "Lại La Bình (Robin Lai) – Hoàng Học Khiêm (Wong Hok Him), Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-29bd1f7f"
+fen = "2Ca5/4a1H2/5g3/c7s/4s4/2Sh5/1s5CS/2hG5/9/2EA1A3 b - - 6 51"
+moves = "a7d7 h4d4 d5f4 d3e3 f4g2"
+rating = 1730
+themes = ["master", "trough_horse", "angler_horse", "face_to_face"]
+source = "Đinh Kiện Toàn (Ding Jianquan) – Hoàng Chí Cường (Wong Chi Keung), Giải cá nhân Hồng Kông 1998"
+
+[[puzzles]]
+id = "xiangqi-game-12c916b7"
+fen = "2e1ga3/4a4/2h1e4/s1s1s4/9/2S1c3R/S8/2H1E4/4A1srH/3A1G3 b - - 5 34"
+moves = "g2f2 f1e1 h2h1 i2g1 h1g1"
+rating = 1730
+themes = ["master"]
+source = "Hạ Liên Căn (Xia Liangen) – Viên Duy Nghiêu (Yuan Weiyao), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-2ad1a081"
+fen = "2e1gae2/4a4/4c4/1H2C4/s2c1h2s/2SC5/S7S/4E4/4A4/2EAG4 w - - 4 31"
+moves = "b7d8 e10d10 e7d7 f6d7 d5d7"
+rating = 1730
+themes = ["master", "horse_cannon", "corner_horse"]
+source = "Huo Xianyong – Lục Hoành Vĩ (Lu Hongwei), Cúp Điện tử Trường Thành toàn quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-01add515"
+fen = "2e6/4g4/9/s3C4/6r1s/9/S4Rh1S/4EG3/3HA4/2cA5 b - - 2 41"
+moves = "g4h2 f3f2 g6g2 f2f3 g2e2"
+rating = 1730
+themes = ["master"]
+source = "Jian Tiannan – Ông Đức Cường (Yung Tak Keung), Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-20b607f5"
+fen = "2eagae2/9/5c1H1/4s4/6s1s/R8/S3S2hS/2H6/1C3G3/3Ar4 b - - 7 41"
+moves = "h4f5 h8f7 f5g3 a5f5 e1f1"
+rating = 1730
+themes = ["master", "angler_horse"]
+source = "Lưu Điện Trung (Liu Dianzhong) – Lữ Khâm (Lv Qin), Đối kháng Nam Bắc 1987"
+
+[[puzzles]]
+id = "xiangqi-game-0951e5e1"
+fen = "2eg1a3/2H1a3h/4e4/s1R5s/3r5/9/S7S/3h5/4G4/3A5 b - - 3 43"
+moves = "d3f4 e2f2 f4h3 f2f3 d6d3"
+rating = 1730
+themes = ["master"]
+source = "Zhang Dejian – Triệu Nhữ Quyền (Chiu Yu Kuen), Giải cá nhân toàn quốc Trung Quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-0d88a9f8"
+fen = "3a5/1C2gc3/3ReH3/s8/9/S8/5r3/5A3/3G5/c4A3 w - - 6 62"
+moves = "d8d9 e9e10 b9b10 d10e9 d9d10"
+rating = 1730
+themes = ["master", "face_to_face"]
+source = "Triệu Dần (Zhao Yin) – Trương Mai (Zhang Mei), Đại hội Thể thao trí tuệ toàn quốc lần 1 - Cờ nhanh cá nhân nữ chuyên nghiệp 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1e41a7b7"
+fen = "3g1a3/2R1aH3/9/4s4/9/6E1s/9/4C4/9/3AGArc1 w - - 9 59"
+moves = "c9c10 d10d9 f9e7 d9d8 c10c8"
+rating = 1730
+themes = ["master"]
+source = "Liễu Đại Hoa (Liu Dahua) – Trần Hiếu Khôn (Chen Xiaokun), Cúp ô tô Xiaolin 1999"
+
+[[puzzles]]
+id = "xiangqi-game-10b79876"
+fen = "4ga3/4a4/4e4/2H6/2e5s/S2r5/5h2S/9/4A4/3AG1E2 b - - 3 46"
+moves = "f4g2 e1f1 d5f5 e2f3 f5f3"
+rating = 1730
+themes = ["master", "trough_horse"]
+source = "Trần Quân Ngạn (Chen Junyan) – Mã Tĩnh (Ma Jing), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-2f488a72"
+fen = "5R3/3g1S3/4e3e/s3s3s/9/4S4/S8/3A5/3G4c/2r3hH1 b - - 4 42"
+moves = "g1f3 d2e2 c1e1 e2f2 f3h2"
+rating = 1730
+themes = ["master", "horse_cannon"]
+source = "Chan Tat Tai – Hoàng Chí Cường (Wong Chi Keung), Giải cá nhân Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-176bfed5"
+fen = "9/1S1ga1c2/5a3/1H7/s3C4/3H5/3hS2s1/9/4A4/2EA1GE2 w - - 5 48"
+moves = "b9c9 d9d10 c9c10 d10d9 d5e7"
+rating = 1730
+themes = ["master"]
+source = "Liang Wei Qiang – Yu Juwang, Giải đồng đội Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-1bfdd939"
+fen = "1CRag1e2/4a4/7R1/6r1s/s8/9/8S/H3h4/4c4/3A1G3 b - - 0 40"
+moves = "e2b2 f1f2 e3c2 d1e2 g7f7"
+rating = 1740
+themes = ["master"]
+source = "Hu Jin – Zhang Bihua, Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-1f2ce79f"
+fen = "1r3a3/3g2H2/2Rae1c2/s3sH2s/h8/4S1s2/S7S/8E/2C1A4/2EAG4 w - - 0 29"
+moves = "c2d2 d8e9 c8d8 d9d8 e2d3"
+rating = 1740
+themes = ["master"]
+source = "Shoshi Kazuharo – Huang Bifu, Giải cá nhân cờ tướng châu Á 2009"
+
+[[puzzles]]
+id = "xiangqi-game-1ddce7f1"
+fen = "3a1a1r1/2C2g3/1R7/2H1s3s/4c4/7h1/2S1S3S/4E4/6r2/3AG4 w - - 4 43"
+moves = "c7d9 f10e9 d9e7 f9f10 c9c10"
+rating = 1740
+themes = ["master"]
+source = "Lữ Khâm (Lv Qin) – Lưu Điện Trung (Liu Dianzhong), Cúp ô tô Xiaolin 1999"
+
+[[puzzles]]
+id = "xiangqi-game-20768f71"
+fen = "3a1a3/6R2/5g3/s3s3s/9/9/S3S3S/1C4Cc1/3G2s2/2r3E2 b - - 11 49"
+moves = "c1c2 d2d1 h3h1 g1i3 g2g1"
+rating = 1740
+themes = ["master"]
+source = "Ngưu Ái Bình (Niu Aiping) – Đường Thế Văn (Tang Shiwen), Giải mời danh thủ tỉnh Tứ Xuyên lần 4 2014"
+
+[[puzzles]]
+id = "xiangqi-game-126b65f8"
+fen = "3ag1e2/4aC3/5c3/1S1Hc4/7H1/9/7h1/4E1s2/4A4/2EA1G3 b - - 6 43"
+moves = "g3f3 h6f7 f3f2 f1e1 f2f1"
+rating = 1740
+themes = ["master", "iron_bolt"]
+source = "Đái Vinh Quang (Dai Rongguang) – Hồ Vinh Hoa (Hu Ronghua), Ván biểu diễn 1979"
+
+[[puzzles]]
+id = "xiangqi-game-16ea3165"
+fen = "3g1a3/8C/3S5/8s/9/2E1c4/S6r1/9/5s3/2EAG1R2 b - - 4 52"
+moves = "h4e4 c1e3 e4g4 d1e2 g4g1"
+rating = 1740
+themes = ["master"]
+source = "Đường Đan (Tang Dan) – Lưu Hoan (Liu Huan), Giải cá nhân toàn quốc Trung Quốc 2008"
+
+[[puzzles]]
+id = "xiangqi-game-01f53ba0"
+fen = "3g1ae2/2H1a4/6h2/C8/hReS2s2/8r/4c4/H3E4/4A4/4GAE2 w - - 12 39"
+moves = "b6b10 d10d9 a7a9 d9d8 d6d7"
+rating = 1740
+themes = ["master", "trough_horse"]
+source = "Liu Kuo Hua – Pan Haifeng, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-2bf1287d"
+fen = "R2ag1C2/9/4Hah2/3r4s/6s2/8S/2S1c1S2/4E4/4A4/2EAGC3 w - - 5 32"
+moves = "e8f10 e10e9 a10a9 d7d9 a9d9"
+rating = 1740
+themes = ["master"]
+source = "Trần Lợi Xương (Chen Lichang) – Trương Trọng Lãng (Zhang Zhonglang), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-223328c3"
+fen = "r1eag4/1c1Ca4/h3e2R1/s1shsH2s/9/2S6/S3S1s1S/2H6/9/2EAGAE2 w - - 7 16"
+moves = "f7g9 e10f10 h8h10 e8g10 h10g10"
+rating = 1740
+themes = ["master"]
+source = "Lý Hồng Gia (Li Hongjia) – Lại Hoành (Lai Hong), Cúp Đại Địa 2011"
+
+[[puzzles]]
+id = "xiangqi-game-11531246"
+fen = "1CRag2h1/3Ha4/4e4/4s1s1s/s8/2S3S2/S7S/3R5/3G2h2/4rAEc1 b - - 4 28"
+moves = "h1h2 f1e2 e1e2 d2d1 e2e1"
+rating = 1750
+themes = ["master", "trough_horse"]
+source = "Trương Kiện (Zhang Jian) – Ngô Triệu Hoa (Wu Zhaohua), 2010 Long-kun Cup Zhejiang and Anhui city Xiangqi Tournament"
+
+[[puzzles]]
+id = "xiangqi-game-0fa9f5ce"
+fen = "2e1ga3/4a4/1HS1e4/3c4s/4ch3/9/1H5RS/9/3Cs4/2EA1G3 b - - 1 43"
+moves = "d7f7 h4f4 f6e4 f4f7 e2e1"
+rating = 1750
+themes = ["master"]
+source = "Đồng Bản Bình (Tong Benping) – Bốc Phượng Ba (Bu Fengbo), Giải cá nhân toàn quốc Trung Quốc 1994"
+
+[[puzzles]]
+id = "xiangqi-game-0711c134"
+fen = "2e2a3/4aR1C1/3g5/s3s1H1s/2sh2s2/9/S5h2/4EG3/3rA4/2cA2E2 b - - 10 46"
+moves = "c1c3 e3g5 d2d3 g1e3 d3e3"
+rating = 1750
+themes = ["master", "high_horse"]
+source = "Quách Thắng Văn (Guo Shengwen) – Chong Heung Ming, Giải mời quốc tế Nam Ninh lần 1 2009"
+
+[[puzzles]]
+id = "xiangqi-game-204ba605"
+fen = "2eag4/4a1R2/c3e4/s6rs/4s1s2/9/S2h1HS1S/6H2/9/2EAGAE2 b - - 6 22"
+moves = "d4c2 e1e2 h7h2 f4g2 h2g2"
+rating = 1750
+themes = ["master", "trough_horse"]
+source = "Khâu Dật Bang (Qiu Yibang) – Lý Tán An (Li Zanan), Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-33ec552a"
+fen = "3ag4/9/3a5/s1H2R3/2e3e2/4C4/S3S4/4E1h2/4As1r1/3G1AE2 w - - 15 36"
+moves = "c7e8 d10e9 e8g9 e10d10 e5d5"
+rating = 1750
+themes = ["master", "trough_horse"]
+source = "Wu You Li – Liu Weizhi, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-0455c19b"
+fen = "3g1ae2/4a4/4c4/s8/3rCS3/2C1c4/S4R2S/H8/3h5/2EAGA3 b - - 5 31"
+moves = "d2e4 c1e3 e4c3 d1e2 d6d1"
+rating = 1750
+themes = ["master", "iron_bolt"]
+source = "Lý Thục Anh (Li Shuying) – Sử Tư Toàn (Shi Sixuan), Giải đồng đội toàn quốc Trung Quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-2c86aaaf"
+fen = "3h1g3/4a4/3aeH2e/6R1s/6s2/4C4/S1r3S1S/4E4/4A4/c3GA3 w - - 7 38"
+moves = "f8h9 f10f9 g7g9 f9f8 g9e9"
+rating = 1750
+themes = ["master"]
+source = "Hồ Khánh Dương (Hu Qingyang) – Quách Phúc Nhân (Guo Furen), Giải cá nhân toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-0f94eb28"
+fen = "3hg1e2/4a4/3ae4/s1R5s/6c2/2S6/r7S/3C1H2E/4A4/3G1A3 b - - 0 39"
+moves = "a4a1 d1d2 g6g2 e2d1 a1a2"
+rating = 1750
+themes = ["master"]
+source = "Trần Thanh Đình (Chen Qingting) – Âu Dương Kỳ Lâm (Ouyang Qilin), Đại hội Thể thao trí tuệ toàn quốc lần 1 - Cờ nhanh cá nhân nữ chuyên nghiệp 2009"
+
+[[puzzles]]
+id = "xiangqi-game-094bbff3"
+fen = "4Ra3/3g5/6H2/C2h4s/6s2/S1E5S/6S1h/C1c6/4G4/3r1AE2 w - - 12 57"
+moves = "g8e7 d9d8 e7f9 d8d9 e10d10"
+rating = 1750
+themes = ["master", "face_to_face"]
+source = "Ye Rongguang – Trương Á Minh, Giải vô địch cờ tướng thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-1cc4d822"
+fen = "4ga3/2S1a4/e1h1e4/s1R2H2s/2r6/9/S3S3S/3CE4/9/2EAGA3 w - - 7 28"
+moves = "f7g9 e10d10 c7d7 e9d8 d7d8"
+rating = 1750
+themes = ["master", "trough_horse"]
+source = "Xiao Di – Trương Trọng Lãng (Zhang Zhonglang), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-148dece8"
+fen = "4ga3/4a4/1c2e1h1C/s7s/1hs1s4/3r1H3/S1c1S4/2H1E1C2/R8/3AGAE2 w - - 1 19"
+moves = "i8i10 g8h10 g3g10 e8g10 i10g10"
+rating = 1750
+themes = ["master", "smothered"]
+source = "Lệ Nhàn (Li Xian) – Wang Qing, Giải cá nhân toàn quốc Trung Quốc 2008"
+
+[[puzzles]]
+id = "xiangqi-game-22e64d4c"
+fen = "4gae2/4a4/2C1e4/s3s3s/2s2S3/6R2/S3S3S/3CGAH1E/cc7/2r2A3 b - - 0 34"
+moves = "c1e1 f1e2 a2a3 d3d4 b2b3"
+rating = 1750
+themes = ["master", "double_cannon"]
+source = "Vu Ấu Hoa (Yu Youhua) – Lý Lai Quần (Li Laiqun), Không rõ giải 1987"
+
+[[puzzles]]
+id = "xiangqi-game-080aa64f"
+fen = "4gae2/4a4/4ec3/s3s3s/9/9/S3h3S/1C1RC4/H3A2r1/3A1G3 b - - 3 42"
+moves = "e4g3 f1e1 h2h1 e2f1 h1f1"
+rating = 1750
+themes = ["master", "angler_horse"]
+source = "Ji Jiaqing – Truong Chanh Huynh, Cúp Bắc Mỹ 2008"
+
+[[puzzles]]
+id = "xiangqi-game-0b223898"
+fen = "5ae2/4aC3/2Hg5/s7s/9/5h3/S7S/Ec1rC2RE/4G4/5A3 w - - 24 41"
+moves = "h3h8 e9f8 h8f8 d8d9 e3e9"
+rating = 1750
+themes = ["master", "double_cannon", "angler_horse"]
+source = "Liu Hong Shiou – Cao Ý Bình (Gao Yiping), Giải vô địch cờ tướng thế giới 1997"
+
+[[puzzles]]
+id = "xiangqi-game-0b6dc201"
+fen = "C2a1ae2/9/4g4/s1CS4s/6e2/6s2/S7S/3A1G3/c5rR1/1c1A5 b - - 32 42"
+moves = "g2g3 f3f2 b1b2 f2f1 g3g1"
+rating = 1750
+themes = ["master"]
+source = "Yuen Elton – Lu Haiteng, Giải cá nhân ICCS 2000"
+
+[[puzzles]]
+id = "xiangqi-game-2a17e8c5"
+fen = "R4a3/3ga4/9/4h1s2/9/2S3E2/3C4S/4H4/3rA4/2c1GAE2 w - - 13 46"
+moves = "e3d5 d2d4 d5e7 d9d8 a10a8"
+rating = 1750
+themes = ["master"]
+source = "Triệu Hâm Hâm (Zhao Xinxin) – Miêu Lợi Minh (Miao Liming), Giải cá nhân toàn quốc Trung Quốc 2008"
+
+[[puzzles]]
+id = "xiangqi-game-29a3e4a6"
+fen = "1Ceag1e2/1R2a4/6h2/s2R4s/4H1h2/2S1S4/S8/9/4G4/2E2rE1c b - - 1 27"
+moves = "g6f4 e2e3 f4g2 e3d3 f1d1"
+rating = 1760
+themes = ["master", "trough_horse"]
+source = "He Zhaoxiaong – Từ Siêu (Xu Chao), Giải đồng đội toàn quốc Trung Quốc 1997"
+
+[[puzzles]]
+id = "xiangqi-game-0d9613eb"
+fen = "1R3a3/c3g4/h2a1c3/2s1H3s/9/2r6/S3S3h/2H1C4/4A4/2E1GAE2 w - - 4 26"
+moves = "e7g8 c5e5 e4e5 e9f9 g8h10"
+rating = 1760
+themes = ["master"]
+source = "Vương Thiên Nhất (Wang Tianyi) – Tôn Dũng Chinh (Sun Yongzheng), Giải Giáp cấp liên tái Trung Quốc 2009"
+
+[[puzzles]]
+id = "xiangqi-game-349cafcd"
+fen = "2Ca1a3/cC5R1/3S1g3/s7s/2e6/1r4s2/S5h1S/9/4A4/2E1GA3 w - - 11 41"
+moves = "c10c8 c6e8 d8d9 e8g6 h9h8"
+rating = 1760
+themes = ["master"]
+source = "Trương Hiểu Bình (Zhang Xiaoping) – Lý Hồng Gia (Li Hongjia), Giải đồng đội toàn quốc Trung Quốc 2001"
+
+[[puzzles]]
+id = "xiangqi-game-23167c13"
+fen = "2Ra5/3g4C/2hre1S1e/s1c1s3s/9/6C2/S3S3S/3s2H2/9/2EcGAE2 w - - 5 25"
+moves = "g8g9 d10e9 g9g10 e9f8 g5g9"
+rating = 1760
+themes = ["master", "double_cannon"]
+source = "Trình Tuấn Siêu (Cheng Junchao) – Từ Thiên Hồng (Xu Tianhong), Giải cá nhân toàn quốc Trung Quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-075e8407"
+fen = "2e1g4/4a4/2h1e4/s2Rs3s/2s6/4S4/S8/4G3c/4A1r2/3C1Ac2 b - - 7 43"
+moves = "g2g3 e2f3 g3g4 e3e2 g4g2"
+rating = 1760
+themes = ["master"]
+source = "Chin Boon Chin – Zhang Gao Yang, Giải vô địch cờ tướng châu Á 2002"
+
+[[puzzles]]
+id = "xiangqi-game-1491e798"
+fen = "2e2ae2/3ga4/c1H6/4R4/r3S4/3CC4/S1c2s2S/2h1E4/4A4/2EAG4 w - - 15 43"
+moves = "e7d7 e9d8 d7d8 d9d8 c8d6"
+rating = 1760
+themes = ["master", "horse_cannon"]
+source = "Triệu Quốc Vinh (Zhao Guorong) – Ke Yongqing, Giải xếp hạng truyền hình 2001"
+
+[[puzzles]]
+id = "xiangqi-game-33e76998"
+fen = "2ea4C/4a2R1/2hc1gh2/s3s2Rs/2sr2e2/9/S1S1S3S/2r1E1H2/9/2EAGA3 w - - 6 20"
+moves = "i10i8 g8h6 h7h8 h6g8 h8g8"
+rating = 1760
+themes = ["master", "double_chariot"]
+source = "Truong Oan Tha – Schmidt Brauns Joachim, Giải vô địch cờ tướng thế giới 2001"
+
+[[puzzles]]
+id = "xiangqi-game-1df01cd4"
+fen = "2eaga3/4h4/5c3/7r1/s3R1s2/1h2S4/S5S1S/3A2H2/5G3/1HE2AE2 b - - 0 31"
+moves = "h7h2 f2f3 b5d4 f3e3 d4f5"
+rating = 1760
+themes = ["master"]
+source = "Hoàng Địch Duy (Huang Diwei) – Chu Dập (Zhou Yi), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-14c7cf23"
+fen = "3a2e2/4a4/2C2g3/3S5/6R2/4s4/S1r4s1/2H1E4/4A4/4GAEc1 w - - 11 54"
+moves = "g6f6 f8e8 d7e7 e8d8 f6d6"
+rating = 1760
+themes = ["master"]
+source = "Ông Đức Cường (Yung Tak Keung) – Trần Cường An (Chan Keung On), Giải cá nhân Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-0500fc1a"
+fen = "3ag4/3Ra4/4e4/s6rs/5S3/3Hc4/S7S/2R1E3C/1s1G5/4rA3 b - - 3 42"
+moves = "h7h2 f1e2 e1e2 d2d3 e2d2"
+rating = 1760
+themes = ["master", "double_chariot"]
+source = "Ye Rongguang – Fung Stephen, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-3472e5c0"
+fen = "4g4/9/2R1Hc3/5r2s/h8/1C7/2s5S/4E4/4A4/2EAG4 w - - 13 65"
+moves = "b5e5 f7e7 e8c9 e10f10 c8f8"
+rating = 1760
+themes = ["master"]
+source = "Tôn Hạo Vũ (Sun Haoyu) – Lê Đức Chí (Li Dezhi), Giải cá nhân toàn quốc Trung Quốc 2008"
+
+[[puzzles]]
+id = "xiangqi-game-0d371816"
+fen = "4ga3/9/3aH4/s2r4s/5R1h1/1H3s3/c6r1/2R1E3E/9/3AGA3 w - - 3 36"
+moves = "e8g9 e10d10 f6f10 d10d9 c3c9"
+rating = 1760
+themes = ["master", "double_chariot"]
+source = "Hồ Vinh Hoa (Hu Ronghua) – Tưởng Chí Lương (Jiang Zhiliang), Giải cá nhân toàn quốc Trung Quốc 1978"
+
+[[puzzles]]
+id = "xiangqi-game-1ab1bb75"
+fen = "4gae2/4a2H1/9/s4R3/2e5s/4c4/3h4S/9/4A1C2/1rEG1AE2 b - - 5 35"
+moves = "e5d5 d1e1 b1c1 e2d1 c1d1"
+rating = 1760
+themes = ["master"]
+source = "Sheng Shihua – Tôn Dũng Chinh (Sun Yongzheng), Lo Lin Cup ShangHai Xiangqi King Tournament 2005"
+
+[[puzzles]]
+id = "xiangqi-game-27d5aaac"
+fen = "4gae2/4a4/2h1e4/sH2s3s/6s2/1R2h4/S3c3S/C2C1A2E/3G5/2r2R3 b - - 2 31"
+moves = "c1c2 d2d1 e4d4 d1e1 e5d3"
+rating = 1760
+themes = ["master", "corner_horse"]
+source = "Zuo Yongziang – Zhang Zhiqi, Giải cá nhân toàn quốc Trung Quốc 1976"
+
+[[puzzles]]
+id = "xiangqi-game-0bc7e763"
+fen = "4gaer1/3R5/3R5/s5s1s/2e6/4C1S2/S3S1c1S/6r2/4A4/2c1GAE2 w - - 7 23"
+moves = "d8e8 f10e9 e8e9 e10f10 d9d10"
+rating = 1760
+themes = ["master", "double_chariot"]
+source = "Lại Lý Huynh – Wei Desheng, Giải vô địch cờ tướng châu Á 2008"
+
+[[puzzles]]
+id = "xiangqi-game-0eb091fa"
+fen = "r1eag4/4a4/4e4/s3C3s/4S1c2/1CR6/S7S/E5H2/4G1s2/2RA1rEc1 b - - 1 20"
+moves = "f1f2 e2e3 h1h3 g3h5 g6g3"
+rating = 1760
+themes = ["master", "double_cannon"]
+source = "Zhou Shoujie – Liễu Đại Hoa (Liu Dahua), Giải cá nhân toàn quốc Trung Quốc 1957"
+
+[[puzzles]]
+id = "xiangqi-game-1bcf8563"
+fen = "3ag3r/4a4/1Rhrec3/C1C1s3s/2e2hs2/1H7/S3S1S1S/6H2/4A4/2EAG1ER1 w - - 1 16"
+moves = "a7a10 c8b10 c7c10 e8c10 a10c10"
+rating = 1770
+themes = ["master", "smothered"]
+source = "Lưu Hoan (Liu Huan) – Melani, Giải cá nhân cờ tướng châu Á 2009"
+
+[[puzzles]]
+id = "xiangqi-game-2cba1abd"
+fen = "4gae2/1H2a4/3ce4/1R6s/2s1C4/4S4/2S3S1S/3G2h2/r7c/2EA1A3 b - - 26 32"
+moves = "i2i3 c1e3 g3f1 e3g5 a2d2"
+rating = 1770
+themes = ["master"]
+source = "Escoffier Luc – Jouni Tolonen, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-1dbe948b"
+fen = "5a3/2Hg5/3ae4/3S5/3C2e2/4c4/9/4E1s2/2s1A4/2EA1G3 w - - 34 64"
+moves = "d7d8 d9e9 d6e6 e8c6 c9e8"
+rating = 1770
+themes = ["master", "sacrifice", "face_to_face"]
+source = "Pang Cailiang – Dư Hồng Ba (Yu Hongbo), Giải mở rộng hằng quý Phượng Cương, Đông Hoản 2010"
+
+[[puzzles]]
+id = "xiangqi-game-22fe37d0"
+fen = "C1eag4/3Ha4/4e4/7R1/6r1s/2E6/S3S3S/1c2Gh3/4A4/1h3AE2 b - - 3 39"
+moves = "b1c3 e2d3 c3d1 e3e2 g6g2"
+rating = 1770
+themes = ["master", "corner_horse"]
+source = "Minarta Ifan – Lữ Khâm (Lv Qin), Giải cá nhân cờ tướng châu Á 1985"
+
+[[puzzles]]
+id = "xiangqi-game-1b60c447"
+fen = "1R1R5/3cg4/9/s2rr3s/2s6/9/S7S/9/4A4/3A1G3 b - - 0 34"
+moves = "d7d1 f1f2 e7e2 f2f3 d1f1"
+rating = 1780
+themes = ["master", "sacrifice"]
+source = "Vương Thụy Tường (Wang Ruixiang) – Lê Đức Chí (Li Dezhi), Cúp Uy Khải - Giải kỳ thủ cấp 1 toàn quốc 2011"
+
+[[puzzles]]
+id = "xiangqi-game-1a802389"
+fen = "2c1gae2/4a4/h3e1H2/R4R2s/4h4/4C4/S3S3S/5G3/r3A1r2/3A2E2 b - - 9 34"
+moves = "a2a3 e2d3 a3d3 g1e3 e6g5"
+rating = 1780
+themes = ["master"]
+source = "Đơn Hà Lệ (Shan Xiali) – Hoàng Tử Quân (Huang Zijun), Giải cá nhân toàn quốc Trung Quốc 1981"
+
+[[puzzles]]
+id = "xiangqi-game-1fdcd58b"
+fen = "2e1g4/2HSa4/c3e1S2/9/9/9/3s1h3/4EA3/2hCA3C/4G1E2 w - - 19 63"
+moves = "d9e9 e10e9 g8g9 c2a1 i2i9"
+rating = 1780
+themes = ["master", "sacrifice", "trough_horse"]
+source = "Nguyen Vu Quan – Tan Zhenbang, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-0497dc81"
+fen = "2e1g4/4a4/4e2c1/2S3R2/6c2/4C4/9/3AE4/3G1s3/2r6 b - - 1 48"
+moves = "h8h2 d3e2 f2e2 d2e2 g6g2"
+rating = 1780
+themes = ["master", "double_cannon"]
+source = "Li Zhongyu – Tôn Chí Vĩ (Sun Zhiwei), Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-0689ef0b"
+fen = "2e1ga3/4a4/9/s3s3s/5r1S1/1HR2HR2/S3S4/1cc5E/5G3/2Er5 b - - 3 35"
+moves = "d1d2 f2f1 b3b1 c1a3 c3c1"
+rating = 1780
+themes = ["master", "double_cannon"]
+source = "Tang Fangyun – Kim Ba (Jin Bo), Giải đồng đội toàn quốc Trung Quốc 1991"
+
+[[puzzles]]
+id = "xiangqi-game-1af5e2ba"
+fen = "2eagae2/3c5/2hH2S2/s7s/2s6/4S4/S7S/C1r1E2rC/4A4/Rc2GAR2 b - - 1 18"
+moves = "c3c1 e2d1 h3e3 f1e2 c1d1"
+rating = 1780
+themes = ["master"]
+source = "Chu Nhân Kiệt (Zhou Renjie) – Trương Thành Tựu (Zhang Chengjiu), Giải mở rộng Cúp Hoài Đức Công Nguyên, Thâm Quyến 2014"
+
+[[puzzles]]
+id = "xiangqi-game-28daf13e"
+fen = "C1eagae2/3R4h/9/2s1s3s/9/2S6/c3S3S/3CGAH2/1c7/2r2A3 b - - 0 22"
+moves = "c1e1 f1e2 b2b3 d3d10 a4a3"
+rating = 1780
+themes = ["master", "double_cannon"]
+source = "Yokoyama Eiiela – Tornqvist Mikko, Giải vô địch cờ tướng thế giới 2009"
+
+[[puzzles]]
+id = "xiangqi-game-28269e12"
+fen = "1C3ae2/3R5/2H2g2h/s3s1s1s/2e4r1/S5h2/4c3S/4H4/4A4/2EG1AE2 w - - 9 28"
+moves = "b10b8 c6e8 c8d10 e8g6 d9f9"
+rating = 1790
+themes = ["master"]
+source = "Zhang Gao Yang – Lin Sen-rong, Cúp Forshang - Giải vô địch thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-02ee8e52"
+fen = "2e1gae2/3R5/9/4s3s/5r3/1C2S1Hc1/2S3C1S/2c6/4A4/3G1AE2 w - - 7 52"
+moves = "b5b10 c10a8 g4g10 f10e9 d9d10"
+rating = 1790
+themes = ["master", "face_to_face"]
+source = "Trương Hiểu Bình (Zhang Xiaoping) – Trình Tuấn Siêu (Cheng Junchao), Giải cá nhân toàn quốc Trung Quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-2584ec74"
+fen = "3a3R1/1C1cag3/8e/s8/6s2/8S/S3SrS2/6H2/r3A4/cREAG1E2 w - - 11 33"
+moves = "h10h9 f9f8 b1b8 d9d8 h9h8"
+rating = 1790
+themes = ["master"]
+source = "Triệu Quốc Vinh (Zhao Guorong) – Lưu Tinh (Liu Xing), Giải cá nhân toàn quốc Trung Quốc 1987"
+
+[[puzzles]]
+id = "xiangqi-game-23df2e52"
+fen = "4gae2/4a4/4e3c/s1H2R3/6s2/S2RS4/1rS6/1c4h2/3GH4/2EA2r2 b - - 6 25"
+moves = "g3e4 d2d3 e4c3 d3d2 g1d1"
+rating = 1790
+themes = ["master", "angler_horse"]
+source = "Đặng Nghi Binh (Deng Yibing) – Lin Shixiong, Cúp Dương Quan Lân"
+
+[[puzzles]]
+id = "xiangqi-game-142baf1a"
+fen = "4gae2/4a4/4e4/5r2s/S1s1S4/9/2S2h2S/4EAH2/5G3/RcEr5 b - - 1 28"
+moves = "d1d2 f3e2 f4e6 g3f5 f7f5"
+rating = 1790
+themes = ["master"]
+source = "Vương Mẫn Kiệt (Wang Minjie) – Tô Tuấn Cường (Su Junqiang), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-30e609cb"
+fen = "5ae2/2Hga2R1/1S2ec3/s3s3s/2ch1Cs2/9/S3Sr2S/2C1E1H1E/9/3AGA3 w - - 1 26"
+moves = "c3d3 d6f5 f6d6 f5d4 c9d7"
+rating = 1790
+themes = ["master", "horse_cannon"]
+source = "Lệ Nhàn (Li Xian) – Trương Hiểu Hà (Zhang Xiaoxia), Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-1a86367c"
+fen = "1r1a1ae2/CcHrg4/3Re4/3R4s/S3sh3/9/9/4E4/4A4/2EAG4 w - - 14 31"
+moves = "d8d9 b9d9 d7d9 e9e10 d9e9"
+rating = 1800
+themes = ["master", "sacrifice", "trough_horse"]
+source = "Tưởng Xuyên (Jiang Chuan) – Trịnh Nhất Hoằng (Zheng Yihong), Giải cá nhân toàn quốc Trung Quốc 2006"
+
+[[puzzles]]
+id = "xiangqi-game-03c52f24"
+fen = "1r3Re2/1Hcga4/4e4/s5R1s/3h3r1/2E6/S7S/4C4/9/3AGAE2 w - - 1 26"
+moves = "g7d7 e9d8 f10f9 c9f9 d7d8"
+rating = 1800
+themes = ["master"]
+source = "Tang Ying – Âu Dương Thuyền Quyên (Ouyang Chanjuan), Giải thiếu niên toàn quốc Trung Quốc 1995"
+
+[[puzzles]]
+id = "xiangqi-game-08547eb4"
+fen = "2eag2r1/4a4/h1c1e1h2/4sHR1s/s1s6/7R1/S1S1S3S/2H1EC3/3r5/2EAGA3 w - - 13 18"
+moves = "f7g9 e10f10 h5f5 e9f8 f5f8"
+rating = 1800
+themes = ["master", "trough_horse"]
+source = "Đường Tiệp (Tang Jie) – Từ Kiêu (Xu Xiao), National Collaboration District III tournament 2006"
+
+[[puzzles]]
+id = "xiangqi-game-324865d7"
+fen = "3a1g3/2CHa4/4S4/9/9/4sh3/7c1/4s3C/4Ah3/4G1E2 b - - 14 56"
+moves = "e3e2 e1e2 f5g3 e2e3 h4h3"
+rating = 1800
+themes = ["master", "sacrifice", "horse_cannon", "angler_horse"]
+source = "Trương Học Triều (Zhang Xuechao) – Triệu Điện Vũ (Zhao Dianyu), Giải cá nhân toàn quốc Trung Quốc - Chung kết nam bảng A 2014"
+
+[[puzzles]]
+id = "xiangqi-game-0809d13a"
+fen = "3ag1e2/3Ra3h/4e4/2C3R1s/2s6/5HS2/s1S1S4/4H4/7r1/1crAGAE1c b - - 5 24"
+moves = "c1c2 d1e2 h2e2 e1d1 c2c1"
+rating = 1800
+themes = ["master", "double_chariot"]
+source = "Trương Quốc Phượng (Zhang Guofeng) – Lưu Chinh (Liu Zheng), Giải đại sư cờ tướng thế giới MMI - Chung kết 2006"
+
+[[puzzles]]
+id = "xiangqi-game-2a3cc2ce"
+fen = "4ga3/4a4/3C2H2/s1R3s1s/2s1s4/3r5/S1S3c1S/2C1E4/3r5/1R2GAE2 w - - 2 26"
+moves = "b1b10 e9d10 c7e7 f10e9 e7e9"
+rating = 1800
+themes = ["master", "angler_horse"]
+source = "Liu Kuo Hua – Lau Keicheong, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0378e1fc"
+fen = "9/4g4/1R3a3/6s1s/S8/2s2C3/2rc1hS1S/Hh2E4/4A4/2E1GA3 b - - 6 36"
+moves = "c4c1 e2d1 c1d1 e1d1 f4d3"
+rating = 1800
+themes = ["master", "sacrifice", "horse_cannon", "corner_horse"]
+source = "Sầm Bội Sĩ (Cen Peishi) – Ngô Siêu Vĩ (Wu Chaowei), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-2a70c125"
+fen = "2e1gae2/4ar3/3c5/8s/S4h3/4s4/1C1R4S/2HAG4/6r2/2E2R3 b - - 10 37"
+moves = "d8e8 e3f3 f6g4 d4f4 f9f4"
+rating = 1810
+themes = ["master"]
+source = "Hapchina Irimia – Zorin Daniil, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-088ba940"
+fen = "2eagcSr1/4a2H1/4e4/2s1hR3/s8/2S1s1R2/S8/9/4A4/2EAG1E1r w - - 0 30"
+moves = "f7f10 e9f10 h9f8 e10e9 g5g9"
+rating = 1820
+themes = ["master", "sacrifice", "corner_horse"]
+source = "Wang Xinhai – Zhou Fei, Không rõ giải 1993"
+
+[[puzzles]]
+id = "xiangqi-game-128f31aa"
+fen = "3aga3/9/4e1h2/s3sR2s/6s2/2r6/S1Hh2S1S/2R6/3C5/1cHAGAEc1 b - - 0 23"
+moves = "c5e5 c3e3 e5e3 d2e2 e3e2"
+rating = 1820
+themes = ["master"]
+source = "Lưu Xuân Vũ (Liu Chunyu) – Ngũ Hoán Hào (Wu Huanhao), Cúp Đại Địa 2011"
+
+[[puzzles]]
+id = "xiangqi-game-15f49f42"
+fen = "3h1a3/2Hcg4/5ar2/s7s/7R1/4C4/S3S3S/EC7/9/3AGAE2 w - - 5 35"
+moves = "h6e6 e9f9 b3f3 f8e9 e5f5"
+rating = 1820
+themes = ["master", "double_cannon"]
+source = "Liang Yuan Zhong – Lâm Phi Hổ (Lin Feihu), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0124943d"
+fen = "CReag4/4a4/4e4/2s5s/5r3/4S3c/r8/4EC1R1/4A1h2/3A1GE2 b - - 10 36"
+moves = "i5f5 f3f6 a4f4 e2f3 f4f3"
+rating = 1820
+themes = ["master", "trough_horse"]
+source = "Trịnh Nhất Hoằng (Zheng Yihong) – Lý Cẩm Hoan (Lei Kam Fun), Giải cá nhân toàn quốc Trung Quốc 2000"
+
+[[puzzles]]
+id = "xiangqi-game-18c6e2ac"
+fen = "2ea1R3/4grH2/h1c1e4/R7s/2s3s2/S3S4/2S3S1S/4ECH2/4A4/2EAG4 w - - 1 26"
+moves = "f10f9 e9e10 f9d9 e10f10 a7f7"
+rating = 1840
+themes = ["master", "sacrifice", "trough_horse"]
+source = "Jiang Qingming – Rumyantsev Dmitry, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-25aa3fef"
+fen = "2eag1e2/3RaR3/hrH3h2/s1s1s1s1s/4c4/6S2/S7S/2r1C4/4A4/2EA1GE2 w - - 1 17"
+moves = "e3e7 g8e7 d9d10 e9d10 f9f10"
+rating = 1860
+themes = ["master", "sacrifice", "angler_horse", "face_to_face"]
+source = "Hoàng Chí Cường (Wong Chi Keung) – Chin Kok Liang, Giải vô địch cờ tướng thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-3356c7e7"
+fen = "CR1ag1e2/6h2/4e3c/9/r8/2r6/9/H2R5/4As3/4GAEc1 b - - 1 53"
+moves = "c5c1 e2d1 a6e6 d3e3 e6e3"
+rating = 1860
+themes = ["master"]
+source = "Ling Leekiong – Lu George, Giải vô địch cờ tướng châu Á 2002"
+
+[[puzzles]]
+id = "xiangqi-game-25a522c3"
+fen = "2e4r1/1R2a4/4g2c1/3r2sRs/2eC5/4C1S2/h1S1S3S/H8/4A4/5GE2 w - - 3 25"
+moves = "h7h8 h10h8 b9b8 d7d8 d6e6"
+rating = 1880
+themes = ["master", "sacrifice", "double_cannon", "face_to_face"]
+source = "Diêu Thiến (Yao Qian) – Thương Chí Hoa (Shang Zhihua), Cúp Thuyền Sơn - Giải đẳng cấp toàn quốc 2007"
+
+[[puzzles]]
+id = "xiangqi-game-301199e3"
+fen = "2e3c2/4g4/3S5/3H5/3r5/9/5R3/4E4/4A4/4GAE2 w - - 29 77"
+moves = "d8e8 e9d9 d7b8 d9d10 f4f10"
+rating = 1890
+themes = ["master", "sacrifice"]
+source = "Phan Ngạn Văn (Pan Yanwen) – Ceng Xianwei, Cúp Dương Quan Lân"
+
+[[puzzles]]
+id = "xiangqi-game-1e2128bb"
+fen = "4gae2/4a4/4e4/1S7/6s2/2Erh4/S7R/4E4/3rA4/3HGA3 b - - 8 46"
+moves = "e5f3 e2f3 d2d1 e1e2 d5d2"
+rating = 1890
+themes = ["master", "sacrifice", "double_chariot"]
+source = "Vương Hạo Xương (Wang Haochang) – Huang Guan Gnan, Giải cá nhân Hồng Kông 2000"
+
+[[puzzles]]
+id = "xiangqi-game-0d6976ab"
+fen = "1C3g3/3Ca4/2Sae4/s3s4/4c1s2/9/c3H2h1/4EA3/2h6/1H1A1GE2 b - - 12 48"
+moves = "e6f6 e4f6 a4f4 f3e2 h4f3"
+rating = 1900
+themes = ["master", "sacrifice", "horse_cannon"]
+source = "Vương Hạo (Wang Hao) – Hứa Quốc Nghĩa (Xu Guoyi), Cúp Uy Khải - Giải kỳ thủ cấp 1 toàn quốc 2011"
+
+[[puzzles]]
+id = "xiangqi-game-0a5c236e"
+fen = "4ga3/9/H1Ra5/s8/6s2/2S6/S3rh2S/C4G3/6r2/R1EA1A3 b - - 10 29"
+moves = "g2f2 f3f2 f4h3 f2f3 e4f4"
+rating = 1910
+themes = ["master", "sacrifice", "face_to_face"]
+source = "Quý Bản Hàm (Ji Benhan) – Hồ Vinh Hoa (Hu Ronghua), Ván biểu diễn 1973"
+
+[[puzzles]]
+id = "xiangqi-game-28e1c71a"
+fen = "1Rc1gae2/4a4/2H1e3h/C7s/4H4/2s1c1S2/r7S/4E4/4A4/4GAE2 w - - 0 35"
+moves = "e6f8 e9f8 a7e7 e8g6 b10c10"
+rating = 1930
+themes = ["master", "sacrifice", "angler_horse"]
+source = "Phùng Minh Quang (Feng Mingguang) – Wang Jianping, Giải đồng đội toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-1d97f27d"
+fen = "3g1ae2/4a4/9/s3R3s/2e6/3r2E2/S1C1cs2S/H3E1h2/4AG3/3A5 b - - 3 33"
+moves = "f4f3 e2f3 g3h1 f2f1 d5d1"
+rating = 1930
+themes = ["master", "sacrifice"]
+source = "Đơn Hà Lệ (Shan Xiali) – Cương Thu Anh (Gang Qiuying), Giải đồng đội toàn quốc Trung Quốc 1999"
+
+[[puzzles]]
+id = "xiangqi-game-0b1fd775"
+fen = "4ga3/4a4/4e4/s8/6e1s/S1E1s1C2/1R4C1S/3AG4/1c5r1/2cA5 b - - 3 42"
+moves = "e5e4 b4e4 c1c3 d3e2 b2b3"
+rating = 1940
+themes = ["master", "sacrifice", "double_cannon"]
+source = "Zhou Chaowei – Chen Bohui, Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-20403bed"
+fen = "4gae2/4a4/1r2e4/s1R1h3s/9/4C4/S1S1c1S1S/3RE1r2/4Ac3/1HHG1AE2 w - - 2 21"
+moves = "c7c10 e9d10 d3d10 e10e9 c10c9"
+rating = 1940
+themes = ["master", "sacrifice", "double_chariot"]
+source = "Vương Bân (Wang Bin) – Đổng Húc Bân (Dong Xubin), Ye Shi  Bei Supper position Tournament 2003"
+
+[[puzzles]]
+id = "xiangqi-game-290613c3"
+fen = "3a5/4g4/4e4/s8/9/S6H1/4S4/4hR2E/4A4/3A1G1cr b - - 5 40"
+moves = "h1d1 i3g1 i1g1 f1f2 d1d2 e2d3 g1g2"
+rating = 1960
+themes = ["master"]
+source = "Thái Triệu Ân (Cai Zhaoyin) – Deng Wei Wen, Giải cá nhân Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-358f981b"
+fen = "4g4/3Ha4/3c1a3/3Cs4/2sh4s/6S2/S3S3S/3GE4/5C3/2EA1h3 b - - 3 43"
+moves = "d6e4 d7c7 e4d6 c7d7 d6c4 d7c7 c4e5"
+rating = 1960
+themes = ["master"]
+source = "Hồng Trí (Hong Zhi) – Kim Ba (Jin Bo), Giải cá nhân toàn quốc Trung Quốc - Chung kết nam bảng A 2014"
+
+[[puzzles]]
+id = "xiangqi-game-066d43fc"
+fen = "r2g1ae2/9/3CeH3/CR6s/9/9/S6rc/4E4/4A1h2/2EA1G3 w - - 2 33"
+moves = "b7b10 d10d9 b10b9 d9d8 f8e6"
+rating = 1960
+themes = ["master", "sacrifice"]
+source = "Thượng Uy (Shang Wei) – Trương Cường (Zhang Qiang), Giải cá nhân toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-2c230f4e"
+fen = "2r1ga1h1/4a4/4e4/s2H4s/1R4e2/2Cs5/S7S/4C4/4A4/c3GAE2 w - - 3 24"
+moves = "d7c9 c10c9 b6b10 c9c10 b10c10"
+rating = 1970
+themes = ["master", "sacrifice"]
+source = "Zhong Jiangning – Tiêu Cẩm Quyền (Xiao Jinquan), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-1e79167a"
+fen = "1r2gae2/4a4/4e1h2/hHR1C3s/s2c2s2/5R3/S3S1S1S/4C1H2/1r7/2EAGAE2 w - - 0 23"
+moves = "c7c10 b10c10 b7d8 e10d10 e7d7"
+rating = 1980
+themes = ["master", "sacrifice", "horse_cannon", "corner_horse"]
+source = "Tăng Vĩnh Cần (Zeng Yongqin) – Lương Duy (Liang Wei), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-8e27c284"
+fen = "2cagae2/2HS5/4e4/s3s3s/9/1rER5/4c3S/9/9/2EAGA3 w - - 2 31"
+moves = "d9d10 e10e9 c9d7 e9d9 d7b8 d9e9 d5d9"
+rating = 1980
+themes = ["master"]
+source = "Trương Minh Trung (Zhang Mingzhong) – Ding Jiguang, Giải đồng đội toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-0561d93b"
+fen = "6e2/3ga4/4eaH2/9/6hRC/6E2/5s3/E3G4/1r7/3s1A3 b - - 7 73"
+moves = "b2f2 i6i9 d9d8 h6g6 f4f3"
+rating = 1980
+themes = ["master", "quiet", "face_to_face"]
+source = "Yang Jinxian – Yamazaki Hideo, Giải vô địch cờ tướng châu Á 2008"
+
+[[puzzles]]
+id = "xiangqi-game-6c3ac6a3"
+fen = "9/4ag3/3a2H1S/3S2H2/s1e6/9/c8/5Ah1E/9/4G1E2 w - - 4 67"
+moves = "g8e9 f9f10 e9g8 f10f9 g8h10 f9f8 g7h9"
+rating = 1980
+themes = ["master", "face_to_face"]
+source = "Liễu Đại Hoa (Liu Dahua) – Vương Bỉnh Quốc (Wang Bingguo), Giải cá nhân toàn quốc Trung Quốc 1986"
+
+[[puzzles]]
+id = "xiangqi-game-2c540e72"
+fen = "3ag1e2/4a4/4c4/4C1s1s/2H2R3/S3r1S2/3s4S/4E1h2/9/3AG4 b - - 4 28"
+moves = "e5e3 d1e2 e3e2 e1d1 e2e1 d1d2 g3e4"
+rating = 1990
+themes = ["master"]
+source = "Saelao Kaokia – Hồ Vinh Hoa (Hu Ronghua), Không rõ giải 1979"
+
+[[puzzles]]
+id = "xiangqi-game-d8b5b60b"
+fen = "5aC2/9/2Rag4/s2S2s2/2s5s/6S2/S1r2h3/4E4/4A4/4GAE2 w - - 14 40"
+moves = "d7d8 e8f8 d8e8 f8f9 e8f8 f9e9 c8c9"
+rating = 1990
+themes = ["master"]
+source = "Cao Weimin – Ma Fengyou, Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-df595e00"
+fen = "1C2gae2/4a4/9/s7s/2R6/S8/5s2S/4GAr2/9/2cA5 b - - 7 52"
+moves = "f4f3 e3d3 f3e3 d3d2 e3d3 d2e2 g3g2"
+rating = 2000
+themes = ["master"]
+source = "Văn Tĩnh (Wen Jing) – Ngũ Hà (Wu Xia), Cúp Tường Long - Giải 12 nữ kỳ thủ mạnh 2001"
+
+[[puzzles]]
+id = "xiangqi-game-26189cd8"
+fen = "2eag4/4a4/4e4/sRR2C2s/4c4/2S6/S7S/5A3/9/3hG1Er1 b - - 14 30"
+moves = "d1c3 e1f1 h1g1 f1f2 c3e4"
+rating = 2000
+themes = ["master", "quiet"]
+source = "Hong Leixin – Yan Yusuo, Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-a6f5d311"
+fen = "2eg1acC1/5RH2/3a5/s1s5s/4r2h1/2S6/9/E7E/4A4/4GA3 w - - 1 38"
+moves = "f9f10 e6e10 f10e10 d10d9 e10d10 d9e9 h10h9"
+rating = 2000
+themes = ["master", "horse_cannon", "trough_horse"]
+source = "Hứa Ngân Xuyên (Xu Yinchuan) – Diêm Văn Thanh (Yan Wenqing), Giải cá nhân toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-ca25f600"
+fen = "2rg1ae2/4a4/4e4/s3C3s/5HS2/1R3h3/S3S3S/9/4A4/2E1GAE2 b - - 1 30"
+moves = "c10c1 e2d1 c1d1 e1e2 f5g3 e2f2 d1f1"
+rating = 2000
+themes = ["master", "angler_horse"]
+source = "Lý Ngải Đông (Li Aidong) – Lê Đức Chí (Li Dezhi), Giải cá nhân toàn quốc Trung Quốc 2002"
+
+[[puzzles]]
+id = "xiangqi-game-b70a6efb"
+fen = "4g1e2/R4HH2/3a5/s7s/2S3e2/S8/4S1cc1/3r5/4A4/2E1GAE2 w - - 1 32"
+moves = "f9d8 e10d10 d8b9 d10d9 b9c7 d9d8 c7e6"
+rating = 2000
+themes = ["master", "trough_horse"]
+source = "Li Yachao – Cuong Vuong, Cúp Bắc Mỹ 2012"
+
+[[puzzles]]
+id = "xiangqi-game-5f55cd69"
+fen = "R2aga3/1H3c3/9/9/3H1S3/9/8S/4EA3/5Gh2/2E1r4 w - - 10 44"
+moves = "a10d10 e10e9 d6c8 e9e8 b9c7 e8f8 d10d8"
+rating = 2010
+themes = ["master"]
+source = "Yamazaki Hideo – Sour Samphy, Giải vô địch cờ tướng châu Á 2008"
+
+[[puzzles]]
+id = "xiangqi-game-94f17517"
+fen = "1CRagae2/9/9/H7s/6s2/S8/8S/9/3G5/5rEc1 w - - 0 36"
+moves = "c10d10 e10e9 a7c8 e9f9 d10f10 f9f10 c8d10"
+rating = 2020
+themes = ["master", "horse_cannon"]
+source = "Dụ Chi Thanh (Yu Zhiqing) – Yao Chun, Giải đồng đội toàn quốc Trung Quốc 1986"
+
+[[puzzles]]
+id = "xiangqi-game-4113d69e"
+fen = "1R3ae2/3g5/2Sa5/3S5/9/9/9/2rC5/5G1h1/9 w - - 8 93"
+moves = "c8d8 d9e9 d8d9 e9e8 b10e10 f10e9 e10e9"
+rating = 2020
+themes = ["master", "face_to_face"]
+source = "Thôi Nham (Cui Yan) – Zhang Zhiguo, Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-0815cdc0"
+fen = "3a5/3g4C/4S4/s8/2sr1c3/S5R2/2S6/3AE4/9/4G1E2 w - - 10 71"
+moves = "g5b5 f6e6 e1f1 d6d3 b5b9"
+rating = 2020
+themes = ["master", "quiet"]
+source = "Chiang Chunghao – Naegler Michael, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-e40f87ff"
+fen = "3agaeC1/9/9/s1s6/4H1e2/S1S1S2hs/4c4/2r1ER3/4A4/3A1G3 w - - 4 35"
+moves = "f3f10 e10e9 f10e10 e9d9 e6c7 d9d8 e10d10"
+rating = 2020
+themes = ["master", "high_horse"]
+source = "Huang Chun Long – Hu Yunxi, Giải vô địch cờ tướng thế giới 2009"
+
+[[puzzles]]
+id = "xiangqi-game-12da56c3"
+fen = "4gae2/4a4/9/s1R6/3S2e2/8S/S8/2cHh4/4A1s2/2EAG1Hr1 b - - 1 49"
+moves = "h1g1 e2f1 g1f1 e1e2 g2f2 e2d2 f1d1"
+rating = 2020
+themes = ["master"]
+source = "Woo Weicheung – Gao Weixuan, Giải vô địch cờ tướng thế giới 2001"
+
+[[puzzles]]
+id = "xiangqi-game-e046b0cd"
+fen = "2e1gaR2/4a4/2R4r1/s1c1h1H1s/2s6/9/S3S3S/E1H6/9/3G1cr2 w - - 0 23"
+moves = "c8c10 e9d10 g10f10 e10e9 c10c9 e7d9 c9d9"
+rating = 2040
+themes = ["master", "double_chariot", "high_horse", "face_to_face"]
+source = "Trần Tín An (Chen Xinan) – Yang Hao, Giải đồng đội toàn quốc Trung Quốc 2002"
+
+[[puzzles]]
+id = "xiangqi-game-50833a3f"
+fen = "9/1c3g3/4ea1R1/4H3s/s8/2E6/S7S/3rC4/5G3/5AE2 w - - 4 58"
+moves = "h8f8 f9e9 f8e8 e9d9 e8f8 d9d10 f8f10"
+rating = 2040
+themes = ["master"]
+source = "Ngọc Tư Nguyên (Yu Siyuan) – Dương Phi (Yang Fei), Cúp Uy Khải - Giải kỳ thủ cấp 1 toàn quốc 2010"
+
+[[puzzles]]
+id = "xiangqi-game-8ae88f29"
+fen = "3g1ae1C/9/5R3/s8/9/4S1H2/S1s4r1/3AEG3/4A4/7cc w - - 9 57"
+moves = "f8f10 d10d9 f10d10 d9e9 g5f7 e9f9 d10f10"
+rating = 2050
+themes = ["master"]
+source = "Diêm Văn Thanh (Yan Wenqing) – Vạn Xuân Lâm (Wan Chunlin), Giải đồng đội toàn quốc Trung Quốc 1993"
+
+[[puzzles]]
+id = "xiangqi-game-bba9ad36"
+fen = "3g1ae2/4a4/2h1e1h2/s1C1s1R1s/9/2S3S2/S8/HRC3H2/3r5/2E1G1E1r b - - 3 23"
+moves = "i1g1 g3f1 d2d1 e1e2 g1g2 e2e3 d1d3"
+rating = 2050
+themes = ["master", "double_chariot", "face_to_face"]
+source = "Soh Ying Ying – Triệu Quán Phương (Zhao Guanfang), Đại hội Thể thao trí tuệ thế giới 2008"
+
+[[puzzles]]
+id = "xiangqi-game-313000e0"
+fen = "2ea1aC2/1R7/3g1S3/8s/s8/9/S7S/5A3/2s1G4/chE2r3 b - - 5 37"
+moves = "b1c3 e2e3 c3d5 e3e2 a1a2 b9b2 c2d2"
+rating = 2080
+themes = ["master"]
+source = "Wong Wan Heng – Vu Minh Ngat, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-b9221bee"
+fen = "2eg1ae2/2R1a2C1/9/2s5s/s8/2Shs4/S7S/E8/4G4/3r1A3 b - - 5 37"
+moves = "d5c3 e2f2 c3e4 f2e2 e4g3 e2f2 d1f1"
+rating = 2080
+themes = ["master", "angler_horse"]
+source = "Wen Huiqiang – Deng Rongsen, Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-518fd822"
+fen = "4g4/9/2H2a3/9/2s2Hs1s/4s4/5h3/E4h3/3s5/3A1G3 b - - 8 57"
+moves = "f3h2 f1e1 f4g2 e1f1 g2e3 f1f2 e3d1"
+rating = 2080
+themes = ["master"]
+source = "Ding Wa Chong – Tào Nham Lỗi (Cao Yanlei), Giải vô địch cờ tướng thế giới 2015"
+
+[[puzzles]]
+id = "xiangqi-game-3afec601"
+fen = "5a3/4ac3/4g3e/9/9/9/9/E3C1h2/4AG3/3A5 b - - 21 65"
+moves = "g3f5 e2f3 f5d4 f3e2 d4f3 f2f3 e9f8"
+rating = 2080
+themes = ["master"]
+source = "Chen Zhien – Lương Đạt Dân (Leung Tatman), Giải đồng đội Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-fa0f4c56"
+fen = "5ae2/5g3/9/9/4R2SS/6E2/4hr3/4C4/2hG5/2E6 b - - 15 80"
+moves = "f4f2 d2d1 c2e3 c1e3 e4c3 d1e1 f2f1"
+rating = 2080
+themes = ["master", "angler_horse", "face_to_face"]
+source = "Liễu Đại Hoa (Liu Dahua) – Hồ Vinh Hoa (Hu Ronghua), Cúp Ngũ Dương 1981"
+
+[[puzzles]]
+id = "xiangqi-game-47f93d0f"
+fen = "5ge2/4R4/4e4/5H2s/3hC1r2/9/4c3S/4E4/4A4/4GA3 w - - 1 47"
+moves = "e9e10 f10f9 e6f6 g6f6 f7h8 f9f8 e10f10"
+rating = 2080
+themes = ["master"]
+source = "Ngô Văn Hổ (Wu Wenhu) – Đồng Bản Bình (Tong Benping), Giải mở rộng Cúp Dịch Kiệt Nam Kinh lần 6 2010"
+
+[[puzzles]]
+id = "xiangqi-game-75460587"
+fen = "9/5g1H1/3a5/9/2e2H3/S1E5s/9/9/9/2EAGA3 w - - 7 49"
+moves = "h9g7 f9f10 f6g8 f10f9 g8h10 f9f8 g7h9"
+rating = 2080
+themes = ["master", "face_to_face"]
+source = "Đặng Vĩ Lâm (Deng Weilin) – Tăng Vinh Thái (Zeng Rongtai), Giải đồng đội Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-a99188f4"
+fen = "R4ae2/3ga4/H1S1e4/9/6s2/4S3s/S5S1h/4E4/4G4/3r1AE2 w - - 7 35"
+moves = "a8b10 d9d10 b10d9 d10d9 c8c9 d9d8 a10a8"
+rating = 2080
+themes = ["master"]
+source = "Tôn Dật Dương (Sun Yiyang) – Uyển Chính Tồn (Yuan Zhengcun), Giải mở rộng Cúp Dịch Kiệt Nam Kinh lần 6 2010"
+
+[[puzzles]]
+id = "xiangqi-game-48537ea6"
+fen = "1Ce3R2/3g5/2S6/9/7hs/9/4S3S/3sh4/3r5/2E1G4 b - - 18 65"
+moves = "d2d1 e1e2 d3d2 e2e3 h6f5 e3f3 d1f1"
+rating = 2090
+themes = ["master"]
+source = "Diêm Văn Thanh (Yan Wenqing) – Triệu Quốc Vinh (Zhao Guorong), Cúp Tường Long 2000"
+
+[[puzzles]]
+id = "xiangqi-game-faeaa52d"
+fen = "1S1ag4/4a4/e3eS3/8s/4C4/4c4/5s1h1/3AE4/4A4/3G5 b - - 19 48"
+moves = "e5d5 d1e1 h4g2 e1f1 d5f5 e2f3 f4f3"
+rating = 2090
+themes = ["master", "trough_horse"]
+source = "Ma Liang – Lý Văn Thái (Li Wentai), Giải đồng đội Hồng Kông 2011"
+
+[[puzzles]]
+id = "xiangqi-game-ff3090ae"
+fen = "2R2ae2/3ga4/9/4c4/4H4/6S2/9/4E4/4A4/1rE1GA3 w - - 0 42"
+moves = "e6c7 d9d8 c10c8 d8d9 c8c9 d9d8 c9d9"
+rating = 2090
+themes = ["master", "high_horse"]
+source = "Zeng Yiqian – Wu Qiang, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-c7ce88ef"
+fen = "2R2ae2/3ga4/9/8s/2h6/1HE3S1S/2c1S4/9/4A4/2EAG4 w - - 1 39"
+moves = "b5c7 d9d8 c10c8 d8d9 c8c9 d9d8 c9d9"
+rating = 2090
+themes = ["master", "high_horse"]
+source = "Edianto P. – Taguchi F., Giải vô địch cờ tướng châu Á 2002"
+
+[[puzzles]]
+id = "xiangqi-game-478ec3b3"
+fen = "2e1ga3/4a4/4e4/s2R2C1s/4S1s2/S1S6/8S/8h/H3A1r2/2EAG3c b - - 7 33"
+moves = "i3h1 e2f1 h1g3 f1e2 g2g1 e2f1 g1f1"
+rating = 2090
+themes = ["master", "angler_horse"]
+source = "Huang Daming – Zheng Zhengming, Giải mời Bắc Mỹ 2009"
+
+[[puzzles]]
+id = "xiangqi-game-98972265"
+fen = "2e1gaS1C/9/2Sa4H/9/5S3/4s4/3h1c3/3A4E/4G4/2E6 w - - 29 63"
+moves = "i8g9 e10d10 g10f10 d10d9 c8c9 d9e9 i10i9"
+rating = 2090
+themes = ["master", "horse_cannon", "trough_horse"]
+source = "Lữ Khâm (Lv Qin) – Lý Lai Quần (Li Laiqun), Giải đồng đội toàn quốc Trung Quốc 1983"
+
+[[puzzles]]
+id = "xiangqi-game-87c67268"
+fen = "3ag4/9/3a5/4H4/3cs1e1S/9/4s4/2h6/3GA4/5AC2 b - - 23 74"
+moves = "c3d5 e2d3 d5f4 d3e2 e4d4 e2d3 d4d3"
+rating = 2090
+themes = ["master"]
+source = "Chu Tông Tư (Zhu Zongsi) – Tài Dật (Cai Yi), Giải đồng đội toàn quốc Trung Quốc 2001"
+
+[[puzzles]]
+id = "xiangqi-game-83df55d1"
+fen = "5c3/4C4/4g4/9/9/2E6/9/9/4h4/5GE2 b - - 0 130"
+moves = "e2g3 f1f2 g3f5 e9f9 f5g7 f9g9 g7f9"
+rating = 2090
+themes = ["master", "face_to_face"]
+source = "Tạ Tịnh (Xie Jing) – Hùng Học Nguyên (Xiong Xueyuan), Cúp Cửu Thiên - Giải đại sư 2001"
+
+[[puzzles]]
+id = "xiangqi-game-80b22bff"
+fen = "9/4g4/c4H3/3Rs3s/2e6/6E2/1r6S/9/2s1A1h2/3G1A3 w - - 6 53"
+moves = "d7d9 e9e8 d9d8 e8e9 f8g10 e9f9 d8f8"
+rating = 2090
+themes = ["master"]
+source = "Phó Quang Minh (Fu Guangming) – Chung Đào (Zhong Tao), Giải đồng đội toàn quốc Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-be7bf1c1"
+fen = "CH1hgc3/4a4/9/5S3/6e2/2E6/9/4EA3/4A4/3G5 w - - 11 68"
+moves = "b10a8 d10e8 a8b10 e9d10 b10c8 d10e9 c8d10"
+rating = 2090
+themes = ["master", "face_to_face"]
+source = "Xu Bingkui – Lam Chính Hồng (Lan Zhenghong), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-ffa7e02e"
+fen = "R2agae2/9/9/3CC4/9/2S6/S1h1c3S/3A4E/4G4/2r2A3 b - - 2 30"
+moves = "c1c2 e2e1 c4e3 d3e2 c2c1 d7d1 e3c2"
+rating = 2090
+themes = ["master", "smothered", "trough_horse"]
+source = "Chen Yijun – Liêu Nhị Bình (Liao Erping), Giải cá nhân toàn quốc Trung Quốc 2005"
+
+[[puzzles]]
+id = "xiangqi-game-334764e4"
+fen = "1R3ae2/2h1g4/4c4/s8/2H2He1s/S8/9/9/3r5/2EAGAE2 w - - 8 51"
+moves = "f6g8 e9d9 c6b8 e8c8 g8f10 d9d8 b10d10"
+rating = 2100
+themes = ["master"]
+source = "Lữ Khâm (Lv Qin) – Vương Bân (Wang Bin), Cúp Thang Câu Quán Nam 2004"
+
+[[puzzles]]
+id = "xiangqi-game-9615c15c"
+fen = "1h1ag1e2/1C2a4/4e4/sH2s3s/4c4/2S1R4/S5s1S/2h1E4/4A4/4GAE2 w - - 16 24"
+moves = "b7c9 e10f10 e5f5 e6f6 f5f6 e9f8 f6f8"
+rating = 2100
+themes = ["master", "trough_horse"]
+source = "Lương Bảo Sơn (Liang Baoshan) – Hoàng Vịnh Quân (Huang Yongjun), Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-6f04b117"
+fen = "2e1ga3/4a4/4e4/9/6s2/3r5/2shR3H/4E4/4A4/2EAG4 b - - 18 62"
+moves = "d4c2 e1f1 d5f5 e4f4 f5f4 e2f3 f4f3"
+rating = 2100
+themes = ["master", "trough_horse"]
+source = "Ngũ Hà (Wu Xia) – Trương Quốc Phượng (Zhang Guofeng), Cúp Gia Châu - Giải đặc cấp đại sư 2007"
+
+[[puzzles]]
+id = "xiangqi-game-87f91f14"
+fen = "2e6/4g4/3H5/s8/3R5/S8/2s6/9/3GA4/1r7 w - - 3 69"
+moves = "d8f7 e9f9 f7h8 f9f8 h8g10 f8e8 d6e6"
+rating = 2100
+themes = ["master", "face_to_face"]
+source = "Vương Kế Vinh (Wang Jirong) – Ke Yongqing, Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-e875ef7d"
+fen = "2ea1g3/4a4/3c5/3C1H2s/9/3s5/S1h1S4/E2G5/4A4/5AE2 b - - 4 45"
+moves = "d5d4 d3e3 d4e4 e3f3 d8f8 f7d8 e4f4"
+rating = 2100
+themes = ["master", "high_horse"]
+source = "Trương Mộ Hồng (Zhang Muhong) – Tao Lei, Giải Kỳ vương tỉnh Giang Tô lần 7 2014"
+
+[[puzzles]]
+id = "xiangqi-game-c8c3cc20"
+fen = "2ea3R1/4a2RC/4g4/s4S2h/9/9/Sc2c3S/E3r4/3rA4/3HGA3 w - - 8 38"
+moves = "h9h8 i7g8 h8g8 e9f8 f7f8 e8d8 h10d10"
+rating = 2100
+themes = ["master"]
+source = "Cam Tiểu Tấn (Gan Xiaojin) – Tăng Đông Bình (Ceng Dongping), Giải đồng đội toàn quốc Trung Quốc 1989"
+
+[[puzzles]]
+id = "xiangqi-game-e45f5ac2"
+fen = "2ea5/4ag3/4e4/3H5/4S3c/6E2/4SC3/4h4/4A4/3AG4 w - - 0 50"
+moves = "e6f6 e9f8 f6g6 f8e9 d7f8 f9f8 g6f6"
+rating = 2100
+themes = ["master"]
+source = "Lữ Khâm (Lv Qin) – Trang Ngọc Đình (Zhuang Yuting), Cúp Jiafun toàn quốc 1996"
+
+[[puzzles]]
+id = "xiangqi-game-c41af3fb"
+fen = "2ea5/4g2Hc/3ae4/3S1S3/5C3/2E2sE2/4s1h2/5A3/4A4/4G4 w - - 76 61"
+moves = "f6e6 e8g10 d7e7 c10e8 e7e8 e9e8 f7e7"
+rating = 2100
+themes = ["master"]
+source = "Hoàng Hải Lâm (Huang Hailin) – Xie Zhoumiao, Cúp Ngân Châu - Giải đại sư toàn quốc 2007"
+
+[[puzzles]]
+id = "xiangqi-game-35431d54"
+fen = "2eag4/1H2a4/4ec3/5H3/3C5/2Sh1c2s/S5s2/9/4A4/2EA1G3 b - - 5 31"
+moves = "d5f4 f1e1 f4g2 e1f1 g4f4 e2f3 f4f3"
+rating = 2100
+themes = ["master", "trough_horse"]
+source = "Lại La Bình (Robin Lai) – Zeng Yiqian, Giải cá nhân Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-2ff396c3"
+fen = "3R1a3/3S5/4g4/s3r2hs/2e6/5R3/1r2c3S/4C4/4A4/4GAE2 w - - 3 31"
+moves = "d10e10 f10e9 e10e9 e8d8 f5d5 e7d7 d5d7"
+rating = 2100
+themes = ["master"]
+source = "Gu Yiqing – Matsuno Yoichiro, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-76cfb946"
+fen = "3a2e2/4ag3/4H4/CR2cr3/5h3/S1S3s2/9/9/9/2EAG1E2 b - - 4 39"
+moves = "f6e4 a7e7 f7f1 e1e2 e4c3 e2e3 f1f3"
+rating = 2100
+themes = ["master", "angler_horse", "face_to_face"]
+source = "Đơn Hà Lệ (Shan Xiali) – Ngũ Hà (Wu Xia), Giải đồng đội toàn quốc Trung Quốc 1995"
+
+[[puzzles]]
+id = "xiangqi-game-3b57e996"
+fen = "3a5/4a4/C3g4/8s/s8/3H1h2c/S8/3CE4/4A4/2EA1G3 w - - 8 41"
+moves = "d5c7 e8f8 c7e6 f8f9 e6g7 f9f8 d3d8"
+rating = 2100
+themes = ["master", "double_cannon", "high_horse"]
+source = "Ceng Xianwei – Ng Wing Sang, Cúp Dương Quan Lân"
+
+[[puzzles]]
+id = "xiangqi-game-f2661131"
+fen = "3g1HeC1/4R4/9/s7s/9/9/S1h1S3S/5A3/c3G4/1r1A5 b - - 0 45"
+moves = "c4b2 e2e3 b2d1 e3e2 b1b2 e2e1 a2a1"
+rating = 2100
+themes = ["master", "face_to_face"]
+source = "Vạn Xuân Lâm (Wan Chunlin) – Đào Hán Minh (Tao Hanming), Giải cá nhân toàn quốc Trung Quốc 2002"
+
+[[puzzles]]
+id = "xiangqi-game-fec55ebb"
+fen = "3g5/3H5/9/s5r2/3R4s/3sh4/S7S/3A5/9/3AG4 b - - 33 61"
+moves = "g7g1 e1e2 g1g2 e2e3 e5g4 e3f3 g2f2"
+rating = 2100
+themes = ["master", "high_horse"]
+source = "张强+蒋川 – 徐天红+王斌, The capital, home UEFA Cup men's double xiangqi exhibition 2007"
+
+[[puzzles]]
+id = "xiangqi-game-44be4316"
+fen = "3rgae2/4aS1c1/R3e4/9/9/9/4C2h1/4E4/9/2E1G4 b - - 9 73"
+moves = "h4g2 e1f1 d10d1 f1f2 h9h2 f2f3 d1f1"
+rating = 2100
+themes = ["master"]
+source = "Lê Đức Linh (Li Deling) – Trương Quốc Phượng (Zhang Guofeng), Không rõ giải 2000"
+
+[[puzzles]]
+id = "xiangqi-game-eb567cb4"
+fen = "4gc1R1/4a4/4e4/s3s3C/6s2/9/8S/2hG5/9/2E3r2 b - - 1 40"
+moves = "g1d1 d3e3 c3d5 e3e2 d5f4 e2e3 d1e1"
+rating = 2100
+themes = ["master"]
+source = "Weng Chuguang – Lu Hongye, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-75c4553c"
+fen = "5a3/2Hga4/4e4/4S4/3C2e2/4c4/9/4E1s2/2s1A4/2EA1G3 w - - 32 63"
+moves = "e7d7 e9d8 d7d8 d9e9 d6e6 e8c6 c9e8"
+rating = 2100
+themes = ["master", "face_to_face"]
+source = "Pang Cailiang – Dư Hồng Ba (Yu Hongbo), Giải mở rộng hằng quý Phượng Cương, Đông Hoản 2010"
+
+[[puzzles]]
+id = "xiangqi-game-e30c39e2"
+fen = "5ae2/4a4/3g5/8s/6s2/5H3/S3S3S/3C1R3/3rAG3/2EA2rh1 w - - 0 39"
+moves = "f5d6 d2d3 d6f7 d8e8 f7g9 e8d8 f3d3"
+rating = 2100
+themes = ["master", "trough_horse"]
+source = "Lý Gia Hoa (Li Jiahua) – Bốc Phượng Ba (Bu Fengbo), Giải cá nhân toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-b299d620"
+fen = "5g3/3S2S2/6R2/4s4/9/9/2r2h3/9/3sA4/2E1GA3 w - - 26 59"
+moves = "g8f8 f10e10 f8e8 e10f10 g9g10 f10f9 d9e9"
+rating = 2100
+themes = ["master"]
+source = "Trương Hiểu Bình (Zhang Xiaoping) – Đào Hán Minh (Tao Hanming), Giải cá nhân toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-7d545c36"
+fen = "6e2/4g4/5S3/9/2e3sHS/S4R3/6S2/4E4/4r2h1/3G5 w - - 1 57"
+moves = "f5e5 c6e8 f8e8 g10e8 h6g8 e9f9 e5f5"
+rating = 2100
+themes = ["master", "angler_horse"]
+source = "Cheung Wingon – Lin Sen-rong, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-23a72b45"
+fen = "9/3g5/4RaH2/s7s/6s2/9/S3S3S/3C5/crcG5/5A3 w - - 1 59"
+moves = "g8f10 d9d10 e8d8 d10e10 d3e3 e10f10 d8f8"
+rating = 2100
+themes = ["master"]
+source = "Hương Linh Lung (Xiang Linglong) – Jian Tiannan, Giải cá nhân Hồng Kông 2002"
+
+[[puzzles]]
+id = "xiangqi-game-4d84f65a"
+fen = "C2g1a3/4a2r1/HRh1ech2/4s3s/2s3e2/9/S3S3S/4E4/9/3AGAE2 w - - 14 32"
+moves = "a8b10 e8c10 b10c8 d10d9 b8b9 d9d8 a10a8"
+rating = 2100
+themes = ["master"]
+source = "Ng Junming – Frischmuth Uwe, Giải vô địch cờ tướng thế giới 2011"
+
+[[puzzles]]
+id = "xiangqi-game-032bd537"
+fen = "1Cea5/3Sag3/e7H/5S3/4s4/8S/2c6/4E1h2/9/2E1GA3 w - - 13 48"
+moves = "i8h10 f9f10 h10g8 f10f9 d9e9 d10e9 g8h10"
+rating = 2110
+themes = ["master"]
+source = "Han Dayong – Dương Minh (Yang Ming), Giải đồng đội toàn quốc Trung Quốc 2005"
+
+[[puzzles]]
+id = "xiangqi-game-1b30fd99"
+fen = "2ea1g3/9/4ea3/6s2/2sH5/4C1S2/4S3S/1h1AE4/2C4c1/1cEAG4 w - - 0 31"
+moves = "c2f2 f8e9 d6f7 e9f8 f7d8 f8e9 e5f5"
+rating = 2110
+themes = ["master", "double_cannon", "corner_horse"]
+source = "Từ Thiên Hồng (Xu Tianhong) – Đào Hán Minh (Tao Hanming), Cúp Ngân Lệ 1999"
+
+[[puzzles]]
+id = "xiangqi-game-f1878d0e"
+fen = "3a1ae2/5g3/9/s2H4s/1RS1H4/9/S8/3GE1r1c/6s2/9 w - - 4 52"
+moves = "e6d8 f9e9 b6b9 e9e8 d7f6 e8f8 d8e6"
+rating = 2110
+themes = ["master"]
+source = "Từ Thiên Lợi (Xu Tianli) – Dương Quan Lân (Yang Guanlin), Giải cá nhân toàn quốc Trung Quốc 1980"
+
+[[puzzles]]
+id = "xiangqi-game-7ce4a2d5"
+fen = "3aR1e2/5g3/4Ha1h1/s7s/5S3/2E2C3/S8/3A5/4G4/c4rE2 w - - 0 62"
+moves = "e10f10 f9e9 f5e5 e9e8 f6e6 e8d8 f10d10"
+rating = 2110
+themes = ["master"]
+source = "Lý Nghĩa Đình (Li Yiting) – Dương Quan Lân (Yang Guanlin), Giải cá nhân toàn quốc Trung Quốc 1956"
+
+[[puzzles]]
+id = "xiangqi-game-0003f2fb"
+fen = "3ag1e2/4a4/6H2/s1R3s1s/9/2S3S2/Sr2S3S/c1H1C4/3GA4/2c2AE2 b - - 10 26"
+moves = "b4b2 d2d1 a3a1 c3b1 c1c3 b1d2 b2b1"
+rating = 2110
+themes = ["master"]
+source = "Lý Lâm (Li Lin) – Tiêu Cách Liên (Xiao Gelian), Giải đồng đội toàn quốc Trung Quốc 1995"
+
+[[puzzles]]
+id = "xiangqi-game-f601535e"
+fen = "3g1a3/2R4C1/5a1H1/s7s/2s3s2/4h1S2/S7S/9/4G4/2Er1AE2 w - - 5 35"
+moves = "h9h10 f10e9 h8g10 e9f10 g10f8 f10e9 c9c10"
+rating = 2110
+themes = ["master", "corner_horse"]
+source = "Xue Zhong – Luo Yuanzhang, Giải vô địch cờ tướng thế giới 2009"
+
+[[puzzles]]
+id = "xiangqi-game-98ad952d"
+fen = "3g1ae2/2R1a4/3H5/2sr4c/9/2SC5/S3S4/9/9/2rAGAE2 w - - 8 40"
+moves = "c9c10 d10d9 d8b9 d7d5 c10c9 d9d8 c9e9"
+rating = 2110
+themes = ["master"]
+source = "Liu Xinhua – Lu Jian, Giải đồng đội toàn quốc Trung Quốc 1997"
+
+[[puzzles]]
+id = "xiangqi-game-bfd77bc8"
+fen = "3g1ae2/4aH3/4S4/9/2R3s2/9/9/4E3E/4r1s2/3s1G3 w - - 0 59"
+moves = "c6c10 d10d9 e8d8 d9d8 c10d10 d8e8 f9g7"
+rating = 2110
+themes = ["master", "high_horse", "face_to_face"]
+source = "Ye Hui – Truong Chanh Huynh, Giải mời Bắc Mỹ 2009"
+
+[[puzzles]]
+id = "xiangqi-game-41b3a5ca"
+fen = "3g5/4R4/6H2/6s1s/s8/6S2/8S/E1hr5/4G4/1c4E2 w - - 1 40"
+moves = "e9e10 d10d9 g8e7 d9d8 e7f9 d8d9 e10d10"
+rating = 2110
+themes = ["master", "face_to_face"]
+source = "Hứa Ngân Xuyên (Xu Yinchuan) – Tưởng Xuyên (Jiang Chuan), Giải Giáp cấp liên tái Trung Quốc 2003"
+
+[[puzzles]]
+id = "xiangqi-game-5218d197"
+fen = "4g1e2/4a4/4ea3/9/5H3/9/1c7/3hCAs1E/3s1G3/2E6 b - - 19 70"
+moves = "g3g2 f2f1 b4f4 f1e1 d2c2 e1e2 g2f2"
+rating = 2110
+themes = ["master", "corner_horse"]
+source = "Teo Guimin – Cao Ý Bình (Gao Yiping), Giải cá nhân cờ tướng châu Á 2009"
+
+[[puzzles]]
+id = "xiangqi-game-5c572622"
+fen = "4gaH2/4a4/8S/s5s2/4S4/S1E1h1S2/1R7/E8/2s1r4/3G1c3 w - - 0 41"
+moves = "b4b10 e9d10 b10d10 e10e9 d10d9 e9e8 e6e7"
+rating = 2110
+themes = ["master"]
+source = "Đào Hán Minh (Tao Hanming) – Thượng Uy (Shang Wei), Giải cá nhân toàn quốc Trung Quốc 1999"
+
+[[puzzles]]
+id = "xiangqi-game-b1eea1dc"
+fen = "1C1a5/4ag3/e3S3h/s3H4/6s2/S7S/7h1/4EA1H1/2c4c1/2EAG4 w - - 2 54"
+moves = "e8d8 f9f8 b10b8 c2c8 d8c8 e9d8 c8d8"
+rating = 2120
+themes = ["master"]
+source = "Từ Thiên Lợi (Xu Tianli) – Hồ Vinh Hoa (Hu Ronghua), Kun Hua Cup 1984"
+
+[[puzzles]]
+id = "xiangqi-game-e11f127e"
+fen = "1C3a3/1R2a4/C3g4/s1s1s3s/2S2h3/9/S7S/E8/4A4/4GArc1 w - - 6 35"
+moves = "b9b8 e9d8 b8b7 e8e9 b7b9 e9e10 a8a10"
+rating = 2120
+themes = ["master", "double_cannon"]
+source = "Lê Đức Linh (Li Deling) – Liu Bi Jun, Giải cá nhân toàn quốc Trung Quốc 1992"
+
+[[puzzles]]
+id = "xiangqi-game-8d7706dc"
+fen = "2H2g3/4a4/5aC2/s7s/7r1/5s3/S1R2h2S/9/4A4/4GAE2 b - - 5 52"
+moves = "f4g2 e1d1 h6d6 c4d4 d6d4 e2d3 d4d3"
+rating = 2120
+themes = ["master", "trough_horse"]
+source = "Xiao Di – Đinh Kiện Toàn (Ding Jianquan), Giải cá nhân Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-0f00bb36"
+fen = "2e1g4/9/3RS4/1H5S1/6S2/9/9/4E4/2s6/2EAGA1rc w - - 1 54"
+moves = "b7c9 e10f10 d8d10 f10f9 e8f8 f9f8 d10f10"
+rating = 2120
+themes = ["master", "trough_horse"]
+source = "Trang Ngọc Đình (Zhuang Yuting) – Thang Trác Quang (Tang Zhuoguang), Giải cá nhân toàn quốc Trung Quốc 2000"
+
+[[puzzles]]
+id = "xiangqi-game-de8c22c4"
+fen = "2eS1ge2/4ac3/5H3/4S4/5C3/4h4/9/4EA3/4A4/4G1E2 w - - 5 88"
+moves = "f8h9 f9g9 e7f7 e9f8 f7f8 e5f7 f8f9"
+rating = 2120
+themes = ["master"]
+source = "Tạ Tịnh (Xie Jing) – Shao Yunlong, Cúp Tai Lee Cheong - Giải đồng đội 2003"
+
+[[puzzles]]
+id = "xiangqi-game-d9f8c8c4"
+fen = "3a1ae2/3g5/H3c1H2/s5s2/7cs/1R7/S7S/4G4/3r5/2E2AE2 w - - 12 33"
+moves = "a8c7 d9d8 b5b8 e8b8 c7b9 d8d9 g8f10"
+rating = 2120
+themes = ["master", "face_to_face"]
+source = "Ông Đức Cường (Yung Tak Keung) – Yi Shunhua, Giải cá nhân Hồng Kông 1997"
+
+[[puzzles]]
+id = "xiangqi-game-0e6901e6"
+fen = "3a1ae2/C4g3/4ec3/1Hs2R2s/9/2S2h3/S4s2c/2H6/9/2EAGAr2 w - - 2 33"
+moves = "b7c9 f10e9 c9e8 e9d8 e8d10 f9f10 f7f8"
+rating = 2120
+themes = ["master", "face_to_face"]
+source = "申鹏+张江 – 赵国荣+陶汉明, The capital, home UEFA Cup men's double xiangqi exhibition 2007"
+
+[[puzzles]]
+id = "xiangqi-game-dcb86814"
+fen = "3agae1C/9/4e4/5H3/2h6/9/ss7/4h3E/3rR4/5GE2 b - - 7 46"
+moves = "d2d1 f1f2 e3g4 f2f3 d1f1 e2f2 f1f2"
+rating = 2120
+themes = ["master", "high_horse"]
+source = "Chen Yujiang – Li Jun, Giải đồng đội toàn quốc Trung Quốc 1984"
+
+[[puzzles]]
+id = "xiangqi-game-c2110041"
+fen = "3g5/2H1a4/2R6/9/1r7/9/s2s5/4h4/4A4/3G1A3 b - - 4 69"
+moves = "b6b1 d1d2 d4d3 e2d3 b1b2 c8c2 b2c2"
+rating = 2120
+themes = ["master"]
+source = "Xu Yihua – Xu Bingkui, Giải đồng đội Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-067eb6e9"
+fen = "4ga3/4a4/h7e/2s2H2s/2c6/9/7RS/4E4/9/3AGA3 w - - 1 48"
+moves = "f7g9 e10d10 h4d4 c6d6 d4d6 e9d8 d6d8"
+rating = 2120
+themes = ["master", "trough_horse"]
+source = "Mou Haiqin – Thianchai Sarinnaphakorn, Giải vô địch cờ tướng thế giới 2001"
+
+[[puzzles]]
+id = "xiangqi-game-74dc39d9"
+fen = "9/4g4/5a3/9/3R5/S8/9/E1s6/4r2C1/3G1AE1c b - - 3 53"
+moves = "e2e1 d1d2 i1i2 f1e2 e1e2 d2d1 e2e1"
+rating = 2120
+themes = ["master", "face_to_face"]
+source = "Hu Michael – Yan Runze, Cúp Bắc Mỹ 2011"
+
+[[puzzles]]
+id = "xiangqi-game-b1919092"
+fen = "1He2ae2/3g3C1/3c1a3/3R5/8s/h1EH5/8S/E8/3r5/c3GA3 w - - 29 47"
+moves = "d5c7 d9d10 b10c8 d10d9 c8a7 d9d10 a7b9"
+rating = 2130
+themes = ["master", "high_horse", "face_to_face"]
+source = "Liang Yuan Zhong – Liang Wei Qiang, Giải cá nhân Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-e5e23e76"
+fen = "2e1g4/4a4/4ea3/sH2R4/4c4/6S2/S8/4rh3/3G5/9 b - - 1 50"
+moves = "e3e1 d2d3 e1d1 d3e3 f3e5 e7e6 d1e1"
+rating = 2130
+themes = ["master"]
+source = "Chen Jianquo – Trang Ngọc Đình (Zhuang Yuting), Giải Giáp cấp liên tái Trung Quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-f43c66df"
+fen = "2eg2e2/4a4/2C6/1C3H2s/4c4/2E2cS2/2h6/5A3/4G4/2EA5 b - - 5 39"
+moves = "f5e5 e2f2 e6f6 f2e2 c4e3 e2e3 f6e6"
+rating = 2130
+themes = ["master", "double_cannon", "face_to_face"]
+source = "Lý Thiếu Canh (Li Shaogeng) – Tống Quốc Cường (Song Guoqiang), Giải Giáp cấp liên tái Trung Quốc 2011"
+
+[[puzzles]]
+id = "xiangqi-game-e0b8f707"
+fen = "3a2e2/2CSa4/4eg3/H3s1R1s/4c4/S1h6/8S/2r2A3/9/3AG4 b - - 7 42"
+moves = "c3e3 e1f1 e3f3 f1e1 f3f1 e1e2 c5e4"
+rating = 2130
+themes = ["master", "horse_cannon"]
+source = "Ông Đức Cường (Yung Tak Keung) – Wu Faqiang, Giải cá nhân Hồng Kông 1998"
+
+[[puzzles]]
+id = "xiangqi-game-0213080e"
+fen = "3a5/4c4/4eg3/2S2cH2/9/9/7C1/4E4/4A4/4GAE2 w - - 1 49"
+moves = "h4f4 f7e7 g7f5 e7f7 f5d6 f7f1 d6f5"
+rating = 2130
+themes = ["master"]
+source = "Trương Hiểu Hà (Zhang Xiaoxia) – Hu Xiaofrang, Giải đồng đội toàn quốc Trung Quốc 1999"
+
+[[puzzles]]
+id = "xiangqi-game-2514d08c"
+fen = "4g2C1/6RC1/3a1a2e/4s3s/s4Se2/2E1h3S/9/4G4/1r2A4/c2A5 b - - 7 44"
+moves = "b2b3 e2d3 e5g4 e3f3 b3d3 c5e3 d3e3"
+rating = 2130
+themes = ["master", "high_horse"]
+source = "Thái Triệu Ân (Cai Zhaoyin) – Zhao Guo Wei, Giải đồng đội Hồng Kông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-0f834884"
+fen = "4gae2/9/3a5/4C4/2eH5/9/3R4S/3A1A3/1r1c5/3G5 w - - 24 48"
+moves = "d6e8 f10e9 e8g9 e10f10 d4f4 e9f8 f4f8"
+rating = 2130
+themes = ["master", "trough_horse"]
+source = "Chen Bohui – Ngô Gia Lượng (Wu Jialiang), Giải đồng đội Hồng Kông 2003"
+
+[[puzzles]]
+id = "xiangqi-game-f824d90d"
+fen = "5CCR1/2R1ac3/3g5/4s4/2c3s2/9/S3S3S/2r6/3rA4/2EAG4 w - - 3 32"
+moves = "h10h8 f9f8 h8f8 e9f8 g10g8 f8e9 f10f8"
+rating = 2130
+themes = ["master", "double_cannon"]
+source = "Bốc Phượng Ba (Bu Fengbo) – Đặng Tụng Hoành (Deng Songhong), Giải cá nhân toàn quốc Trung Quốc 1990"
+
+[[puzzles]]
+id = "xiangqi-game-a4f280ba"
+fen = "6e2/3g5/6H2/R3C4/8s/S8/3r4c/4E4/4G4/5AE2 w - - 1 50"
+moves = "g8f10 d9e9 a7a9 d4d9 a9d9 e9e10 f10e8"
+rating = 2130
+themes = ["master", "horse_cannon"]
+source = "Gregus Laslo – Geremy Xavier, Giải vô địch cờ tướng thế giới 2005"
+
+[[puzzles]]
+id = "xiangqi-game-690f3378"
+fen = "2cagc1h1/9/4HS2e/5r3/s1s4R1/9/S1S5S/H8/4A4/2E1GAE2 w - - 0 39"
+moves = "e8c9 e10e9 f8e8 e9d9 h6d6 f7d7 d6d7"
+rating = 2140
+themes = ["master"]
+source = "Lê Đức Chí (Li Dezhi) – Wang Wenzhi, Không rõ giải 2007"
+
+[[puzzles]]
+id = "xiangqi-game-97da6af5"
+fen = "3R1a3/3R5/h3g4/8s/scs1c4/6s2/2S1r3S/9/3CAG3/2EA5 w - - 3 32"
+moves = "d9d8 e8e9 d10d9 e9e10 d8e8 f10e9 e8e9"
+rating = 2140
+themes = ["master", "double_chariot", "face_to_face"]
+source = "Tôn Dũng Chinh (Sun Yongzheng) – Yang Hanmin, Giải cá nhân toàn quốc Trung Quốc 1995"
+
+[[puzzles]]
+id = "xiangqi-game-185e23ae"
+fen = "3R5/2H1g4/5a3/9/2e2C2s/6E2/6rhc/8E/4A4/4GA3 w - - 1 57"
+moves = "c9d7 e9e8 d10e10 f8e9 e10e9 e8d8 f6d6"
+rating = 2140
+themes = ["master"]
+source = "Vu Ấu Hoa (Yu Youhua) – Hoàng Sĩ Thanh (Huang Shiqing), Giải cá nhân toàn quốc Trung Quốc 1986"
+
+[[puzzles]]
+id = "xiangqi-game-0f8f213a"
+fen = "3a5/4g4/9/sc2C3s/9/4R4/S3S4/1C7/9/2EAGAr1c w - - 0 30"
+moves = "e7c7 e9f9 e5f5 f9e9 b3e3 e9d9 f5d5"
+rating = 2140
+themes = ["master"]
+source = "Vương Gia Lương (Wang Jialiang) – Hồ Vinh Hoa (Hu Ronghua), Giải cá nhân toàn quốc Trung Quốc 1974"
+
+[[puzzles]]
+id = "xiangqi-game-8ef3cb45"
+fen = "5a2C/3cg4/5a3/s8/2H6/2S3R2/8r/5A3/4C1h2/3G5 w - - 3 52"
+moves = "g5e5 e9f9 c6e7 f9e9 e7c8 e9f9 c8d10"
+rating = 2140
+themes = ["master"]
+source = "Trương Học Triều (Zhang Xuechao) – Lê Đức Chí (Li Dezhi), Giải vô địch tỉnh Quảng Đông 2009"
+
+[[puzzles]]
+id = "xiangqi-game-4b49157a"
+fen = "C2g1ae2/1R2a4/4e1h2/s3s3s/3H2s2/9/S5S1S/4E4/4Arh2/3AG1E2 w - - 2 28"
+moves = "d6c8 d10e10 b9b10 e8c10 b10c10 e9d10 c10d10"
+rating = 2140
+themes = ["master", "angler_horse"]
+source = "Lôi Hồng Tài (Lei Hongcai) – Cam Hạo Quân (Gan Haojun), Giải đồng đội Hồng Kông 2008"
+
+[[puzzles]]
+id = "xiangqi-game-7b649b4a"
+fen = "C3gae2/3R3C1/4e2c1/s3s3s/2c3s2/S1E6/2h5S/3G5/4A4/4rAE2 b - - 23 40"
+moves = "c4e5 d3d2 h8h2 e2f3 e5c4 d2d3 e1d1"
+rating = 2140
+themes = ["master", "high_horse"]
+source = "Zou Weixun – Từ Cần Hoa (Xu Qinhua), Giải mở rộng hằng quý Phượng Cương, Đông Hoản 2010"
+
+[[puzzles]]
+id = "xiangqi-game-528304db"
+fen = "CHR2ae2/4g4/3a5/s1s5s/6s2/3c5/Sr1h2S1S/3AE4/3G5/2E2A3 b - - 2 38"
+moves = "d4b3 d2e2 b3c1 e2e1 c1d3 e1e2 b4b2"
+rating = 2140
+themes = ["master", "corner_horse"]
+source = "Lữ Khâm (Lv Qin) – Trịnh Nhất Hoằng (Zheng Yihong), Giải Giáp cấp liên tái Trung Quốc 2008"
+
+[[puzzles]]
+id = "xiangqi-game-f64ab068"
+fen = "2ea4R/4ag1r1/4e4/s2H5/5S3/S8/9/4C3E/9/2rAGA3 w - - 8 43"
+moves = "e3f3 e9f8 f6g6 f8e9 d7f8 f9f8 g6f6"
+rating = 2150
+themes = ["master"]
+source = "Lý Nghĩa Đình (Li Yiting) – Thẩm Chí Dịch (Shen Zhiyi), Ván biểu diễn 1956"
+
+[[puzzles]]
+id = "xiangqi-game-ac1b8236"
+fen = "C3gae2/H1R6/3ae4/2s5s/1r7/2S6/S3S3S/5C3/4A4/2EAGRr1c w - - 19 33"
+moves = "a9c10 b6b10 c9e9 e10d10 f3d3 d8e9 c10d8"
+rating = 2150
+themes = ["master", "horse_cannon"]
+source = "Liêu Nhị Bình (Liao Erping) – Chen Hanhua, Giải đồng đội toàn quốc Trung Quốc 1992"
+
+[[puzzles]]
+id = "xiangqi-game-921efb31"
+fen = "2e1ga3/9/4c4/2s5s/s3H1e2/2S6/3Rc3S/1C5H1/1h2r4/2rA1GE2 w - - 0 35"
+moves = "e6d8 e10d10 d8c10 e8d8 b3b10 d10d9 d4d8"
+rating = 2160
+themes = ["master"]
+source = "Wang Jianfeng – Huo Xianyong, Giải đồng đội toàn quốc Trung Quốc 2007"
+
+[[puzzles]]
+id = "xiangqi-game-a56e6d07"
+fen = "2ea1Re1c/r3g4/2h6/s3s1s1s/5H3/2E3S2/S1S5S/3R5/4A4/1r1A1GE2 w - - 2 19"
+moves = "f6d7 e9d9 d7c9 c8d6 d3d6 d9e9 f10f9"
+rating = 2160
+themes = ["master", "trough_horse", "face_to_face"]
+source = "Teng Siong Liang – Nguyen Vu Quan, Giải vô địch cờ tướng châu Á 2008"
+
+[[puzzles]]
+id = "xiangqi-game-2ac6e639"
+fen = "3a1g3/4a1c2/3HR4/8s/3c1S3/S1E6/7CS/9/5s3/1r1AGAE2 w - - 21 46"
+moves = "h4f4 g9f9 f6e6 f9g9 e8f8 g9f9 f8f9"
+rating = 2160
+themes = ["master", "corner_horse"]
+source = "Tống Quốc Cường (Song Guoqiang) – Ke Yongqing, Cúp ô tô Xiaolin 1999"
+
+[[puzzles]]
+id = "xiangqi-game-717c1cf4"
+fen = "3g1a3/2R6/3a5/4s1H2/9/6E1s/9/4C4/9/3AGArc1 w - - 7 58"
+moves = "g7f9 d8e9 c9c10 d10d9 f9e7 d9d8 c10c8"
+rating = 2160
+themes = ["master"]
+source = "Liễu Đại Hoa (Liu Dahua) – Trần Hiếu Khôn (Chen Xiaokun), Cúp ô tô Xiaolin 1999"
+
+[[puzzles]]
+id = "xiangqi-game-34ab440a"
+fen = "3g5/9/9/8r/2e1R1S2/2E2c3/3C5/4C4/1h2AG3/2EA5 w - - 7 63"
+moves = "e6d6 i7d7 d6d7 d10e10 d4e4 e10f10 d7f7"
+rating = 2160
+themes = ["master"]
+source = "Lý Lai Quần (Li Laiqun) – Đặng Tụng Hoành (Deng Songhong), Giải cá nhân toàn quốc Trung Quốc 1976"
+
+[[puzzles]]
+id = "xiangqi-game-a14243e7"
+fen = "5R3/3g1S3/4e3e/s3s3s/2r6/4S4/S8/3A5/8c/3G2hH1 b - - 2 41"
+moves = "c6c1 d1d2 g1f3 d2e2 c1e1 e2f2 f3h2"
+rating = 2160
+themes = ["master", "horse_cannon"]
+source = "Chan Tat Tai – Hoàng Chí Cường (Wong Chi Keung), Giải cá nhân Hồng Kông 2001"
+
+[[puzzles]]
+id = "xiangqi-game-4723abfd"
+fen = "2R2a3/5g3/5a3/4Rh3/9/6S2/s4C2S/9/2Hrc4/1r1AG1E2 w - - 11 35"
+moves = "c10c9 d2d9 c9d9 f10e9 e7e9 f9f10 d9d10"
+rating = 2180
+themes = ["master", "double_chariot"]
+source = "Lữ Khâm (Lv Qin) – Lưu Điện Trung (Liu Dianzhong), Cúp Jiafun toàn quốc 1997"
+
+[[puzzles]]
+id = "xiangqi-game-fa3a0ccc"
+fen = "2ea1g3/4a4/4e4/sH2S1R1s/3H1S3/6R2/S2h1r2S/4E4/4Ac3/4G1Er1 w - - 10 30"
+moves = "g7f7 e9f8 f7f8 f10e10 b7c9 e10e9 g5g9"
+rating = 2180
+themes = ["master", "trough_horse"]
+source = "Trương Hiểu Bình (Zhang Xiaoping) – Hoàng Sĩ Thanh (Huang Shiqing), Giải đồng đội toàn quốc Trung Quốc 1998"
+
+[[puzzles]]
+id = "xiangqi-game-6f3eea27"
+fen = "C1eag4/3Ha4/4e4/7R1/6r1s/2E6/S3S3S/3AGh3/1c7/1h3AE2 b - - 1 38"
+moves = "b2b3 d3e2 b1c3 e2d3 c3d1 e3e2 g6g2"
+rating = 2180
+themes = ["master", "corner_horse"]
+source = "Minarta Ifan – Lữ Khâm (Lv Qin), Giải cá nhân cờ tướng châu Á 1985"
+
+[[puzzles]]
+id = "xiangqi-game-83b4d530"
+fen = "2eag2C1/4a4/9/s4RR1s/2s6/4c4/S3H1S1S/C8/1h1rAr3/2E1GAE2 w - - 1 22"
+moves = "g7g10 e9f10 f7e7 c10e8 e7e8 d10e9 g10g9"
+rating = 2190
+themes = ["master", "smothered"]
+source = "Khoo Chin Chin – Li Jennifer, Giải vô địch cờ tướng thế giới 2007"
+
+[[puzzles]]
+id = "xiangqi-game-596736b6"
+fen = "4g1e2/5R3/e3H3h/s3r1s1s/2s6/6S2/S1S5S/4C4/2r1A4/3CGAE2 w - - 11 35"
+moves = "e8c9 e10d10 c9d7 c2d2 f9d9 d10d9 d7b8"
+rating = 2200
+themes = ["master"]
+source = "Liễu Đại Hoa (Liu Dahua) – Lưu Điện Trung (Liu Dianzhong), Cúp Tường Long 2000"
+
+[[puzzles]]
+id = "xiangqi-game-013d0083"
+fen = "R2ag1eR1/3Sa4/4e4/4s3s/4c1s2/s8/S5S1S/2r1E1h2/3GA4/2E2r3 b - - 1 30"
+moves = "c3c2 d2d3 f1d1 e2d1 c2c3 d3d2 g3f1"
+rating = 2200
+themes = ["master"]
+source = "Hồ Chí Khải (Hu Zhikai) – Chu Tiểu Bình (Zhou Xiaoping), Shanxi Yuhong Cup Chess Grand Prix 2007"
+
+[[puzzles]]
+id = "xiangqi-game-2d9da3b0"
+fen = "C3ga3/3ca4/5hh1e/sR6s/2H3s2/3H5/S3S3S/E3C4/4A4/3AG1cr1 w - - 15 34"
+moves = "b7b10 d9d10 c6d8 f8d9 b10b9 d10d8 b9b10"
+rating = 2210
+themes = ["master", "heaven_earth"]
+source = "Tan Jie Yee – Chen Boren, Giải cá nhân ICCS 2000"
+
+[[puzzles]]
+id = "xiangqi-game-777e2ad1"
+fen = "1R3ae2/1CC6/4ga3/s3sS3/9/2s3H2/S8/4r4/3rA4/2E1GA3 w - - 0 48"
+moves = "f7f8 e8f8 g5h7 f8e8 h7g9 e8f8 b10f10"
+rating = 2220
+themes = ["master", "sacrifice", "trough_horse"]
+source = "Liễu Đại Hoa (Liu Dahua) – Yang Bolin, Giải cá nhân toàn quốc Trung Quốc 1995"
+
+[[puzzles]]
+id = "xiangqi-game-aa566718"
+fen = "2e2ae2/3ga4/2Hc5/s7s/9/3R4S/S7r/3C5/4AG3/9 w - - 14 58"
+moves = "d5d8 d9d8 c8d6 i4d4 d6f7 d8e8 f7g9"
+rating = 2220
+themes = ["master", "sacrifice", "trough_horse", "face_to_face"]
+source = "Tạ Nghiệp Kiến (Xie Yejian) – Trịnh Nhất Hoằng (Zheng Yihong), Giải đồng đội toàn quốc Trung Quốc 2004"
+
+[[puzzles]]
+id = "xiangqi-game-a4cf0afa"
+fen = "3a5/C3a2R1/Hc3g1c1/s1R5s/4r4/3h5/S7S/5A3/9/3G1AE2 w - - 3 47"
+moves = "h9h8 b8h8 c7f7 f8e8 a8c9 e8d8 f7d7"
+rating = 2220
+themes = ["master", "sacrifice", "trough_horse"]
+source = "Lý Bằng (Li Peng) – Tiêu Cách Liên (Xiao Gelian), Giải cá nhân toàn quốc Trung Quốc 2000"
+
+[[puzzles]]
+id = "xiangqi-game-28dd4400"
+fen = "3a1ge1R/4a4/2H2h3/s5R2/9/9/S4rc1S/3CE4/2h1A4/3G1AE2 w - - 5 37"
+moves = "g7g10 f8g10 i10g10 f10f9 c8e7 f9f8 g10g8"
+rating = 2260
+themes = ["master", "sacrifice"]
+source = "Thái Phúc Như (Cai Furu) – Vương Gia Lương (Wang Jialiang), Không rõ giải 1985"
+
+[[puzzles]]
+id = "xiangqi-game-4b5f0603"
+fen = "3a2e2/4g4/e2a5/5S3/3HC3s/9/4S3S/1c1hE1H2/c4G3/5AE2 w - - 4 36"
+moves = "d6e8 e9d9 e8f10 d9e9 f7e7 g10e8 e7e8"
+rating = 2270
+themes = ["master", "sacrifice", "face_to_face"]
+source = "Tang Như Ý (Zang Ruyi) – Lương Văn Bân (Liang Wenbin), Giải đồng đội toàn quốc Trung Quốc 1986"
+
+[[puzzles]]
+id = "xiangqi-game-68433ec0"
+fen = "1R3a1c1/r2ga4/2S1H4/8s/s8/9/9/8E/9/4G4 w - - 30 69"
+moves = "c8d8 d9d8 b10b8 d8d9 e8c7 d9d10 b8b10"
+rating = 2280
+themes = ["master", "sacrifice", "high_horse"]
+source = "Hồ Vinh Hoa (Hu Ronghua) – Dương Quan Lân (Yang Guanlin), Đại hội Thể thao toàn quốc Trung Quốc 1975"
+
+[[puzzles]]
+id = "xiangqi-game-b6fd1a4c"
+fen = "3g1a3/4a4/1c2e4/s1s5s/9/5RR2/S1S1C3S/4r2r1/3CAG3/9 w - - 2 34"
+moves = "f5f10 d10d9 g5d5 b8d8 d5d8 d9d8 e2d3"
+rating = 2280
+themes = ["master", "sacrifice"]
+source = "Ba Guozhong – Dong Wentao, Giải đồng đội toàn quốc Trung Quốc 2007"
+
+[[puzzles]]
+id = "xiangqi-game-bde5276e"
+fen = "2Sag2c1/4a4/8e/s1s3R2/9/4R4/S3S4/9/3G1c3/4r4 w - - 17 40"
+moves = "g7g10 i8g10 c10d10 e10f10 e5f5 e9f8 f5f8"
+rating = 2300
+themes = ["master", "sacrifice"]
+source = "Lại Lý Huynh – Vương Hạo Xương (Wang Haochang), Cúp Dương Quan Lân"
+
+[[puzzles]]
+id = "xiangqi-game-0b04b68c"
+fen = "2eag4/4a4/2h1e3h/s1H3s2/4H3s/2SC1RS2/8S/8E/4A4/c1rA1G3 w - - 0 30"
+moves = "e6d8 e9d8 d5e5 e8g6 c7e6 g6e8 e6d8"
+rating = 2310
+themes = ["master", "sacrifice", "corner_horse"]
+source = "Jiang Chucheng – Hoàng Ngọc Oánh (Huang Yuying), Cúp Forshang - Giải vô địch thế giới 1999"
+
+[[puzzles]]
+id = "xiangqi-game-9b08f0a0"
+fen = "5R3/3g5/4e4/3S5/4r2c1/8s/9/E2A4E/4C4/5G3 w - - 14 79"
+moves = "d7d8 d9e9 d8e8 e9d9 e8d8 d9d8 f10d10"
+rating = 2330
+themes = ["master", "sacrifice"]
+source = "Lu Hui – Hoàng Tùng Hiên (Huang Songxuan), Không rõ giải"
+
+[[puzzles]]
+id = "xiangqi-game-e81b42cc"
+fen = "4ga3/4a4/Hh2e4/s2S4s/4C1h2/2R2H3/S4c2S/9/4A4/1rE1GAE2 w - - 3 35"
+moves = "c5c10 b8c10 a8c9 e10d10 e6d6 e9d8 d7d8"
+rating = 2340
+themes = ["master", "sacrifice", "trough_horse"]
+source = "Cương Thu Anh (Gang Qiuying) – Chương Văn Đồng (Zhang Wentong), Giải cá nhân toàn quốc Trung Quốc 1992"
+
+[[puzzles]]
+id = "xiangqi-game-03b9795c"
+fen = "2rag1e2/4a4/1c1Re1R2/sC6s/4HC3/4S1S2/h2s4S/9/9/r2AGA3 w - - 3 26"
+moves = "e6f8 e9f8 f6e6 e8g6 b7e7 e10f10 d8f8"
+rating = 2360
+themes = ["master", "sacrifice"]
+source = "Quách Lợi Bình (Guo Liping) – Trương Quốc Phượng (Zhang Guofeng), Giải cá nhân toàn quốc Trung Quốc 2001"

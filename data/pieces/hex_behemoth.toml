@@ -5,6 +5,7 @@ name_en = "Hex Behemoth"
 symbol = "B"
 value = 550
 family = "hex_legion"
+traits = ["giant", "warrior"]
 icon = "golem"
 pushes = true
 

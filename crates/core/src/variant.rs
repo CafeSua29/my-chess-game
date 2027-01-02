@@ -9,6 +9,7 @@ use crate::error::CoreError;
 use crate::game::FIFTY_MOVE_LIMIT;
 use crate::piece::{Again, Copies, MoveKind, MoveMode, PieceDef, Remote, Turn};
 use crate::players::{self, Frame, Geometry, HEX_DIAGONALS, HEX_STEPS, KING_STEPS};
+use crate::quick::{Quick, Ways, quick_kinds, quick_ways};
 use crate::repetition::{DEFAULT_TIMES, MAX_REPETITION, PerpetualDef, PerpetualInfo, PerpetualRules};
 use crate::scatter::ScatterDef;
 use crate::tile::{PLAIN_TILE, TileDef, TileInfo, TileKind, TileTargets};
@@ -693,6 +694,22 @@ pub struct VariantDef {
     /// White's, on the left. 0 and 1: one board.
     #[serde(default)]
     pub tables: u8,
+    /// What the items of this game do (roadmap 51). Who carries which is not written here: the
+    /// authority gives them out with `GameState::equip`.
+    #[serde(default)]
+    pub items: Vec<crate::items::ItemDef>,
+    /// Pieces made for this game out of others (roadmap 52); `pieces` lists them by their ids. Never
+    /// written in a file.
+    #[serde(skip)]
+    pub made: Vec<crate::synergy::MadePiece>,
+    /// Piece id -> the letter its moves are written with, where it is not its symbol: a piece that
+    /// was made keeps the letter players know it by (roadmap 52). Never written in a file.
+    #[serde(skip)]
+    pub letters: BTreeMap<String, char>,
+    /// What the starting army of every player adds up to, in turn order (roadmap 52). Never written
+    /// in a file: [`crate::synergy::add_synergy`] fills it in.
+    #[serde(skip)]
+    pub synergy: Option<crate::synergy::Synergy>,
 }
 
 impl VariantDef {
@@ -747,6 +764,9 @@ pub struct PieceKind {
     pub name: String,
     pub name_en: String,
     pub symbol: char,
+    /// What its moves are written with: the symbol, but for a piece made out of another that one's.
+    /// Two kinds of a game may share it.
+    pub letter: char,
     pub value: u32,
     pub royal: bool,
     pub promotes_to: Vec<KindId>,
@@ -794,6 +814,8 @@ pub struct PieceKind {
     pub warded: bool,
     /// When it dies it comes back in its side's corner.
     pub respawns: bool,
+    /// When it dies it comes back in its side's corner as this kind (roadmap 52).
+    pub revives_as: Option<KindId>,
     /// After a capture it turns into the kind it took.
     pub mirrors: bool,
     /// After a capture it goes back where it started.
@@ -857,6 +879,10 @@ pub struct PieceKind {
     /// A piece of another game that moves beside the units of combined arms as it does everywhere
     /// else, not as a unit (roadmap 40).
     pub own_ways: bool,
+    /// The race and the class of the piece (roadmap 52).
+    pub traits: Vec<String>,
+    /// The piece this one was made from for this game (roadmap 52); empty for a piece of a file.
+    pub made_of: String,
 }
 
 impl PieceKind {
@@ -886,6 +912,20 @@ impl PieceKind {
     pub fn granted_moves_only(&self) -> bool {
         self.moves_again || self.explodes > 0
     }
+
+    /// Whether a piece of this kind that dies comes back by itself, as itself or as another kind.
+    pub fn comes_back(&self) -> bool {
+        self.respawns || self.revives_as.is_some()
+    }
+
+    /// The id of the piece it is outside this game: what it was made from, or its own.
+    pub fn source_id(&self) -> &str {
+        if self.made_of.is_empty() {
+            &self.id
+        } else {
+            &self.made_of
+        }
+    }
 }
 
 /// Public description of a piece kind, sent to the UI.
@@ -897,6 +937,10 @@ pub struct PieceInfo {
     /// English name; empty when `name` serves both languages.
     pub name_en: String,
     pub symbol: String,
+    /// The letter its moves are written with, when it is not `symbol`.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<String>", optional))]
+    pub letter: String,
     pub value: u32,
     pub royal: bool,
     /// Distance at which this piece notices enemy pieces in ambush.
@@ -941,6 +985,10 @@ pub struct PieceInfo {
     pub warded: bool,
     /// When it dies it comes back in its side's corner.
     pub respawns: bool,
+    /// Id of the kind it comes back as in its side's corner when it dies; empty when it does not.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<String>", optional))]
+    pub revives_as: String,
     /// After a capture it turns into the kind it took.
     pub mirrors: bool,
     /// After a capture it goes back where it started.
@@ -998,6 +1046,15 @@ pub struct PieceInfo {
     pub airborne: bool,
     /// Id of the kind it becomes as a hero; empty when none.
     pub hero: String,
+    /// Ids of its race and its class; empty for the pieces of boards without them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<Vec<String>>", optional))]
+    pub traits: Vec<String>,
+    /// Id of the piece this one was made from for this game, with what its army gives it (roadmap
+    /// 52); empty for a piece of a file.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<String>", optional))]
+    pub made_of: String,
 }
 
 /// Public description of one move rule of a piece, for the UI to put into words.
@@ -1173,6 +1230,20 @@ pub struct VariantInfo {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     #[cfg_attr(feature = "ts", ts(as = "Option<Vec<Color>>", optional))]
     pub partners: Vec<Color>,
+    /// What the items of this game do (roadmap 51). What a player carries is in their view.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<Vec<crate::items::ItemDef>>", optional))]
+    pub items: Vec<crate::items::ItemDef>,
+    /// The races and classes of the armies and the bonuses they reach (roadmap 52), where they count.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub synergy: Option<crate::synergy::Synergy>,
+    /// The moves are also written by the file a piece leaves, counted from each player's right hand
+    /// (`P2-5`), so the files round the board may be numbered that way. Whoever writes the moves sets
+    /// it: [`Variant::info`] leaves it off.
+    #[serde(default, skip_serializing_if = "is_false")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<bool>", optional))]
+    pub counted_files: bool,
 }
 
 /// Short description of a variant for selection lists.
@@ -1329,6 +1400,12 @@ pub struct Variant {
     /// For each kind, how far (in king steps) its captures reach at most; `None` without a bound.
     /// See [`capture_reaches`].
     reach: Vec<Option<u8>>,
+    /// For each kind, whether [`crate::quick`] may walk it.
+    quick: Vec<Quick>,
+    /// See [`quick_ways`].
+    ways: Vec<Ways>,
+    /// See [`Variant::moves_do_no_more`].
+    no_more: bool,
     /// Some piece uses a rule of combined arms (roadmap 23): moves go through [`crate::corps`].
     combined_arms: bool,
     /// Some kind shoots at aircraft.
@@ -1372,6 +1449,11 @@ pub struct Variant {
     pub quiet_limit: u32,
     /// Two boards side by side, for two teams of two (`tables = 2`, bughouse, roadmap 46).
     pub teams: bool,
+    /// The items of this variant as its file lists them, and what each does (roadmap 51).
+    pub(crate) item_defs: Vec<crate::items::ItemDef>,
+    pub(crate) item_effects: Vec<crate::items::Effect>,
+    /// The races and classes of the starting armies and the bonuses they reach (roadmap 52).
+    synergy: Option<crate::synergy::Synergy>,
 }
 
 /// Two kinds of pawns that run in opposite directions (`blocked_pair`).
@@ -1756,9 +1838,10 @@ impl Variant {
             return Err(fail("pieces must list at least one piece".to_string()));
         }
         if let Some(ambush) = def.ambush {
-            if win == WinCondition::Checkmate {
+            if win == WinCondition::Checkmate && def.no_checks {
                 return Err(fail(
-                    "[ambush] cannot be combined with win = \"checkmate\": the list of legal moves would reveal hidden attackers".to_string(),
+                    "no_checks does not go with [ambush]: a move that is refused would tell of a hidden piece"
+                        .to_string(),
                 ));
             }
             if ambush.max_hidden == 0 {
@@ -2056,8 +2139,10 @@ impl Variant {
             if selected.iter().any(|(piece, _)| &piece.id == id) {
                 return Err(fail(format!("piece '{id}' is listed more than once")));
             }
+            // Enlisted pieces first: they are not what their files, or a bonus, made them.
             let piece = enlisted
                 .iter()
+                .chain(def.made.iter().map(|made| &made.piece))
                 .chain(pieces)
                 .find(|piece| &piece.id == id)
                 .ok_or_else(|| fail(format!("unknown piece '{id}'")))?;
@@ -2198,6 +2283,13 @@ impl Variant {
                 name: piece.name.clone(),
                 name_en: piece.name_en.clone(),
                 symbol,
+                letter: def.letters.get(&piece.id).copied().unwrap_or_else(|| {
+                    if crate::synergy::base_id(&piece.id) == piece.id {
+                        symbol
+                    } else {
+                        crate::synergy::letter_of(&def.symbols, piece)
+                    }
+                }),
                 value: piece.value,
                 // In losing chess the king is an ordinary piece and does not castle.
                 royal: piece.royal && win != WinCondition::LoseAll,
@@ -2246,6 +2338,7 @@ impl Variant {
                 spares_royal: piece.spares_royal,
                 warded: piece.warded,
                 respawns: piece.respawns,
+                revives_as: transform(piece, "comes back as", &piece.revives_as)?,
                 mirrors: piece.mirrors,
                 returns: piece.returns,
                 leaves: transform(piece, "leaves", &piece.leaves)?,
@@ -2276,6 +2369,13 @@ impl Variant {
                 airborne: piece.airborne,
                 hero: transform(piece, "becomes the hero", &piece.hero)?,
                 own_ways: def.enlisted.contains(&piece.id) && piece.has_own_ways(),
+                traits: piece.traits.clone(),
+                made_of: def
+                    .made
+                    .iter()
+                    .find(|made| made.piece.id == piece.id)
+                    .map(|made| made.of.clone())
+                    .unwrap_or_default(),
             });
             if win == WinCondition::Checkmate
                 && let Some(what) = piece.capture_royal_only()
@@ -2932,6 +3032,12 @@ impl Variant {
                         "[drops] no_mate needs win = \"checkmate\": there is no mate to forbid".to_string(),
                     ));
                 }
+                if !table.no_mate.is_empty() && def.ambush.is_some() {
+                    return Err(fail(
+                        "[drops] no_mate does not go with [ambush]: a drop that is refused would tell of a hidden piece"
+                            .to_string(),
+                    ));
+                }
                 Some(DropRules {
                     one_per_file: flags("[drops] one_per_file", &table.one_per_file)?,
                     no_mate: flags("[drops] no_mate", &table.no_mate)?,
@@ -3306,12 +3412,53 @@ impl Variant {
                     || tile.trodden_to.is_some()
                     || tile.crumbles_to.is_some()
             });
+        // Items (roadmap 51) only go with the plainest kind of game: two players who take the royal
+        // piece, each piece what it seems to be and where it was put.
+        let item_effects = {
+            let barred = [
+                (
+                    win != WinCondition::CaptureRoyal,
+                    "a win other than \"capture_royal\": using one answers no check",
+                ),
+                (def.players.is_some_and(|players| players != 2), "more than two players"),
+                (teams, "two boards"),
+                (def.drops.is_some(), "[drops]"),
+                (def.facedown || covered.is_some(), "pieces that lie face down"),
+                (def.duck, "the duck"),
+                (combined_arms, "combined arms"),
+                (!def.lineups.is_empty(), "[[lineups]]"),
+            ]
+            .into_iter()
+            .find(|(has, _)| *has)
+            .map(|(_, what)| what);
+            let ground = crate::items::Ground {
+                kinds: &kinds,
+                tile_kinds: &tile_kinds,
+                barred,
+            };
+            crate::items::compile(&def.items, &ground).map_err(&fail)?
+        };
+        let map_moves = map_moves
+            || item_effects
+                .iter()
+                .any(|effect| matches!(effect, crate::items::Effect::Tile(_)));
         // Distances on the grid mean nothing across the seams of a board: no bound there.
         let reach = if def.geometry.has_seams() {
             vec![None; kinds.len()]
         } else {
             capture_reaches(&kinds, !exits.is_empty())
         };
+        let ordinary = exits.is_empty() && !kinds_aura && !kinds_grant && !slow && !sanctuaries && !combined_arms;
+        let quick = quick_kinds(&kinds, def.geometry, ordinary);
+        let ways = quick_ways(&kinds, &quick, &frames);
+        let no_more = quick.iter().all(|quick| quick.walks)
+            && !kinds
+                .iter()
+                .any(|kind| kind.returns || kind.leaves.is_some() || kind.leaves_tile.is_some())
+            && !(kinds_break || cover || drifting)
+            && def.events.is_empty()
+            && def.ambush.is_none()
+            && !(def.andernach || def.rifle || def.bikjang || def.no_checks);
         // Whatever else ends a game, brings pieces back or changes the board could still win it.
         let dies_out = win == WinCondition::Checkmate
             && player_count == 2
@@ -3396,6 +3543,9 @@ impl Variant {
             covered,
             quiet_limit: def.quiet_limit.unwrap_or(FIFTY_MOVE_LIMIT),
             teams,
+            item_defs: def.items.clone(),
+            synergy: def.synergy.clone(),
+            item_effects,
             kinds,
             initial,
             tile_kinds,
@@ -3416,6 +3566,9 @@ impl Variant {
             drifting,
             map_moves,
             reach,
+            quick,
+            ways,
+            no_more,
         };
         variant.measure_distances();
         variant.find_dead_drops();
@@ -3939,6 +4092,11 @@ impl Variant {
         true
     }
 
+    /// What the armies add up to in races and classes (roadmap 52); `None` where they do not count.
+    pub fn synergy(&self) -> Option<&crate::synergy::Synergy> {
+        self.synergy.as_ref()
+    }
+
     /// The piece kind behind `id`. The id must come from this variant.
     pub fn kind(&self, id: KindId) -> &PieceKind {
         self.kinds.get(usize::from(id.0)).unwrap_or_else(|| {
@@ -4131,6 +4289,36 @@ impl Variant {
     /// when there is no bound.
     pub(crate) fn capture_reach(&self, kind: KindId) -> Option<u8> {
         self.reach.get(usize::from(kind.0)).copied().flatten()
+    }
+
+    /// How far [`crate::quick`] may walk a piece of `kind`.
+    pub(crate) fn quick(&self, kind: KindId) -> Quick {
+        self.quick[usize::from(kind.0)]
+    }
+
+    /// The ways `kind` could take something along in the hands of `color`; only for a kind that
+    /// [`crate::quick`] walks. `None` when `color` does not play here.
+    pub(crate) fn quick_ways(&self, kind: KindId, color: Color) -> Option<&Ways> {
+        let players = self.frames.len();
+        (color.index() < players).then(|| &self.ways[usize::from(kind.0) * players + color.index()])
+    }
+
+    /// Whether [`crate::quick`] walks every piece, and a move only brings a piece from one square to
+    /// another, taking what stands there, as far as the safety of a royal piece goes: nobody is hidden,
+    /// nothing on the board changes besides, and no other rule has a say.
+    pub(crate) fn moves_do_no_more(&self) -> bool {
+        self.no_more
+    }
+
+    /// This variant with every piece walked by the one walker that knows all the rules, so that a test
+    /// can hold the short way of [`crate::quick`] against it.
+    #[doc(hidden)]
+    pub fn without_short_ways(mut self) -> Variant {
+        for quick in &mut self.quick {
+            quick.walks = false;
+        }
+        self.no_more = false;
+        self
     }
 
     /// Some tile of the map is a bomb.
@@ -4374,6 +4562,11 @@ impl Variant {
                     name: kind.name.clone(),
                     name_en: kind.name_en.clone(),
                     symbol: kind.symbol.to_string(),
+                    letter: if kind.letter == kind.symbol {
+                        String::new()
+                    } else {
+                        kind.letter.to_string()
+                    },
                     value: kind.value,
                     royal: kind.royal,
                     detect: kind.detect,
@@ -4406,6 +4599,7 @@ impl Variant {
                     spares_royal: kind.spares_royal,
                     warded: kind.warded,
                     respawns: kind.respawns,
+                    revives_as: kind.revives_as.map(|id| self.kind(id).id.clone()).unwrap_or_default(),
                     mirrors: kind.mirrors,
                     returns: kind.returns,
                     leaves: kind.leaves.map(|id| self.kind(id).id.clone()).unwrap_or_default(),
@@ -4442,6 +4636,8 @@ impl Variant {
                     flak: kind.flak,
                     airborne: kind.airborne,
                     hero: kind.hero.map(|id| self.kind(id).id.clone()).unwrap_or_default(),
+                    traits: kind.traits.clone(),
+                    made_of: kind.made_of.clone(),
                 })
                 .collect(),
             tiles: self
@@ -4594,6 +4790,9 @@ impl Variant {
             covered: self.covered.map(|kind| self.kind(kind).id.clone()).unwrap_or_default(),
             quiet_limit: (self.quiet_limit != FIFTY_MOVE_LIMIT).then_some(self.quiet_limit),
             partners: self.partners(),
+            items: self.item_defs.clone(),
+            synergy: self.synergy.clone(),
+            counted_files: false,
         }
     }
 
@@ -4652,7 +4851,8 @@ impl Variant {
 
 /// The pieces `enlisted` names, as they fight beside the troops of Cờ Tư Lệnh (roadmap 37).
 fn enlisted_pieces(def: &VariantDef, pieces: &[PieceDef]) -> Result<Vec<PieceDef>, String> {
-    let find = |id: &String| pieces.iter().find(|piece| &piece.id == id);
+    let made = def.made.iter().map(|made| &made.piece);
+    let find = |id: &String| made.clone().chain(pieces).find(|piece| &piece.id == id);
     let mut out: Vec<PieceDef> = Vec::with_capacity(def.enlisted.len());
     for id in &def.enlisted {
         if !def.pieces.contains(id) {
@@ -4673,7 +4873,12 @@ fn enlisted_pieces(def: &VariantDef, pieces: &[PieceDef]) -> Result<Vec<PieceDef
         out.push(piece.enlisted());
     }
     for piece in &out {
-        let others = [&piece.becomes, &piece.promotes_on_capture, &piece.leaves];
+        let others = [
+            &piece.becomes,
+            &piece.promotes_on_capture,
+            &piece.leaves,
+            &piece.revives_as,
+        ];
         for id in piece.promotes_to.iter().chain(others).filter(|id| !id.is_empty()) {
             if !out.iter().any(|other| &other.id == id) {
                 return Err(format!(

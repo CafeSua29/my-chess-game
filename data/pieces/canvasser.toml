@@ -5,6 +5,7 @@ symbol = "V"
 glyph = "Cv"
 value = 780
 family = "fairy"
+traits = ["construct", "ranger"]
 icon = "tower"
 
 [[moves]]

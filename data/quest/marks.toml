@@ -1,0 +1,568 @@
+# Marks (roadmap 63): engraved on one unit for good. A unit bears one mark beside what it wears, and
+# a new one takes the place of the old. A mark says what the unit is in a battle: `boon` is what it
+# gains there (the `Boon` of races and classes, without `after_capture` and `revives_as`; what does
+# not fit the piece is left out), `wild` ("races" or "classes") makes it count as one of every race
+# or class. Two things a mark may cost (roadmap 67): `brittle` (taken in a battle won, the unit is
+# gone for good) and `fades` (the mark wears off after so many battles won the unit fought in).
+# What the battles of a unit bring the run is a medal's to say (medals.toml).
+
+# --- common ---
+
+[[mark]]
+id = "keen_eyed"
+icon = "eye"
+name = "Tinh mắt"
+name_en = "Keen-Eyed"
+description = "Trong sương, quân này thấy thêm mọi ô quanh nó trong một bước, và phát hiện quân mai phục xa hơn một ô."
+description_en = "Under fog the unit also sees every square one step around it, and notices pieces in ambush a square further."
+rarity = "common"
+boon = { sight = 1, detect = 1, value = 15 }
+
+[[mark]]
+id = "stonehide"
+icon = "rock"
+name = "Da đá"
+name_en = "Stonehide"
+description = "Bom của bản đồ không làm gì được quân này, và nước dịch chuyển không ăn được nó."
+description_en = "The bombs of the map do not hurt the unit, and no teleporting capture takes it."
+rarity = "common"
+boon = { bomb_proof = true, warded = true, value = 25 }
+
+[[mark]]
+id = "nimble"
+icon = "feather"
+name = "Nhanh nhẹn"
+name_en = "Nimble"
+description = "Quân này bước thêm được một ô theo đường chéo, không ăn quân."
+description_en = "The unit may also step one square diagonally, without capturing."
+rarity = "common"
+
+[mark.boon]
+value = 30
+
+[[mark.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+# --- uncommon ---
+
+[[mark]]
+id = "mentor"
+icon = "book"
+name = "Cố vấn"
+name_en = "Mentor"
+description = "Quân của bạn đứng cạnh quân này đi thêm được một ô theo đường chéo."
+description_en = "Your pieces next to the unit may also step one square diagonally."
+rarity = "uncommon"
+boon = { grants = "ferz", value = 50 }
+
+[[mark]]
+id = "skirmisher"
+icon = "dagger"
+name = "Du kích"
+name_en = "Skirmisher"
+description = "Ăn quân xong, quân này quay về ô nó vừa rời."
+description_en = "After a capture the unit goes back to the square it came from."
+rarity = "uncommon"
+boon = { returns = true, value = 40 }
+
+[[mark]]
+id = "martyr"
+icon = "bomb"
+name = "Tử sĩ"
+name_en = "Martyr"
+description = "Khi chết, quân này nổ: mọi quân trong một ô quanh nó chết theo, kể cả quân vừa ăn nó."
+description_en = "When it dies the unit blows up: every piece one square around dies too, the one that took it included."
+rarity = "uncommon"
+boon = { explodes = 1, value = 40 }
+
+[[mark]]
+id = "winged"
+icon = "wings"
+name = "Mọc cánh"
+name_en = "Winged"
+description = "Quân này bay: đá, nước và vực không cản đường nó."
+description_en = "The unit flies: rocks, water and chasms do not stop it."
+rarity = "uncommon"
+boon = { tags = ["flying"], value = 30 }
+
+[[mark]]
+id = "vengeful"
+icon = "thorns"
+name = "Báo thù"
+name_en = "Vengeful"
+description = "Quân nào ăn quân này cũng chết theo."
+description_en = "A piece that takes the unit dies with it."
+rarity = "uncommon"
+boon = { kills_captor = true, value = 80 }
+
+# --- rare ---
+
+[[mark]]
+id = "double_strike"
+icon = "axe"
+name = "Song kích"
+name_en = "Double Strike"
+description = "Ăn quân xong, quân này đi thêm một nước nữa trong cùng lượt."
+description_en = "After a capture the unit moves once more in the same turn."
+rarity = "rare"
+boon = { moves_again = true, value = 150 }
+
+[[mark]]
+id = "persuader"
+icon = "horn"
+name = "Chiêu hàng"
+name_en = "Persuader"
+description = "Quân bị quân này ăn không chết mà đổi sang phe bạn, đứng ở ô quân này vừa rời (thủ lĩnh thì không)."
+description_en = "A piece the unit takes does not die: it joins your side on the square the unit left (a leader does not)."
+rarity = "rare"
+boon = { converts = true, value = 120 }
+
+[[mark]]
+id = "knighted"
+icon = "knight"
+name = "Phong kỵ sĩ"
+name_en = "Knighted"
+description = "Quân này đi thêm được như Mã."
+description_en = "The unit may also move like a knight."
+rarity = "rare"
+boon = { moves_of = "knight", value = 170 }
+
+[[mark]]
+id = "reborn"
+icon = "infinity"
+name = "Tái sinh"
+name_en = "Reborn"
+description = "Chết trong trận, quân này hiện lại ở góc bàn của bạn."
+description_en = "When it dies in a battle the unit comes back in your corner of the board."
+rarity = "rare"
+boon = { respawns = true, value = 120 }
+
+# --- roadmap 67: more ways to move, guards, wild units, marks with a price ---
+
+# common
+
+[[mark]]
+id = "fall_back"
+icon = "boots"
+name = "Thoái binh"
+name_en = "Fall Back"
+description = "Quân này lùi thẳng được một hay hai ô, không ăn quân."
+description_en = "The unit may step one or two squares straight back, without capturing."
+rarity = "common"
+
+[mark.boon]
+value = 15
+
+[[mark.boon.moves]]
+kind = "slide"
+vectors = [[0, -1]]
+mode = "move"
+max = 2
+
+[[mark]]
+id = "forced_march"
+icon = "flag"
+name = "Hành quân gấp"
+name_en = "Forced March"
+description = "Quân này tiến thẳng được một hay hai ô, không ăn quân."
+description_en = "The unit may step one or two squares straight ahead, without capturing."
+rarity = "common"
+
+[mark.boon]
+value = 20
+
+[[mark.boon.moves]]
+kind = "slide"
+vectors = [[0, 1]]
+mode = "move"
+max = 2
+
+[[mark]]
+id = "backstab"
+icon = "dagger"
+name = "Đánh tập hậu"
+name_en = "Backstab"
+description = "Quân này ăn được quân đứng ngay sau lưng nó, thẳng hay chéo."
+description_en = "The unit may take a piece right behind it, straight or diagonally."
+rarity = "common"
+
+[mark.boon]
+value = 25
+
+[[mark.boon.moves]]
+kind = "leap"
+vectors = [[0, -1], [1, -1]]
+symmetry = "mirror"
+mode = "capture"
+
+[[mark]]
+id = "side_cut"
+icon = "sword"
+name = "Chém ngang"
+name_en = "Side Cut"
+description = "Quân này ăn được quân đứng ngay bên trái hay bên phải nó."
+description_en = "The unit may take a piece right beside it, to the left or to the right."
+rarity = "common"
+
+[mark.boon]
+value = 25
+
+[[mark.boon.moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "mirror"
+mode = "capture"
+
+[[mark]]
+id = "vault"
+icon = "wind"
+name = "Bật nhảy"
+name_en = "Vault"
+description = "Quân này nhảy được hai ô theo hàng hay cột, qua cả quân đứng giữa, không ăn quân."
+description_en = "The unit may leap two squares along a file or a rank, over a piece in between, without capturing."
+rarity = "common"
+
+[mark.boon]
+value = 25
+
+[[mark.boon.moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"
+mode = "move"
+
+[[mark]]
+id = "tracker"
+icon = "lantern"
+name = "Đánh hơi"
+name_en = "Tracker"
+description = "Quân này phát hiện quân mai phục xa hơn ba ô."
+description_en = "The unit notices pieces in ambush three squares further."
+rarity = "common"
+boon = { detect = 3, value = 15 }
+
+[[mark]]
+id = "swimmer"
+icon = "wave"
+name = "Bơi lội"
+name_en = "Swimmer"
+description = "Nước không cản đường quân này."
+description_en = "Water does not stop the unit."
+rarity = "common"
+boon = { tags = ["swimming"], value = 15 }
+
+[[mark]]
+id = "ghostly"
+icon = "wisp"
+name = "Xuyên đá"
+name_en = "Ghostly"
+description = "Quân này đi xuyên qua đá (nhưng không dừng trên đá)."
+description_en = "The unit passes through rocks (but does not stop on one)."
+rarity = "common"
+boon = { tags = ["phasing"], value = 15 }
+
+[[mark]]
+id = "war_paint"
+icon = "fist"
+name = "Sơn chiến"
+name_en = "War Paint"
+description = "Quân này đi thêm được như Mã. Dấu phai sau ba trận thắng quân này ra trận."
+description_en = "The unit may also move like a knight. The mark wears off after three battles won the unit fought in."
+rarity = "common"
+fades = 3
+boon = { moves_of = "knight", value = 170 }
+
+# uncommon
+
+[[mark]]
+id = "war_wagon"
+icon = "tower"
+name = "Chiến xa"
+name_en = "War Wagon"
+description = "Quân này nhảy được hai ô theo hàng hay cột, và ăn được ở đó."
+description_en = "The unit may leap two squares along a file or a rank, and capture there."
+rarity = "uncommon"
+
+[mark.boon]
+value = 70
+
+[[mark.boon.moves]]
+kind = "leap"
+vectors = [[2, 0]]
+symmetry = "rotate4"
+
+[[mark]]
+id = "regal"
+icon = "crown"
+name = "Vương giả"
+name_en = "Regal"
+description = "Quân này đi thêm được một ô theo mọi hướng, như Vua."
+description_en = "The unit may also step one square any way, like a king."
+rarity = "uncommon"
+boon = { moves_of = "commoner", value = 120 }
+
+[[mark]]
+id = "swapper"
+icon = "swap"
+name = "Hoán vị"
+name_en = "Swapper"
+description = "Thay cho một nước đi, quân này đổi chỗ với một quân khác của bạn."
+description_en = "As its move, the unit may change places with another of your pieces."
+rarity = "uncommon"
+
+[mark.boon]
+value = 60
+
+[[mark.boon.moves]]
+kind = "swap"
+mode = "move"
+
+[[mark]]
+id = "leapfrog"
+icon = "saddle"
+name = "Nhảy cóc"
+name_en = "Leapfrog"
+description = "Quân này ăn được quân địch đứng sát nó theo hàng hay cột bằng cách nhảy qua, khi ô ngay sau trống."
+description_en = "The unit may take an enemy piece next to it along a file or a rank by jumping over it, when the square right behind is free."
+rarity = "uncommon"
+
+[mark.boon]
+value = 70
+
+[[mark.boon.moves]]
+kind = "jump"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"
+max = 1
+
+[[mark]]
+id = "rim_runner"
+icon = "field"
+name = "Men bờ"
+name_en = "Rim Runner"
+description = "Khi đứng ở mép bàn, quân này trượt dọc theo mép, vòng qua cả góc, tới khi bị chặn."
+description_en = "While it stands on the edge of the board, the unit slides along the edge, round the corners, until something stops it."
+rarity = "uncommon"
+
+[mark.boon]
+value = 40
+
+[[mark.boon.moves]]
+kind = "edge"
+
+[[mark]]
+id = "charge"
+icon = "spur"
+name = "Đà lao"
+name_en = "Charge"
+description = "Quân này lao thẳng về phía trước bao xa tùy ý, và ăn được quân đầu tiên trên đường."
+description_en = "The unit may run straight ahead as far as it likes, and take the first piece in its way."
+rarity = "uncommon"
+
+[mark.boon]
+value = 90
+
+[[mark.boon.moves]]
+kind = "slide"
+vectors = [[0, 1]]
+
+[[mark]]
+id = "slant"
+icon = "staff"
+name = "Lối chéo"
+name_en = "Slant"
+description = "Quân này đi và ăn được một hay hai ô theo đường chéo."
+description_en = "The unit may move and capture one or two squares diagonally."
+rarity = "uncommon"
+
+[mark.boon]
+value = 90
+
+[[mark.boon.moves]]
+kind = "slide"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+max = 2
+
+[[mark]]
+id = "withdrawer"
+icon = "cloak"
+name = "Vừa lui vừa đánh"
+name_en = "Parting Shot"
+description = "Quân này đi thẳng ra xa khỏi một quân địch đứng sát nó thì ăn luôn quân đó."
+description_en = "When the unit moves straight away from an enemy piece standing next to it, it takes that piece."
+rarity = "uncommon"
+boon = { withdraws = true, value = 60 }
+
+[[mark]]
+id = "pincer"
+icon = "gate"
+name = "Gọng kìm"
+name_en = "Pincer"
+description = "Sau mỗi nước đi của quân này, quân địch nào đứng sát nó theo hàng hay cột mà ngay sau lưng là một quân của bạn thì bị ăn."
+description_en = "After each of its moves, an enemy piece next to the unit along a file or a rank, with one of your pieces right behind it, is taken."
+rarity = "uncommon"
+boon = { pinches = true, value = 90 }
+
+[[mark]]
+id = "mimic"
+icon = "mirror"
+name = "Học lỏm"
+name_en = "Mimic"
+description = "Ăn quân nào, quân này biến thành loại quân đó cho tới hết trận (thủ lĩnh thì không)."
+description_en = "The unit turns into the kind of piece it takes, until the battle is over (never into a leader)."
+rarity = "uncommon"
+boon = { mirrors = true, value = 50 }
+
+[[mark]]
+id = "zealot"
+icon = "burst"
+name = "Cảm tử"
+name_en = "Zealot"
+description = "Quân này đi và ăn được như Hậu, nhưng ăn quân xong thì chết."
+description_en = "The unit may move and capture like a queen, but dies once it has taken a piece."
+rarity = "uncommon"
+boon = { moves_of = "queen", perishes = true, value = 150 }
+
+[[mark]]
+id = "battle_trance"
+icon = "bolt"
+name = "Cuồng chiến"
+name_en = "Battle Trance"
+description = "Quân này đi hai nước mỗi lượt (dừng sau nước đầu cũng được). Dấu phai sau ba trận thắng quân này ra trận."
+description_en = "The unit moves twice a turn (it may stop after the first). The mark wears off after three battles won the unit fought in."
+rarity = "uncommon"
+fades = 3
+boon = { steps = 2, value = 300 }
+
+[[mark]]
+id = "crystal_rider"
+icon = "crystal"
+name = "Kỵ sĩ pha lê"
+name_en = "Crystal Rider"
+description = "Quân này đi thêm được như Dạ mã (nhiều bước Mã liền một hướng). Bị ăn trong một trận thắng thì mất hẳn."
+description_en = "The unit may also move like a nightrider (knight steps on and on one way). Taken in a battle won, it is gone for good."
+rarity = "uncommon"
+brittle = true
+boon = { moves_of = "nightrider", value = 250 }
+
+# rare
+
+[[mark]]
+id = "bodyguard"
+icon = "shield"
+name = "Cận vệ"
+name_en = "Bodyguard"
+description = "Thủ lĩnh của bạn đứng sát quân này thì không bị ăn."
+description_en = "Your leader cannot be taken while it stands next to the unit."
+rarity = "rare"
+boon = { shields = 1, value = 120 }
+
+[[mark]]
+id = "protector"
+icon = "castle"
+name = "Che chở"
+name_en = "Protector"
+description = "Quân của bạn (trừ thủ lĩnh) đứng sát quân này thì không bị ăn."
+description_en = "Your pieces next to the unit, the leader aside, cannot be taken."
+rarity = "rare"
+boon = { guards = 1, value = 150 }
+
+[[mark]]
+id = "warden"
+icon = "lock"
+name = "Trấn áp"
+name_en = "Warden"
+description = "Quân địch đứng sát quân này không đi được."
+description_en = "Enemy pieces next to the unit cannot move."
+rarity = "rare"
+boon = { paralyzes = true, value = 150 }
+
+[[mark]]
+id = "marshal"
+icon = "horse"
+name = "Thống lĩnh"
+name_en = "Marshal"
+description = "Quân của bạn đứng sát quân này đi thêm được như Mã."
+description_en = "Your pieces next to the unit may also move like a knight."
+rarity = "rare"
+boon = { grants = "knight", value = 120 }
+
+[[mark]]
+id = "cannoneer"
+icon = "cannon"
+name = "Pháo thủ"
+name_en = "Cannoneer"
+description = "Quân này ăn được như Pháo: theo hàng hay cột, nhảy qua đúng một quân."
+description_en = "The unit may capture like a cannon: along a file or a rank, over exactly one piece."
+rarity = "rare"
+
+[mark.boon]
+value = 150
+
+[[mark.boon.moves]]
+kind = "hop"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "capture"
+
+[[mark]]
+id = "blink"
+icon = "portal"
+name = "Dịch chuyển"
+name_en = "Blink"
+description = "Thay cho một nước đi, quân này hiện ra ở một ô trống bất kỳ."
+description_en = "As its move, the unit may appear on any empty square."
+rarity = "rare"
+
+[mark.boon]
+value = 200
+
+[[mark.boon.moves]]
+kind = "teleport"
+mode = "move"
+
+[[mark]]
+id = "cosmopolitan"
+icon = "banner"
+name = "Vạn tộc"
+name_en = "Cosmopolitan"
+description = "Quân này được tính vào mọi tộc."
+description_en = "The unit counts as a piece of every race."
+rarity = "rare"
+wild = "races"
+
+[[mark]]
+id = "polymath"
+icon = "book"
+name = "Đa hệ"
+name_en = "Polymath"
+description = "Quân này được tính vào mọi hệ."
+description_en = "The unit counts as a piece of every class."
+rarity = "rare"
+wild = "classes"
+
+[[mark]]
+id = "glass_tower"
+icon = "crystal"
+name = "Tháp pha lê"
+name_en = "Glass Tower"
+description = "Quân này đi thêm được như Xe. Bị ăn trong một trận thắng thì mất hẳn."
+description_en = "The unit may also move like a rook. Taken in a battle won, it is gone for good."
+rarity = "rare"
+brittle = true
+boon = { moves_of = "rook", value = 400 }
+
+[[mark]]
+id = "cataclysm"
+icon = "meteor"
+name = "Đại họa"
+name_en = "Cataclysm"
+description = "Khi chết, quân này nổ: mọi quân trong hai ô quanh nó chết theo."
+description_en = "When it dies the unit blows up: every piece two squares around dies too."
+rarity = "rare"
+boon = { explodes = 2, value = 80 }

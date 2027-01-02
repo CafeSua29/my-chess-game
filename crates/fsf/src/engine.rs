@@ -9,6 +9,9 @@ use std::sync::mpsc::{self, Receiver, RecvTimeoutError};
 use std::thread;
 use std::time::{Duration, Instant};
 
+/// How long the engine may take to say its name after it was started. Longer than an answer: on a very
+/// slow computer (seen in an emulated one) loading the program alone takes some ten seconds.
+const START_TIME: Duration = Duration::from_secs(30);
 /// How long the engine may take to answer a command that does no search.
 const ANSWER_TIME: Duration = Duration::from_secs(10);
 /// Extra time on top of a timed search before the engine counts as stuck.
@@ -101,6 +104,7 @@ pub enum System {
     Windows,
     Linux,
     MacOs,
+    Android,
 }
 
 impl System {
@@ -109,6 +113,8 @@ impl System {
         System::Windows
     } else if cfg!(target_os = "macos") {
         System::MacOs
+    } else if cfg!(target_os = "android") {
+        System::Android
     } else {
         System::Linux
     };
@@ -119,6 +125,7 @@ impl System {
             "win32" => Some(System::Windows),
             "linux" => Some(System::Linux),
             "darwin" => Some(System::MacOs),
+            "android" => Some(System::Android),
             _ => None,
         }
     }
@@ -141,6 +148,12 @@ impl Engine {
 
     /// [`Engine::start`] for a program that calls itself `name`; any other is refused.
     pub fn start_as(name: &str, binary: &Path, work_dir: &Path) -> Result<Engine, String> {
+        Engine::start_within(name, binary, work_dir, START_TIME)
+    }
+
+    /// The same, for a program that may take `patience` to answer: the first start on a computer that is
+    /// busy, or whose virus scanner reads the whole file first.
+    pub fn start_within(name: &str, binary: &Path, work_dir: &Path, patience: Duration) -> Result<Engine, String> {
         // On Unix a relative program path is looked up after the change of directory below, so
         // `--fsf ./fairy-stockfish` would be searched for in `work_dir`.
         let binary = &std::path::absolute(binary).unwrap_or_else(|_| binary.to_path_buf());
@@ -172,7 +185,7 @@ impl Engine {
         });
         let mut engine = Engine { child, stdin, lines };
         engine.send("uci")?;
-        let answer = engine.wait_for(|line| line == "uciok", ANSWER_TIME)?;
+        let answer = engine.wait_for(|line| line == "uciok", patience)?;
         if !answer.iter().any(|line| line.starts_with(&format!("id name {name}"))) {
             return Err(format!("the program is not {name}"));
         }

@@ -6,6 +6,7 @@ symbol = "V"
 glyph = "Sm"
 value = 300
 family = "rogue"
+traits = ["human", "ranger"]
 icon = "spear"
 
 [[moves]]

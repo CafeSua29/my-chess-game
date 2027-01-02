@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the app lets others read, one file at a time: those the player shares or copies. -->
+<paths>
+    <cache-path
+        name="shared"
+        path="shared/" />
+</paths>

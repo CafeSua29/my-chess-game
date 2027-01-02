@@ -6,6 +6,7 @@ symbol = "N"
 glyph = "Wh"
 value = 400
 family = "legion"
+traits = ["beast", "rider"]
 icon = "horse"
 pushes = true
 

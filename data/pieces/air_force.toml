@@ -6,6 +6,7 @@ name_en = "Air Force"
 symbol = "F"
 value = 400
 family = "commander"
+traits = ["construct", "rider"]
 icon = "air_force"
 # "flying": over the rocks and the water of other games' maps too (roadmap 30).
 tags = ["aircraft", "flying"]

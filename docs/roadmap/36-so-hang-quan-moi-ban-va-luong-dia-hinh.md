@@ -6,8 +6,8 @@ User yêu cầu (22/12/2026), không cần chốt: "làm nốt các việc để
 
 | Việc | Kết quả | Luật |
 |---|---|---|
-| 1. Số hàng quân trên mọi loại bàn | `ranks3` … `ranks7` có thêm trên bàn chữ thập, lục giác, và bàn của cờ khác (cờ tướng, janggi, shogi, chu shogi, makruk, shatranj, courier, Capablanca, Tam Quốc) khi bàn đủ sâu. Ba bàn mới đủ sâu: `cross-16`, `cross-16-3`, `hex-15` | [game.md](../rules/game.md#cách-ghép) |
-| 2. Hàng Tốt ngẫu nhiên trên mọi loại bàn | `front` có trên bàn lục giác (họ quân mới `hex_light`, 5 quân) và bàn của cờ khác, trừ `minishogi` và `commander` | [game.md](../rules/game.md#cách-ghép), [pieces.md](../rules/pieces.md) |
+| 1. Số hàng quân trên mọi loại bàn | `ranks3` … `ranks7` có thêm trên bàn chữ thập, lục giác, và bàn của cờ khác (cờ tướng, janggi, shogi, chu shogi, makruk, shatranj, courier, Capablanca, Tam Quốc) khi bàn đủ sâu. Ba bàn mới đủ sâu: `cross-16`, `cross-16-3`, `hex-15` | [game.md](../rules/modes.md#cách-ghép) |
+| 2. Hàng Tốt ngẫu nhiên trên mọi loại bàn | `front` có trên bàn lục giác (họ quân mới `hex_light`, 5 quân) và bàn của cờ khác, trừ `minishogi` và `commander` | [game.md](../rules/modes.md#cách-ghép), [pieces.md](../rules/pieces.md) |
 | 3. Chỉnh lượng địa hình | Từng loại địa hình: không, ít, vừa, nhiều. Từng vật thể và cổng: 0 tới 3 mỗi bên. Dùng được khi đấu bot, nhiều người một máy và trong phòng online | [map.md](../rules/map.md#chỉnh-lượng-từng-thứ) |
 | Giao thức | v32: `Preparation.map`; `ModeInfo.portals` thành số; `ModeInfo.portals_move`; `ModeTile.part`, `ModeTile.needs`. File lưu vẫn `version` 8, PGN vẫn `Edition "35"` | [protocol.md](../protocol.md) |
 

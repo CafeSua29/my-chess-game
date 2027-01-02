@@ -1,0 +1,89 @@
+id = "soldier"
+axis = "class"
+order = 1
+name = "Lính"
+name_en = "Soldiers"
+description = "Quân nhẹ đi đầu hàng."
+description_en = "Light troops of the front line."
+icon = "sword"
+
+[[tiers]]
+count = 2
+description = "Lính lùi chéo được một ô (không ăn)."
+description_en = "Soldiers may step one square diagonally back (without capturing)."
+
+[tiers.boon]
+value = 10
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, -1]]
+symmetry = "mirror"
+mode = "move"
+
+[[tiers]]
+count = 4
+description = "Lính tiến chéo được một ô (không ăn)."
+description_en = "Soldiers may step one square diagonally forward (without capturing)."
+
+[tiers.boon]
+value = 20
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "move"
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Lính lùi chéo qua góc được một ô (không ăn)."
+description_en = "Soldiers may step back across a corner (without capturing)."
+
+[hexagon.boon]
+value = 10
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[-1, -1], [1, -2]]
+mode = "move"
+
+[[hexagon]]
+count = 4
+description = "Lính đi và ăn được một ô ngang qua góc."
+description_en = "Soldiers may step sideways across a corner, capturing as well."
+
+[hexagon.boon]
+value = 25
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[2, -1], [-2, 1]]
+
+# On the board of Cờ Tư Lệnh, whose troops take new ways to move and shoot, and no skills.
+[[commander]]
+count = 2
+description = "Lính tiến thẳng được đúng hai ô, qua đầu quân khác (không ăn)."
+description_en = "Soldiers may jump exactly two squares straight ahead, over other pieces (without capturing)."
+
+[commander.boon]
+value = 15
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[0, 2]]
+mode = "move"
+
+[[commander]]
+count = 4
+description = "Lính bắn được quân cách đúng hai ô ngay trước mặt, kể cả có quân chắn giữa."
+description_en = "Soldiers may shoot a piece exactly two squares straight ahead, over anything in between."
+
+[commander.boon]
+value = 30
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[0, 2]]
+mode = "capture"

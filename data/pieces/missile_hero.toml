@@ -8,6 +8,7 @@ name_en = "Heroic Missile"
 symbol = "R"
 value = 300
 family = "commander"
+traits = ["construct", "ranger"]
 icon = "missile_hero"
 tags = ["land", "heavy"]
 flak = [2, 1]

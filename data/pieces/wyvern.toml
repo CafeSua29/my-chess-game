@@ -6,7 +6,8 @@ symbol = "Y"
 glyph = "Wv"
 value = 700
 family = "original"
-icon = "dragon"
+traits = ["dragon", "rider"]
+icon = "wyvern"
 tags = ["flying"]
 
 [[moves]]

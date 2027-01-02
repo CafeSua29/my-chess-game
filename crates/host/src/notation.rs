@@ -4,7 +4,7 @@
 
 use chess_core::{
     AMBUSH_ACTION, Color, DUCK_ACTION, FLIP_ACTION, GameState, LIFT_ACTION, Move, MoveEvent, Outcome, PASS_ACTION,
-    PlayerView, STOP_ACTION, Square, Variant, ViewCell, WinReason,
+    PlayerView, STOP_ACTION, Square, Variant, VariantInfo, ViewCell, WinReason,
 };
 
 use crate::wxf;
@@ -28,6 +28,15 @@ pub struct Step {
     pub piece: String,
     /// The move in the Vietnamese way of xiangqi ([`crate::wxf::in_vietnamese`]).
     pub traditional: Option<String>,
+}
+
+/// `variant` as the interface is told of it. Its files are counted where the whole list of moves is
+/// written by them too ([`Step::traditional`]): nothing hidden, and no move WXF has no name for.
+pub fn info(variant: &Variant) -> VariantInfo {
+    VariantInfo {
+        counted_files: !variant.has_secrets() && wxf::names_all(variant),
+        ..variant.info()
+    }
 }
 
 /// Describes the move of `event`. `before` is the game before it, `legal` the moves the mover had
@@ -59,7 +68,7 @@ pub fn describe(
         });
     }
     if mv.action.as_deref() == Some(AMBUSH_ACTION) {
-        let text = format!("({}{})", letter(kind.symbol), mv.from);
+        let text = format!("({}{})", letter(kind.letter), mv.from);
         return Some(Step {
             own: text.clone(),
             truth: text,
@@ -71,10 +80,10 @@ pub fn describe(
 
     // A covered piece turned up (banqi, roadmap 46): "c3(H)", in small letters when it is Black's.
     if mv.action.as_deref() == Some(FLIP_ACTION) {
-        let shown = event.turned_up.map_or(kind.symbol, |real| variant.kind(real).symbol);
+        let shown = event.turned_up.map_or(kind.letter, |real| variant.kind(real).letter);
         let theirs = after.board.get(mv.to).is_some_and(|piece| piece.color == Color::Black);
         let shown = if theirs { shown.to_ascii_lowercase() } else { shown };
-        let text = format!("{}({shown}){}", mv.to, suffix(variant, after, event.color));
+        let text = format!("{}({shown}){}", mv.to, suffix(variant, after, event.color, event.color));
         return Some(Step {
             own: text.clone(),
             truth: text,
@@ -109,17 +118,32 @@ pub fn describe(
         });
     }
 
-    let mut suffix = suffix(variant, after, event.color).to_string();
-    // What the piece was that moved face down (roadmap 44): "Ra4(N)". Other programs read that as a
-    // comment.
-    if let Some(real) = event.turned_up {
-        suffix.insert_str(0, &format!("({})", letter(variant.kind(real).symbol)));
-    }
-    if variant.has_combined_arms() && (mv.is_fire() || variant.moves_as_a_unit(event.piece)) {
-        let text = unit_body(variant, before, legal, after, event) + &suffix;
+    // An item used on a square (roadmap 51): "lightning@e4". One used on a square where a concealed
+    // piece stood did nothing: the opponent only learns that their piece was found.
+    if mv.is_use() {
+        let text = format!("{}@{}", mv.promotion.as_deref().unwrap_or_default(), mv.to);
         return Some(Step {
             own: text.clone(),
             truth: text,
+            public: public && event.revealed.is_none(),
+            piece,
+            traditional: None,
+        });
+    }
+
+    // What the piece was that moved face down (roadmap 44): "Ra4(N)". Other programs read that as a
+    // comment.
+    let turned = event
+        .turned_up
+        .map_or_else(String::new, |real| format!("({})", letter(variant.kind(real).letter)));
+    // The mover and the one to move next may see different checks: a piece in ambush gives no warning.
+    let [mut own_end, mut true_end] =
+        [event.color, after.to_move].map(|reader| turned.clone() + suffix(variant, after, event.color, reader));
+    if variant.has_combined_arms() && (mv.is_fire() || variant.moves_as_a_unit(event.piece)) {
+        let text = unit_body(variant, before, legal, after, event);
+        return Some(Step {
+            own: format!("{text}{own_end}"),
+            truth: format!("{text}{true_end}"),
             public,
             piece,
             traditional: None,
@@ -127,15 +151,16 @@ pub fn describe(
     }
     // A piece of another game with ways of its own (roadmap 40) is written as in its game.
     if new_hero(after, event) {
-        suffix.insert(0, '^');
+        own_end.insert(0, '^');
+        true_end.insert(0, '^');
     }
     if mv.is_drop() {
         // A drop on a square where a concealed piece stood did not happen: the opponent only
         // learns that their piece was found.
-        let text = format!("{}@{}{suffix}", letter(kind.symbol), mv.to);
+        let text = format!("{}@{}", letter(kind.letter), mv.to);
         return Some(Step {
-            own: text.clone(),
-            truth: text,
+            own: format!("{text}{own_end}"),
+            truth: format!("{text}{true_end}"),
             public: public && event.revealed.is_none(),
             piece,
             traditional: None,
@@ -149,29 +174,28 @@ pub fn describe(
     });
     // Castling as in Chess960 names the square of the rook, which may be anything to the king.
     if let Some(castled) = fischer_castling(variant, before, after, event) {
-        let text = format!("{castled}{suffix}");
         return Some(Step {
-            own: text.clone(),
-            truth: text,
+            own: format!("{castled}{own_end}"),
+            truth: format!("{castled}{true_end}"),
             public,
             piece,
             traditional: None,
         });
     }
-    let own = format!("{}{suffix}", body(variant, before, legal, event, mv.to, seen_capture));
+    let own = format!("{}{own_end}", body(variant, before, legal, event, mv.to, seen_capture));
     // Where the piece really went: the far end of a portal, or where a hidden piece stopped it.
     let truth = if event.landed == mv.to {
         format!(
-            "{}{suffix}",
+            "{}{true_end}",
             body(variant, before, legal, event, mv.to, event.captured.is_some())
         )
     } else if event.landed != mv.from {
         format!(
-            "{}{suffix}",
+            "{}{true_end}",
             body(variant, before, legal, event, event.landed, event.captured.is_some())
         )
     } else if shot(event) {
-        format!("{}{suffix}", body(variant, before, legal, event, mv.to, true))
+        format!("{}{true_end}", body(variant, before, legal, event, mv.to, true))
     } else {
         // Stopped before its first step: it did not move.
         in_place(variant, event)
@@ -196,7 +220,7 @@ fn shot(event: &MoveEvent) -> bool {
 
 /// The text of a piece that did not leave its square.
 fn in_place(variant: &Variant, event: &MoveEvent) -> String {
-    format!("{}{}", letter(variant.kind(event.piece).symbol), event.mv.from)
+    format!("{}{}", letter(variant.kind(event.piece).letter), event.mv.from)
 }
 
 /// What a shot was written as in a game copied before roadmap 40: like a piece that was stopped.
@@ -244,13 +268,24 @@ fn body(variant: &Variant, before: &GameState, legal: &[Move], event: &MoveEvent
         return if to.file > from.file { "O-O" } else { "O-O-O" }.to_string();
     }
     let mut text = String::new();
-    if is_pawn(kind.symbol) {
-        if capture {
-            text.push(file_char(from.file));
+    if is_pawn(kind.letter) {
+        // With the bonuses of an army (roadmap 52) two pawns may go to one square, from one file too.
+        let which = match variant.synergy() {
+            Some(_) => disambiguation(variant, before, legal, event, to),
+            None => String::new(),
+        };
+        let file = file_char(from.file).to_string();
+        if !capture {
+            text.push_str(&which);
+        } else if which.is_empty() || which == file {
+            text.push_str(&file);
+            text.push('x');
+        } else {
+            text.push_str(&from.to_string());
             text.push('x');
         }
     } else {
-        text.push_str(&letter(kind.symbol));
+        text.push_str(&letter(kind.letter));
         text.push_str(&disambiguation(variant, before, legal, event, to));
         if capture {
             text.push('x');
@@ -259,7 +294,7 @@ fn body(variant: &Variant, before: &GameState, legal: &[Move], event: &MoveEvent
     text.push_str(&to.to_string());
     if let Some(promoted) = event.promoted_to {
         text.push('=');
-        text.push_str(&letter(variant.kind(promoted).symbol));
+        text.push_str(&letter(variant.kind(promoted).letter));
     }
     text
 }
@@ -272,7 +307,7 @@ fn body(variant: &Variant, before: &GameState, legal: &[Move], event: &MoveEvent
 fn unit_body(variant: &Variant, before: &GameState, legal: &[Move], after: &GameState, event: &MoveEvent) -> String {
     let mut text: String = std::iter::once(event.piece)
         .chain(event.cargo.iter())
-        .map(|kind| letter(variant.kind(kind).symbol))
+        .map(|kind| letter(variant.kind(kind).letter))
         .collect();
     text.push_str(&disambiguation(variant, before, legal, event, event.mv.to));
     if event.boarded {
@@ -302,10 +337,12 @@ fn file_char(file: u8) -> char {
     char::from(b'a' + file)
 }
 
-/// The file, the rank or both of the starting square, when another piece of the same kind could
-/// have gone to the same square.
+/// The file, the rank or both of the starting square, when another piece written with the same letter
+/// could have gone to the same square.
 fn disambiguation(variant: &Variant, before: &GameState, legal: &[Move], event: &MoveEvent, to: Square) -> String {
     let from = event.mv.from;
+    // Two kinds may be written with one letter: a piece and what an army made of it.
+    let written = variant.kind(event.piece).letter;
     // The piece a move displaces: the one it names (first) when it leaves a stack.
     let mover = |mv: &Move| match mv.unit_ids().next() {
         Some(unit) => variant.kind_by_id(unit),
@@ -314,7 +351,7 @@ fn disambiguation(variant: &Variant, before: &GameState, legal: &[Move], event: 
     let rivals: Vec<Square> = legal
         .iter()
         .filter(|other| !other.is_in_place() && other.to == to && other.from != from)
-        .filter(|other| mover(other) == Some(event.piece))
+        .filter(|other| mover(other).is_some_and(|kind| variant.kind(kind).letter == written))
         .map(|other| other.from)
         .collect();
     if rivals.is_empty() {
@@ -328,15 +365,16 @@ fn disambiguation(variant: &Variant, before: &GameState, legal: &[Move], event: 
     }
 }
 
-/// "#" for a move that wins the game, "+" for a check (only `checkmate` variants have checks).
-fn suffix(variant: &Variant, after: &GameState, mover: Color) -> &'static str {
+/// "#" for a move that wins the game, "+" for a check (only `checkmate` variants have checks) as far
+/// as `reader` can see one.
+fn suffix(variant: &Variant, after: &GameState, mover: Color, reader: Color) -> &'static str {
     match after.outcome {
         Some(Outcome::Win {
             winner,
             reason: WinReason::Checkmate | WinReason::RoyalCaptured | WinReason::GroupLost | WinReason::BareKing,
         }) if winner == mover => "#",
         Some(_) => "",
-        None if after.to_move != mover && after.in_check(variant) => "+",
+        None if after.to_move != mover && after.check_seen_by(variant, reader) => "+",
         None => "",
     }
 }

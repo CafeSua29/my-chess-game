@@ -5,6 +5,7 @@ name_en = "Hex Grand Leaper"
 symbol = "G"
 value = 900
 family = "hex_legion"
+traits = ["beast", "rider"]
 icon = "frog"
 
 [[moves]]

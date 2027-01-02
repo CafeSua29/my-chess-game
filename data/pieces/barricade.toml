@@ -6,6 +6,7 @@ symbol = "B"
 glyph = "Bd"
 value = 100
 family = "original"
+traits = ["construct", "guardian"]
 icon = "wall"
 immobile = true
 only_royal_captures = true

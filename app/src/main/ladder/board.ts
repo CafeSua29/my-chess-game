@@ -66,7 +66,10 @@ export class Board {
 
   /** What to listen to. */
   get topics(): string[] {
-    const asked = this.book.me && this.book.describe()?.listed ? Object.keys(this.book.standings()).map((ladder) => `${WHO_TOPIC}/${ladder}`) : [];
+    const asked =
+      this.book.me && this.book.describe()?.listed
+        ? Object.keys(this.book.standings()).map((ladder) => `${WHO_TOPIC}/${ladder}`)
+        : [];
     return this.ladder ? [`${CARD_TOPIC}/${this.ladder}/+`, ...asked] : asked;
   }
 
@@ -131,7 +134,14 @@ export class Board {
     const own = book.me?.player;
     const season = span === 'now' ? seasonOf(now) : seasonBefore(seasonOf(now));
     const rows: BoardEntry[] = [];
-    const add = (player: string, name: string, at: number, standing: Standing, games: readonly LadderGame[], more: boolean): void => {
+    const add = (
+      player: string,
+      name: string,
+      at: number,
+      standing: Standing,
+      games: readonly LadderGame[],
+      more: boolean,
+    ): void => {
       const then = span === 'all' ? { standing, games } : standingIn(player, games, standing, season);
       if (!then) return;
       rows.push({
@@ -142,18 +152,24 @@ export class Board {
         games: span === 'all' ? standing.games : then.games.length,
         // A season that began before the first game shown.
         more: span !== 'all' && more && then.games[0] === games[0],
-        opponents: new Set(then.games.slice(-TAIL).map((game) => game.contract[otherSide(sideOf(game.contract, player) ?? 'white')].player)).size,
+        opponents: new Set(
+          then.games
+            .slice(-TAIL)
+            .map((game) => game.contract[otherSide(sideOf(game.contract, player) ?? 'white')].player),
+        ).size,
         at,
         you: player === own,
       });
     };
     for (const card of span === 'last' ? book.finalsOf(ladder) : book.cardsOf(ladder)) {
-      if (card.player === own || book.isBlocked(card.player) || (span === 'all' && now - card.at >= MAX_AGE_MS)) continue;
+      if (card.player === own || book.isBlocked(card.player) || (span === 'all' && now - card.at >= MAX_AGE_MS))
+        continue;
       add(card.player, card.name, card.at, card.standing, card.tail, card.standing.games > card.tail.length);
     }
     // The player's own row is as it stands here, listed or not.
     const mine = book.standing(ladder);
-    if (own !== undefined && mine.games > 0) add(own, book.name, now, mine, book.gamesOf(ladder), mine.games > book.gamesOf(ladder).length);
+    if (own !== undefined && mine.games > 0)
+      add(own, book.name, now, mine, book.gamesOf(ladder), mine.games > book.gamesOf(ladder).length);
     const sure = (entry: BoardEntry): number => (entry.standing.rd <= PROVISIONAL_RD ? 0 : 1);
     return rows
       .sort((a, b) => sure(a) - sure(b) || b.standing.rating - a.standing.rating || (a.player < b.player ? -1 : 1))
@@ -166,7 +182,8 @@ export class Board {
 
   private answer(ladder: string): void {
     const now = Date.now();
-    if (now - (this.answered.get(ladder) ?? 0) < ANSWER_AGAIN_MS || !LADDERS.some((entry) => entry.id === ladder)) return;
+    if (now - (this.answered.get(ladder) ?? 0) < ANSWER_AGAIN_MS || !LADDERS.some((entry) => entry.id === ladder))
+      return;
     this.answered.set(ladder, now);
     setTimeout(() => this.announce(ladder), Math.random() * ANSWER_WITHIN_MS);
   }
@@ -187,11 +204,25 @@ export class Board {
   private take(topic: string, player: string, text: string): boolean {
     const value = readJson(text);
     const ladder = this.ladder;
-    if (!ladder || !isFields(value) || value.player !== player || value.ladder !== ladder || topic !== cardTopic(ladder, player)) return false;
+    if (
+      !ladder ||
+      !isFields(value) ||
+      value.player !== player ||
+      value.ladder !== ladder ||
+      topic !== cardTopic(ladder, player)
+    )
+      return false;
     const known = this.book.cardsOf(ladder).find((card) => card.player === player);
     if (value.t === 'gone') {
       const { sig, ...signed } = value;
-      if (!known || typeof value.at !== 'number' || value.at < known.at || !isBytes(sig, SIGNATURE_BYTES) || !verify(player, 'card', signed, sig)) return false;
+      if (
+        !known ||
+        typeof value.at !== 'number' ||
+        value.at < known.at ||
+        !isBytes(sig, SIGNATURE_BYTES) ||
+        !verify(player, 'card', signed, sig)
+      )
+        return false;
       this.book.dropCard(ladder, player);
       return true;
     }

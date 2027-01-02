@@ -6,7 +6,8 @@ name_en = "Hex Dabbaba"
 symbol = "D"
 value = 140
 family = "hex_light"
-icon = "siege"
+traits = ["construct", "soldier"]
+icon = "siege_tower"
 
 [[moves]]
 kind = "leap"

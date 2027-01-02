@@ -95,7 +95,9 @@ describe('the account', () => {
   it('does not believe a file whose rating was written by hand', async () => {
     const [ann, bob] = [await person('An'), await person('Bình')];
     play(ann.book, bob.book, 'white');
-    const saved = JSON.parse(JSON.stringify(ann.accounts.value)) as { chains: Record<string, { standing: { rating: number } }> };
+    const saved = JSON.parse(JSON.stringify(ann.accounts.value)) as {
+      chains: Record<string, { standing: { rating: number } }>;
+    };
     saved.chains.standard.standing.rating = 2800;
     const book = new Book(memoryStore(saved), memoryStore(), box());
     await book.load();
@@ -183,7 +185,14 @@ describe('games', () => {
     play(ann.book, bob.book, 'white', 'fog');
     const [mine] = ann.book.pastGames();
     const [theirs] = bob.book.pastGames();
-    expect(mine).toMatchObject({ ladder: 'fog', side: 'white', result: 'win', before: 1200, opponentRating: 1200, opponent: { name: 'Bình' } });
+    expect(mine).toMatchObject({
+      ladder: 'fog',
+      side: 'white',
+      result: 'win',
+      before: 1200,
+      opponentRating: 1200,
+      opponent: { name: 'Bình' },
+    });
     expect(theirs).toMatchObject({ side: 'black', result: 'loss', before: 1200 });
     expect(mine.after - 1200).toBe(1200 - theirs.after);
     expect(ann.book.standing('fog').last).toBe(bob.book.standing('fog').last);
@@ -212,7 +221,9 @@ describe('games', () => {
     const [ann, bob] = [await person('An'), await person('Bình')];
     const contract = contractOf(ann.book, bob.book);
     play(ann.book, bob.book, 'white');
-    expect(() => ann.book.begin({ contract, start: startOf(contract, ann.book.me!, bob.book.me!) })).toThrow('as it stands');
+    expect(() => ann.book.begin({ contract, start: startOf(contract, ann.book.me!, bob.book.me!) })).toThrow(
+      'as it stands',
+    );
   });
 
   it('knows whom the player does not want to meet', async () => {
@@ -242,9 +253,21 @@ describe('seasons', () => {
     expect(rest).toEqual([]);
     expect(last).toMatchObject({ season: '2025-3', games: 3, wins: 2, draws: 0, losses: 1, from: 1200, to: then });
     expect(last.best).toBeGreaterThan(last.to);
-    expect(now).toMatchObject({ season: '2025-4', games: 2, wins: 1, draws: 1, losses: 0, from: then, to: ann.book.standing('standard').rating });
+    expect(now).toMatchObject({
+      season: '2025-4',
+      games: 2,
+      wins: 1,
+      draws: 1,
+      losses: 0,
+      from: then,
+      to: ann.book.standing('standard').rating,
+    });
     // The newest first, and in it the kind played most.
-    expect(ann.book.seasons().map((record) => `${record.season} ${record.ladder}`)).toEqual(['2025-4 standard', '2025-4 fog', '2025-3 standard']);
+    expect(ann.book.seasons().map((record) => `${record.season} ${record.ladder}`)).toEqual([
+      '2025-4 standard',
+      '2025-4 fog',
+      '2025-3 standard',
+    ]);
     expect(bob.book.seasons().at(-1)).toMatchObject({ season: '2025-3', wins: 1, losses: 2 });
 
     // They come back from the file; one from before there were seasons is worked out from its games.

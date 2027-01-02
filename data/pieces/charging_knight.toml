@@ -5,6 +5,7 @@ symbol = "N"
 glyph = "CN"
 value = 330
 family = "fairy"
+traits = ["human", "rider"]
 icon = "horse"
 
 [[moves]]

@@ -5,6 +5,7 @@ symbol = "D"
 glyph = "犬"
 value = 90
 family = "shogi"
+traits = ["beast", "soldier"]
 
 [[moves]]
 kind = "leap"

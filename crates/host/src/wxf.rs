@@ -175,6 +175,20 @@ enum Which {
     Other,
 }
 
+/// The board whose files WXF counts: 9 of them, and 10 ranks.
+fn has_the_board(variant: &Variant) -> bool {
+    variant.width == 9 && variant.height == 10
+}
+
+fn letter_of(id: &str) -> Option<char> {
+    LETTERS.iter().find(|(wxf, _)| *wxf == id).map(|&(_, letter)| letter)
+}
+
+/// Whether no move of `variant` is without a name here: its board, and a letter for every piece.
+pub fn names_all(variant: &Variant) -> bool {
+    has_the_board(variant) && variant.kinds().iter().all(|kind| letter_of(&kind.id).is_some())
+}
+
 /// What a move is called: the piece, the file it leaves, where it stands among its like, the way it
 /// goes and the last figure.
 struct Named {
@@ -191,12 +205,11 @@ struct Named {
 /// `None` for a variant not on a board of 9 files and 10 ranks, a piece without a letter, or what is
 /// no move on the board.
 fn named(variant: &Variant, state: &GameState, mv: &Move) -> Option<Named> {
-    if variant.width != 9 || variant.height != 10 || mv.action.is_some() || mv.from == mv.to {
+    if !has_the_board(variant) || mv.action.is_some() || mv.from == mv.to {
         return None;
     }
     let piece = state.board.get(mv.from)?;
-    let id = &variant.kind(piece.kind).id;
-    let &(_, letter) = LETTERS.iter().find(|(wxf, _)| wxf == id)?;
+    let letter = letter_of(&variant.kind(piece.kind).id)?;
     let red = piece.color == Color::White;
     // Files from each player's right hand, ranks forward from each player's side.
     let file = |square: Square| {

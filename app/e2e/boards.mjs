@@ -8,7 +8,7 @@
 // Usage: node app/e2e/boards.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { launchApp, outDir, rerunUnderXvfb } from './launch.mjs';
+import { launchApp, openPage, outDir, rerunUnderXvfb, showStep, unfold } from './launch.mjs';
 
 const TIMEOUT_MS = 420_000;
 const shotsDir = path.join(outDir, 'boards');
@@ -52,12 +52,12 @@ async function scenario(app) {
 
   /** The first step of the setup, whether or not a game is on the board. */
   const openGames = async () => {
-    await page.click('[data-nav="play"]');
+    await openPage(page, 'play');
     if ((await count('[data-tab="setup"]')) > 0) await page.click('[data-tab="setup"]');
     await page.click('button[data-step="game"]');
   };
   const go = async (name) => {
-    await page.click(`button[data-step="${name}"]`);
+    await showStep(page, name);
     await page.waitForSelector(`[data-setup-step="${name}"]`);
   };
   /** Chess on another board, up to the step that sets the pieces out. */
@@ -77,7 +77,7 @@ async function scenario(app) {
     await page.click('.setup button[data-color="White"]');
     await page.selectOption('select[name="clock"]', 'none');
     if (seed !== undefined) {
-      await page.click('details.advanced:not(.seat-bots) summary');
+      await unfold(page, 'details.advanced:not(.seat-bots)');
       await page.fill('details.advanced:not(.seat-bots) input', seed);
     }
     await page.click('button.start-game');
@@ -110,7 +110,7 @@ async function scenario(app) {
   };
   const water = '.stage .board.kingdoms .square:is(.tile-river_east, .tile-river_west)';
 
-  await page.waitForSelector('[data-menu="puzzles"]', { timeout: 30_000 });
+  await page.waitForSelector('[data-menu="games"]', { timeout: 30_000 });
 
   // ---------- positions ----------
   await prepareOn('hex-11', 2);
@@ -123,7 +123,10 @@ async function scenario(app) {
   await checked(4);
   await shot('01-position-hexagon.png');
   await start();
-  check((await count('.stage .board.hex')) === 1 && (await count('.stage .board .piece')) === 4, 'position: a game on a hexagon starts from it');
+  check(
+    (await count('.stage .board.hex')) === 1 && (await count('.stage .board .piece')) === 4,
+    'position: a game on a hexagon starts from it',
+  );
   await press('b6');
   await page.waitForSelector('.stage [data-square="j6"].capture');
   await shot('02-position-hexagon-game.png');
@@ -141,7 +144,10 @@ async function scenario(app) {
   await checked(6);
   await shot('03-position-kingdoms.png');
   await start();
-  check((await count('.stage .board.kingdoms')) === 1 && (await count('.stage .board .piece')) === 6, 'position: a game of three kingdoms starts from it');
+  check(
+    (await count('.stage .board.kingdoms')) === 1 && (await count('.stage .board .piece')) === 6,
+    'position: a game of three kingdoms starts from it',
+  );
   step('a position set up by hand on the board of three kingdoms');
 
   // ---------- an army on a hexagon ----------
@@ -156,7 +162,10 @@ async function scenario(app) {
   const brought = await count('.builder .board .piece');
   await page.click('[data-others="same"]');
   await start();
-  check((await count('.stage .board.hex')) === 1 && (await count('.stage .board .piece.white')) === brought, 'army: the army built for a hexagon stands on it');
+  check(
+    (await count('.stage .board.hex')) === 1 && (await count('.stage .board .piece.white')) === brought,
+    'army: the army built for a hexagon stands on it',
+  );
   await shot('05-army-hexagon-game.png');
   step('an army built for a hexagon, and the bot brought the same');
 
@@ -187,13 +196,16 @@ async function scenario(app) {
     const [from, to] = round % 2 ? ['a2', 'a1'] : ['a1', 'a2'];
     await move(from, to);
   }
-  check((await count(water)) === 18, `red cliffs: the banks are flooded after thirty moves, found ${await count(water)}`);
+  check(
+    (await count(water)) === 18,
+    `red cliffs: the banks are flooded after thirty moves, found ${await count(water)}`,
+  );
   await shot('07-red-cliffs.png');
   step('Trận Xích Bích: the banks of the three kingdoms are flooded after thirty moves');
 
   // ---------- boards of other shapes (roadmap 40) ----------
   const holes = '.stage .board .square.hole';
-  const onBoard = async (board, sides, rules = [], seed = '5') => {
+  const onBoard = async (board, sides, rules = []) => {
     await openGames();
     await page.click('[data-game="chess"]');
     await page.waitForSelector('[data-setup-step="level"]');
@@ -216,12 +228,21 @@ async function scenario(app) {
   check((await count(holes)) === 60, `diamond: fifteen squares cut from every corner, found ${await count(holes)}`);
   // Every row and column is named, on the first square that is there.
   const labels = async (kind) => (await page.locator(`.stage .board .coord.${kind}`).allTextContents()).join(' ');
-  check((await labels('rank')) === '12 11 10 9 8 7 6 5 4 3 2 1', `diamond: all the ranks are named, found "${await labels('rank')}"`);
-  check((await labels('file')).split(' ').sort().join('') === 'abcdefghijkl', `diamond: all the files are named, found "${await labels('file')}"`);
+  check(
+    (await labels('rank')) === '12 11 10 9 8 7 6 5 4 3 2 1',
+    `diamond: all the ranks are named, found "${await labels('rank')}"`,
+  );
+  check(
+    (await labels('file')).split(' ').sort().join('') === 'abcdefghijkl',
+    `diamond: all the files are named, found "${await labels('file')}"`,
+  );
   await shot('11-diamond.png');
   await onBoard('ring-12', 2);
   await start({ seed: '5' });
-  check((await count(holes)) === 24, `ring: a hole of twelve squares, and three at every corner, found ${await count(holes)}`);
+  check(
+    (await count(holes)) === 24,
+    `ring: a hole of twelve squares, and three at every corner, found ${await count(holes)}`,
+  );
   await shot('12-ring.png');
   await onBoard('octagon-14', 4);
   await go('board');
@@ -251,7 +272,10 @@ async function scenario(app) {
   await shot('26-round-position.png');
   await start({ seed: '5' });
   check((await count('.stage .board.round')) === 1, 'round: a board of rings and sectors');
-  check((await count('.stage .board .square')) === 68, `round: 72 cells but for two gaps of two, found ${await count('.stage .board .square')}`);
+  check(
+    (await count('.stage .board .square')) === 68,
+    `round: 72 cells but for two gaps of two, found ${await count('.stage .board .square')}`,
+  );
   await press('b3');
   // Inwards, over the middle, and out again in the sector across.
   await page.waitForSelector('.stage [data-square="k2"].capture');
@@ -276,7 +300,10 @@ async function scenario(app) {
   await shot('30-round-terrain.png');
   await onBoard('round-20-4', 4, ['fog']);
   await start({ seed: '5' });
-  check((await count('.stage .board .piece')) === 12, `round: only the own army of twelve shows in the fog, found ${await count('.stage .board .piece')}`);
+  check(
+    (await count('.stage .board .piece')) === 12,
+    `round: only the own army of twelve shows in the fog, found ${await count('.stage .board .piece')}`,
+  );
   check((await count('.stage .board .square.fog')) > 40, 'round: most of the board lies in the fog');
   await shot('31-round-fog-four.png');
   step('round boards: over the middle, a promotion at the far rim, terrain, and four players in the fog');
@@ -294,8 +321,8 @@ async function scenario(app) {
   // ---------- Byzantine chess (roadmap 43) ----------
   // Two pawns of White went round the ring opposite ways and block each other: Black lifts them, at
   // no cost, and then moves. Everybody else still stands, so the game goes on.
-  await page.click('[data-nav="home"]');
-  await page.click('[data-menu="import"]');
+  await openPage(page, 'saves');
+  await page.click('.import-game');
   await page.fill(
     'textarea[name="import-text"]',
     '[VariantId "byzantine"]\n\nTb3 Lj1 Ta3 Lo1 Tp3 o2 Txo2 No3 Txn3 Tj4 Tm3+ Kk4 Tl3+ Kl4 Txk2 Ll3 g2 Tj1 h2 Ti1 i2 Th1 j2 *',
@@ -321,9 +348,13 @@ async function scenario(app) {
   step('Byzantine chess: two pawns that block each other are lifted, and the turn goes on');
 
   // The guide draws every board in its own shape, not as a grid.
-  await page.click('[data-nav="guide"]');
+  await openPage(page, 'guide');
   await page.click('[data-guide-tab="maps"]');
-  for (const [id, shape, cells] of [['circular', 'round', 64], ['scattered-hex', 'hex', 91], ['red-cliffs', 'kingdoms', 135]]) {
+  for (const [id, shape, cells] of [
+    ['circular', 'round', 64],
+    ['scattered-hex', 'hex', 91],
+    ['red-cliffs', 'kingdoms', 135],
+  ]) {
     await page.click(`button[data-map="${id}"]`);
     await page.waitForSelector(`.mini-board.${shape}[data-variant="${id}"]`);
     const drawn = await count('.map-page .mini-board .square');
@@ -342,14 +373,23 @@ async function scenario(app) {
   await start({ seed: '5' });
   await page.waitForSelector('.board[data-variant="xiangqi-facedown"]');
   check((await count(down)) === 30, `facedown: all but the two generals lie face down, found ${await count(down)}`);
-  check((await count('.stage .board .piece[data-kind="general"]:not([data-facedown])')) === 2, 'facedown: the generals lie up');
-  check((await count('[data-facedown-panel] [data-under]')) === 2, 'facedown: what is left to turn up is listed for both sides');
+  check(
+    (await count('.stage .board .piece[data-kind="general"]:not([data-facedown])')) === 2,
+    'facedown: the generals lie up',
+  );
+  check(
+    (await count('[data-facedown-panel] [data-under]')) === 2,
+    'facedown: what is left to turn up is listed for both sides',
+  );
   await page.hover('.stage [data-square="b3"]');
   await page.waitForSelector('.piece-inspector[data-inspect="cannon"] [data-under]');
   await shot('37-facedown-xiangqi.png');
   // The soldier's square: it goes one step like a soldier, and shows what it is.
   await move('e4', 'e5');
-  check((await count('.stage [data-square="e5"] .piece[data-facedown]')) === 0, 'facedown: the piece that moved is turned up');
+  check(
+    (await count('.stage [data-square="e5"] .piece[data-facedown]')) === 0,
+    'facedown: the piece that moved is turned up',
+  );
   check((await count(down)) === 28, `facedown: one piece of each side is turned up, found ${await count(down)}`);
   const turned = (await page.locator('.move-list .move').first().textContent()) ?? '';
   check(/\(.\)/.test(turned), `facedown: the list says what was turned up, found "${turned}"`);
@@ -357,7 +397,10 @@ async function scenario(app) {
   await page.click('button.resign');
   await page.click('button.resign.danger');
   await page.waitForSelector('.stage .board .square.was-down');
-  check((await count(down)) === 0 && (await count('.stage .board .square.was-down')) === 28, 'facedown: the end of the game shows what every piece was');
+  check(
+    (await count(down)) === 0 && (await count('.stage .board .square.was-down')) === 28,
+    'facedown: the end of the game shows what every piece was',
+  );
   await shot('39-facedown-over.png');
   await openGames();
   await page.click('[data-game="facedown"]');
@@ -388,14 +431,26 @@ async function scenario(app) {
   await onBoard('square-10', 2, ['wander']);
   await go('rules');
   const wander = '[data-rule-amounts="wander"]';
-  check((await count(`${wander} [data-amount-of="stops"] [data-amount="4"].active`)) === 1, 'portals: four places as a rule');
-  check((await count(`${wander} [data-amount-of="every"] [data-amount="10"].active`)) === 1, 'portals: every ten moves as a rule');
+  check(
+    (await count(`${wander} [data-amount-of="stops"] [data-amount="4"].active`)) === 1,
+    'portals: four places as a rule',
+  );
+  check(
+    (await count(`${wander} [data-amount-of="every"] [data-amount="10"].active`)) === 1,
+    'portals: every ten moves as a rule',
+  );
   await page.click(`${wander} [data-amount-of="stops"] [data-amount="2"]`);
   await page.click(`${wander} [data-amount-of="every"] [data-amount="4"]`);
   await page.locator(wander).scrollIntoViewIfNeeded();
   await shot('17-portal-schedule.png');
   await start({ seed: '5' });
-  const gates = () => page.locator('.stage .board .square[data-portal]').evaluateAll((squares) => squares.map((square) => square.getAttribute('data-square')).sort().join(' '));
+  const gates = () =>
+    page.locator('.stage .board .square[data-portal]').evaluateAll((squares) =>
+      squares
+        .map((square) => square.getAttribute('data-square'))
+        .sort()
+        .join(' '),
+    );
   const first = await gates();
   await move('a2', 'a3');
   check((await gates()) === first, 'portals: still where they were after two moves');
@@ -409,12 +464,18 @@ async function scenario(app) {
   await onBoard('square-10', 2, ['wander']);
   await go('rules');
   await page.click(`${wander} [data-amounts-reset]`);
-  check((await count(`${wander} [data-amount-of="stops"] [data-amount="4"].active`)) === 1, 'portals: back to four places');
+  check(
+    (await count(`${wander} [data-amount-of="stops"] [data-amount="4"].active`)) === 1,
+    'portals: back to four places',
+  );
   check((await count(`${wander} [data-amounts-reset]`)) === 0, 'portals: nothing left to set back');
   step('portals that move: two places, every four moves');
 
   // ---------- portals and rocks drawn from the seed ----------
-  for (const [variant, file] of [['scattered-gates', '19-scattered-gates.png'], ['scattered-gates-hex', '20-scattered-gates-hex.png']]) {
+  for (const [variant, file] of [
+    ['scattered-gates', '19-scattered-gates.png'],
+    ['scattered-gates-hex', '20-scattered-gates-hex.png'],
+  ]) {
     await openGames();
     await page.click('[data-games-preset]');
     await page.selectOption('select[name="variant"]', variant);
@@ -479,6 +540,37 @@ async function scenario(app) {
   check((lines.match(/\d+%/g) ?? []).length === others + 1, `hint: a chance for every move, found "${lines}"`);
   await shot('08-hint-fog.png');
   step(`a hint in the fog names ${others + 1} moves, each with its chance from what the player sees`);
+
+  // ---------- races and classes on the boards with tiers of their own (roadmap 56) ----------
+  for (const [board, sides, words] of [
+    ['hex-11', 2, 'qua góc'],
+    ['kingdoms', 3, 'một ô'],
+    ['commander', 2, 'qua sông'],
+  ]) {
+    await openGames();
+    await page.click('[data-game="chess"]');
+    await page.waitForSelector('[data-setup-step="level"]');
+    await go('rules');
+    if (!(await page.locator('[data-rule="synergy"] input').isChecked())) await page.click('[data-rule="synergy"]');
+    await go('players');
+    await page.click(`[data-count-field="sides"] [data-count-value="${sides}"]`);
+    await go('board');
+    await page.click(`button[data-board="${board}"]`);
+    await start({ seed: '7' });
+    check((await count('.trait-bar [data-army-of]')) === sides, `synergy: every army of ${board} is told`);
+    const reached = await count('.trait-bar [data-army-of="White"] .trait-chip');
+    check(reached > 0, `synergy: the army of ${board} should have a tier`);
+    check(
+      (await count('.trait-bar [data-army-of="Black"] .trait-chip')) === reached,
+      `synergy: Black starts with the same pieces on ${board}`,
+    );
+    await page.click('[data-open-traits]');
+    await page.waitForSelector('.synergy-legend [data-army-traits="White"] .trait-row');
+    const told = (await page.locator('.synergy-legend [data-army-traits="White"]').textContent()) ?? '';
+    check(told.includes(words), `synergy: the tiers of ${board} should say "${words}", found "${told}"`);
+    await shot(`43-synergy-${board}.png`);
+  }
+  step('races and classes on hexagons, on the board of three kingdoms and on that of Cờ Tư Lệnh');
 
   const errors = consoleErrors.filter((text) => !text.includes('Autofill'));
   check(errors.length === 0, `errors in the console:\n${errors.join('\n')}`);

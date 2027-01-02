@@ -45,4 +45,8 @@ again?: Square,
 /**
  * The moves are made: the side puts the duck somewhere (`VariantInfo.duck`, roadmap 45).
  */
-duck?: boolean, };
+duck?: boolean, 
+/**
+ * An item made the turn longer (roadmap 63): no royal piece you see is taken in it.
+ */
+spares_royals?: boolean, };

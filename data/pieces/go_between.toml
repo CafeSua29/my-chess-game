@@ -5,6 +5,7 @@ symbol = "G"
 glyph = "仲"
 value = 60
 family = "shogi"
+traits = ["eastern", "soldier"]
 
 [[moves]]
 kind = "leap"

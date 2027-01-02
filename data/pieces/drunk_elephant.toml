@@ -5,6 +5,7 @@ symbol = "E"
 glyph = "酔"
 value = 300
 family = "shogi"
+traits = ["beast", "leader"]
 
 [[moves]]
 kind = "leap"

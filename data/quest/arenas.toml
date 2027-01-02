@@ -1,0 +1,242 @@
+# The grounds battles are fought on (roadmap 51): a mode of the game on a board. Every battle is
+# won by taking the leader, whatever the mode says about checkmate.
+
+[[arena]]
+id = "field"
+icon = "field"
+name = "Đồng trống"
+name_en = "Open Field"
+description = "Không sương, không vật cản: chỉ có hai đội quân."
+description_en = "No fog and nothing in the way: two armies and nothing else."
+mode = "classic"
+board = "square-8"
+weight = 14
+
+[[arena]]
+id = "rocks"
+icon = "rock"
+name = "Bãi đá"
+name_en = "Rocky Ground"
+description = "Đá chặn đường, nước cản lối và bùn làm chậm quân."
+description_en = "Rocks bar the way, water stops pieces and mud slows them."
+mode = "terrain"
+board = "square-8"
+weight = 12
+
+[[arena]]
+id = "mist"
+icon = "fog"
+name = "Màn sương"
+name_en = "The Mist"
+description = "Sương mù: mỗi bên chỉ thấy những ô quân mình đi tới được."
+description_en = "Fog: each side only sees the squares its pieces can reach."
+mode = "fog"
+board = "square-8"
+weight = 12
+
+[[arena]]
+id = "ruins"
+icon = "ruins"
+name = "Phế tích"
+name_en = "The Ruins"
+description = "Bom, kho báu, thánh địa và cổng dịch chuyển nằm rải rác giữa hai đội quân."
+description_en = "Bombs, treasures, sanctuaries and a portal lie between the armies."
+mode = "objects"
+board = "square-8"
+weight = 10
+
+[[arena]]
+id = "woods"
+icon = "forest"
+name = "Rừng rậm"
+name_en = "Deep Woods"
+description = "Sương mù và rừng: quân đứng trong rừng không ai thấy."
+description_en = "Fog and forest: a piece standing among the trees is seen by nobody."
+mode = "forest"
+board = "square-8"
+weight = 10
+
+[[arena]]
+id = "pits"
+icon = "trap"
+name = "Bãi bẫy"
+name_en = "The Pits"
+description = "Bẫy sập, băng mỏng và đất lún: nhìn kỹ trước khi bước."
+description_en = "Traps, thin ice and soft ground: look before you step."
+mode = "traps"
+board = "square-8"
+weight = 8
+
+[[arena]]
+id = "rift"
+icon = "portal"
+name = "Khe nứt"
+name_en = "The Rift"
+description = "Một cặp cổng dịch chuyển nối hai nơi trên bàn."
+description_en = "A pair of portals joins two places of the board."
+mode = "wander"
+board = "square-8"
+from_act = 2
+weight = 8
+
+[[arena]]
+id = "ambush"
+icon = "ambush"
+name = "Hẻm núi phục kích"
+name_en = "Ambush Pass"
+description = "Sương mù và mai phục: cả hai bên giấu được quân ngay trước mắt nhau."
+description_en = "Fog and ambush: both sides can hide pieces in plain sight."
+mode = "fog+ambush"
+board = "square-8"
+from_act = 2
+weight = 8
+
+[[arena]]
+id = "fortress"
+icon = "gate"
+name = "Pháo đài"
+name_en = "The Fortress"
+description = "Cổng đóng mở bằng cần gạt chia cắt chiến trường."
+description_en = "Gates that open and close by levers cut the field in parts."
+mode = "gates"
+board = "square-8"
+from_act = 2
+weight = 6
+
+[[arena]]
+id = "fogrocks"
+icon = "rock"
+name = "Vách đá mù sương"
+name_en = "Misty Crags"
+description = "Sương mù phủ lên đá, nước và bùn."
+description_en = "Fog over rocks, water and mud."
+mode = "fog+terrain"
+board = "square-8"
+from_act = 2
+weight = 8
+
+[[arena]]
+id = "fogruins"
+icon = "ruins"
+name = "Phế tích trong sương"
+name_en = "Ruins in the Mist"
+description = "Sương mù phủ lên bom, kho báu, thánh địa và tháp canh."
+description_en = "Fog over bombs, treasures, sanctuaries and watchtowers."
+mode = "fog+objects"
+board = "square-8"
+from_act = 2
+weight = 6
+
+[[arena]]
+id = "powder"
+icon = "bomb"
+name = "Kho thuốc súng"
+name_en = "Powder Store"
+description = "Mỗi lần ăn quân là một vụ nổ: mọi quân cách ô quân bị ăn một ô đều chết, kể cả quân vừa ăn và thủ lĩnh."
+description_en = "Every capture is an explosion: every piece within one square of the captured piece dies, the capturer and the leaders included."
+mode = "atomic"
+board = "square-8"
+from_act = 3
+weight = 4
+
+# --- wider boards (roadmap 57): the armies stand in the middle of their side ---
+
+[[arena]]
+id = "plain"
+icon = "field"
+name = "Đồng rộng"
+name_en = "The Wide Plain"
+description = "Bàn 10×10: hai cánh để trống, quân đi xa mới chạm nhau."
+description_en = "A board of 10×10: both flanks lie open, and the armies meet late."
+mode = "classic"
+board = "square-10"
+from_act = 2
+weight = 6
+
+[[arena]]
+id = "moor"
+icon = "fog"
+name = "Đồng hoang mù sương"
+name_en = "The Misty Moor"
+description = "Bàn 10×10 trong sương: không ai biết đòn đánh tới từ cánh nào."
+description_en = "A board of 10×10 in the fog: nobody knows which flank the blow comes from."
+mode = "fog"
+board = "square-10"
+from_act = 2
+weight = 4
+
+[[arena]]
+id = "highlands"
+icon = "rock"
+name = "Cao nguyên"
+name_en = "The Highlands"
+description = "Bàn 12×12 đầy đá, nước và bùn: một trận đánh dài."
+description_en = "A board of 12×12 strewn with rocks, water and mud: a long battle."
+mode = "terrain"
+board = "square-12"
+from_act = 3
+weight = 3
+
+# --- three armies (roadmap 57): two enemies that fight each other too ---
+
+[[arena]]
+id = "crossroads"
+icon = "gate"
+name = "Ngã ba"
+name_en = "The Crossroads"
+description = "Ba đạo quân gặp nhau trên bàn chữ thập; hai toán địch cũng đánh lẫn nhau. Ai còn thủ lĩnh cuối cùng thì thắng. Thuốc không dùng được ở đây."
+description_en = "Three armies meet on a cross; the two enemy bands fight each other too. Whoever keeps a leader last wins. No potion works here."
+mode = "classic"
+board = "cross-14-3"
+from_act = 2
+weight = 5
+
+# --- kept for the modes that name them (roadmap 60) ---
+
+[[arena]]
+id = "greatcross"
+named = true
+icon = "gate"
+name = "Đại lộ chữ thập"
+name_en = "The Great Cross"
+description = "Ba đạo quân trên bàn chữ thập lớn 16 ô: đường tới nhau dài hơn, và hai toán địch có nhiều thì giờ đánh nhau hơn."
+description_en = "Three armies on the great cross of 16 squares: a longer way to each other, and more time for the two enemy bands to fight."
+mode = "classic"
+board = "cross-16-3"
+weight = 5
+
+[[arena]]
+id = "mistcross"
+named = true
+icon = "fog"
+name = "Ngã ba mù sương"
+name_en = "Crossroads in the Mist"
+description = "Ba đạo quân trong sương: bạn không thấy hai toán địch đang đánh nhau ở đâu."
+description_en = "Three armies in the fog: you do not see where the two enemy bands are fighting."
+mode = "fog"
+board = "cross-14-3"
+weight = 5
+
+[[arena]]
+id = "stonecross"
+named = true
+icon = "rock"
+name = "Ngã ba đá"
+name_en = "The Stony Crossroads"
+description = "Ba đạo quân giữa đá, nước và bùn."
+description_en = "Three armies among rocks, water and mud."
+mode = "terrain"
+board = "cross-14-3"
+weight = 5
+
+[[arena]]
+id = "steppe"
+named = true
+icon = "field"
+name = "Thảo nguyên"
+name_en = "The Steppe"
+description = "Bàn 14×14 trống trải: quân đi xa tha hồ tung hoành."
+description_en = "An open board of 14×14: the far-moving pieces have all the room they want."
+mode = "classic"
+board = "square-14"
+weight = 4

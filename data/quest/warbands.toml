@@ -1,0 +1,138 @@
+# The armies a run starts with (roadmap 51): a leader, who is the royal piece, and its units.
+
+[[warband]]
+id = "guard"
+icon = "king"
+name = "Cận vệ hoàng gia"
+name_en = "Royal Guard"
+description = "Đội quân cờ vua quen thuộc: Xe, Tượng, Mã và bốn Tốt quanh nhà Vua. Cân bằng, dễ chơi."
+description_en = "The familiar army of chess: a rook, a bishop, a knight and four pawns around the king. Balanced and easy to play."
+leader = "king"
+units = ["rook", "bishop", "knight", "pawn", "pawn", "pawn", "pawn"]
+
+[[warband]]
+id = "riders"
+icon = "knight"
+name = "Kỵ binh thảo nguyên"
+name_en = "Steppe Riders"
+description = "Toàn quân nhảy: Mã, Antelope, Camel, Zebra và Frog, dẫn đầu bởi Royal Knight, vị vua đi như Mã. Không ai chặn được đường của họ."
+description_en = "Leapers all: a knight, an antelope, a camel, a zebra and a frog, led by the royal knight, a king that moves like a knight. Nothing stands in their way."
+leader = "royal_knight"
+units = ["knight", "antelope", "camel", "zebra", "frog", "berolina_pawn", "berolina_pawn", "berolina_pawn", "berolina_pawn"]
+
+[[warband]]
+id = "conclave"
+icon = "mage"
+name = "Hội pháp sư"
+name_en = "Arcane Conclave"
+description = "Hoàng đế cùng Wizard, Hiền giả và Nhà tiên tri, có Người cầm đuốc soi đường. Mang sẵn hai lọ thuốc."
+description_en = "An emperor with a wizard, a sage and an oracle, and torchbearers to light the way. Carries two potions."
+leader = "emperor"
+units = ["wizard", "sage", "oracle", "torchbearer", "torchbearer", "spearman", "spearman"]
+potions = ["lightning", "rock_wall"]
+
+[[warband]]
+id = "eastern"
+icon = "cannon"
+name = "Đạo quân phương Đông"
+name_en = "Eastern Host"
+description = "Pháo và Mã của cờ tướng đi cùng Gold General, Copper General của shogi và Janggi Soldier, dưới quyền một Crown Prince."
+description_en = "The cannon and horse of xiangqi beside the gold and copper generals of shogi and janggi soldiers, under a crown prince."
+leader = "crown_prince"
+units = ["cannon", "gold", "horse", "copper", "janggi_soldier", "janggi_soldier", "dog", "dog"]
+
+[[warband]]
+id = "rabble"
+icon = "pawn"
+name = "Nghĩa quân"
+name_en = "The Rabble"
+description = "Đông mà yếu: một Warlord, sáu Tốt, hai Sergeant và vài quân nhẹ. Lấy số lượng bù chất lượng, và có sẵn Cờ dân quân."
+description_en = "Many and weak: a warlord, six pawns, two sergeants and a few light pieces. Numbers for quality, and the Militia Banner to start with."
+leader = "warlord"
+units = ["commoner", "ferz", "wazir", "sergeant", "sergeant", "pawn", "pawn", "pawn", "pawn", "pawn", "pawn"]
+unlock = { kind = "steps", count = 10 }
+relics = ["militia_banner"]
+
+[[warband]]
+id = "caravan"
+icon = "rook"
+name = "Đoàn lữ hành"
+name_en = "The Caravan"
+description = "Quân cờ cổ Ba Tư: Rukh, Leon, Zurafa, Picket và lính Baidaq theo chân một Shah. Yếu hơn lúc đầu nhưng có Túi tiền: mỗi trận thắng thêm vàng."
+description_en = "Pieces of old Persia: a rukh, a leon, a zurafa, a picket and baidaq soldiers behind a shah. Weaker at first, but the Coin Purse pays after every battle won."
+leader = "shah"
+units = ["rukh", "leon", "zurafa", "picket", "baidaq", "baidaq", "baidaq", "baidaq"]
+unlock = { kind = "bosses", count = 2 }
+relics = ["coin_purse"]
+
+# The armies of the Draft Arena: a leader and two soldiers, the rest is chosen.
+
+[[warband]]
+id = "lone_king"
+named = true
+icon = "king"
+name = "Vua đơn độc"
+name_en = "Lone King"
+description = "Một Vua và hai Tốt. Phần còn lại do bạn chọn."
+description_en = "A king and two pawns. The rest is yours to choose."
+leader = "king"
+units = ["pawn", "pawn"]
+
+[[warband]]
+id = "lone_emperor"
+named = true
+icon = "mage"
+name = "Hoàng đế lưu vong"
+name_en = "Emperor in Exile"
+description = "Một Hoàng đế, hai Lính giáo và một lọ thuốc. Phần còn lại do bạn chọn."
+description_en = "An emperor, two spearmen and a potion. The rest is yours to choose."
+leader = "emperor"
+units = ["spearman", "spearman"]
+potions = ["rally"]
+
+[[warband]]
+id = "lone_warlord"
+named = true
+icon = "pawn"
+name = "Thủ lĩnh lang bạt"
+name_en = "Wandering Warlord"
+description = "Một Warlord và hai Sergeant. Phần còn lại do bạn chọn."
+description_en = "A warlord and two sergeants. The rest is yours to choose."
+leader = "warlord"
+units = ["sergeant", "sergeant"]
+
+# The armies of the Squad (roadmap 60): a leader and four units, never more.
+
+[[warband]]
+id = "vanguard"
+named = true
+icon = "shield"
+name = "Đội tiên phong"
+name_en = "The Vanguard"
+description = "Một Vua với Hậu, Xe, Mã và một Tốt: gọn mà đủ nghề."
+description_en = "A king with a queen, a rook, a knight and a pawn: small and able."
+leader = "king"
+units = ["queen", "rook", "knight", "pawn"]
+
+[[warband]]
+id = "hunters"
+named = true
+icon = "bow"
+name = "Toán thợ săn"
+name_en = "The Hunters"
+description = "Royal Knight dẫn một Nightrider, một Camel, một Zebra và một Mã: không quân nào đi thẳng."
+description_en = "A royal knight leads a nightrider, a camel, a zebra and a knight: none of them moves straight."
+leader = "royal_knight"
+units = ["nightrider", "camel", "zebra", "knight"]
+
+[[warband]]
+id = "circle"
+named = true
+icon = "staff"
+name = "Vòng tròn bí thuật"
+name_en = "The Inner Circle"
+description = "Hoàng đế cùng một Mage, một Wizard, một Hiền giả và một Lính giáo, mang sẵn một lọ thuốc."
+description_en = "An emperor with a mage, a wizard, a sage and a spearman, and a potion to start with."
+leader = "emperor"
+units = ["mage", "wizard", "sage", "spearman"]
+potions = ["lightning"]

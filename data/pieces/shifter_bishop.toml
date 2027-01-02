@@ -5,6 +5,7 @@ symbol = "Y"
 glyph = "Sx"
 value = 420
 family = "rogue"
+traits = ["fae", "mage"]
 icon = "swirl"
 becomes = "shifter_rook"
 

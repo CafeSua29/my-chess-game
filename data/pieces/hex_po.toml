@@ -5,6 +5,7 @@ name_en = "Hex Janggi Cannon"
 symbol = "O"
 value = 340
 family = "hex_eastern"
+traits = ["eastern", "ranger"]
 icon = "cannon"
 
 [[moves]]

@@ -4,6 +4,7 @@ name = "Buffalo"
 symbol = "U"
 value = 720
 family = "fairy"
+traits = ["beast", "warrior"]
 icon = "bull"
 
 [[moves]]

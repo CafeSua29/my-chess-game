@@ -4,7 +4,8 @@ name = "Dabbabarider"
 symbol = "D"
 value = 250
 family = "fairy"
-icon = "siege"
+traits = ["construct", "rider"]
+icon = "siege_tower"
 
 [[moves]]
 kind = "slide"

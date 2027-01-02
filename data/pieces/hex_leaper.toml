@@ -5,6 +5,7 @@ name_en = "Hex Long Leaper"
 symbol = "L"
 value = 500
 family = "hex_legion"
+traits = ["beast", "rider"]
 icon = "frog"
 
 [[moves]]

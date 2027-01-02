@@ -5,6 +5,7 @@ symbol = "C"
 glyph = "Cn"
 value = 360
 family = "arcane"
+traits = ["human", "leader"]
 icon = "helmet_plume"
 
 [[moves]]

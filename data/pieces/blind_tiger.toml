@@ -5,6 +5,7 @@ symbol = "T"
 glyph = "虎"
 value = 280
 family = "shogi"
+traits = ["beast", "guardian"]
 
 [[moves]]
 kind = "leap"

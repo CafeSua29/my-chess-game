@@ -5,6 +5,7 @@ name_en = "Headquarters"
 symbol = "H"
 value = 50
 family = "commander"
+traits = ["human", "leader"]
 icon = "headquarters"
 tags = ["land", "base"]
 carries = 1

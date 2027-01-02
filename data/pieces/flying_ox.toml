@@ -5,6 +5,7 @@ symbol = "O"
 glyph = "牛"
 value = 600
 family = "shogi"
+traits = ["beast", "rider"]
 
 [[moves]]
 kind = "slide"

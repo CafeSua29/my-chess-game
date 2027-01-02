@@ -5,6 +5,7 @@ symbol = "W"
 glyph = "白"
 value = 500
 family = "shogi"
+traits = ["beast", "rider"]
 
 [[moves]]
 kind = "slide"

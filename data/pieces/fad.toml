@@ -4,6 +4,7 @@ name = "FAD"
 symbol = "F"
 value = 450
 family = "fairy"
+traits = ["beast", "warrior"]
 icon = "elephant"
 
 [[moves]]

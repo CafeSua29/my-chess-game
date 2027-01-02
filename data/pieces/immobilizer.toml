@@ -6,6 +6,7 @@ symbol = "I"
 glyph = "Im"
 value = 600
 family = "arcane"
+traits = ["construct", "mage"]
 icon = "totem"
 paralyzes = true
 

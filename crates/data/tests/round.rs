@@ -515,7 +515,8 @@ fn players_bring_their_own_armies_to_round_boards() {
 #[test]
 fn a_round_board_says_what_it_does_not_know() {
     let def = |piece: &str| {
-        let (mode, board) = (catalog().mode("classic+ambush"), catalog().board("round-18"));
+        // The withdrawer needs a game that is won by taking the king.
+        let (mode, board) = (catalog().mode("classic+fog"), catalog().board("round-18"));
         let (mode, board) = (mode.expect("a mode"), board.expect("a board"));
         let (pieces, tiles) = (catalog().pieces(), catalog().tiles());
         let mut def = chess_core::compose(&mode, board, pieces, tiles, 1).expect("a definition");

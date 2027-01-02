@@ -1,0 +1,47 @@
+id = "undead"
+axis = "race"
+order = 6
+name = "Vong linh"
+name_en = "Undead"
+description = "Ma, xương và những kẻ không chịu nằm yên."
+description_en = "Ghosts, bones and others that will not lie still."
+icon = "skull"
+
+[[tiers]]
+count = 2
+description = "Quân Vong linh chết thì trở lại một lần ở góc bàn bên mình, thành Bộ xương."
+description_en = "When an Undead piece dies it comes back once, in its side's corner, as a Skeleton."
+
+[tiers.boon]
+revives_as = "skeleton"
+value = 20
+
+[[tiers]]
+count = 4
+description = "Quân Vong linh giá tới 4 điểm trở lại thành Plaguebearer thay cho Bộ xương: quân thường nào ăn nó thì cũng thành Plaguebearer."
+description_en = "One worth up to 4 points comes back as a Plaguebearer instead of a Skeleton: any ordinary piece that takes it becomes one too."
+max_cost = 400
+
+[tiers.boon]
+revives_as = "plaguebearer"
+value = 40
+
+# On the board of Cờ Tư Lệnh, whose troops take new ways to move and shoot, and no skills.
+[[commander]]
+count = 2
+description = "Quân Vong linh chết thì trở lại một lần ở góc bàn bên mình, thành Bộ xương."
+description_en = "When an Undead piece dies it comes back once, in its side's corner, as a Skeleton."
+
+[commander.boon]
+revives_as = "skeleton"
+value = 20
+
+[[commander]]
+count = 4
+description = "Quân Vong linh giá tới 5 điểm trở lại nguyên như cũ, thay cho Bộ xương."
+description_en = "Undead pieces worth up to 5 points come back as they were, not as a Skeleton."
+max_cost = 500
+
+[commander.boon]
+revives_as = "self"
+value = 60

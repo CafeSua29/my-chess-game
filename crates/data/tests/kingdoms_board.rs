@@ -56,6 +56,8 @@ fn the_modes_that_go_on_the_board_of_three_kingdoms() {
             "front",
             // Roadmap 44.
             "facedown",
+            // Roadmap 56.
+            "synergy",
         ],
         "the armies and rules that go with three players and the river of three kingdoms"
     );

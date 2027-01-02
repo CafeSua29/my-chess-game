@@ -6,6 +6,7 @@ name_en = "Hex Gold General"
 symbol = "G"
 value = 270
 family = "hex_eastern"
+traits = ["eastern", "guardian"]
 icon = "gem"
 
 [[moves]]

@@ -6,6 +6,7 @@ symbol = "C"
 glyph = "包"
 value = 400
 family = "janggi"
+traits = ["construct", "ranger"]
 
 [[moves]]
 kind = "hop"

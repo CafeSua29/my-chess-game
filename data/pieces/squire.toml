@@ -5,6 +5,7 @@ symbol = "Q"
 glyph = "Sq"
 value = 350
 family = "rogue"
+traits = ["human", "soldier"]
 icon = "helmet"
 
 [[moves]]

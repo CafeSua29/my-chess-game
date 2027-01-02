@@ -7,6 +7,7 @@ name_en = "Navy"
 symbol = "N"
 value = 800
 family = "commander"
+traits = ["construct", "ranger"]
 icon = "navy"
 tags = ["ship"]
 carries = 2

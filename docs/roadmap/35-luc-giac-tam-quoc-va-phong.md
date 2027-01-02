@@ -10,11 +10,11 @@ User yêu cầu (22/12/2026), không cần chốt:
 
 | Việc | Cách làm | Luật |
 |---|---|---|
-| A. Khoảng cách đúng theo hình bàn | "Quanh nó", "cách n bước" hỏi `Variant::apart`: ô lục giác có sáu ô kề, bàn Tam Quốc kề nhau qua sông. Bảng tính sẵn lúc dựng biến thể | [game.md](../rules/game.md#nhiều-người-chơi-bàn-nhiều-hình), [map.md](../rules/map.md#bàn-lục-giác) |
-| B. Bàn Tam Quốc | Ghép được mai phục, rừng, tháp canh, bom, nguyên tử, cổng; mọi loại cờ; bộ quân và cấm quân cho ba nước | [prepare.md](../rules/prepare.md#bàn-tam-quốc), [map.md](../rules/map.md#bàn-tam-quốc) |
-| C. Bàn lục giác | Mọi loại cờ, trộn loại cờ, "Hai bên khác quân"; 32 quân mới (họ `hex_arcane`, `hex_legion`, `hex_eastern`); hai người thì chiếu hết | [pieces.md](../rules/pieces.md), [game.md](../rules/game.md#nhiều-người-chơi-bàn-nhiều-hình) |
+| A. Khoảng cách đúng theo hình bàn | "Quanh nó", "cách n bước" hỏi `Variant::apart`: ô lục giác có sáu ô kề, bàn Tam Quốc kề nhau qua sông. Bảng tính sẵn lúc dựng biến thể | [game.md](../rules/players.md#nhiều-người-chơi-bàn-nhiều-hình), [map.md](../rules/map-boards.md#bàn-lục-giác) |
+| B. Bàn Tam Quốc | Ghép được mai phục, rừng, tháp canh, bom, nguyên tử, cổng; mọi loại cờ; bộ quân và cấm quân cho ba nước | [prepare.md](../rules/prepare.md#bàn-tam-quốc), [map.md](../rules/map-boards.md#bàn-tam-quốc) |
+| C. Bàn lục giác | Mọi loại cờ, trộn loại cờ, "Hai bên khác quân"; 32 quân mới (họ `hex_arcane`, `hex_legion`, `hex_eastern`); hai người thì chiếu hết | [pieces.md](../rules/pieces.md), [game.md](../rules/players.md#nhiều-người-chơi-bàn-nhiều-hình) |
 | D. Hòa vì không đủ quân | Cờ vua thuần: hai bên không còn chiếu hết được thì hòa ngay (`material`) | [game.md](../rules/game.md#luật) |
-| E. Phòng online | Người mở phòng lưu được ván, hôm khác mở phòng mới chơi tiếp (`ResumeRoom`); đồng hồ chờ người mất kết nối tối đa 2 phút | [game.md](../rules/game.md#lưu-ván) |
+| E. Phòng online | Người mở phòng lưu được ván, hôm khác mở phòng mới chơi tiếp (`ResumeRoom`); đồng hồ chờ người mất kết nối tối đa 2 phút | [game.md](../rules/match.md#lưu-ván) |
 | F. Bot | Trong sương với hơn hai người: nhớ và đoán từng đối thủ. Gợi ý kèm khả năng thắng (`Hint.chance`) | [bots.md](../rules/bots.md#nhiều-người-chơi) |
 | Giao thức | v31, file lưu `version` 8, PGN `Edition "35"` | [protocol.md](../protocol.md) |
 

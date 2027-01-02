@@ -1,0 +1,15 @@
+{
+  "[typescript][typescriptreact][javascript][css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.formatOnSave": true
+  },
+  "prettier.prettierPath": "./app/node_modules/prettier",
+  "eslint.workingDirectories": ["./app"],
+  "typescript.tsdk": "app/node_modules/typescript/lib",
+  "rust-analyzer.check.command": "clippy",
+  "files.readonlyInclude": { "app/src/shared/protocol/**": true }
+}

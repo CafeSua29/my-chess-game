@@ -1,0 +1,96 @@
+id = "guardian"
+axis = "class"
+order = 7
+name = "Hộ vệ"
+name_en = "Guardians"
+description = "Khiên, tường và lính gác."
+description_en = "Shields, walls and sentries."
+icon = "shield"
+
+[[tiers]]
+count = 2
+description = "Quân nào ăn Hộ vệ giá tới 4 điểm thì chết theo."
+description_en = "A piece that takes a Guardian worth up to 4 points dies with it."
+max_cost = 400
+
+[tiers.boon]
+kills_captor = true
+value = 40
+
+[[tiers]]
+count = 4
+description = "Hộ vệ bước được một ô theo tám hướng (không ăn)."
+description_en = "Guardians may step one square in any direction (without capturing)."
+
+[tiers.boon]
+value = 25
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 1], [1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Quân nào ăn Hộ vệ giá tới 4 điểm thì chết theo."
+description_en = "A piece that takes a Guardian worth up to 4 points dies with it."
+max_cost = 400
+
+[hexagon.boon]
+kills_captor = true
+value = 40
+
+[[hexagon]]
+count = 4
+description = "Hộ vệ bước được sang một ô kề (không ăn)."
+description_en = "Guardians may step to a cell next to them (without capturing)."
+
+[hexagon.boon]
+value = 20
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+mode = "move"
+
+# On the board of Cờ Tư Lệnh, whose troops take new ways to move and shoot, and no skills.
+[[commander]]
+count = 2
+description = "Hộ vệ bước chéo được một ô (không ăn, không qua sông)."
+description_en = "Guardians may step one square diagonally (without capturing, not over the river)."
+
+[commander.boon]
+value = 15
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+from_zone = "home"
+to_zone = "home"
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+from_zone = "far"
+to_zone = "far"
+
+[[commander]]
+count = 4
+description = "Hộ vệ giá tới 4 điểm ăn được quân cách một hay hai ô theo đường chéo, kể cả có quân chắn giữa."
+description_en = "Guardians worth up to 4 points may take a piece one or two squares away diagonally, over anything in between."
+max_cost = 400
+
+[commander.boon]
+value = 45
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 1], [2, 2]]
+symmetry = "rotate4"
+mode = "capture"

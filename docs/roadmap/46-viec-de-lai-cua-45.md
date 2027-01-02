@@ -11,7 +11,7 @@ User yêu cầu 25/12/2026: "làm nốt các việc để lại của roadmap 45
 | Chấp quân, chấp giờ trong phòng online | Chủ phòng chọn ai chấp ai, chấp gì. Lời chấp theo người, nên đấu lại đổi màu vẫn đúng ([prepare.md](../rules/prepare.md#chấp-trong-phòng)) |
 | Bạn bè, không cần server | Danh sách bạn trên máy mình, mã bạn bè, thấy ai đang mở app, mời vào phòng một lần bấm ([ladder.md](../rules/ladder.md#bạn-bè)) |
 | Câu đố cho ba biến thể của roadmap 45 | Bầy Tốt 23 câu, Đua Vua 27 câu, cờ vịt 40 câu. Câu cờ vịt đòi cả ô đặt vịt ([club.md](../rules/club.md)) |
-| Đo bot ở ba biến thể đó | `alphabeta` thắng `greedy` 40–0 ở cả ba; trên thang Fairy-Stockfish, mức 2 được 970 ở Bầy Tốt và 1162 ở Đua Vua, cờ vua đo cùng lúc 931, nên không cần chỉnh ([bots.md](../rules/bots.md#cờ-vịt-đua-vua-roadmap-45)) |
+| Đo bot ở ba biến thể đó | `alphabeta` thắng `greedy` 40–0 ở cả ba; trên thang Fairy-Stockfish, mức 2 được 970 ở Bầy Tốt và 1162 ở Đua Vua, cờ vua đo cùng lúc 931, nên không cần chỉnh ([bots.md](../rules/bots-fog.md#cờ-vịt-đua-vua-roadmap-45)) |
 
 Lỗi cũ tìm ra trong lúc làm, đã sửa: chép FEN của một ván cờ vịt làm mất con vịt. Nay viết bằng `*` và đọc lại đúng ô.
 

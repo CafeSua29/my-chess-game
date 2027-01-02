@@ -6,7 +6,8 @@ symbol = "U"
 glyph = "Tu"
 value = 350
 family = "legion"
-icon = "elephant"
+traits = ["beast", "warrior"]
+icon = "mammoth"
 pushes = true
 
 [[moves]]

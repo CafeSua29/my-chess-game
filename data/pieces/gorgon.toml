@@ -6,7 +6,8 @@ glyph = "Gr"
 value = 850
 cost = 1010
 family = "arcane"
-icon = "snake"
+traits = ["dragon", "mage"]
+icon = "medusa"
 paralyzes = true
 
 [[moves]]

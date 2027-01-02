@@ -5,6 +5,7 @@ symbol = "O"
 glyph = "Os"
 value = 550
 family = "fairy"
+traits = ["avian", "rider"]
 icon = "bird"
 
 [[moves]]

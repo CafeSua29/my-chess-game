@@ -6,6 +6,7 @@ name_en = "Hex Berolina Pawn"
 symbol = "B"
 value = 110
 family = "hex_light"
+traits = ["human", "soldier"]
 icon = "helmet"
 promotes_to = ["hex_queen", "hex_rook", "hex_bishop", "hex_knight"]
 

@@ -5,6 +5,7 @@ symbol = "U"
 glyph = "Un"
 value = 650
 family = "historic"
+traits = ["fae", "rider"]
 icon = "unicorn"
 
 [[moves]]

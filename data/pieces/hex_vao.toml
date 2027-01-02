@@ -5,6 +5,7 @@ name_en = "Hex Vao"
 symbol = "V"
 value = 320
 family = "hex_eastern"
+traits = ["construct", "ranger"]
 icon = "cannon"
 
 [[moves]]

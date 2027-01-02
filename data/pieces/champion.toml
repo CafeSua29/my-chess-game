@@ -4,6 +4,7 @@ name = "Champion"
 symbol = "H"
 value = 420
 family = "fairy"
+traits = ["human", "warrior"]
 icon = "helmet_plume"
 
 [[moves]]

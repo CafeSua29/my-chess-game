@@ -1,6 +1,20 @@
-# Made by `chess-cli puzzles --variant bughouse --count 40 --moves 2 --seed 4900`: positions with one
+# Made by `chess-cli puzzles --variant bughouse --count 120 --moves 2 --seed 4900`: positions with one
 # way to win in the fewest moves. Not written by hand.
 variant = "bughouse"
+
+[[puzzles]]
+id = "bughouse-f4a75f8b"
+fen = "rnbqkbnr/pp1p1pp1/8/2p1p3/2P3P1/2N5/PP1PP2P/R1BQKBNR[]|rnb1kbnr/ppp1pppp/8/2qp4/6P1/2N2P1N/PPPPP2P/1RBQKB1R[Pp] u KQkq|Kkq -|- 3 5"
+moves = "d8h4"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "bughouse-2397a0e2"
+fen = "rnb1k2r/pppp1ppp/8/8/6P1/P1q3P1/P2PPPBP/R1B1K1NR[q]|rnbq1kn1/ppp3pr/3p1p2/4p3/1n1bP1q1/2N4N/PPPP1PPP/R1B1KB1R[PNBp] b KQkq|K -|- 0 10"
+moves = "l4m2"
+rating = 720
+themes = []
 
 [[puzzles]]
 id = "bughouse-e2dbac57"
@@ -10,6 +24,13 @@ rating = 760
 themes = ["drop"]
 
 [[puzzles]]
+id = "bughouse-70afcd1a"
+fen = "rnb3nr/pppp1kpp/4p3/5p2/Pb1P1B1q/2NQ4/1PP1PPPP/1R2KBNR[]|r1b1k1nr/pppp1ppp/2n5/2b1p3/P3P2q/2PP4/RP3PPP/1NBQKBNR[] b K|Kkq -|o3 2 6"
+moves = "r4p2"
+rating = 760
+themes = ["sacrifice"]
+
+[[puzzles]]
 id = "bughouse-359d71c0"
 fen = "r1b1k1n1/pppp1pp1/2n1p2r/6q1/3P4/b1PQ2B1/PpP1PPPP/1R1K1BNR[]|rnb1kbnr/p3ppp1/2p5/1p1p3p/3N3P/2N3q1/PPPKP1PR/1RBQ1B2[PPn] b q|kq -|- 0 10"
 moves = "m4m4=knight*drop"
@@ -17,11 +38,53 @@ rating = 800
 themes = ["drop"]
 
 [[puzzles]]
+id = "bughouse-7e93d288"
+fen = "rn2kb1r/1ppb1ppp/5n2/p3p3/NP1p3P/5P2/q1PPP1PR/1RBQKBN1[q]|rn2kbnr/1bpp1p2/4p1p1/8/pp1P3q/4P2N/PPPN1PPP/1RB1KB1R[pp] u kq|Kkq b3|- 1 9"
+moves = "g3g3=queen*drop"
+rating = 810
+themes = ["drop"]
+
+[[puzzles]]
+id = "bughouse-6a00d9dc"
+fen = "rnb1kbnr/p1p2ppp/8/1p2p1B1/4q3/1P6/P2RPPPP/3K1BNR[PPPn]|rnb1kbn1/2pp1pp1/1p2r3/2P3q1/p7/3BP3/PPPB1PPP/3RK1NR[PQpnq] u kq|Kq -|- 0 12"
+moves = "e4b1"
+rating = 840
+themes = []
+
+[[puzzles]]
+id = "bughouse-47d0c8e4"
+fen = "1nb1k1nr/1p1p1ppp/2p5/6q1/2P1p3/8/1P1PPPPP/r1B1KBNR[PPnb]|rnb1kbn1/p1p1ppp1/3q1n2/3p3r/3P3P/2PQP3/P1P2PP1/1RB1KBNR[Pprq] u k|Kq -|- 4 9"
+moves = "a1c1"
+rating = 880
+themes = []
+
+[[puzzles]]
+id = "bughouse-0f48c45f"
+fen = "r3kbnr/ppp2ppp/8/4q3/1n4b1/2N1P3/PPPP1P1P/1RB1KBNR[PPpn]|r1b1k1nr/pppp2bp/2n5/4qp2/8/2NP2PP/PPP1PP2/R1BQKB1R[Ppq] u Kkq|KQkq -|- 1 8"
+moves = "b4c2"
+rating = 880
+themes = []
+
+[[puzzles]]
 id = "bughouse-0d017994"
 fen = "rnb1kbnr/ppp2ppp/8/3pp3/2q4P/4KPP1/PPPPP2P/RNBQ1BNR[P]|r1bqkbnr/1ppp1ppB/p7/8/3n4/1P4P1/P1PPPP1P/RNBQK1NR[] u kq|KQkq -|- 0 5"
 moves = "c4d4"
 rating = 880
 themes = ["sacrifice"]
+
+[[puzzles]]
+id = "bughouse-84e327ac"
+fen = "rnbqkbnr/1ppp1ppp/8/4p2Q/2BPPB2/P7/P1P2PPP/RN2K1NR[PPpp]|rnbqkbnr/3pp1pp/2p5/8/p1B5/4PP2/PBPQ2PP/RN2K1NR[P] w KQkq|KQkq -|- 0 9"
+moves = "h5f7"
+rating = 880
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "bughouse-6de44d5c"
+fen = "rnb1kbnr/pp4p1/2q5/4pp1p/8/3P4/qPPBPPPP/2RQKB1R[PPQ]|rn2kb1r/pp4pp/5n2/2PNpb2/3p4/7P/PP1BPPP1/3RKBNR[PPPpnn] b Kkq|Kkq -|- 1 12"
+moves = "m2m2=knight*drop"
+rating = 920
+themes = ["drop"]
 
 [[puzzles]]
 id = "bughouse-1658a532"
@@ -35,6 +98,27 @@ id = "bughouse-7ce59ae9"
 fen = "rnb1kb1r/p1p1p1pp/3q4/1p1p1p2/3PnP2/PPN2N2/RPP1P1PP/2BQKB1R[Qp]|rnb1kbnr/p1p2Qpp/1p6/3pN3/4p3/8/PPPP1PPP/1RB1KBNR[] u Kkq|Kkq -|- 0 7"
 moves = "f2f2=pawn*drop"
 rating = 950
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-826d644d"
+fen = "rnb1kbnr/pp1ppppp/2p5/8/4PqP1/2N5/PPPP3P/R1BQKBNR[Pq]|r1bqkbnr/2pp1ppp/np6/4p3/3P4/2P5/PP2PPPP/RNB1KBNR[p] u KQkq|KQkq -|n3 0 4"
+moves = "f2f2=queen*drop"
+rating = 950
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-04e37bac"
+fen = "rnb1kbnr/pppp2pp/4p3/5p2/3PP2q/2N4N/PPP2PP1/R1BQKB1R[]|rnb1kb1r/pp1ppppp/2p5/q7/4nP2/2N5/PPPPP1PP/R1BQKBNR[p] b KQkq|kq e3|- 0 5"
+moves = "p2p2=pawn*drop"
+rating = 960
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-a97dec9a"
+fen = "rnbqkbnr/1ppp2pp/5p2/4p3/8/P1N3P1/P1PPPPBP/R1BQK2R[p]|rnbqkb1r/1ppp1ppp/8/p7/3n1Pn1/2N5/PPPPP2P/R1BQKBNR[Pp] b KQkq|Kkq -|- 0 7"
+moves = "p2p2=pawn*drop"
+rating = 970
 themes = ["sacrifice", "drop"]
 
 [[puzzles]]
@@ -52,10 +136,52 @@ rating = 980
 themes = ["drop"]
 
 [[puzzles]]
+id = "bughouse-ec75e86d"
+fen = "r3k1nr/pb2bpp1/3p4/2p1p3/6q1/2N5/PP1P1PPP/R1n1KB1R[pppnn]|rnb1k1nr/pp3pbp/2p5/6q1/2ppnpp1/1P6/q1PPPPPP/1RBQKBR1[pb] u Kq|kq -|- 0 17"
+moves = "c2c2=knight*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "bughouse-695509fa"
+fen = "rn2k2r/p1pp1ppp/8/8/7P/4q3/PPP3P1/1R1K1BNR[pn]|r3kb1r/pp2pppp/2np1n2/q1n2b2/1pq2P1P/2N2NK1/PPbPP1P1/1RB2B1R[PPBBQppp] u kq|kq -|- 3 16"
+moves = "f2f2=knight*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
 id = "bughouse-0bdbb17b"
 fen = "rn2kb1r/p1pp1ppp/bp5n/4p1q1/3PP3/2N5/PPP2PPP/R1BQK1NR[Br]|rnbk2nr/pp1p1ppp/2p1p3/4q3/P7/P1N1P3/2PPNPPP/2BQKB1R[b] u Kkq|K d3|- 0 6"
 moves = "f1f1=rook*drop"
 rating = 980
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-f7089a56"
+fen = "rn2kbnr/ppp3pp/5p2/3ppP2/1P4bP/P1N5/R1PP1PP1/2B1KBNR[PPBq]|rnbqk1nr/1pp3pp/1q6/1N1pNp2/5B2/3P4/PPPKPPPP/R4B1R[Q] r Kkq|kq -|- 0 9"
+moves = "p7p7=queen*drop"
+rating = 980
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-29c6bc7f"
+fen = "rnb1kb2/Bp3p1P/2p5/4P2Q/P6p/8/1PP1PP1P/4K1Nq[PPPPpnrq]|1nb2bnr/1p3k1p/8/1r1q2p1/8/4P2P/1PPBPPP1/3K1B1R[PPPPNNRpnbrr] u q|- -|- 1 15"
+moves = "c1c1=queen*drop"
+rating = 980
+themes = ["drop"]
+
+[[puzzles]]
+id = "bughouse-e24fcd4c"
+fen = "rnb1k1nr/ppPp1pb1/2p1p3/3q3p/8/N1P1P2P/PP1P1PP1/R1B1KBNR[Pp]|r1b1kbnr/p1pp1ppp/5q2/1N2P3/1n6/6P1/P1PPP2P/R1BQKBNR[Pq] b KQkq|KQkq -|- 0 7"
+moves = "p2p2=queen*drop"
+rating = 990
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-913f4443"
+fen = "rnb1k1nr/pppp1pp1/4p2p/4q3/1bP5/6NP/PP1PPPPR/R1BQKBN1[n]|rnb1k1nr/pppp1pp1/5q2/7p/1bP1p3/3P4/PP1BPPPP/R2QKBNR[] u Qkq|Kkq -|- 4 6"
+moves = "d3d3=knight*drop"
+rating = 990
 themes = ["sacrifice", "drop"]
 
 [[puzzles]]
@@ -73,6 +199,13 @@ rating = 990
 themes = ["sacrifice", "drop"]
 
 [[puzzles]]
+id = "bughouse-cfa5bf0f"
+fen = "r1b1k1nr/p2n1ppp/3qp3/6q1/1bp1r3/4P3/PPP1KPPP/R1B2BNR[PPPN]|r1b1kbnr/p3pppp/p7/5q2/2P5/P1n2NP1/PB1NPP1P/4KB1R[PPPq] b kq|Kkq -|- 6 16"
+moves = "n1n1=queen*drop"
+rating = 1000
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
 id = "bughouse-0aa32a97"
 fen = "rnb1kbn1/ppp2pp1/5q1r/3Bp3/8/3P2PP/PPP1PP2/RN1QK1NR[Npq]|r1b1kbnr/pppp1ppp/4p3/8/3q4/2N2P2/PPP1P1PP/1RB1KBNR[PPb] b KQq|Kkq -|- 0 6"
 moves = "p2p2=bishop*drop"
@@ -80,9 +213,37 @@ rating = 1000
 themes = ["sacrifice", "drop"]
 
 [[puzzles]]
+id = "bughouse-a55a07cd"
+fen = "r1b1kb1r/ppp2ppp/3p4/7n/8/4qP2/PPP1P1PP/3RKBNR[PPPb]|r1b1k1nr/1p3ppp/2n5/3qp3/Pb4P1/2qPPN1P/P1P2P2/R1BQ1K1R[PNNpnb] u Kkq|kq -|- 4 13"
+moves = "f2f2=bishop*drop"
+rating = 1010
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-90c5833d"
+fen = "r1b1k1nr/1pp2pp1/p1pbp3/1N4q1/2PP3p/4P3/PP2PPPP/R1B1KBNR[Nq]|rn5r/ppq1kppp/8/1B1p4/1b2p1b1/2P1P3/PP1P1PPP/R1B1K1NR[NNq] b Kkq|K -|- 0 10"
+moves = "n1n1=queen*drop"
+rating = 1030
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-301a2723"
+fen = "rnb1kb1r/p1p2p1p/6p1/4p3/1pP2n1q/3Pp3/PP2PPPP/2RQKB1R[Npr]|1n1qkbnr/1pp1ppp1/1n4bp/3p4/3PQP2/5N2/1PP1P1PP/r1B1KB1R[Npb] u Kkq|Kk c3|- 0 12"
+moves = "h4f2"
+rating = 1040
+themes = ["sacrifice"]
+
+[[puzzles]]
 id = "bughouse-4ba5cade"
 fen = "r1b1k2r/1ppp1ppp/2n1p3/p1b1bn2/4N1qp/8/PPP2PPP/R1B1KBNR[PPPBr]|r3k1nr/1Rp3pp/p1n5/2bpp3/6NP/2PPP3/P1PK1p1P/3Q1B1q[Nq] u Kkq|kq -|- 0 17"
 moves = "d1d1=rook*drop"
+rating = 1050
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-daa2cbb4"
+fen = "rn1k1b1r/1p3ppp/p4n2/3pp3/N2p4/P2P3P/1PpPPP2/R1B1KBq1[PPP]|rnb2bnr/ppp2kp1/3q3p/5r2/4p2P/4P1N1/PPnPKPP1/1RB2BR1[NBQq] b -|- -|- 0 15"
+moves = "o1o1=queen*drop"
 rating = 1050
 themes = ["sacrifice", "drop"]
 
@@ -101,6 +262,34 @@ rating = 1080
 themes = ["sacrifice", "drop"]
 
 [[puzzles]]
+id = "bughouse-1e727f44"
+fen = "rnb2b2/ppk2ppr/8/3q4/8/1P2P1P1/PbPNPP1P/6KR[PPNNQq]|r3kq1r/nppb1p1p/7p/p3P3/Pb5b/2PP4/R1P1PPPP/3K1B1R[PPPNNNbr] u -|kq -|- 0 18"
+moves = "g2g2=queen*drop"
+rating = 1080
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-81271617"
+fen = "rnb2b1r/pp1p1kpp/6n1/4p3/4P3/4P2N/PPqP1PPP/1RB1KB1R[Npq]|r3kbnr/4pppp/1p6/2ppPb2/q7/N1P2P2/PP1PP1PP/1RB1KBNR[pnq] u K|Kkq -|- 2 9"
+moves = "d1d1=queen*drop"
+rating = 1090
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-91fbba63"
+fen = "rn2kbnr/pb2pppp/8/2p5/3P4/2P4N/q1P1PPPP/2BQKB1R[Nb]|r1b1kbnr/pppp1p1p/2n3p1/4p3/2q1P3/P1N3P1/1PPP1P1P/1RBQK1NR[PPpr] b Kkq|Kkq d3|- 0 8"
+moves = "p1p1=rook*drop"
+rating = 1100
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-2bb3acc6"
+fen = "rnb1kbnr/ppp2ppp/8/4p3/2q5/2N2P2/PP1PPKPP/R1B2BNR[Ppb]|rn2kbnr/2pp1ppp/bp6/4p1q1/8/2N1P3/PPPP1P1P/R1BQK1NR[Ppq] b kq|KQkq -|- 1 6"
+moves = "p1p1=queen*drop"
+rating = 1120
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
 id = "bughouse-529068e1"
 fen = "rnb2bnr/1p2pkpp/8/p3P3/1p2P3/2N1qP2/PPP3PP/4RKNR[Ppq]|2r1kb1r/1bPnppp1/p1pp4/8/P1Pq2np/2N5/RP1BPPPP/3K1BNR[Pbbq] u -|k -|- 1 12"
 moves = "f2f2=queen*drop"
@@ -112,6 +301,27 @@ id = "bughouse-e09b805d"
 fen = "1n2kb1r/rpp2ppp/p2p4/3P4/2Q5/P1N1q3/RPb1B1PP/4K1NR[PPNBppq]|r1b1k2r/pR1n1p1p/6p1/3pq3/4p2P/b6N/P1PKPPP1/5B1R[PNNBppp] u Kk|kq -|- 0 16"
 moves = "f2f2=queen*drop"
 rating = 1130
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-bc681f99"
+fen = "rn2kbnr/1ppb1pp1/7p/pP4q1/4P3/1PP5/P1P2PPP/1R2KBNR[Ppq]|r1b2bnr/pppp1kp1/2n1b3/4p3/4Pq2/2N5/PPPP1P1P/1RB1KBNR[PPnq] u Kkq|K -|- 3 9"
+moves = "d2d2=queen*drop"
+rating = 1130
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-00ac61a7"
+fen = "1nbn2nr/r2p1kp1/1B6/7p/2P5/8/P1Q1PPPP/b3KB1R[PPPPPPBRQpbrq]|1r2kb2/pp3np1/n7/4N3/2P5/1P6/P1P1KPBP/R7[PPPPPPQpnnr] r K|- -|- 0 17"
+moves = "n7n7=queen*drop"
+rating = 1150
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-0acc78de"
+fen = "1n1qkbnr/r4ppp/2p1p3/3pP3/1Pb5/2P5/1B1PPP1P/3QKBNR[PPbq]|rn1k1bnr/pppb1pp1/8/4n3/2q5/2N1P2P/PPPP1PP1/R1B1K1NR[PPppr] b Kk|K -|- 5 11"
+moves = "p1p1=rook*drop"
+rating = 1160
 themes = ["sacrifice", "drop"]
 
 [[puzzles]]
@@ -136,6 +346,69 @@ rating = 1160
 themes = ["sacrifice", "drop"]
 
 [[puzzles]]
+id = "bughouse-6e58be2c"
+fen = "r1b1kbn1/ppB2pp1/2n1p3/7r/8/5PP1/PPPpP2P/R2K1BR1[NBnbrrq]|rn2kbnr/ppp2p1p/6p1/3pp3/P3q3/4P2N/2PPKPP1/2q2B2[PPPPQpn] u q|kq -|- 1 13"
+moves = "e1e1=queen*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-fa03baa0"
+fen = "r1bqk1nr/p2n3p/3pp3/2p3N1/4P3/P1P5/2PP1PPP/1RB1K2R[PPPNQpb]|r2k1bn1/ppp2p2/8/1P1Npb2/7r/3P4/PPPK1PPP/1R3BNR[PPBQnbq] w Kkq|- -|- 0 13"
+moves = "f7f7=queen*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-936c88d5"
+fen = "r3k1nr/1bp2ppp/p1n5/8/2K5/P3B2P/P2PP2P/7q[PPBppnbr]|rn3knr/pp2p2p/3q4/3p3p/7P/4P3/1Bb2PP1/n3KBNR[PPPPPQppnbrrq] b kq|K -|- 0 19"
+moves = "n1n1=queen*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-b42b6624"
+fen = "r3k1nr/pp1b2p1/2n1pq2/1p3p1p/4nP2/4BN1P/PPP1P1P1/R3KB1R[PPPb]|r3kbnr/pR2pppp/2nq4/8/2b1P3/P1P2P1P/2PP2P1/2BQK1NR[PBpnq] b Kkq|Kkq -|- 2 13"
+moves = "p1p1=queen*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-feb4e21f"
+fen = "r3k2r/pbpp1pp1/1pn1pn2/3P3p/1b3N2/2N1PpPN/PPb2P1q/R1B1KB2[PPPPpbr]|2b1k1nr/5ppp/8/2bNp3/p3P2q/5Q1P/P1rP1PP1/5KNR[prq] u kq|k -|- 1 16"
+moves = "d1d1=rook*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-2406f328"
+fen = "r3kb1r/p1p2ppn/1p6/2nqP3/5B2/P4N2/1PR1PPPP/4KB1R[PNbq]|r1b1kbn1/pppp3r/4pqp1/2B2p2/1q1P1P2/2N1P3/PP1P2PP/R1B1K1NR[PPPpn] u Kkq|Kq -|- 0 11"
+moves = "d1d1=queen*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-f2eb6c00"
+fen = "rn2kb1r/p1pp1pp1/4p2p/4n3/P3N3/1P4P1/1qPP3P/3K4[PPPPPNpbbq]|r3kb1r/p2n1ppp/8/8/N5b1/3PP2N/PPRKP1PP/n4q1R[PBpbbrrq] b kq|kq -|- 1 19"
+moves = "o1o1=queen*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-596b0ade"
+fen = "rn2kbn1/1p2pppr/2p2n2/4P3/p2P2b1/4B3/PrPK1P1q/2R5[Qpppppnbr]|r3kbn1/ppp1ppp1/2n4r/8/8/1P4P1/bBbP1qPP/7K[Qpppppnnr] b q|q -|- 0 21"
+moves = "q1q1=rook*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "bughouse-bcfd0104"
+fen = "rn2kbn1/p1P2pp1/8/1p2p3/3b4/1P6/P1PP2PN/1R3K2[NBRQp]|r3kbnr/p1p3pp/2ppp3/1N2n3/Pp1p3R/R4P2/1PqP1PPP/2B3KR[PPPNBQQpbb] w q|kq -|- 0 19"
+moves = "d8d8=queen*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
 id = "bughouse-76418bd6"
 fen = "rn2kbnr/ppq1p1p1/6pp/4N3/1b3P2/4P3/PP1P1NPP/1RB1KB1R[PQp]|r1b1kb1r/ppPpppp1/1p3n2/5q2/3P3p/2N5/PPP2PPP/1R2KBNR[PBQn] r Kkq|Kkq -|- 0 11"
 moves = "n8n8=queen*drop"
@@ -143,11 +416,11 @@ rating = 1160
 themes = ["sacrifice", "drop"]
 
 [[puzzles]]
-id = "bughouse-7161e45b"
-fen = "r1bqk1nr/pppp3p/2n2pp1/2b1p3/4P1Q1/1PN5/P1PP1PPP/1RB1KBNR[]|r1b1k1nr/pppp1pp1/8/2b1p1qp/1n2P3/2N2P1P/PPPPN1P1/1RBQKB1R[] u Kkq|Kkq -|- 9 6"
-moves = "c5f2 e1f2 p2p2=pawn*drop"
-rating = 1250
-themes = ["sacrifice", "partner"]
+id = "bughouse-821fc58d"
+fen = "rnbq3r/p1np1kp1/1pp1N3/r1b1pP1r/1p1q1bpp/2N4N/PP1PPPPP/2BK1B1R[PRppppnnb]|rn2k3/p2p2p1/3pp1p1/6P1/4b3/P1P2q2/1K6/8[pbrq] b -|q -|- 0 23"
+moves = "l1l1=queen*drop"
+rating = 1160
+themes = ["sacrifice", "drop"]
 
 [[puzzles]]
 id = "bughouse-b4b9693c"
@@ -185,23 +458,9 @@ rating = 1490
 themes = ["sacrifice", "quiet", "partner"]
 
 [[puzzles]]
-id = "bughouse-82faa72a"
-fen = "rnb1kbnr/pppp1ppp/8/4p3/3q4/1PN2PP1/P1PPP2P/R1BQKBNR[]|rnbqkbnr/1ppp2pp/p3p3/5p2/3P4/P1N5/1PP1PPPP/R1BQKBNR[] b KQkq|KQkq -|- 3 4"
-moves = "p8k3 k1k3 f2f2=pawn*drop"
-rating = 1500
-themes = ["sacrifice", "quiet", "partner"]
-
-[[puzzles]]
 id = "bughouse-bdf62ccd"
 fen = "rnbqk1nr/pppp2pp/8/2b1pp2/7P/2N2P2/PPPPP1P1/1RBQKBNR[]|rnbqkbnr/1ppp1p1p/6p1/p3p3/P6P/2N5/1PPPPPP1/R1BQKBNR[] b Kkq|KQkq -|- 3 4"
 moves = "n8r4 r1r4 f2f2=pawn*drop"
-rating = 1510
-themes = ["sacrifice", "quiet", "partner"]
-
-[[puzzles]]
-id = "bughouse-9d0cc0dd"
-fen = "rnbqkb1r/pppp1pp1/7n/4p2p/1P6/N1P5/PB1PPPPP/R2QKBNR[]|rnb1kbnr/pppp1ppp/8/4p3/3q4/P4PP1/RPPPP2P/1NBQKBNR[] u KQkq|Kkq -|- 4 4"
-moves = "f8b4 c3b4 p2p2=pawn*drop"
 rating = 1510
 themes = ["sacrifice", "quiet", "partner"]
 
@@ -220,31 +479,10 @@ rating = 1510
 themes = ["sacrifice", "quiet", "partner"]
 
 [[puzzles]]
-id = "bughouse-2748a136"
-fen = "rn2kbnr/pp1bpp1p/3p2p1/q1p5/5B2/2NP1N2/PPP1PPPP/1R1QKB1R[]|r2qkb1r/pp2pppp/2np4/2p2b2/5Pn1/P1N2N2/RPPPP1PP/2BQKBR1[] u Kkq|kq -|- 5 6"
-moves = "a5a2 c3a2 p2p2=pawn*drop"
-rating = 1530
-themes = ["sacrifice", "quiet", "partner"]
-
-[[puzzles]]
-id = "bughouse-db6ca6d3"
-fen = "rnb1kb1r/ppp1pppp/3q4/3p4/3PnP2/N7/PPP1P1PP/R1BQKBNR[]|rn1qkbnr/ppp2ppp/3p4/4pb2/8/2NP1P2/PPP1P1PP/1RBQKBNR[] b Kkq|Kkq -|- 3 5"
-moves = "p5n3 n1n3 f2f2=pawn*drop"
-rating = 1530
-themes = ["sacrifice", "quiet", "partner"]
-
-[[puzzles]]
 id = "bughouse-055d3f49"
 fen = "r1b1kbnr/pppp1ppp/2n1pq2/8/4PP2/1PN3P1/P1PP3P/R1BQKBNR[]|rnb1kbn1/pppp1pp1/7r/4p2p/3q4/P1N2PP1/1PPPP2P/1RBQKBNR[] u KQkq|Kq -|- 4 5"
 moves = "f6f4 g3f4 p2p2=pawn*drop"
 rating = 1540
-themes = ["sacrifice", "quiet", "partner"]
-
-[[puzzles]]
-id = "bughouse-385d7304"
-fen = "rnb1kbnr/pp2pppp/3q4/2p5/3p1P1P/2N3P1/PPPPP3/1RBQKBNR[]|rnb1k1nr/pppp1ppp/4p3/1N2q3/1bP5/7N/PP1PPPPP/1RBQKB1R[] u Kkq|Kkq -|- 3 5"
-moves = "d4c3 b2c3 n3n3=knight*drop"
-rating = 1550
 themes = ["sacrifice", "quiet", "partner"]
 
 [[puzzles]]

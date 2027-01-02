@@ -4,6 +4,7 @@ name = "Leo"
 symbol = "L"
 value = 650
 family = "fairy"
+traits = ["beast", "ranger"]
 icon = "lion"
 
 [[moves]]

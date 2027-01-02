@@ -6,6 +6,7 @@ name_en = "Commander"
 symbol = "C"
 value = 0
 family = "commander"
+traits = ["human", "leader"]
 icon = "commander"
 tags = ["land", "foot", "commander"]
 royal = true

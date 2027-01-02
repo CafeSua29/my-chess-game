@@ -7,7 +7,8 @@ glyph = "Wr"
 value = 500
 cost = 670
 family = "rogue"
-icon = "ghost"
+traits = ["undead", "assassin"]
+icon = "spectre"
 spares_royal = true
 
 [[moves]]

@@ -5,6 +5,7 @@ symbol = "H"
 glyph = "Th"
 value = 150
 family = "fairy"
+traits = ["spirit", "soldier"]
 icon = "gem"
 
 [[moves]]

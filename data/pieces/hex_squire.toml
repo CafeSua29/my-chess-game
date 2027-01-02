@@ -5,6 +5,7 @@ name_en = "Hex Squire"
 symbol = "S"
 value = 400
 family = "hex_fairy"
+traits = ["human", "soldier"]
 icon = "helmet"
 
 [[moves]]

@@ -1,0 +1,116 @@
+id = "leader"
+axis = "class"
+order = 8
+name = "Thống soái"
+name_en = "Leaders"
+description = "Vua, tướng và người cầm quân."
+description_en = "Kings, generals and commanders."
+icon = "crown"
+
+[[tiers]]
+count = 2
+description = "Mọi quân giá tới 2 điểm của đội bước ngang được một ô (không ăn)."
+description_en = "Every piece of the army worth up to 2 points may step one square sideways (without capturing)."
+to = "army"
+max_cost = 200
+
+[tiers.boon]
+value = 10
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "mirror"
+mode = "move"
+
+[[tiers]]
+count = 3
+description = "Quân đứng cạnh một Thống soái (trừ Vua) đi và ăn thêm được một ô theo đường chéo."
+description_en = "The pieces next to a Leader (kings aside) may also step one square diagonally, capturing as well."
+
+[tiers.boon]
+grants = "ferz"
+value = 40
+
+[[tiers]]
+count = 4
+description = "Mọi quân giá tới 4 điểm của đội lùi thẳng được một ô (không ăn)."
+description_en = "Every piece of the army worth up to 4 points may step one square straight back (without capturing)."
+to = "army"
+max_cost = 400
+
+[tiers.boon]
+value = 10
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, -1]]
+mode = "move"
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Mọi quân giá tới 2 điểm của đội bước ngang qua góc được một ô (không ăn)."
+description_en = "Every piece of the army worth up to 2 points may step sideways across a corner (without capturing)."
+to = "army"
+max_cost = 200
+
+[hexagon.boon]
+value = 10
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[2, -1], [-2, 1]]
+mode = "move"
+
+[[hexagon]]
+count = 3
+description = "Quân đứng cạnh một Thống soái (trừ Vua) đi và ăn thêm được một ô chéo qua góc."
+description_en = "Pieces next to a Leader (the king aside) may also step one cell across a corner, capturing as well."
+
+[hexagon.boon]
+grants = "hex_ferz"
+value = 40
+
+# On the board of Cờ Tư Lệnh, whose troops take new ways to move and shoot, and no skills.
+[[commander]]
+count = 2
+description = "Mọi quân giá tới 2 điểm của đội tiến chéo được một ô (không ăn, không qua sông)."
+description_en = "Every piece of the army worth up to 2 points may step one square diagonally forward (without capturing, not over the river)."
+to = "army"
+max_cost = 200
+
+[commander.boon]
+value = 10
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "move"
+from_zone = "home"
+to_zone = "home"
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "move"
+from_zone = "far"
+to_zone = "far"
+
+[[commander]]
+count = 4
+description = "Mọi quân giá tới 2 điểm của đội ăn được bằng bước chéo đó."
+description_en = "Every piece of the army worth up to 2 points captures with that step as well."
+to = "army"
+max_cost = 200
+
+[commander.boon]
+value = 25
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"

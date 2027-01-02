@@ -5,7 +5,8 @@ symbol = "D"
 glyph = "Du"
 value = 420
 family = "arcane"
-icon = "axe"
+traits = ["human", "warrior"]
+icon = "swords"
 perishes = true
 
 [[moves]]

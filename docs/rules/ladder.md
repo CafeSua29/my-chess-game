@@ -1,13 +1,14 @@
 # Tài khoản, xếp hạng, ghép trận online
 
-Roadmap 42. Chơi với người lạ mà không có server: app tự tìm đối thủ, mở ván, tính điểm. Phòng bằng mã cho bạn bè vẫn như cũ ([protocol.md](../protocol.md#chơi-online)) và không tính điểm.
+Roadmap 42. Chơi với người lạ mà không có server: app tự tìm đối thủ, mở ván, tính điểm. Phòng bằng mã cho bạn bè vẫn như cũ ([protocol.md](../protocol-online.md#chơi-online)) và không tính điểm.
 
-Code: `app/src/shared/ladder.ts` (luật tính điểm, mùa giải, kiểu dữ liệu, kiểm tin của người lạ), `app/src/main/ladder/` (khóa, sổ, ghép trận, thách đấu, bạn bè, ván tính điểm, bảng xếp hạng), `app/src/renderer/net/bus.ts` (đường tới broker), `app/src/renderer/src/LadderPage.tsx`, `Duels.tsx` và `Friends.tsx` (giao diện). chess-host không biết gì về xếp hạng: luật cờ và đồng hồ vẫn do nó giữ, giao thức của nó không đổi.
+Code: `app/src/shared/ladder.ts` (luật tính điểm, mùa giải, kiểu dữ liệu, kiểm tin của người lạ), `app/src/main/ladder/` (khóa, sổ, ghép trận, thách đấu, bạn bè, ván tính điểm, bảng xếp hạng), `app/src/renderer/net/bus.ts` (đường tới broker), `app/src/renderer/src/features/ladder/LadderPage.tsx`, `Duels.tsx` và `Friends.tsx` (giao diện; người có tài khoản thấy trang chia bốn phần `[data-ladder-tab]`: `play` tìm trận, `friends` bạn bè, `board` bảng xếp hạng, `games` mùa của mình và ván đã tính điểm; người chưa có tài khoản chỉ thấy form tạo tài khoản và bảng xếp hạng). chess-host không biết gì về xếp hạng: luật cờ và đồng hồ vẫn do nó giữ, giao thức của nó không đổi.
 
 ## Tài khoản
 
 - Tài khoản là một **cặp khóa Ed25519**. Khóa công khai là danh tính; `#ABC123` sau tên là 6 ký tự rút từ khóa đó, để phân biệt người trùng tên.
-- Khóa riêng nằm trong `<userData>/ladder/account.json`, được hệ điều hành niêm phong (`safeStorage`: DPAPI trên Windows, libsecret trên Linux). Chép file sang máy khác thì không mở được; app báo `locked`.
+- Khóa riêng nằm trong `<userData>/ladder/account.json`, được hệ điều hành niêm phong (`safeStorage`: DPAPI trên Windows, libsecret trên Linux, Keychain trên macOS). Chép file sang máy khác thì không mở được; app báo `locked`. Trên Android, iOS file nằm trong vùng riêng của app, app khác không đọc được, nên không niêm phong; Android không đưa nó vào bản sao lưu của Google.
+- Một tài khoản dùng được trên cả máy tính và điện thoại bằng đoạn sao lưu dưới đây.
 - **Sao lưu**: đoạn chữ `FOGCHESS1.…`, niêm phong bằng mật khẩu (scrypt N = 32768, AES-256-GCM), gồm khóa, tên, danh sách chặn, danh sách bạn, điểm và 5 ván gần nhất của mỗi loại cờ. Lấy lại vào máy đã có đúng tài khoản đó thì chỉ thêm những ván mới hơn. Quên mật khẩu thì không cứu được.
 - Mỗi lúc chỉ một cửa sổ app dùng được tài khoản của một hồ sơ (`requestSingleInstanceLock`), vì hai cửa sổ sẽ ghi đè ván của nhau.
 

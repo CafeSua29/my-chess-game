@@ -4,6 +4,7 @@ name = "Chancellor"
 symbol = "C"
 value = 900
 family = "fairy"
+traits = ["human", "leader"]
 icon = "tower"
 
 [[moves]]

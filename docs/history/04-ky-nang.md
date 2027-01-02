@@ -1,6 +1,6 @@
 # Lịch sử roadmap 04: kỹ năng của quân
 
-Xong 15/12/2026. Đặc tả gốc, đề xuất K1–K10 và câu trả lời Q1–Q6 của user: [roadmap/04-ky-nang.md](../roadmap/04-ky-nang.md). Luật: [rules/pieces.md](../rules/pieces.md#kỹ-năng) (kỹ năng), [rules/map.md](../rules/map.md) (ô bom), [rules/fog.md](../rules/fog.md), [rules/ambush.md](../rules/ambush.md), [rules/game.md](../rules/game.md) (lượt nhiều nước). Giao thức v6: [protocol.md](../protocol.md).
+Xong 15/12/2026. Đặc tả gốc, đề xuất K1–K10 và câu trả lời Q1–Q6 của user: [roadmap/04-ky-nang.md](../roadmap/04-ky-nang.md). Luật: [rules/pieces.md](../rules/abilities.md#kỹ-năng) (kỹ năng), [rules/map.md](../rules/map.md) (ô bom), [rules/fog.md](../rules/fog.md), [rules/ambush.md](../rules/ambush.md), [rules/game.md](../rules/game.md) (lượt nhiều nước). Giao thức v6: [protocol.md](../protocol.md).
 
 ## Đã làm
 
@@ -66,3 +66,17 @@ User có thể đổi các điểm sau; phần lớn đổi được bằng dữ
 - **Mimic**: trước nước đầu của địch, khi không thấy nước đó, hoặc khi quân địch vừa đi là quân bắt chước hay quân dịch chuyển, nó đi như Vua (luật riêng). Doppel không mượn Mimic, Doppel, Blinker.
 - **Raider và Marauder**: tối đa 3 bước, được dừng sau bất kỳ bước nào. Reaver và Whirlwind được đi thêm một nước sau **mỗi** lần ăn, không giới hạn số lần.
 - **Tên, chữ, giá trị** của 12 quân mới là tên riêng của Fog Chess và ước lượng của Claude. Bố cục `chaos-10` và `chaos-fog` (bom ở c5, c6, h5, h6) cũng vậy.
+
+## Chuyển từ `docs/progress.md` (27/12/2026)
+
+### Cách hiểu của Claude (đổi được)
+
+- **Roadmap 04, cách hiểu của Claude** (đổi được, chi tiết ở `docs/history/04-ky-nang.md`, mục cuối):
+  - Blinker dịch chuyển tới ô trống và ăn bằng bước Vua, nên quân địch nhìn thấy ở xa không bị ăn bằng dịch chuyển. Trong sương, ô không thấy coi là trống: dịch chuyển vào mà gặp quân địch thì ăn luôn; gặp Vua hay Undying khuất thì nước bị chặn và lộ quân đó. Blinker thấy 8 ô kề.
+  - Bom nổ khi quân dừng trên ô, không nổ khi trượt qua. Bán kính 1, xóa mọi quân kể cả quân vừa tới, Vua và Undying (sửa 15/12/2026 theo game gốc), trừ quân `bomb_proof` (Zealot); nổ công khai. Hai Vua cùng nổ thì người đi thắng.
+  - Mimic đi như Vua khi chưa có nước của địch, khi không thấy nước đó, hoặc khi quân địch vừa đi là Mimic, Doppel, Blinker hay Wraith.
+  - Biến đổi xét theo thứ tự: lây nhiễm, rồi phong cấp thường, rồi phong cấp khi ăn, rồi đổi dạng.
+  - Quân nhiều bước, quân bắt chước và bom chỉ dùng với luật bắt vua.
+  - Đối thủ biết có lượt dở (vẫn chưa tới lượt mình) nhưng không biết quân nào.
+  - Tên, giá trị của 12 quân mới và bố cục `chaos-10`, `chaos-fog`.
+- **Phép có mục tiêu và hồi chiêu** (thiết kế gốc của 04) chưa làm vì user chốt không cần hồi chiêu (Q6). Muốn có thì cần một roadmap mới.

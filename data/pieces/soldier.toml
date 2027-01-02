@@ -6,6 +6,7 @@ symbol = "S"
 glyph = "兵"
 value = 100
 family = "xiangqi"
+traits = ["eastern", "soldier"]
 
 [[moves]]
 kind = "leap"

@@ -8,6 +8,7 @@ name_en = "Heroic Anti-air Gun"
 symbol = "Q"
 value = 200
 family = "commander"
+traits = ["construct", "guardian"]
 icon = "anti_air_hero"
 tags = ["land", "heavy"]
 flak = [1, 0]

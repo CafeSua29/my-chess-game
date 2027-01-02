@@ -5,6 +5,7 @@ symbol = "W"
 glyph = "狼"
 value = 230
 family = "shogi"
+traits = ["beast", "assassin"]
 
 [[moves]]
 kind = "leap"

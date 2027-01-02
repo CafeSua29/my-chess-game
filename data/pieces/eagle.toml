@@ -5,6 +5,7 @@ symbol = "E"
 glyph = "鵰"
 value = 650
 family = "shogi"
+traits = ["avian", "warrior"]
 
 [[moves]]
 kind = "leap"

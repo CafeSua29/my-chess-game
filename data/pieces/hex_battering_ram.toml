@@ -5,7 +5,8 @@ name_en = "Hex Battering Ram"
 symbol = "R"
 value = 420
 family = "hex_legion"
-icon = "bull"
+traits = ["construct", "warrior"]
+icon = "ram"
 pushes = true
 
 [[moves]]

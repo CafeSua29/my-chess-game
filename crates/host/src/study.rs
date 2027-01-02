@@ -10,7 +10,7 @@ use chess_core::{
 use chess_data::{Catalog, Opening};
 use chess_fsf::{Line, Score};
 
-use crate::analysis::{Analyst, DECISIVE, centipawns, everything, written};
+use crate::analysis::{Analyst, DECISIVE, centipawns, chance, everything, written};
 use crate::engines::Engines;
 use crate::import;
 use crate::protocol::{
@@ -180,11 +180,6 @@ impl Studied {
     }
 }
 
-/// The chance to win that a score stands for, in percent.
-fn chance(score: i32) -> f64 {
-    100.0 / (1.0 + (-0.004 * f64::from(score)).exp())
-}
-
 /// What a move is worth that took the position from `best` to `score`, both for the player: by the
 /// chances it gives away, so that a slip in a won game costs less than one in an even game.
 fn points(best: i32, score: i32) -> u32 {
@@ -239,12 +234,7 @@ fn told(variant: &Variant, state: &GameState, analyst: &Analyst, line: &Line) ->
     let mut moves = Vec::new();
     for uci in line.moves.iter().take(FOLLOWED) {
         let view = everything(variant, &state);
-        let mv = match analyst {
-            Analyst::Pikafish(_) => chess_pikafish::find_move(&view, uci),
-            Analyst::Stockfish(_) => chess_stockfish::find_move(&view, uci),
-            Analyst::Engine(session) => chess_fsf::find_move(session.variant(), variant, &view, uci),
-            Analyst::Unsettled | Analyst::Search => None,
-        };
+        let mv = analyst.find_move(variant, &view, uci);
         let Some(text) = mv.and_then(|mv| step(variant, &mut state, &mv).ok()) else {
             break;
         };

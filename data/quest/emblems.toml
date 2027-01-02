@@ -1,0 +1,200 @@
+# Emblems (roadmap 52): gear that makes the unit one of a race or class besides its own. It counts
+# there and gets the bonuses. Drawn apart from the other gear: see `pick_gear` in crates/quest.
+
+[[gear]]
+id = "emblem_human"
+icon = "castle"
+name = "Ấn Vương quốc"
+name_en = "Kingdom Emblem"
+description = "Quân này được tính thêm vào tộc Vương quốc và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Kingdom and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "human"
+value = 20
+
+[[gear]]
+id = "emblem_eastern"
+icon = "pagoda"
+name = "Ấn Đông triều"
+name_en = "Eastern Court Emblem"
+description = "Quân này được tính thêm vào tộc Đông triều và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Eastern Court and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "eastern"
+value = 20
+
+[[gear]]
+id = "emblem_beast"
+icon = "bull"
+name = "Ấn Thú tộc"
+name_en = "Beast Emblem"
+description = "Quân này được tính thêm vào tộc Thú tộc và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Beasts and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "beast"
+value = 20
+
+[[gear]]
+id = "emblem_avian"
+icon = "bird"
+name = "Ấn Vũ tộc"
+name_en = "Winged Emblem"
+description = "Quân này được tính thêm vào tộc Vũ tộc và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Winged and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "avian"
+value = 20
+
+[[gear]]
+id = "emblem_dragon"
+icon = "dragon"
+name = "Ấn Long tộc"
+name_en = "Dragonkin Emblem"
+description = "Quân này được tính thêm vào tộc Long tộc và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Dragonkin and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "dragon"
+value = 20
+
+[[gear]]
+id = "emblem_undead"
+icon = "skull"
+name = "Ấn Vong linh"
+name_en = "Undead Emblem"
+description = "Quân này được tính thêm vào tộc Vong linh và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Undead and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "undead"
+value = 20
+
+[[gear]]
+id = "emblem_spirit"
+icon = "wisp"
+name = "Ấn Linh tộc"
+name_en = "Spirit Emblem"
+description = "Quân này được tính thêm vào tộc Linh tộc và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Spirits and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "spirit"
+value = 20
+
+[[gear]]
+id = "emblem_fae"
+icon = "leaf"
+name = "Ấn Tiên tộc"
+name_en = "Fae Emblem"
+description = "Quân này được tính thêm vào tộc Tiên tộc và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Fae and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "fae"
+value = 20
+
+[[gear]]
+id = "emblem_giant"
+icon = "fist"
+name = "Ấn Khổng lồ"
+name_en = "Giant Emblem"
+description = "Quân này được tính thêm vào tộc Khổng lồ và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Giants and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "giant"
+value = 20
+
+[[gear]]
+id = "emblem_construct"
+icon = "gear"
+name = "Ấn Cơ giới"
+name_en = "Construct Emblem"
+description = "Quân này được tính thêm vào tộc Cơ giới và nhận các mốc của tộc đó."
+description_en = "The unit also counts for the race Constructs and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "construct"
+value = 20
+
+[[gear]]
+id = "emblem_soldier"
+icon = "sword"
+name = "Ấn Lính"
+name_en = "Soldier Emblem"
+description = "Quân này được tính thêm vào hệ Lính và nhận các mốc của hệ đó."
+description_en = "The unit also counts for the class Soldiers and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "soldier"
+value = 20
+
+[[gear]]
+id = "emblem_warrior"
+icon = "axe"
+name = "Ấn Chiến binh"
+name_en = "Warrior Emblem"
+description = "Quân này được tính thêm vào hệ Chiến binh và nhận các mốc của hệ đó."
+description_en = "The unit also counts for the class Warriors and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "warrior"
+value = 20
+
+[[gear]]
+id = "emblem_rider"
+icon = "horse"
+name = "Ấn Kỵ binh"
+name_en = "Rider Emblem"
+description = "Quân này được tính thêm vào hệ Kỵ binh và nhận các mốc của hệ đó."
+description_en = "The unit also counts for the class Riders and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "rider"
+value = 20
+
+[[gear]]
+id = "emblem_ranger"
+icon = "bow"
+name = "Ấn Xạ thủ"
+name_en = "Ranger Emblem"
+description = "Quân này được tính thêm vào hệ Xạ thủ và nhận các mốc của hệ đó."
+description_en = "The unit also counts for the class Rangers and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "ranger"
+value = 20
+
+[[gear]]
+id = "emblem_mage"
+icon = "staff"
+name = "Ấn Pháp sư"
+name_en = "Mage Emblem"
+description = "Quân này được tính thêm vào hệ Pháp sư và nhận các mốc của hệ đó."
+description_en = "The unit also counts for the class Mages and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "mage"
+value = 20
+
+[[gear]]
+id = "emblem_assassin"
+icon = "dagger"
+name = "Ấn Sát thủ"
+name_en = "Assassin Emblem"
+description = "Quân này được tính thêm vào hệ Sát thủ và nhận các mốc của hệ đó."
+description_en = "The unit also counts for the class Assassins and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "assassin"
+value = 20
+
+[[gear]]
+id = "emblem_guardian"
+icon = "shield"
+name = "Ấn Hộ vệ"
+name_en = "Guardian Emblem"
+description = "Quân này được tính thêm vào hệ Hộ vệ và nhận các mốc của hệ đó."
+description_en = "The unit also counts for the class Guardians and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "guardian"
+value = 20
+
+[[gear]]
+id = "emblem_leader"
+icon = "crown"
+name = "Ấn Thống soái"
+name_en = "Leader Emblem"
+description = "Quân này được tính thêm vào hệ Thống soái và nhận các mốc của hệ đó."
+description_en = "The unit also counts for the class Leaders and gets the bonuses of its tiers."
+rarity = "uncommon"
+emblem = "leader"
+value = 20

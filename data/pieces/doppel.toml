@@ -6,6 +6,7 @@ symbol = "D"
 glyph = "Dp"
 value = 500
 family = "rogue"
+traits = ["fae", "assassin"]
 icon = "mask"
 warded = true
 copies = "enemy_kinds"

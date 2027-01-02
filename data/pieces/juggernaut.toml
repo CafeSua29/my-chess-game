@@ -6,7 +6,8 @@ symbol = "J"
 glyph = "Jg"
 value = 450
 family = "original"
-icon = "bull"
+traits = ["giant", "rider"]
+icon = "ram"
 tags = ["breaker"]
 
 [[moves]]

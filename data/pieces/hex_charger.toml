@@ -5,6 +5,7 @@ name_en = "Hex Charger"
 symbol = "C"
 value = 480
 family = "hex_legion"
+traits = ["human", "rider"]
 icon = "horse"
 approaches = true
 

@@ -14,7 +14,7 @@ User yêu cầu (21/12/2026), không cần chốt:
 | Nơi chọn | ô "Trận hai lượt đi – về, cộng điểm" khi tạo ván (đấu bot, hai người một máy) và khi mở phòng |
 | Sương | `Snapshot.series.total` chỉ cộng điểm người nhận đã biết khi ván đang chơi |
 | Lưu ván | bản lưu số 3 có `series`; bản cũ nạp như ván lẻ |
-| Bot | chấm mỗi bước của lượt nhiều bước kèm nước đối thủ trả lời, giá của quân khan hiếm, bỏ đếm nước, tìm kiếm rút gọn, cân rủi ro bay vào súng chưa thấy, xét nhiều thế hơn cho ít nước hơn ([bots.md](../rules/bots.md#cờ-tư-lệnh-roadmap-27)) |
+| Bot | chấm mỗi bước của lượt nhiều bước kèm nước đối thủ trả lời, giá của quân khan hiếm, bỏ đếm nước, tìm kiếm rút gọn, cân rủi ro bay vào súng chưa thấy, xét nhiều thế hơn cho ít nước hơn ([bots.md](../rules/bots-measured.md#cờ-tư-lệnh-roadmap-27)) |
 | Core | cùng luật, tính nhanh hơn: đi một nước nhanh gấp khoảng 7 lần, tìm nước đe dọa Tư lệnh nhanh gấp 3 |
 | Bàn xem trước | `Preview.carried`, `MiniBoard` vẽ quân được chở |
 | Giao thức | v23 |
@@ -28,7 +28,7 @@ User yêu cầu (21/12/2026), không cần chốt:
 Xong 22/12/2026, giao thức v23.
 
 - **Trận hai lượt**: xong lượt đi, nút trong hộp hết ván là "Đánh lượt về"; hai bên đổi màu, đồng hồ đặt lại. Thanh người chơi ghi điểm ván này và tổng; dòng trạng thái nói đang ở lượt nào, ai hơn. Đấu bot, hai người một máy, phòng online đều được. Xong lượt về, trong phòng có thể mở trận mới. `janggi` cũng tính điểm nhưng tính quân còn lại, nên không có trận.
-- **Bot**: ở `commander-fog`, 500 ms/nước (mức 4), thắng `greedy` 88,8% (80 ván; bot cũ đo cùng lúc, cùng seed: 57,5%); ở 100 ms/nước vẫn như cũ (54% so với 59%, 160 ván mỗi bản). Thắng 100% ở `commander-chess`. Hai nguyên nhân bot yếu: ở 500 ms/nước trong sương nó không xong nổi một lần đoán; và khi quân rời nhóm mà lượt còn dở, nó quên nước trả lời của đối thủ (lỗi có từ roadmap 04). Số đo ở [bots.md](../rules/bots.md#cờ-tư-lệnh-roadmap-27).
+- **Bot**: ở `commander-fog`, 500 ms/nước (mức 4), thắng `greedy` 88,8% (80 ván; bot cũ đo cùng lúc, cùng seed: 57,5%); ở 100 ms/nước vẫn như cũ (54% so với 59%, 160 ván mỗi bản). Thắng 100% ở `commander-chess`. Hai nguyên nhân bot yếu: ở 500 ms/nước trong sương nó không xong nổi một lần đoán; và khi quân rời nhóm mà lượt còn dở, nó quên nước trả lời của đối thủ (lỗi có từ roadmap 04). Số đo ở [bots.md](../rules/bots-measured.md#cờ-tư-lệnh-roadmap-27).
 - **Bàn xem trước**: vẽ quân được chở. Biến thể có sẵn chưa có thế đầu nào như vậy, nên kiểm bằng biến thể tạm trong test.
 
 ### Cách hiểu của Claude

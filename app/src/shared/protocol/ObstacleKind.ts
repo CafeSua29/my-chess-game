@@ -3,4 +3,4 @@
 /**
  * The rule that keeps a piece from a move.
  */
-export type ObstacleKind = "frozen" | "slowed" | "guarded" | "shielded" | "sanctuary" | "royal_only" | "spares_royal" | "not_prey" | "covered" | "check" | "must_capture" | "go_on" | "trade" | "no_move";
+export type ObstacleKind = "frozen" | "slowed" | "guarded" | "shielded" | "sanctuary" | "royal_only" | "spares_royal" | "not_prey" | "covered" | "check" | "must_capture" | "go_on" | "trade" | "turn_spares_royals" | "no_move";

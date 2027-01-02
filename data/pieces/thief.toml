@@ -6,6 +6,7 @@ symbol = "T"
 glyph = "Tf"
 value = 400
 family = "original"
+traits = ["human", "assassin"]
 icon = "hood"
 mirrors = true
 

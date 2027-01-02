@@ -1,0 +1,9 @@
+id = "synergy"
+layer = "rule"
+name = "Tộc hệ"
+name_en = "Races and classes"
+description = "Mỗi quân có một tộc và một hệ. Bộ quân ban đầu có đủ số loại quân khác nhau của một tộc hay hệ thì các quân đó được thêm sức mạnh suốt ván."
+description_en = "Every piece has a race and a class. A starting army with enough different pieces of one gives those pieces extra powers for the whole game."
+order = 33
+win = "capture_royal"
+synergy = true

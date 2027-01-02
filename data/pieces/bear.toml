@@ -5,7 +5,8 @@ symbol = "B"
 glyph = "Ba"
 value = 430
 family = "arcane"
-icon = "bull"
+traits = ["beast", "warrior"]
+icon = "bear"
 
 [[moves]]
 kind = "leap"

@@ -5,6 +5,7 @@ name_en = "Hex Immobilizer"
 symbol = "I"
 value = 600
 family = "hex_arcane"
+traits = ["construct", "mage"]
 icon = "eye"
 paralyzes = true
 

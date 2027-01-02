@@ -36,7 +36,7 @@ Xong 22/12/2026, giao thức v26.
 - **Tư lệnh hở** (không sương, 100 ms/nước, bản mới với bản không có lượng giá này): `commander-chess` 55,6% (160 ván), `commander-total` 61,9% (80 ván); gộp 57,7%. Trong sương thì ngang: `commander-fog` 51,7% (120 ván).
 - **Tính nước trả lời khi lượt còn dở ở biến thể khác** (100 ms, bật cho mọi biến thể so với chỉ Cờ Tư Lệnh): `dungeon-12` 48,1%, `chu-shogi` 40,0% (80 ván mỗi biến thể); cùng `chaos-10` của roadmap 27 (47,3%) thì không biến thể nào hơn, nên vẫn chỉ bật cho Cờ Tư Lệnh.
 
-Số đo ở [bots.md](../rules/bots.md#cờ-tư-lệnh-roadmap-30).
+Số đo ở [bots.md](../rules/bots-measured.md#cờ-tư-lệnh-roadmap-30).
 
 ### Cách hiểu của Claude
 

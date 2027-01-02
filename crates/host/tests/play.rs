@@ -538,7 +538,7 @@ fn a_saved_game_loads_into_the_same_position() {
     );
     assert_eq!((save.ply, save.finished), (13, false));
     let text = std::fs::read_to_string(dir.join(&save.file)).unwrap();
-    assert!(text.contains(r#""format": "fog-chess-save""#) && text.contains(r#""version": 14"#));
+    assert!(text.contains(r#""format": "fog-chess-save""#) && text.contains(r#""version": 15"#));
 
     // Another host (a new start of the app) lists and loads it.
     let mut other = Host::new(catalog()).with_saves(dir.clone());

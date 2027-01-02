@@ -5,6 +5,7 @@ symbol = "A"
 glyph = "Rv"
 value = 350
 family = "rogue"
+traits = ["undead", "warrior"]
 icon = "axe"
 moves_again = true
 

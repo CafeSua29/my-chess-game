@@ -1,7 +1,7 @@
 // Two or more apps on one made-up broker (testing-world.ts) find each other, play and count a game.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LadderCommand } from '../../shared/ladder';
-import type { Request } from '../../shared/protocol';
+import type { Request } from '../../shared/protocol/index';
 import { hash, newMeeting, sign } from './keys';
 import { whiteOf } from './matchmaker';
 import { ABSENT_MS } from './rated';
@@ -18,7 +18,13 @@ afterEach(() => {
 describe('looking for a game', () => {
   it('pairs two who want the same, and nobody else learns their room', async () => {
     const { world, host, guest } = await atPlay();
-    expect(host.match).toMatchObject({ role: 'host', ladder: 'standard', variant: 'standard', tempo: '10+5', opponent: { name: guest.name, rating: 1200 } });
+    expect(host.match).toMatchObject({
+      role: 'host',
+      ladder: 'standard',
+      variant: 'standard',
+      tempo: '10+5',
+      opponent: { name: guest.name, rating: 1200 },
+    });
     expect(guest.match).toMatchObject({ role: 'guest', id: host.match!.id, opponent: { name: host.name } });
     expect(guest.match!.side).not.toBe(host.match!.side);
     const code = [...world.rooms.keys()][0];
@@ -50,7 +56,11 @@ describe('looking for a game', () => {
     expect(ann.service.state().search).toMatchObject({ others: 1, fitting: 0, brokers: 1 });
     await bob.search(['shogi', 'xiangqi'], ['5+3', '20+10']);
     await until(() => ann.playing && bob.playing);
-    expect(ann.match).toMatchObject({ ladder: 'xiangqi', tempo: '5+3', clock: { initial_ms: 300_000, increment_ms: 3000 } });
+    expect(ann.match).toMatchObject({
+      ladder: 'xiangqi',
+      tempo: '5+3',
+      clock: { initial_ms: 300_000, increment_ms: 3000 },
+    });
   });
 
   it('works though the brokers lose and repeat messages', async () => {
@@ -109,7 +119,9 @@ describe('looking for a game', () => {
     const ann = await new App(world, 'An').create();
     const text = await ann.service.command({ type: 'backup', password: 'password' });
     const other = new App(world, 'An');
-    expect(await other.service.command({ type: 'restore', text: text.ok ? text.text! : '', password: 'password' })).toMatchObject({ ok: true });
+    expect(
+      await other.service.command({ type: 'restore', text: text.ok ? text.text! : '', password: 'password' }),
+    ).toMatchObject({ ok: true });
     await ann.search();
     await other.search();
     await pass(60 * SECOND);
@@ -154,7 +166,16 @@ describe('looking for a game', () => {
     await pass(SECOND);
     const account = eve.service.book.me!;
     const seek = (k: string, more: object = {}): string => {
-      const said = { t: 'seek', k, player: account.player, protocol: 34, wants: ['standard:10+5'], ratings: { standard: 1200 }, direct: false, ...more };
+      const said = {
+        t: 'seek',
+        k,
+        player: account.player,
+        protocol: 34,
+        wants: ['standard:10+5'],
+        ratings: { standard: 1200 },
+        direct: false,
+        ...more,
+      };
       return JSON.stringify({ ...said, sig: sign(account, 'seek', said), since: 100 });
     };
     // Keys that share no secret with anybody: nothing can be sealed for them.
@@ -169,10 +190,18 @@ describe('looking for a game', () => {
     await pass(SECOND);
     expect(ann.service.state().search).toMatchObject({ others: 1, fitting: 0 });
     const deep = '['.repeat(20_000) + ']'.repeat(20_000);
-    const topics = ['seek', `to/${ann.topics.find((topic) => topic.includes('/to/'))!.split('/').pop()}`, `card/standard/${account.player}`];
+    const topics = [
+      'seek',
+      `to/${ann.topics
+        .find((topic) => topic.includes('/to/'))!
+        .split('/')
+        .pop()}`,
+      `card/standard/${account.player}`,
+    ];
     await ann.service.command({ type: 'board', ladder: 'standard' });
     for (const topic of topics) {
-      for (const text of [`${seek(publicKey).slice(0, -1)},"x":${deep}}`, deep, 'null', '1', '{', `{"k":${deep}}`]) world.publish(`fogchess/ladder/v1/${topic}`, text, false);
+      for (const text of [`${seek(publicKey).slice(0, -1)},"x":${deep}}`, deep, 'null', '1', '{', `{"k":${deep}}`])
+        world.publish(`fogchess/ladder/v1/${topic}`, text, false);
     }
     await pass(5 * SECOND);
     const bob = await new App(world, 'Bình').create();
@@ -185,7 +214,14 @@ describe('looking for a game', () => {
       host.online.onNetMessage({ type: 'peer-line', peer, line: `{"ladder":${ladder}}` });
       guest.online.onNetMessage({ type: 'line', line: `{"ladder":${ladder}}` });
     }
-    for (const line of ['null', '7', '{"event":null}', '{"id":1,"res":null}', '{"event":{"type":"View","game":null}}', '{"event":{"type":"View","game":{"view":[]}}}']) {
+    for (const line of [
+      'null',
+      '7',
+      '{"event":null}',
+      '{"id":1,"res":null}',
+      '{"event":{"type":"View","game":null}}',
+      '{"event":{"type":"View","game":{"view":[]}}}',
+    ]) {
       guest.online.onNetMessage({ type: 'line', line });
     }
     expect(host.playing && guest.playing).toBe(true);
@@ -231,15 +267,34 @@ describe('a rated game', () => {
     await pass(SECOND);
     expect(await reply).toMatchObject({ ok: true });
     host.asked.length = 0;
-    expect(await eve.online.remoteRequest({ type: 'JoinRoom', name: 'Eve' } as Request)).toEqual({ type: 'Error', message: 'not in a rated game' });
+    expect(await eve.online.remoteRequest({ type: 'JoinRoom', name: 'Eve' } as Request)).toEqual({
+      type: 'Error',
+      message: 'not in a rated game',
+    });
     expect(await eve.online.remoteRequest({ type: 'Hello' })).toEqual({ type: 'Done' });
     expect(host.asked).toEqual(['Hello']);
   });
 
   it('does not begin in a room that is not what was agreed on', async () => {
     const agreed = { initial_ms: 600_000, increment_ms: 5000 };
-    const clocks = [{ delay_ms: 5000 }, { byoyomi_ms: 30_000, periods: 5 }, { odds: { color: 'Black', initial_ms: 60_000 } }].map((more) => ({ clock: { ...agreed, ...more } }));
-    for (const lie of [...clocks, { variant: { id: 'fog' } }, { clock: undefined }, { series: true }, { people: [{}] }, { people: null }, { variant: null }, { watching: true }, { prepare: {} }, { odds: { creator: true } }, { color: 'Red' }]) {
+    const clocks = [
+      { delay_ms: 5000 },
+      { byoyomi_ms: 30_000, periods: 5 },
+      { odds: { color: 'Black', initial_ms: 60_000 } },
+    ].map((more) => ({ clock: { ...agreed, ...more } }));
+    for (const lie of [
+      ...clocks,
+      { variant: { id: 'fog' } },
+      { clock: undefined },
+      { series: true },
+      { people: [{}] },
+      { people: null },
+      { variant: null },
+      { watching: true },
+      { prepare: {} },
+      { odds: { creator: true } },
+      { color: 'Red' },
+    ]) {
       const world = new World();
       const [ann, bob] = [await new App(world, 'An').create(), await new App(world, 'Bình').create()];
       ann.lie = lie;
@@ -314,7 +369,10 @@ describe('a rated game', () => {
     // The host's app was closed meanwhile, and says so when it starts again.
     host.offline = false;
     host.boot();
-    expect(await host.service.command({ type: 'state' })).toMatchObject({ ok: true, state: { left: { result: 'loss', reason: 'abandoned' } } });
+    expect(await host.service.command({ type: 'state' })).toMatchObject({
+      ok: true,
+      state: { left: { result: 'loss', reason: 'abandoned' } },
+    });
     expect(guest.rating() + host.rating()).toBe(2400);
   });
 
@@ -426,7 +484,10 @@ describe('a rated game', () => {
 
   it('keeps the account in place while it goes on', async () => {
     const { host } = await atPlay();
-    const commands: LadderCommand[] = [{ type: 'forget' }, { type: 'search', ladders: ['fog'], tempos: ['5+3'], direct: false }];
+    const commands: LadderCommand[] = [
+      { type: 'forget' },
+      { type: 'search', ladders: ['fog'], tempos: ['5+3'], direct: false },
+    ];
     for (const command of commands) {
       expect(await host.service.command(command)).toEqual({ ok: false, message: 'a rated game is going on' });
     }
@@ -461,7 +522,9 @@ describe('the leaderboard', () => {
     await cat.service.command({ type: 'board', ladder: 'standard' });
     await pass(3 * SECOND);
     const { board } = cat.service.state();
-    expect(board?.entries.map((entry) => [entry.name, entry.standing.rating > 1200, entry.opponents, entry.you])).toEqual([
+    expect(
+      board?.entries.map((entry) => [entry.name, entry.standing.rating > 1200, entry.opponents, entry.you]),
+    ).toEqual([
       [host.name, true, 1, false],
       [guest.name, false, 1, false],
     ]);
@@ -500,7 +563,11 @@ describe('the leaderboard', () => {
     // Nobody else can take a card off, or put a made-up one on.
     const topic = [...world.retained.keys()][0];
     const card = JSON.parse(world.retained.get(topic)!) as { standing: { rating: number }; player: string };
-    world.publish(topic, JSON.stringify({ t: 'gone', player: card.player, ladder: 'standard', at: Date.now(), sig: 'A'.repeat(86) }), false);
+    world.publish(
+      topic,
+      JSON.stringify({ t: 'gone', player: card.player, ladder: 'standard', at: Date.now(), sig: 'A'.repeat(86) }),
+      false,
+    );
     world.publish(topic, '', false);
     world.publish(topic, JSON.stringify({ ...card, standing: { ...card.standing, rating: 3900 } }), false);
     world.publish(topic, 'nonsense', false);
@@ -514,10 +581,14 @@ describe('the leaderboard', () => {
     await pass(10 * SECOND);
     const [first, second] = [host.rating(), guest.rating()];
     const cat = await new App(world, 'Chi').create();
-    const rows = (app: App): unknown[] => app.service.state().board!.entries.map((entry) => [entry.name, entry.standing.rating, entry.games, entry.more]);
+    const rows = (app: App): unknown[] =>
+      app.service.state().board!.entries.map((entry) => [entry.name, entry.standing.rating, entry.games, entry.more]);
     await cat.watch('standard', 'now');
     await pass(3 * SECOND);
-    expect(rows(cat)).toEqual([[host.name, first, 1, false], [guest.name, second, 1, false]]);
+    expect(rows(cat)).toEqual([
+      [host.name, first, 1, false],
+      [guest.name, second, 1, false],
+    ]);
     await cat.watch('standard', 'last');
     expect(cat.service.state().board).toMatchObject({ span: 'last', entries: [] });
 
@@ -534,9 +605,17 @@ describe('the leaderboard', () => {
     holder.outcome = undefined;
     holder.decide(won(guest));
     await pass(10 * SECOND);
-    expect(rows(cat)).toEqual(expect.arrayContaining([[host.name, host.rating(), 1, false], [guest.name, guest.rating(), 1, false]]));
+    expect(rows(cat)).toEqual(
+      expect.arrayContaining([
+        [host.name, host.rating(), 1, false],
+        [guest.name, guest.rating(), 1, false],
+      ]),
+    );
     await cat.watch('standard', 'last');
-    expect(rows(cat)).toEqual([[host.name, first, 1, false], [guest.name, second, 1, false]]);
+    expect(rows(cat)).toEqual([
+      [host.name, first, 1, false],
+      [guest.name, second, 1, false],
+    ]);
     // Everybody goes on from where they were.
     expect(host.rating()).toBeLessThan(first);
     expect(host.service.state().seasons).toMatchObject([
@@ -546,9 +625,17 @@ describe('the leaderboard', () => {
     // The player's own row on it is right too.
     await host.watch('standard', 'last');
     await pass(3 * SECOND);
-    expect(host.service.state().board!.entries.find((entry) => entry.you)).toMatchObject({ standing: { rating: first }, games: 1 });
+    expect(host.service.state().board!.entries.find((entry) => entry.you)).toMatchObject({
+      standing: { rating: first },
+      games: 1,
+    });
     await cat.watch('standard', 'all');
-    expect(rows(cat)).toEqual(expect.arrayContaining([[host.name, host.rating(), 2, false], [guest.name, guest.rating(), 2, false]]));
+    expect(rows(cat)).toEqual(
+      expect.arrayContaining([
+        [host.name, host.rating(), 2, false],
+        [guest.name, guest.rating(), 2, false],
+      ]),
+    );
   });
 
   it('stays quick under a flood of cards', async () => {
@@ -578,8 +665,12 @@ describe('commands', () => {
     expect(isLadderCommand({ type: 'board', ladder: 'fog', span: 'never' })).toBe(false);
     expect(isLadderCommand({ type: 'reach', reach: 'always' })).toBe(true);
     expect(isLadderCommand({ type: 'reach', reach: 'nobody' })).toBe(false);
-    expect(isLadderCommand({ type: 'challenge', player: 'x', name: 'y', ladder: 'fog', tempo: '5+3', direct: false })).toBe(true);
-    expect(isLadderCommand({ type: 'challenge', player: 'x', name: 'y', ladder: 'fog', tempo: 5, direct: false })).toBe(false);
+    expect(
+      isLadderCommand({ type: 'challenge', player: 'x', name: 'y', ladder: 'fog', tempo: '5+3', direct: false }),
+    ).toBe(true);
+    expect(isLadderCommand({ type: 'challenge', player: 'x', name: 'y', ladder: 'fog', tempo: 5, direct: false })).toBe(
+      false,
+    );
     expect(isLadderCommand({ type: 'answer', id: 'x', accept: true, direct: false })).toBe(true);
     expect(isLadderCommand({ type: 'answer', id: 'x', accept: 1, direct: false })).toBe(false);
     expect(isLadderCommand({ type: 'nothing' })).toBe(false);
@@ -588,11 +679,23 @@ describe('commands', () => {
 
   it('say why they were refused', async () => {
     const app = new App(new World(), 'An');
-    expect(await app.service.command({ type: 'search', ladders: ['fog'], tempos: ['5+3'], direct: false })).toEqual({ ok: false, message: 'there is no account' });
-    expect(await app.service.command({ type: 'create', name: '  ' })).toEqual({ ok: false, message: 'a name is needed' });
+    expect(await app.service.command({ type: 'search', ladders: ['fog'], tempos: ['5+3'], direct: false })).toEqual({
+      ok: false,
+      message: 'there is no account',
+    });
+    expect(await app.service.command({ type: 'create', name: '  ' })).toEqual({
+      ok: false,
+      message: 'a name is needed',
+    });
     await app.create();
-    expect(await app.service.command({ type: 'search', ladders: [], tempos: ['5+3'], direct: false })).toEqual({ ok: false, message: 'nothing to look for' });
-    expect(await app.service.command({ type: 'backup', password: 'abc' })).toEqual({ ok: false, message: 'the password is too short' });
+    expect(await app.service.command({ type: 'search', ladders: [], tempos: ['5+3'], direct: false })).toEqual({
+      ok: false,
+      message: 'nothing to look for',
+    });
+    expect(await app.service.command({ type: 'backup', password: 'abc' })).toEqual({
+      ok: false,
+      message: 'the password is too short',
+    });
     expect(await app.service.command({ type: 'forget' })).toMatchObject({ ok: true, state: { account: null } });
   });
 });

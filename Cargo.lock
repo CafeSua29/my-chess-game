@@ -106,8 +106,17 @@ name = "chess-data"
 version = "0.1.0"
 dependencies = [
  "chess-core",
+ "chess-quest",
  "serde",
  "toml",
+]
+
+[[package]]
+name = "chess-embed"
+version = "0.1.0"
+dependencies = [
+ "chess-host",
+ "serde_json",
 ]
 
 [[package]]
@@ -128,6 +137,7 @@ dependencies = [
  "chess-data",
  "chess-fsf",
  "chess-pikafish",
+ "chess-quest",
  "chess-stockfish",
  "serde",
  "serde_json",
@@ -143,6 +153,16 @@ dependencies = [
  "chess-data",
  "chess-fsf",
  "sevenz-rust2",
+]
+
+[[package]]
+name = "chess-quest"
+version = "0.1.0"
+dependencies = [
+ "chess-core",
+ "serde",
+ "toml",
+ "ts-rs",
 ]
 
 [[package]]

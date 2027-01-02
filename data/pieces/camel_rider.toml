@@ -4,6 +4,7 @@ name = "Camelrider"
 symbol = "C"
 value = 350
 family = "fairy"
+traits = ["beast", "rider"]
 icon = "camel"
 
 [[moves]]

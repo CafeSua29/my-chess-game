@@ -5,6 +5,7 @@ symbol = "B"
 glyph = "Bt"
 value = 320
 family = "arcane"
+traits = ["beast", "assassin"]
 icon = "bat"
 tags = ["flying"]
 

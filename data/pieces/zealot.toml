@@ -6,6 +6,7 @@ symbol = "Z"
 glyph = "Zl"
 value = 500
 family = "rogue"
+traits = ["human", "warrior"]
 icon = "bomb"
 explodes = 1
 bomb_proof = true

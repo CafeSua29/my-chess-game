@@ -6,6 +6,7 @@ symbol = "A"
 glyph = "Ae"
 value = 300
 family = "arcane"
+traits = ["spirit", "guardian"]
 icon = "halo"
 guards = 2
 

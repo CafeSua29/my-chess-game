@@ -8,11 +8,11 @@ User yêu cầu 23/12/2026: "làm nốt các việc còn thiếu/còn lại/chư
 |---|---|---|
 | Thế cờ xếp tay | Mọi bàn, mọi số người: chữ thập, lục giác, Tam Quốc, bàn của cờ khác ([prepare.md](../rules/prepare.md#thế-cờ-xếp-tay)) | 35, 36 |
 | Bộ quân riêng, cấm quân trên bàn lục giác | Hai tới sáu người, cả trong phòng online | 36 |
-| Người xem phòng online | Tối đa 8 người, vào lúc nào cũng được; ván có gì bị che thì chỉ thấy những gì mọi người chơi đều tự biết, trừ khi một người chơi cho xem ([fog.md](../rules/fog.md#người-xem-phòng-online), [protocol.md](../protocol.md#người-xem-v33)) | 35 |
-| Bàn Tam Quốc | Cách chơi Sông, dòng chảy, sự kiện địa hình; biến thể mới `red-cliffs` (Trận Xích Bích) ([map.md](../rules/map.md#bàn-tam-quốc)) | 19, 33, 35 |
+| Người xem phòng online | Tối đa 8 người, vào lúc nào cũng được; ván có gì bị che thì chỉ thấy những gì mọi người chơi đều tự biết, trừ khi một người chơi cho xem ([fog.md](../rules/fog.md#người-xem-phòng-online), [protocol.md](../protocol-types.md#người-xem-v33)) | 35 |
+| Bàn Tam Quốc | Cách chơi Sông, dòng chảy, sự kiện địa hình; biến thể mới `red-cliffs` (Trận Xích Bích) ([map.md](../rules/map-boards.md#bàn-tam-quốc)) | 19, 33, 35 |
 | Gợi ý | Nêu tới ba nước, mỗi nước kèm khả năng thắng, kể cả trong sương ([bots.md](../rules/bots.md#gợi-ý)) | 17, 29, 32 |
 | Elo ở loại cờ khác | `alphabeta` mức 2 và 4 đo ở cờ tướng, shogi, crazyhouse, makruk: cờ tướng ngang cờ vua, shogi và crazyhouse thấp hơn ở mức 4 ([bots.md](../rules/bots.md#elo-của-các-mức)) | 24, 35 |
-| Bot và mai phục | `alphabeta` nhớ quân biến mất trước mắt nó và tránh chỗ quân đó có thể đang ẩn ([bots.md](../rules/bots.md#quân-mai-phục-tại-chỗ-roadmap-39)) | 03, 09 |
+| Bot và mai phục | `alphabeta` nhớ quân biến mất trước mắt nó và tránh chỗ quân đó có thể đang ẩn ([bots.md](../rules/bots-fog.md#quân-mai-phục-tại-chỗ-roadmap-39)) | 03, 09 |
 
 ## Cách hiểu của Claude
 

@@ -1,0 +1,24 @@
+---
+paths:
+  - "app/src/main/{online.ts,ladder/**}"
+  - "app/src/renderer/net/**"
+  - "app/src/renderer/src/features/{online,ladder}/**"
+  - "app/src/shared/{online,ladder,turn,room-code}*"
+  - "app/e2e/{online,ladder,broker,turn}.mjs"
+---
+
+# Quy tắc khi sửa phòng online, tài khoản, xếp hạng
+
+- **Online** (roadmap 07): dòng của khách chỉ đi qua `Online` ở main, nơi `peer` được đặt; giao diện chủ phòng **không bao giờ** được nhận dòng gửi cho khách, và không được gửi `PeerLeft`. Mạng (WebRTC, MQTT) chỉ chạy trong cửa sổ net ẩn. Dòng của ván qua broker (relay) chỉ mã hóa bằng khóa ECDH riêng của khách (`relay.ts`), **không bao giờ** bằng khóa của phòng: ai biết mã phòng cũng tính được khóa phòng. Field mới trong offer/answer phải là tùy chọn để app cũ và app mới còn nối được với nhau.
+- **TURN** (roadmap 24): mật khẩu chỉ nằm trong `localStorage` của cửa sổ game, đi theo lệnh `host`/`join`/`check-turn` qua main tới cửa sổ net; không log, không gửi cho khách, broker hay host. main kiểm lại bằng `isTurnServer`.
+- **Cửa sổ net luôn ẩn**, nên `backgroundThrottling: false` là bắt buộc: không có nó Chromium làm chậm timer (cuối cùng một phút một lần), ping không kịp và phòng tự đứt. Relay không tính lúc chính app đứng hình (máy ngủ, quá bận) là "bên kia im lặng" (`STALL_TICKS` trong `relay.ts`; thiếu nó thì `relay.test.ts` hỏng khi máy bận).
+- **Người xem** (roadmap 39): `room.view.watching` bật thì mọi nút của người chơi phải ẩn; code mới hỏi `watching` trước khi coi `snap.view.perspective` là "mình".
+- **Ván của phòng đã lưu** (roadmap 35): trong danh sách, ván có `SaveInfo.guests` thì nút là `button.resume-save` (mở phòng mới bằng `ResumeRoom`), không phải nút nạp ván thường. Phòng đang chờ người cũ quay lại có `RoomView.awaits`; ván chỉ đi tiếp khi đủ người.
+- **Phòng có cấm quân hay bộ quân riêng** (roadmap 31): đủ người thì ván **chưa** bắt đầu: phòng vào phần chuẩn bị (`room.view.prepare.drafting`), trang rộng hiện `RoomDraft` thay bàn. e2e chờ `.room-draft[data-room-draft="banning"]` hay `"arming"`, rồi `.board[data-variant]:visible`. Khách dựng bộ quân bằng host của chính máy mình (`useGround`, `DrawArmy`), chỉ gửi bộ quân lên phòng bằng `BringArmy`.
+- **Ván xếp hạng** (roadmap 42, `docs/rules/ladder.md`): `online({ type: 'leave' })` là **bỏ ván, thua**: đừng gọi nó khi nối lại hỏng (`Reconnect`). Sự kiện `counted` và `off` của main tới **trước** snapshot cuối cùng của ván. Không ai xin đi lại, đấu lại hay vào xem được; nút mới của phòng online phải hỏi `room.match`.
+- **Tin của người lạ** (broker, thẻ, dòng `{"ladder": …}`) đọc bằng `readJson`, không bằng `JSON.parse`, rồi qua hàm kiểm của `shared/ladder.ts` và chữ ký trước khi dùng. Lỗi ném ra trong timer hay handler của main là app sập: người lạ không được có cách nào làm việc đó. Kiểu ký mới thì thêm một `Purpose`, không dùng lại cái cũ.
+- **Thêm loại cờ xếp hạng** (`LADDERS`): chỉ biến thể không bốc gì theo seed (`book.test.ts` kiểm), thêm tên vào `ladderNames` ở hai ngôn ngữ. Đổi công thức tính điểm hay dạng của `Contract`, `Card` là làm hỏng chuỗi ván của mọi người: phải tăng `v` và giữ cách cũ.
+- **Thách đấu** (roadmap 43, `ladder/challenge.ts`, lớp `Duels`): lời thách, lời đáp đi qua cửa của người kia như lời mời ghép trận, ký với `Purpose` riêng (`here`). Mỗi lần trạng thái đổi đi qua `Duels.set`: đổi field **trước** rồi mới báo ra ngoài, vì người nghe có thể gọi lại ngay (đảo thứ tự là vòng lặp vô hạn). Người mở app muộn không nghe được lời hỏi "ai ở đây" trước đó: lời đáp được **dời lại** cho đủ khoảng cách chứ không bỏ. Nhận lời xong thì ván mở qua một **hẹn** (`Matchmaker.meet`, `Appointment`): khi đó ghép trận chỉ nhận lời mời của đúng người đó, đúng số ván đó (`isAwaited`). Lệnh mới nào bắt đầu tìm trận hay mở ván thì gọi `notPlaying()` trước.
+- **Mùa giải** (roadmap 43): mùa là quý theo giờ UTC (`seasonOf`), ván thuộc mùa nào là theo ngày trong bản thỏa thuận đã ký, không theo lúc ván xong. Số ván, thắng, thua của mùa được **cộng thêm từng ván** (`withGame`), đừng tính lại từ danh sách ván: danh sách chỉ giữ 200 ván gần nhất.
+- **Bạn bè** (roadmap 46, `ladder/friends.ts`): thư tới cửa của người chơi đi chung đường với thách đấu (`Duels` chuyển thư lạ cho `Friends.onNote`). Lời mời vào phòng chỉ nhận từ người trong danh sách của mình; kiểu thư mới thì thêm `Purpose` và ký kèm địa chỉ cửa nhận (`to`). Phòng đầy, đóng hay bắt đầu thì `App` gửi `uninvite`.
+- **Test xếp hạng** dùng `testing-world.ts` (nhiều app, một broker giả, đồng hồ giả): `World`, `App`, `pass(ms)`, `until(...)`. Đừng dựng lại từ đầu trong file test mới. Test cần nhiều người cùng có mặt thì mở hết các app **trước** khi ai đó thách. Kiểm "broker không đọc được" thì dùng `world.overheard([...])` (so cả chuỗi): khóa và chữ đã mã hóa là base64 ngẫu nhiên, tìm hai chữ đầu của một tên ngắn như "An" thì thỉnh thoảng trùng (đã làm đỏ `check` 02/01/2027).

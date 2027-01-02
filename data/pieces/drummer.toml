@@ -6,6 +6,7 @@ symbol = "D"
 glyph = "Dm"
 value = 300
 family = "original"
+traits = ["human", "leader"]
 icon = "drum"
 grants = "knight"
 

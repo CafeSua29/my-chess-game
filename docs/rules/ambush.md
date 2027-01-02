@@ -1,6 +1,6 @@
 # Mai phục
 
-Tài liệu này mô tả luật **đã cài** (roadmap 09, user chốt ngày 14/12/2026). Code: `crates/core/src/ambush.rs`, `game.rs`, `view.rs`. Test: `crates/core/tests/ambush.rs`.
+Tài liệu này mô tả luật **đã cài** (roadmap 09, user chốt ngày 14/12/2026; cùng chiếu hết từ roadmap 50). Code: `crates/core/src/ambush.rs`, `game.rs`, `view.rs`. Test: `crates/core/tests/ambush.rs`, `ambush_check.rs`.
 
 ## Luật
 
@@ -77,9 +77,29 @@ Chân của Mã và mắt của Tượng nằm kề quân nên luôn bị dò th
 
 Người đi được báo qua `PlayerView.collision = { landed, blocker }`: ô quân mình thật sự dừng và ô của quân vừa lộ. `my_last_landing` cũng là ô đó. `my_last_move` vẫn là nước đã yêu cầu. Đối thủ (khi không có sương) thấy nước đi thật: từ ô đi tới ô dừng.
 
+**Vật phẩm** (roadmap 51): dùng một món lên ô có quân ẩn (gọi quân, đặt ô) thì quân ẩn lộ ra, vật phẩm còn nguyên, lượt mất, như thả quân lên quân ẩn; quân ẩn không bao giờ là ô đích của món đánh hay thu phục, vì ô đích tính trên bàn người dùng tin ([quest.md](quest.md#vật-phẩm-trong-ván-core)).
+
+## Cùng luật chiếu hết
+
+Từ roadmap 50, `[ambush]` đi được cùng `win = "checkmate"`, và cách chơi "Mai phục" của menu là chiếu hết (trước đó là bắt Vua; ván lưu trước `version` 15 và PGN trước Edition 50 giữ luật cũ, `Choices.legacy_ambush`). Nguyên tắc: **luật chiếu xét trên bàn bên tới lượt tin**, còn ván kết thúc khi nào thì xét trên bàn thật.
+
+- **Quân ẩn chiếu mà không báo.** Vua đứng trong tầm quân ẩn chưa bị phát hiện thì bên đó không được báo chiếu (`in_check` là `false`), và mọi nước đi vẫn được phép, kể cả nước để Vua ở lại hay đi vào tầm quân ẩn. Bên đang giấu quân thì thấy đó là chiếu.
+- **Vua bị bỏ mặc thì bị bắt.** Vua đứng trong tầm quân ẩn mà bên đó không tránh thì lượt sau quân ẩn được ăn Vua: ván kết thúc với lý do `royal_captured`. Nước ăn Vua luôn đi được, kể cả khi chính bên ăn đang bị chiếu.
+- **Đang bị chiếu thì không được giấu quân**: giấu quân không đỡ được nước chiếu đang thấy.
+- **Nhập thành** qua ô bị quân ẩn nhắm vẫn được phép (bên đi không biết); qua ô bị quân mình thấy nhắm thì không.
+- **Chiếu hết xét trên bàn thật.** Bên tới lượt không còn nước nào trên bàn nó tin thì có hai trường hợp:
+  - bàn thật cũng vậy: chiếu hết (hay hết nước);
+  - có quân ẩn của đối thủ đứng chắn đường chiếu, hoặc một nước trên bàn thật cứu được Vua: ván **chưa** hết. Lượt đó luật chiếu không cấm nước nào, người chơi tự đoán nước cứu Vua; đoán sai thì Vua bị bắt.
+
+**Ngoại lệ có chủ ý của quy tắc không rò rỉ**: trong trường hợp cuối, việc ván chưa hết và danh sách nước không bị lọc cho người đó biết **có** gì đó đang ẩn cứu mình (không nói quân nào, ở đâu). Kết thúc ván khi Vua thật ra không bị chiếu hết thì sai luật hơn, và cách nào cũng nói ra điều đó. Mọi thế khác, view không phụ thuộc chỗ quân ẩn đứng (`random_games_tell_nothing_of_what_is_hidden`).
+
+Danh sách nước ghi `+`, `#` theo điều **người đọc** thấy: nước chiếu bằng quân ẩn có `+` với bên đi, không có với bên bị chiếu, tới khi ván kết thúc.
+
+Bot: `greedy` và `alphabeta` nhận cùng `PlayerView` như người, nên cũng không được báo khi quân ẩn chiếu.
+
 ## Cờ Tư Lệnh
 
-Roadmap 30: mai phục và rừng với quân chở quân, bắn không rời chỗ và phòng không ([game.md](game.md#cờ-tư-lệnh)). Code ở `crates/core/src/corps.rs` (`GameState::meet_truth`).
+Roadmap 30: mai phục và rừng với quân chở quân, bắn không rời chỗ và phòng không ([game.md](commander.md#cờ-tư-lệnh)). Code ở `crates/core/src/corps.rs` (`GameState::meet_truth`).
 
 - **Ai ẩn được**: một quân hay cả nhóm chở nhau, trừ nhóm có Tư lệnh (như quân royal). Rừng cũng che nhóm, trừ nhóm có Tư lệnh.
 - **Quân rời nhóm ẩn** vẫn ẩn, phần còn lại của nhóm cũng vậy. Quân **ăn** (đi tới ăn, hay bắn) thì lộ; phát bắn ở yên nên lộ chính nhóm bắn. Lên một nhóm không ẩn thì cả nhóm không ẩn.
@@ -104,7 +124,7 @@ max_hidden = 1     # số quân ẩn tối đa của mỗi bên cùng lúc, >= 1
 
 Quân khai báo tầm dò: `detect = 2` (mặc định 1; 0 = không bao giờ phát hiện; tối đa 16).
 
-Bị từ chối: `max_hidden = 0`; field lạ trong `[ambush]`; `[ambush]` cùng với `win = "checkmate"` (danh sách nước hợp lệ dưới luật chiếu sẽ làm lộ quân ẩn đang chiếu); `detect` lớn hơn 16.
+Bị từ chối: `max_hidden = 0`; field lạ trong `[ambush]`; `[ambush]` cùng `no_checks` hay `[drops] no_mate` (nước bị từ chối sẽ nói ra quân ẩn đang chiếu hay đang chắn); `detect` lớn hơn 16. `win = "checkmate"` thì được, từ roadmap 50 (mục "Cùng luật chiếu hết").
 
 ## Ký hiệu và giao thức
 
@@ -137,10 +157,11 @@ Bàn 8x8 có sương, `max_hidden = 1`, Scout (S) thay Mã ở cột g. Thế ba
 | `a_stack_goes_into_ambush_but_not_one_with_the_commander`, `where_a_hidden_stack_stands_does_not_change_the_view_of_the_enemy`, `a_unit_leaving_a_hidden_stack_stays_hidden_and_a_capture_shows_it`, `a_move_ends_before_a_hidden_ship_and_shows_it`, `a_hidden_piece_where_the_move_lands_is_taken`, `a_hidden_gun_that_fires_gives_itself_away`, `the_forest_covers_a_stack_but_not_one_with_the_commander`, `random_ambush_games_never_show_a_concealed_stack` (`crates/core/tests/corps_map.rs`) | Cờ Tư Lệnh (roadmap 30): nhóm quân vào mai phục, đứng đâu cũng cho cùng view; quân rời nhóm ẩn; va chạm; súng ẩn bắn thì lộ; rừng; ván ngẫu nhiên có mai phục không lộ nhóm bị che |
 | `random_games_on_the_board_play_on_and_keep_the_fog` (`crates/data/tests/commander_board.rs`) | ván ngẫu nhiên trên bàn Cờ Tư Lệnh với sương, mai phục, rừng: view không lộ gì |
 | `the_bookkeeping_of_the_enemy_stays_in_the_fog` (`crates/core/tests/fog.rs`) | biến thể có mai phục, kể cả không sương: view không có `en_passant`, `halfmove_clock`, và `unmoved` chỉ liệt kê quân của mình (cờ `moved` của quân địch sẽ lộ một quân ẩn đã đi) |
+| `random_games_tell_nothing_of_what_is_hidden`, `a_hidden_attacker_gives_no_warning`, `a_mate_that_a_hidden_piece_stands_in_the_way_of_is_none` (`crates/core/tests/ambush_check.rs`) | mai phục cùng chiếu hết: bỏ mọi quân bị che khỏi bàn thì view không đổi (trừ ngoại lệ ở mục "Cùng luật chiếu hết"); quân ẩn chiếu không có báo trước |
+| `the_move_list_tells_nobody_of_a_check_they_cannot_see` (`crates/host/tests/people.rs`) | danh sách nước ghi `+` theo điều mỗi người thấy |
 
 ## Giới hạn đã biết
 
-- Bot `random` và `greedy` dùng hành động mai phục một cách ngẫu nhiên (greedy coi nó như nước không ăn quân). `alphabeta` nhớ quân biến mất trước mắt nó và đoán quân đó có nằm lại không từ roadmap 39 ([bots.md](bots.md#quân-mai-phục-tại-chỗ-roadmap-39)).
-- Mai phục chưa đi cùng `win = "checkmate"`.
+- Bot `random` và `greedy` dùng hành động mai phục một cách ngẫu nhiên (greedy coi nó như nước không ăn quân). `alphabeta` nhớ quân biến mất trước mắt nó và đoán quân đó có nằm lại không từ roadmap 39 ([bots.md](bots-fog.md#quân-mai-phục-tại-chỗ-roadmap-39)).
 - Quân bị địa hình đẩy bỏ qua ô đang có quân ẩn của đối thủ, nên có thể suy ra ô đó không trống ([map.md](map.md)).
 - Trong biến thể **không sương**, đối thủ thấy quân biến mất ở ô nào nên biết điểm xuất phát của nó; mai phục phát huy tác dụng nhất khi có sương.

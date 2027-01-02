@@ -5,6 +5,7 @@ symbol = "L"
 glyph = "Lh"
 value = 300
 family = "fairy"
+traits = ["beast", "ranger"]
 icon = "lion"
 
 [[moves]]

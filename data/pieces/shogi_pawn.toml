@@ -5,6 +5,7 @@ symbol = "P"
 glyph = "歩"
 value = 80
 family = "shogi"
+traits = ["eastern", "soldier"]
 promotes_to = ["tokin"]
 promotes_in = "promotion_zone"
 

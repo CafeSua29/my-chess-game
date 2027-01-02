@@ -5,6 +5,7 @@ symbol = "G"
 glyph = "Gf"
 value = 830
 family = "fairy"
+traits = ["avian", "rider"]
 icon = "griffon"
 
 [[moves]]

@@ -6,6 +6,7 @@ name_en = "Hex Bishop"
 symbol = "B"
 value = 300
 family = "hex"
+traits = ["human", "mage"]
 
 [[moves]]
 kind = "slide"

@@ -5,7 +5,8 @@ name_en = "Hex Charmer"
 symbol = "C"
 value = 420
 family = "hex_arcane"
-icon = "turban"
+traits = ["spirit", "mage"]
+icon = "charm"
 converts = true
 
 [[moves]]

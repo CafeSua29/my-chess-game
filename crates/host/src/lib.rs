@@ -4,7 +4,7 @@
 //!
 //! A host serves this computer ([`Client::Local`], where one person plays or several take turns at
 //! the screen) and, while an online room is open, the guests of that room ([`Client::Peer`]). It
-//! knows nothing about transport: `main.rs` drives it over stdin/stdout, and the creator's app
+//! knows nothing about transport: [`stdio`] drives it with lines of JSON, and the creator's app
 //! forwards what a guest sends with `peer` set.
 
 mod analysis;
@@ -13,14 +13,18 @@ mod engines;
 mod game;
 mod import;
 mod lessons;
+mod library;
 mod notation;
+mod offers;
 mod prepare;
 pub mod protocol;
 mod puzzles;
+mod quest;
 mod records;
 mod room_draft;
 mod saves;
 mod series;
+pub mod stdio;
 mod study;
 mod watch;
 mod wxf;
@@ -34,8 +38,8 @@ use chess_brain::search::Limits;
 use chess_brain::seer::SeeingSearch;
 use chess_brain::{AlphaBetaBrain, Brain, Call, LEVELS, UNFAIR_LEVEL, UNFAIR_TIME};
 use chess_core::{
-    ARRANGE_ACTION, ArmySlot, Board, BoardShape, Carried, Choices, Color, DrawReason, GameState, Geometry, Move,
-    NOBODY, Outcome, Rng, Square, Variant, ViewCell, WinReason,
+    ARRANGE_ACTION, ArmySlot, Board, BoardShape, Carried, Choices, Color, DrawReason, GameState, Geometry, Ground,
+    Move, NOBODY, Outcome, Rng, Square, TraitDef, Variant, ViewCell, WinReason,
 };
 use chess_data::Catalog;
 use chess_fsf::{FSF_DESCRIPTION, FSF_DESCRIPTION_EN, FSF_ID, FsfBrain, FsfSetup};
@@ -87,7 +91,10 @@ enum Fsf {
     /// No engine was given.
     Absent,
     Unchecked(FsfSetup),
-    /// The engine answers; `variants` are the ids of the catalog variants it can play.
+    /// It was started for the first time and has not answered yet.
+    Starting(FsfSetup, engines::Trial),
+    /// The engine answers; `variants` are the ids of the catalog variants it can play, and of the games
+    /// of the menu ([`offers::composed_games`]).
     Ready {
         setup: FsfSetup,
         variants: Vec<String>,
@@ -299,11 +306,11 @@ struct Resumed {
     names: Vec<Option<String>>,
 }
 
-/// Bot of the seats nobody takes in a room of more than two, unless `OpenRoom` names one.
 /// The games of the menu that are chess: the classic army, as it stands or shuffled (Chess960), on
 /// the board of eight by eight. The window is told that the `stockfish` bot plays them.
 const STOCKFISH_MODES: [&str; 2] = ["classic", "classic+shuffle"];
 const STOCKFISH_BOARD: &str = "square-8";
+/// Bot of the seats nobody takes in a room of more than two, unless `OpenRoom` names one.
 const ROOM_BOT: &str = "alphabeta";
 const ROOM_BOT_LEVEL: u32 = 3;
 
@@ -338,9 +345,13 @@ pub struct Host {
     lesson: Option<Box<lessons::Running>>,
     /// Judges the positions this computer's player studies (roadmap 47).
     tutor: study::Tutor,
+    /// The games shipped with the app (roadmap 61).
+    library: library::Library,
     /// Draws room colours and reconnection tokens.
     random: RandomState,
     draws: u64,
+    /// The run of the PvE modes this computer's player is on (roadmap 51).
+    quest: quest::Journey,
 }
 
 impl Host {
@@ -368,8 +379,10 @@ impl Host {
             puzzle: None,
             lesson: None,
             tutor: study::Tutor::default(),
+            library: library::Library::default(),
             random: RandomState::new(),
             draws: 0,
+            quest: quest::Journey::default(),
         }
     }
 
@@ -432,23 +445,36 @@ impl Host {
         hasher.finish()
     }
 
-    /// The engine setup and the variants it plays, trying the engine the first time.
+    /// The engine setup and the games it plays, trying the engine the first time.
     fn fsf(&mut self) -> Result<(&FsfSetup, &[String]), String> {
         if let Fsf::Unchecked(setup) = &self.fsf {
+            let trial = engines::Trial::engine("Fairy-Stockfish", setup.binary.clone(), setup.work_dir.clone());
+            self.fsf = Fsf::Starting(setup.clone(), trial);
+        }
+        if let Fsf::Starting(setup, trial) = &mut self.fsf {
             let catalog = self
                 .catalog
                 .as_ref()
                 .map_err(|reason| format!("game data is not available: {reason}"))?;
-            self.fsf = match chess_fsf::Engine::start(&setup.binary, &setup.work_dir) {
-                Ok(_) => Fsf::Ready {
-                    setup: setup.clone(),
-                    variants: catalog
-                        .variants()
-                        .iter()
-                        .filter(|variant| chess_fsf::plays(variant).is_ok())
-                        .map(|variant| variant.id.clone())
-                        .collect(),
-                },
+            let Some(started) = trial.outcome() else {
+                return Err("Fairy-Stockfish is still starting".to_string());
+            };
+            self.fsf = match started {
+                Ok(()) => {
+                    let plays = |variant: &Variant| chess_fsf::plays(variant).is_ok();
+                    let ready_made = catalog.variants().iter().filter(|variant| plays(variant));
+                    let mut variants: Vec<String> = ready_made.map(|variant| variant.id.clone()).collect();
+                    // On the board of another game the plain game is that game, and is there already.
+                    for id in offers::composed_games(catalog, plays) {
+                        if !variants.contains(&id) {
+                            variants.push(id);
+                        }
+                    }
+                    Fsf::Ready {
+                        setup: setup.clone(),
+                        variants,
+                    }
+                }
                 Err(error) => {
                     eprintln!("chess-host: Fairy-Stockfish is not usable: {error}");
                     Fsf::Broken(error)
@@ -458,6 +484,7 @@ impl Host {
         match &self.fsf {
             Fsf::Ready { setup, variants } => Ok((setup, variants)),
             Fsf::Broken(error) => Err(format!("Fairy-Stockfish is not usable: {error}")),
+            Fsf::Starting(..) => Err("Fairy-Stockfish is still starting".to_string()),
             Fsf::Absent | Fsf::Unchecked(_) => Err("Fairy-Stockfish is not installed".to_string()),
         }
     }
@@ -534,6 +561,8 @@ impl Host {
             .try_handle(client, request, &mut events)
             .unwrap_or_else(|message| Response::Error { message });
         if plays_on && !matches!(response, Response::Error { .. }) {
+            // A battle of a run is kept with the run, not as a game of its own.
+            self.settle_quest();
             self.keep_current();
         }
         (response, events)
@@ -549,6 +578,9 @@ impl Host {
         let Session::Solo { game, .. } = &self.session else {
             return;
         };
+        if self.quest.is_fought() {
+            return;
+        }
         if game.is_over() {
             if std::mem::take(&mut self.kept) {
                 saves::forget_current(&dir);
@@ -595,10 +627,26 @@ impl Host {
         lines
     }
 
+    /// Puts `puzzle` on the board beside the game, in place of the one that was there.
+    fn set_puzzle(&mut self, puzzle: puzzles::Running) -> Response {
+        self.quest.leave_puzzle();
+        let puzzle = self.puzzle.insert(Box::new(puzzle));
+        Response::Puzzle {
+            info: puzzle.info(),
+            puzzle: puzzle.view(),
+        }
+    }
+
     fn catalog(&self) -> Result<&Catalog, String> {
         self.catalog
             .as_ref()
             .map_err(|reason| format!("game data is not available: {reason}"))
+    }
+
+    fn catalog_and_library(&mut self) -> Result<(&Catalog, &mut library::Library), String> {
+        let catalog = self.catalog.as_ref();
+        let catalog = catalog.map_err(|reason| format!("game data is not available: {reason}"))?;
+        Ok((catalog, &mut self.library))
     }
 
     fn variant(&self, id: &str) -> Result<Variant, String> {
@@ -631,6 +679,9 @@ impl Host {
                     | Request::GetPosition { .. }
                     // Roadmap 28: from what the guest sees, and what everybody knows.
                     | Request::Explain { .. }
+                    // Roadmap 64: from the guest's own view.
+                    | Request::Threats { .. }
+                    | Request::Foresee { .. }
                     | Request::GameStart
                     // Roadmap 17: only once the game is over, which `Match` checks.
                     | Request::AnalyzeGame { .. }
@@ -666,9 +717,11 @@ impl Host {
                     boards: catalog.board_infos(),
                 })
             }
-            Request::ListPieces => Ok(Response::Pieces {
-                pieces: self.piece_entries()?,
-            }),
+            Request::ListPieces => {
+                let pieces = self.piece_entries()?;
+                let traits = self.catalog()?.traits().iter().map(TraitDef::info).collect();
+                Ok(Response::Pieces { pieces, traits })
+            }
             Request::PieceSheet { id } => {
                 let catalog = self.catalog()?;
                 let sheet = chess_core::piece_sheet(catalog.pieces(), catalog.tiles(), &id)
@@ -727,6 +780,21 @@ impl Host {
                     obstacle: game.obstacle(color, from, to),
                 })
             }
+            Request::Threats { of } => {
+                let (game, color) = self.game_of(client)?;
+                Ok(Response::Threats {
+                    squares: game.threats(color, of)?,
+                })
+            }
+            Request::Foresee { mv } => {
+                let (game, color) = self.game_of(client)?;
+                let foresight = game.foresee(color, &mv)?;
+                Ok(Response::Foresight {
+                    gains: foresight.gains,
+                    losses: foresight.losses,
+                    exposed: foresight.exposed,
+                })
+            }
             Request::GameStart => {
                 if let Session::Room(room) = &self.session
                     && room.watchers.of(client).is_some()
@@ -776,7 +844,7 @@ impl Host {
                 if setup.people.len() > 1 {
                     setup.seat_mover(&game);
                 }
-                let info = game.variant.info();
+                let info = notation::info(&game.variant);
                 let snapshot = game.snapshot(setup.human, self.now());
                 self.replace_session(
                     Session::Solo {
@@ -862,16 +930,21 @@ impl Host {
                     skip: &skip,
                 };
                 let puzzle = puzzles::pick(self.catalog()?, &wanted, seed)?;
-                let puzzle = self.puzzle.insert(Box::new(puzzle));
-                Ok(Response::Puzzle {
-                    info: puzzle.info(),
-                    puzzle: puzzle.view(),
-                })
+                Ok(self.set_puzzle(puzzle))
+            }
+            Request::OpenPuzzle { id } => {
+                let puzzle = puzzles::open(self.catalog()?, &id)?;
+                Ok(self.set_puzzle(puzzle))
             }
             Request::PuzzleMove { mv } => {
                 let puzzle = self.puzzle.as_mut().ok_or("there is no puzzle: send GetPuzzle first")?;
                 puzzle.play(&mv)?;
-                Ok(Response::PuzzleBoard { puzzle: puzzle.view() })
+                let puzzle = puzzle.view();
+                self.settle_puzzle(puzzle.state)?;
+                Ok(Response::PuzzleBoard { puzzle })
+            }
+            Request::PuzzleHint | Request::PuzzleTry { .. } if self.quest.is_solving() => {
+                Err("the puzzle of a run is solved without help".to_string())
             }
             Request::PuzzleHint => {
                 let puzzle = self.puzzle.as_ref().ok_or("there is no puzzle: send GetPuzzle first")?;
@@ -930,7 +1003,7 @@ impl Host {
             Request::Study { at } => {
                 let studied = study::Studied::open(self.catalog()?, &at)?;
                 Ok(Response::Study {
-                    info: studied.variant.info(),
+                    info: notation::info(&studied.variant),
                     study: studied.view(),
                 })
             }
@@ -950,6 +1023,18 @@ impl Host {
             Request::ReadRecords { text, variant } => Ok(Response::Records {
                 records: records::read(self.catalog()?, &text, &variant)?,
             }),
+            Request::Library { variant } => {
+                let (catalog, library) = self.catalog_and_library()?;
+                Ok(Response::Library {
+                    games: library.heads(catalog, &variant)?,
+                })
+            }
+            Request::LibraryGame { variant, index } => {
+                let (catalog, library) = self.catalog_and_library()?;
+                Ok(Response::Records {
+                    records: vec![library.game(catalog, &variant, index)?],
+                })
+            }
             Request::GetFen { turn } => {
                 let (game, _) = self.game_of(client)?;
                 Ok(Response::Fen { fen: game.fen(turn)? })
@@ -962,7 +1047,31 @@ impl Host {
                 level,
             } => self.import_game(&text, human, bot, seed, level, events),
             Request::Hint => self.hint(),
-            Request::GetPosition { turn } => self.get_position(client, turn),
+            Request::GetPosition { turn, eyes: None } => self.get_position(client, turn),
+            Request::GetPosition { turn, eyes: Some(eyes) } => self.position_through(client, turn, eyes),
+            Request::QuestCodex => self.quest_codex(),
+            Request::QuestState => self.quest_state(),
+            Request::QuestBegin {
+                mode,
+                warband,
+                seed,
+                endless,
+                level,
+                perks,
+            } => {
+                let start = chess_quest::Start {
+                    mode: &mode,
+                    warband: &warband,
+                    seed,
+                    level,
+                    perks: &perks,
+                };
+                self.quest_begin(&start, endless, events)
+            }
+            Request::QuestAct { action } => self.quest_act(&action),
+            Request::QuestFight => self.quest_fight(events),
+            Request::QuestPuzzle => self.quest_puzzle(),
+            Request::QuestAbandon => self.quest_abandon(events),
             Request::SaveGame { name } => self.save_game(&name),
             Request::ListSaves => self.saves(),
             Request::LoadGame { file } => self.load_game(&file, events),
@@ -1164,7 +1273,13 @@ impl Host {
                     .filter(|variant| variant.kind_by_id(&piece.id).is_some())
                     .map(|variant| variant.id.clone())
                     .collect();
-                Ok(PieceEntry { card, variants })
+                let mut grounds = Ground::ALL.to_vec();
+                grounds.retain(|ground| !piece.traits.is_empty() && ground.has(piece));
+                Ok(PieceEntry {
+                    card,
+                    variants,
+                    grounds,
+                })
             })
             .collect()
     }
@@ -1527,6 +1642,7 @@ impl Host {
     /// Ends the current session for the new one. The guests of a room are told it is gone.
     fn replace_session(&mut self, next: Session, events: &mut Events) {
         self.kept = false;
+        self.quest.leave_battle();
         let previous = std::mem::replace(&mut self.session, next);
         if let Session::Room(room) = previous {
             let guests = room.guests.iter().flatten().filter_map(|guest| guest.peer);
@@ -1555,8 +1671,11 @@ impl Host {
             Session::Solo { game, setup } => {
                 setup.check_somebody_plays()?;
                 game.play(setup.human, mv, now)?;
+                // A trial of a run ends with the move that meets its goal, before anybody answers.
+                self.quest.judge_trial(&self.catalog, game, now);
                 if !hold_bots {
                     game.play_bots(self.now.as_ref());
+                    self.quest.judge_trial(&self.catalog, game, now);
                 }
                 setup.seat_next(game);
                 Ok(Response::View {
@@ -1641,6 +1760,7 @@ impl Host {
         } else {
             game.play_bots(now);
         }
+        self.quest.judge_trial(&self.catalog, game, now());
         setup.seat_next(game);
         Ok(Response::View {
             game: game.snapshot(setup.human, now()),
@@ -1660,6 +1780,10 @@ impl Host {
     /// Several people at this computer: `color` sits down at the screen. Where something is
     /// hidden the screen only shows the person to move, unless the game is over.
     fn take_seat(&mut self, color: Color) -> Result<Response, String> {
+        // An army that fights by itself is watched from its own side: the other one hides its own.
+        if self.quest.is_fought() && color != Color::White {
+            return Err("a battle of a run is watched from the side of the player".to_string());
+        }
         let now = self.now();
         let (game, setup) = self.solo("taking a seat at the screen")?;
         if setup.people.is_empty() {
@@ -1811,6 +1935,9 @@ impl Host {
     fn takeback(&mut self, client: Client, events: &mut Events) -> Result<Response, String> {
         if let Session::Room(_) = self.session {
             return self.room_takeback(client, events);
+        }
+        if self.quest.is_fought() {
+            return self.quest_takeback();
         }
         self.solo_takeback()
     }
@@ -1985,7 +2112,8 @@ impl Host {
                 ..settle_with(&files, mode, board, seed, imported.prepare.as_ref(), legacy_starts)?
             })
         };
-        // The `Edition` header names the roadmap the game was copied in. Before 43 round boards had fewer
+        // The `Edition` header names the roadmap the game was copied in, 43 for the ones up to 49. Before
+        // 43 round boards had fewer
         // pieces and Byzantine chess fewer rules. Before 40 only pieces that
         // leap and slide were drawn for the board of Cờ Tư Lệnh. Before 39 a
         // drawn army could take a king with its first move. Before 38 the sea of Cờ Tư Lệnh was on
@@ -2044,13 +2172,30 @@ impl Host {
         } else if edition == 39 {
             ways.extend(settled(false, 40));
         }
+        // Before 50 a game of a mode with ambush was won by taking the king. A text without the header is
+        // tried by the rule of today first, which refuses the moves of a king left in check.
+        let hidden = match &mode {
+            Some(mode) => catalog.mode(mode).is_ok_and(|mode| mode.ambush > 0),
+            None => false,
+        };
+        let taken = |way: Choices| Choices {
+            legacy_ambush: hidden,
+            ..way
+        };
+        if hidden && edition == 0 {
+            ways.extend(settled(false, u32::MAX));
+            ways = ways.into_iter().flat_map(|way| [way.clone(), taken(way)]).collect();
+        } else if hidden && edition < 50 {
+            ways = ways.into_iter().map(taken).collect();
+        }
         let known = ways
             .into_iter()
             .find_map(|way| open(&way).ok().map(|opened| (way, opened)));
         let (prepared, opened) = match known {
             Some(known) => known,
             None => {
-                let today = settled(false, u32::MAX)?;
+                let mut today = settled(false, u32::MAX)?;
+                today.legacy_ambush = hidden && (1..50).contains(&edition);
                 let opened = open(&today)?;
                 (today, opened)
             }
@@ -2088,7 +2233,7 @@ impl Host {
         let log: Vec<Entry> = actions.into_iter().chain(moves).map(Entry::Move).collect();
         replay_all(&mut game, &log, now)?;
         game.play_bots(self.now.as_ref());
-        let info = game.variant.info();
+        let info = notation::info(&game.variant);
         let snapshot = game.snapshot(setup.human, self.now());
         self.replace_session(
             Session::Solo {
@@ -2101,6 +2246,9 @@ impl Host {
     }
 
     fn hint(&mut self) -> Result<Response, String> {
+        if self.quest.is_running() {
+            return Err("a battle of a run is fought without hints".to_string());
+        }
         let (game, setup) = self.solo("a hint")?;
         setup.check_somebody_plays()?;
         game.check_paused()?;
@@ -2133,6 +2281,25 @@ impl Host {
             }
         };
         Ok(Response::Position { turn, view })
+    }
+
+    /// `GetPosition` with `eyes` (roadmap 64): what that player saw, once the game is over.
+    fn position_through(&mut self, client: Client, turn: u32, eyes: Color) -> Result<Response, String> {
+        let (game, asker) = match &mut self.session {
+            Session::Idle => return Err(no_game()),
+            Session::Solo { game, setup } => (game.as_mut(), Some(setup.human)),
+            Session::Room(room) => {
+                let asker = match room.watches_from(client) {
+                    Some(_) => None,
+                    None => Some(room.color_of(client)?),
+                };
+                (room.game.as_deref_mut().ok_or_else(not_started)?, asker)
+            }
+        };
+        Ok(Response::Position {
+            turn,
+            view: game.position_through(eyes, asker, turn)?,
+        })
     }
 
     fn get_view(&mut self, client: Client, events: &mut Events) -> Result<Response, String> {
@@ -2207,6 +2374,9 @@ impl Host {
     }
 
     fn save_game(&mut self, name: &str) -> Result<Response, String> {
+        if self.quest.is_fought() {
+            return Err("a battle of a run is kept with the run: it is not saved as a game of its own".to_string());
+        }
         let dir = self.saves_dir()?;
         let save = self.written(name)?;
         let file = saves::write(&dir, &save)?;
@@ -2361,7 +2531,7 @@ impl Host {
         restore_clock(&mut game, &save, now)?;
         game.play_bots(self.now.as_ref());
         setup.seat_next(&game);
-        let info = game.variant.info();
+        let info = notation::info(&game.variant);
         let snapshot = game.snapshot(setup.human, self.now());
         self.replace_session(
             Session::Solo {
@@ -2702,7 +2872,7 @@ impl Host {
                 },
             ));
             return Ok(Response::Game {
-                info: room.variant.info(),
+                info: notation::info(&room.variant),
                 game: room.snapshot(room.color_at(person), now)?,
             });
         }
@@ -2756,7 +2926,7 @@ impl Host {
         Ok(Response::Joined {
             token,
             room: Box::new(room.view(person)),
-            info: room.variant.info(),
+            info: notation::info(&room.variant),
             game: if started {
                 Some(room.snapshot(room.color_at(person), now)?)
             } else {
@@ -2773,7 +2943,7 @@ impl Host {
         self.play_room_bots();
         let now = self.now();
         let room = self.room()?;
-        let info = room.variant.info();
+        let info = notation::info(&room.variant);
         for (person, other) in room.others(client) {
             events.push((
                 other,
@@ -2822,7 +2992,7 @@ impl Host {
         }
         events.push((Client::Local, Event::Room { room: room.view(0) }));
         Ok(Response::Game {
-            info: room.variant.info(),
+            info: notation::info(&room.variant),
             game: room.snapshot(room.creator_color, now)?,
         })
     }
@@ -2857,7 +3027,7 @@ impl Host {
         Ok(Response::Joined {
             token: token.to_string(),
             room: Box::new(room.view(person)),
-            info: room.variant.info(),
+            info: notation::info(&room.variant),
             game: match room.game {
                 Some(_) => Some(room.snapshot(room.color_at(person), now)?),
                 None => None,
@@ -2888,7 +3058,7 @@ impl Host {
         if setup.people.len() > 1 {
             setup.seat_mover(&game);
         }
-        let info = game.variant.info();
+        let info = notation::info(&game.variant);
         let snapshot = game.snapshot(setup.human, self.now());
         self.replace_session(
             Session::Solo {
@@ -2901,6 +3071,9 @@ impl Host {
     }
 
     fn rematch(&mut self, client: Client, events: &mut Events) -> Result<Response, String> {
+        if self.quest.is_fought() {
+            return Err("a battle of a run is not played again: the run says what comes next".to_string());
+        }
         if let Session::Solo { .. } = self.session {
             return self.next_game(events);
         }
@@ -2938,7 +3111,7 @@ impl Host {
                 },
             ));
             return Ok(Response::Game {
-                info: room.variant.info(),
+                info: notation::info(&room.variant),
                 game: room.snapshot(room.color_at(person), now)?,
             });
         }
@@ -3507,7 +3680,7 @@ fn check_room_odds(odds: &RoomOdds, variant: &Variant, clock: Option<&TimeContro
 /// A variant and the pieces of `board`, all of them shown.
 fn preview(variant: &Variant, board: &Board) -> Response {
     Response::Preview {
-        info: variant.info(),
+        info: notation::info(variant),
         cells: board
             .squares()
             .map(|square| match board.get(square) {

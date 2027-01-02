@@ -5,7 +5,8 @@ symbol = "T"
 glyph = "Tb"
 value = 400
 family = "rogue"
-icon = "siege"
+traits = ["construct", "ranger"]
+icon = "trebuchet"
 
 [[moves]]
 kind = "slide"

@@ -7,6 +7,7 @@ symbol = "E"
 glyph = "Sf"
 value = 150
 family = "original"
+traits = ["human", "guardian"]
 icon = "shield"
 promotes_to = ["queen"]
 shields = 1

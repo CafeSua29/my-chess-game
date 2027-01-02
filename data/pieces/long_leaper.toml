@@ -6,6 +6,7 @@ symbol = "L"
 glyph = "LL"
 value = 500
 family = "legion"
+traits = ["beast", "rider"]
 icon = "frog"
 
 [[moves]]

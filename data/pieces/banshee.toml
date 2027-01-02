@@ -5,7 +5,8 @@ symbol = "B"
 glyph = "Bn"
 value = 750
 family = "fairy"
-icon = "ghost"
+traits = ["undead", "mage"]
+icon = "spectre"
 
 [[moves]]
 kind = "slide"

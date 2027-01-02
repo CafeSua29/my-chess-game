@@ -7,6 +7,7 @@ glyph = "Sv"
 value = 420
 cost = 560
 family = "arcane"
+traits = ["dragon", "assassin"]
 icon = "snake"
 
 [[moves]]

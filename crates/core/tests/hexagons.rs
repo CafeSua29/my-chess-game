@@ -3,6 +3,9 @@
 //! and check and checkmate for two players. Coordinates are axial: (1, 0) is the neighbour up and to
 //! the right, (0, 1) straight up, (-1, 1) up and to the left.
 
+// Only src/ has to be pure (crates/core/clippy.toml): these tests use the shipped files.
+#![allow(clippy::disallowed_methods)]
+
 mod common;
 
 use chess_core::{

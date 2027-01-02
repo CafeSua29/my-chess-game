@@ -4,6 +4,7 @@ name = "Archbishop"
 symbol = "A"
 value = 800
 family = "fairy"
+traits = ["human", "mage"]
 icon = "mitre_cross"
 
 [[moves]]

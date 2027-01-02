@@ -6,6 +6,7 @@ symbol = "S"
 glyph = "Sk"
 value = 600
 family = "legion"
+traits = ["fae", "mage"]
 icon = "wizard"
 copies = "victims"
 

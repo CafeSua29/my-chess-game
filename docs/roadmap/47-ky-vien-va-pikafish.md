@@ -29,7 +29,7 @@ User yêu cầu 25/12/2026: "thêm toàn bộ các quân cờ custom và tính n
 ## Quyết định
 
 - **Pikafish không nằm trong bản đóng gói.** Mạng của nó cấm dùng thương mại, còn bản đóng gói có thể tới tay bất kỳ ai. Người chơi đọc hai giấy phép rồi tự bấm tải (54 MB); app kiểm SHA-256. Quyết định cũ ngày 22/12/2026 ("Pikafish không được kèm") vẫn đúng ở phần không kèm, nay thêm đường tự cài.
-- **Có Pikafish thì nó chấm cờ tướng** thay Fairy-Stockfish (phân tích, phòng học) và là đối thủ của các thế tàn cuộc, vì nó mạnh hơn rõ ([số đo](../rules/bots.md#pikafish-đấu-các-bot-khác-roadmap-47)). Bot `fsf` vẫn chọn được như cũ. Chưa cài thì mọi trang vẫn chạy, do `fsf` hoặc `alphabeta` chấm.
+- **Có Pikafish thì nó chấm cờ tướng** thay Fairy-Stockfish (phân tích, phòng học) và là đối thủ của các thế tàn cuộc, vì nó mạnh hơn rõ ([số đo](../rules/bots-measured.md#pikafish-đấu-các-bot-khác-roadmap-47)). Bot `fsf` vẫn chọn được như cũ. Chưa cài thì mọi trang vẫn chạy, do `fsf` hoặc `alphabeta` chấm.
 - **Phòng học chỉ dành cho cờ tướng.** Giao thức nhận mọi biến thể hai người không che gì, nên mở rộng sang cờ vua là việc của giao diện và dữ liệu khai cuộc.
 - **Giữ hòa 30 nước là đạt**: luật hòa thật (60 nước không ăn) quá dài cho một bài tập.
 

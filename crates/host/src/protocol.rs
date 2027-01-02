@@ -9,13 +9,13 @@
 //! Integers stay within `u32`/`i32`: larger types become `bigint` in TypeScript.
 
 use chess_core::{
-    ArmySlot, BoardInfo, Carried, Color, MapChoices, ModeInfo, Move, Obstacle, PieceCard, PieceSheet, PlayerView,
-    PositionDef, Square, TileInfo, VariantInfo, VariantSummary, ViewCell,
+    ArmySlot, BoardInfo, Carried, Color, Ground, MapChoices, ModeInfo, Move, Obstacle, PieceCard, PieceSheet,
+    PlayerView, PositionDef, Square, TileInfo, TraitInfo, VariantInfo, VariantSummary, ViewCell,
 };
 use serde::{Deserialize, Serialize};
 
 /// Must match `PROTOCOL_VERSION` in `app/src/shared/protocol-version.ts`.
-pub const PROTOCOL_VERSION: u32 = 42;
+pub const PROTOCOL_VERSION: u32 = 53;
 
 /// A request. Clients number their requests from 1; id 0 is reserved for replies to lines that
 /// could not be read. `peer` is set by the creator's app on what a guest sent; the local UI never
@@ -37,6 +37,11 @@ fn default_level() -> u32 {
 #[allow(clippy::trivially_copy_pass_by_ref)] // serde passes the field by reference
 fn is_false(value: &bool) -> bool {
     !*value
+}
+
+#[allow(clippy::trivially_copy_pass_by_ref)] // serde passes the field by reference
+fn is_zero_u8(value: &u8) -> bool {
+    *value == 0
 }
 
 #[allow(clippy::trivially_copy_pass_by_ref)] // serde passes the field by reference
@@ -159,6 +164,18 @@ pub enum Request {
         #[cfg_attr(feature = "ts", ts(optional))]
         to: Option<Square>,
     },
+    /// Roadmap 64: the squares the enemy pieces the player sees attack; with `of`, where the piece
+    /// in sight on that square can go. Worked out from the player's view, with the fog taken to be
+    /// empty.
+    Threats {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[cfg_attr(feature = "ts", ts(optional))]
+        of: Option<Square>,
+    },
+    /// Roadmap 64: what `mv` would show, hide and put at risk, as far as the player's view tells.
+    Foresee {
+        mv: Move,
+    },
     /// Roadmap 28: the position the current game started from, as in [`Request::PreviewVariant`]:
     /// the armies a game starts with are known to everybody, whatever is hidden later.
     GameStart,
@@ -215,9 +232,13 @@ pub enum Request {
     /// Against a bot: the move a bot would play in the player's place, from the player's view.
     Hint,
     /// The position after the first `turn` turns of the move list, as the player saw it (0 = the
-    /// start). Once the game is over nothing is hidden any more.
+    /// start). Once the game is over nothing is hidden any more; then, with `eyes`, what that
+    /// player saw at the time instead (roadmap 64).
     GetPosition {
         turn: u32,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[cfg_attr(feature = "ts", ts(optional))]
+        eyes: Option<Color>,
     },
     /// Roadmap 17: judges `count` turns of the move list from turn `from` (1 = the first turn)
     /// with a search on the real position, by Fairy-Stockfish where it plays the variant (roadmap 40).
@@ -266,6 +287,10 @@ pub enum Request {
         #[cfg_attr(feature = "ts", ts(as = "Option<Vec<String>>", optional))]
         skip: Vec<String>,
         seed: u32,
+    },
+    /// Roadmap 65: the puzzle `id`, to solve it again. Answered like `GetPuzzle`.
+    OpenPuzzle {
+        id: String,
     },
     /// Plays a move in the puzzle. A right one is answered by the best defence, a wrong one is taken
     /// back (`PuzzleState::Wrong`) and may be tried again.
@@ -318,6 +343,16 @@ pub enum Request {
         text: String,
         variant: String,
     },
+    /// Roadmap 61: the games shipped with the app for a kind of chess, without their moves; none
+    /// where it has no games.
+    Library {
+        variant: String,
+    },
+    /// One of them, played through: `index` is its place in the reply to `Library`.
+    LibraryGame {
+        variant: String,
+        index: u32,
+    },
     /// Roadmap 28: the position after `turn` turns (the current one when absent) as a FEN. Only when
     /// nothing is hidden any more, as for `AnalyzeGame`.
     GetFen {
@@ -337,6 +372,42 @@ pub enum Request {
         #[serde(default = "default_level")]
         level: u32,
     },
+    /// What the runs of the PvE modes are played with (roadmap 51): modes, warbands, relics,
+    /// potions, gear, events, foes, arenas and the pieces a run may enlist.
+    QuestCodex,
+    /// The run in progress, the one kept in the save folder included.
+    QuestState,
+    /// Starts a run, in place of the one in progress. With `endless` it has no last act: it goes on
+    /// until its last life is lost (roadmap 55). `level` is how many curses it bears, the first of
+    /// `QuestCodex::curses`, and `perks` what the player brings (roadmap 60): the interface keeps
+    /// what a player has unlocked and bought, the host only checks that they exist.
+    QuestBegin {
+        mode: String,
+        warband: String,
+        seed: u32,
+        #[serde(default, skip_serializing_if = "is_false")]
+        #[cfg_attr(feature = "ts", ts(as = "Option<bool>", optional))]
+        endless: bool,
+        #[serde(default, skip_serializing_if = "is_zero_u8")]
+        #[cfg_attr(feature = "ts", ts(as = "Option<u8>", optional))]
+        level: u8,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        #[cfg_attr(feature = "ts", ts(as = "Option<Vec<String>>", optional))]
+        perks: Vec<String>,
+    },
+    /// One step of the run outside a battle: a way taken, a reward, a purchase, a unit moved.
+    QuestAct {
+        action: chess_quest::Action,
+    },
+    /// Starts the battle the run stands at, or goes on with it: the reply is a game like the one of
+    /// `NewGame`, played with the usual requests. When it is over the run has moved on.
+    QuestFight,
+    /// Roadmap 63: puts the puzzle the run stands at on the board, as `Puzzle`. It is played with
+    /// `PuzzleMove`, and the run hears of the move that solves it and of every wrong one; there is
+    /// no hint for it.
+    QuestPuzzle,
+    /// Gives the run up.
+    QuestAbandon,
     /// Saves the game against the bot in the host's save folder.
     SaveGame {
         name: String,
@@ -525,6 +596,8 @@ pub enum Response {
     },
     Pieces {
         pieces: Vec<PieceEntry>,
+        /// The races and classes the pieces are sorted into, with their tiers (roadmap 52).
+        traits: Vec<TraitInfo>,
     },
     Sheet {
         sheet: PieceSheet,
@@ -591,6 +664,18 @@ pub enum Response {
         #[cfg_attr(feature = "ts", ts(optional))]
         obstacle: Option<Obstacle>,
     },
+    /// `Threats`: the squares asked for, in board order.
+    Threats {
+        squares: Vec<Square>,
+    },
+    /// `Foresee`: the squares in the fog the move would show if nothing in the fog stands in the
+    /// way, the squares in sight it would give up, and the enemy pieces in sight that could then
+    /// take a royal piece of the player.
+    Foresight {
+        gains: Vec<Square>,
+        losses: Vec<Square>,
+        exposed: Vec<Square>,
+    },
     /// Turns judged by `AnalyzeGame`, how many turns the move list has, and the bot that judged them
     /// (roadmap 40): `fsf` in the variants Fairy-Stockfish plays, else `alphabeta`.
     Analysis {
@@ -651,9 +736,13 @@ pub enum Response {
         tried: TriedMove,
         by: String,
     },
-    /// `ReadRecords`.
+    /// `ReadRecords`, and `LibraryGame` with its one game.
     Records {
         records: Vec<GameRecord>,
+    },
+    /// `Library`.
+    Library {
+        games: Vec<LibraryHead>,
     },
     /// `GetFen`.
     Fen {
@@ -698,6 +787,17 @@ pub enum Response {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         #[cfg_attr(feature = "ts", ts(optional))]
         game: Option<Snapshot>,
+    },
+    /// What runs are played with (`QuestCodex`). Boxed to keep the response small; the JSON is
+    /// the same.
+    QuestCodex {
+        codex: Box<chess_quest::QuestCodex>,
+    },
+    /// The run as it stands; none when no run is in progress.
+    Quest {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[cfg_attr(feature = "ts", ts(optional))]
+        quest: Option<Box<chess_quest::QuestView>>,
     },
     /// Done, nothing to show (`LeaveRoom`, `PeerLeft`).
     Done,
@@ -842,6 +942,31 @@ pub enum Verdict {
     Blunder,
 }
 
+/// Roadmap 65: what stands out about a turn of a game of two, beside its verdict.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub enum TurnMark {
+    /// The best move, and it gives a piece up where any other move leaves the game open.
+    Brilliant,
+    /// The best move, and the only one that holds the position.
+    Great,
+    /// The other side had just gone wrong, and this turn gave back what that offered.
+    Miss,
+}
+
+/// Roadmap 65: the part of a game a turn belongs to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub enum Phase {
+    /// The first turns, while most of the armies still stand.
+    Opening,
+    Middlegame,
+    /// Little is left on the board beside the royal pieces.
+    Endgame,
+}
+
 /// One turn of the move list, judged (roadmap 17).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
@@ -866,6 +991,10 @@ pub struct TurnAnalysis {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]
     pub best_move: Option<Move>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub mark: Option<TurnMark>,
+    pub phase: Phase,
 }
 
 /// The puzzles of one variant (roadmap 28).
@@ -914,6 +1043,10 @@ pub struct PuzzleView {
     pub solver: Color,
     /// What it is about: `sacrifice`, `quiet`, `promotion`, `drop`, `check`, `capture`.
     pub themes: Vec<String>,
+    /// Roadmap 61: the game the position was found in, who played and where.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub source: Option<String>,
     /// How many of the solver's moves have been found.
     pub found: u32,
     pub state: PuzzleState,
@@ -1088,6 +1221,31 @@ pub enum EndgameGoal {
     Win,
     /// The other side is stronger: hold the draw.
     Draw,
+}
+
+/// A game shipped with the app as the lists show it (roadmap 61).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub struct LibraryHead {
+    /// Who had the first side, and who the other; empty when it is not told, as the next three.
+    pub white: String,
+    pub black: String,
+    pub event: String,
+    /// As the record writes it: `1997.??.??`.
+    pub date: String,
+    /// `1-0`, `0-1`, `1/2-1/2` or `*`.
+    pub result: String,
+    /// Moves of the game.
+    pub moves: u32,
+    /// Its first moves as the record writes them, with a space between: what names its opening.
+    pub start: String,
+    /// Roadmap 66: the ratings of the two players, where the record tells them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub white_elo: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub black_elo: Option<u32>,
 }
 
 /// A game read from a record (roadmap 47).
@@ -1283,6 +1441,8 @@ pub struct PieceEntry {
     pub card: PieceCard,
     /// Ids of the catalog variants that have it.
     pub variants: Vec<String>,
+    /// The boards it may stand on, by the tiers its race and class have there; none without them.
+    pub grounds: Vec<Ground>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -1565,6 +1725,11 @@ pub struct ArmyRules {
     pub builds: bool,
     /// Ids of the pieces that may stand in a position set up by hand; empty where none can be.
     pub placeable: Vec<String>,
+    /// The races and classes that count in this mode, in their usual order (roadmap 52); empty when
+    /// it does not count them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<Vec<TraitInfo>>", optional))]
+    pub traits: Vec<TraitInfo>,
 }
 
 /// A piece an army may have.

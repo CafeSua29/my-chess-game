@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { _electron as electron } from 'playwright-core';
-import { outDir, rerunUnderXvfb } from './launch.mjs';
+import { outDir, rerunUnderXvfb, openSettings } from './launch.mjs';
 
 const TIMEOUT_MS = 120_000;
 const isLinux = process.platform === 'linux';
@@ -24,9 +24,17 @@ async function scenario(app, shots) {
   });
   page.on('pageerror', (error) => errors.push(String(error)));
 
-  const where = await app.evaluate(({ app: electronApp }) => ({ packaged: electronApp.isPackaged, resources: process.resourcesPath }));
+  const where = await app.evaluate(({ app: electronApp }) => ({
+    packaged: electronApp.isPackaged,
+    resources: process.resourcesPath,
+  }));
   check(where.packaged, 'this is not a packaged app');
-  for (const part of ['bin', 'data', path.join('engines', 'fairy-stockfish', 'Copying.txt'), path.join('engines', 'fairy-stockfish', 'SOURCE.txt')]) {
+  for (const part of [
+    'bin',
+    'data',
+    path.join('engines', 'fairy-stockfish', 'Copying.txt'),
+    path.join('engines', 'fairy-stockfish', 'SOURCE.txt'),
+  ]) {
     check(fs.existsSync(path.join(where.resources, part)), `the package has no resources/${part}`);
   }
   // Stockfish and Pikafish come with the app (27/12/2026), each with its licences and where its
@@ -37,11 +45,15 @@ async function scenario(app, shots) {
     pikafish: [`pikafish${exe}`, 'pikafish.nnue', 'Copying.txt', 'NNUE-License.md', 'AUTHORS', 'SOURCE.txt'],
   };
   for (const [engine, files] of Object.entries(shipped)) {
-    for (const file of files) check(fs.existsSync(path.join(where.resources, 'engines', engine, file)), `the package has no resources/engines/${engine}/${file}`);
+    for (const file of files)
+      check(
+        fs.existsSync(path.join(where.resources, 'engines', engine, file)),
+        `the package has no resources/engines/${engine}/${file}`,
+      );
   }
   step(`packaged, resources at ${where.resources}`);
 
-  await page.waitForSelector('[data-menu="play"]', { timeout: 60_000 });
+  await page.waitForSelector('[data-menu="games"]', { timeout: 60_000 });
   await page.screenshot({ path: path.join(shots, 'menu.png') });
   step('the main menu is drawn');
 
@@ -49,42 +61,81 @@ async function scenario(app, shots) {
   const hello = await request({ type: 'Hello' });
   check(hello.type === 'Hello', `Hello: got ${JSON.stringify(hello)}`);
   const variants = await request({ type: 'ListVariants' });
-  check(variants.type === 'Variants' && variants.variants.length > 50, `ListVariants: got ${JSON.stringify(variants).slice(0, 200)}`);
+  check(
+    variants.type === 'Variants' && variants.variants.length > 50,
+    `ListVariants: got ${JSON.stringify(variants).slice(0, 200)}`,
+  );
   step(`the host answers: protocol ${hello.protocol}, ${variants.variants.length} variants`);
 
   const e2e4 = { from: { file: 4, rank: 1 }, to: { file: 4, rank: 3 } };
   const fog = await request({ type: 'NewGame', variant: 'fog', human: 'White', bot: 'alphabeta', seed: 42 });
   check(fog.type === 'Game', `NewGame fog: got ${JSON.stringify(fog).slice(0, 200)}`);
   const moved = await request({ type: 'MakeMove', mv: e2e4 });
-  check(moved.type === 'View' && moved.game.view.ply === 2, `fog: the bot did not answer: ${JSON.stringify(moved).slice(0, 200)}`);
+  check(
+    moved.type === 'View' && moved.game.view.ply === 2,
+    `fog: the bot did not answer: ${JSON.stringify(moved).slice(0, 200)}`,
+  );
   step('alphabeta answers a move in the fog');
 
   const brains = await request({ type: 'ListBrains' });
-  check(brains.type === 'Brains' && brains.brains.some((brain) => brain.id === 'fsf'), 'the fsf bot is not offered: Fairy-Stockfish was not found in the package');
+  check(
+    brains.type === 'Brains' && brains.brains.some((brain) => brain.id === 'fsf'),
+    'the fsf bot is not offered: Fairy-Stockfish was not found in the package',
+  );
   const engine = await request({ type: 'NewGame', variant: 'standard', human: 'White', bot: 'fsf', seed: 7 });
   check(engine.type === 'Game', `NewGame fsf: got ${JSON.stringify(engine).slice(0, 200)}`);
   const replied = await request({ type: 'MakeMove', mv: e2e4 });
-  check(replied.type === 'View' && replied.game.moves.length === 2, `fsf: the engine did not answer: ${JSON.stringify(replied).slice(0, 200)}`);
+  check(
+    replied.type === 'View' && replied.game.moves.length === 2,
+    `fsf: the engine did not answer: ${JSON.stringify(replied).slice(0, 200)}`,
+  );
   step(`Fairy-Stockfish answers 1. e4 with ${replied.game.moves[1].notation}`);
 
   // The two engines of the package: offered at once, nothing to download, and each plays.
-  for (const bot of ['stockfish', 'pikafish']) check(brains.brains.some((brain) => brain.id === bot), `the ${bot} bot is not offered: its engine was not found in the package`);
-  const chess = await request({ type: 'NewGame', variant: 'standard', human: 'White', bot: 'stockfish', seed: 7, level: 4 });
+  for (const bot of ['stockfish', 'pikafish'])
+    check(
+      brains.brains.some((brain) => brain.id === bot),
+      `the ${bot} bot is not offered: its engine was not found in the package`,
+    );
+  const chess = await request({
+    type: 'NewGame',
+    variant: 'standard',
+    human: 'White',
+    bot: 'stockfish',
+    seed: 7,
+    level: 4,
+  });
   check(chess.type === 'Game', `NewGame stockfish: got ${JSON.stringify(chess).slice(0, 200)}`);
   const answered = await request({ type: 'MakeMove', mv: e2e4 });
-  check(answered.type === 'View' && answered.game.moves.length === 2, `stockfish: the engine did not answer: ${JSON.stringify(answered).slice(0, 200)}`);
+  check(
+    answered.type === 'View' && answered.game.moves.length === 2,
+    `stockfish: the engine did not answer: ${JSON.stringify(answered).slice(0, 200)}`,
+  );
   step(`Stockfish answers 1. e4 with ${answered.game.moves[1].notation}`);
-  const xiangqi = await request({ type: 'NewGame', variant: 'xiangqi', human: 'White', bot: 'pikafish', seed: 7, level: 4 });
+  const xiangqi = await request({
+    type: 'NewGame',
+    variant: 'xiangqi',
+    human: 'White',
+    bot: 'pikafish',
+    seed: 7,
+    level: 4,
+  });
   check(xiangqi.type === 'Game', `NewGame pikafish: got ${JSON.stringify(xiangqi).slice(0, 200)}`);
   const cannon = await request({ type: 'MakeMove', mv: { from: { file: 7, rank: 2 }, to: { file: 4, rank: 2 } } });
-  check(cannon.type === 'View' && cannon.game.moves.length === 2, `pikafish: the engine did not answer: ${JSON.stringify(cannon).slice(0, 200)}`);
+  check(
+    cannon.type === 'View' && cannon.game.moves.length === 2,
+    `pikafish: the engine did not answer: ${JSON.stringify(cannon).slice(0, 200)}`,
+  );
   step(`Pikafish answers the central cannon with ${cannon.game.moves[1].notation}`);
 
   // The cards say that the engines are there, and offer neither a download nor a removal.
-  await page.click('[data-menu="settings"]');
+  await openSettings(page, 'more');
   for (const engine of ['stockfish', 'pikafish']) {
     await page.waitForSelector(`[data-${engine}="ready"] [data-${engine}-bundled="yes"]`, { timeout: 30_000 });
-    check((await page.locator(`[data-${engine}-install], [data-${engine}-remove]`).count()) === 0, `${engine}: the card of a bundled engine has no button`);
+    check(
+      (await page.locator(`[data-${engine}-install], [data-${engine}-remove]`).count()) === 0,
+      `${engine}: the card of a bundled engine has no button`,
+    );
   }
   check(/GPL-3/.test(await page.locator('.engine-card.pikafish').innerText()), 'Pikafish: the card names its licences');
   await page.locator('.engine-card.stockfish').scrollIntoViewIfNeeded();
@@ -104,7 +155,11 @@ async function run(executable) {
     // As in launch.mjs: the sandbox of an unpacked Electron does not start on Ubuntu 23.10 and later.
     args: isLinux ? ['--no-sandbox'] : [],
     timeout: 60_000,
-    env: { ...process.env, FOG_CHESS_USER_DATA: path.join(profile, 'user-data'), FOG_CHESS_SAVES_DIR: path.join(profile, 'saves') },
+    env: {
+      ...process.env,
+      FOG_CHESS_USER_DATA: path.join(profile, 'user-data'),
+      FOG_CHESS_SAVES_DIR: path.join(profile, 'saves'),
+    },
   });
   const child = app.process();
   let timer;

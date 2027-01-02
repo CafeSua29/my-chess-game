@@ -1,0 +1,62 @@
+id = "assassin"
+axis = "class"
+order = 6
+name = "Sát thủ"
+name_en = "Assassins"
+description = "Kẻ núp bóng, đánh nhanh rồi biến."
+description_en = "Shadows that strike and vanish."
+icon = "dagger"
+
+[[tiers]]
+count = 2
+description = "Sát thủ nhảy chéo được hai ô (không ăn)."
+description_en = "Assassins may leap two squares diagonally (without capturing)."
+
+[tiers.boon]
+value = 20
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 4
+description = "Sát thủ giá tới 5 điểm đã ăn một quân thì mỗi lần ăn sau đó biến về ô vừa đi."
+description_en = "An Assassin worth up to 5 points that has taken a piece vanishes back to the square it came from after every further capture."
+max_cost = 500
+
+[tiers.boon]
+value = 10
+
+[tiers.boon.after_capture]
+returns = true
+value = 80
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Sát thủ nhảy được đúng hai ô theo đường chéo qua góc (không ăn)."
+description_en = "Assassins may jump exactly two steps across the corners (without capturing)."
+
+[hexagon.boon]
+value = 20
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[2, 2], [-2, -2], [4, -2], [-4, 2], [2, -4], [-2, 4]]
+mode = "move"
+
+[[hexagon]]
+count = 4
+description = "Sát thủ giá tới 5 điểm đã ăn một quân thì mỗi lần ăn sau đó biến về ô vừa đi."
+description_en = "Once an Assassin worth up to 5 points has taken a piece, it returns to where it came from after every further capture."
+max_cost = 500
+
+[hexagon.boon]
+value = 10
+
+[hexagon.boon.after_capture]
+returns = true
+value = 80

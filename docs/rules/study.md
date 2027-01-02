@@ -1,6 +1,6 @@
 # Phòng học
 
-Roadmap 47 (cờ tướng) và 49 (cờ vua, ôn theo lịch, lọc kỳ phổ, file của phần mềm khác). Trang "Phòng học" (`StudyPage.tsx`) chọn **Cờ tướng** hay **Cờ vua** ở đầu trang (setting `studyVariant`) và có bốn thẻ cho mỗi loại. Mọi thứ chạy ở máy người chơi; không có gì gửi đi đâu.
+Roadmap 47 (cờ tướng) và 49 (cờ vua, ôn theo lịch, lọc kỳ phổ, file của phần mềm khác). Trang "Phòng học" (`StudyPage.tsx`) chọn **Cờ tướng** hay **Cờ vua** ở đầu trang (setting `studyVariant`) và có năm thẻ cho mỗi loại. Mọi thứ chạy ở máy người chơi; không có gì gửi đi đâu.
 
 | Thẻ | Có gì |
 |---|---|
@@ -8,6 +8,7 @@ Roadmap 47 (cờ tướng) và 49 (cờ vua, ôn theo lịch, lọc kỳ phổ, 
 | Sách của tôi | Sách khai cuộc tự viết: cây biến, ghi chú, dấu nước, máy gợi ý 5 nước, đồ thị điểm; ôn theo lịch; mở từ một thế cờ bất kỳ; nhập và xuất PGN, JSON |
 | Tinh luyện | Máy bày một thế khai cuộc, người chơi tìm nước tốt nhất, được chấm 0 tới 100 |
 | Kỳ phổ | Kho ván của người chơi: nhập file nhiều ván, tìm, lọc, thống kê, xem, đoán nước, xuất video |
+| Kho ván | Ván đấu thật đi kèm game (cờ tướng: 41 nghìn ván, cờ vua: 47 nghìn ván): tìm, lọc theo kỳ thủ, giải đấu, năm, Elo (cờ vua), khai cuộc, kết quả, cặp đấu; xem, đoán nước, lưu vào kỳ phổ |
 
 ## Host: thế cờ không thuộc ván nào
 
@@ -59,6 +60,8 @@ Roadmap 49. Mỗi nước đi của bên mình trong sách là một câu hỏi.
 
 `crates/host/src/wxf.rs`. `MoveRecord.traditional`, `WrittenMove.traditional` là nước viết như kỳ thủ Việt Nam viết: `P2-5`, `M8.7`, `X1/2`, `Tg5.1`; hai quân cùng cột thì ghi `t` (trước), `s` (sau), `g` (giữa) thay cho số cột: `Xt.1`. Cột đếm từ bên phải của người đi. Chỉ có ở cờ tướng không che gì: cờ úp thì không, vì cách ghi này không nói được quân vừa lật ra là gì. Nước không gọi tên được rõ ràng thì để trống và giao diện dùng ký hiệu thường.
 
+`VariantInfo.counted_files` (host đặt ở `notation::info`) báo ván mà mọi nước đều viết được như vậy: bàn 9×10, quân nào cũng có chữ WXF (cờ tướng, janggi), không che gì. Ở ván đó, khi cách ghi này đang bật, hai mép bàn ghi số cột thay cho a–i và số hàng: mép dưới là số của bên ngồi dưới, mép trên của bên kia, mỗi bên đếm từ tay phải mình (`edgeLabels`; bàn soi gương hay xoay thì số đi theo cột). Ván cờ tướng có sương, cờ úp, hay có quân lạ giữ a–i vì danh sách nước của chúng viết theo ô.
+
 Đọc vào thì nhận cả bốn kiểu: tên ô (`h3e3`), WXF (`C2.5`), Việt Nam (`P2-5`), chữ Hán (`炮二平五`, giản thể hay phồn thể). Tắt cách ghi này ở Cài đặt (`traditional`).
 
 ## Kỳ phổ
@@ -75,8 +78,21 @@ Lưu trong IndexedDB của cửa sổ (`store.ts`, kho `fog-chess`): đầu ván
 - **Video** (`VideoButton.tsx`, `mp4.ts`): main chụp đúng khung bàn cho từng nước, cửa sổ nén bằng WebCodecs (H.264, không có thì VP9) rồi ghi thành MP4. Mỗi nước một giây, thế cuối ba giây. **Tiếng** (roadmap 49, `filmSound.ts`): tiếng của từng nước, vẽ sẵn bằng `OfflineAudioContext` rồi nén AAC, không có thì Opus; máy không nén được cả hai thì video không tiếng. Âm lượng trong Cài đặt không ảnh hưởng video.
 - **Lưu vào kỳ phổ** từ ván đang chơi: nút ở cột phải, ở cờ tướng và cờ vua không che gì.
 
+## Kho ván
+
+Tab "Kho ván" (roadmap 61, 66) là các ván đấu thật đi kèm game, khác với Kỳ phổ là kho của riêng người chơi. Cờ tướng có 41 648 ván của các giải từ 1905 tới 2015 (phần lớn từ 1980); cờ vua có 46 959 ván của các năm 2019–2026 giữa những kỳ thủ có Elo từ 2500. Loại cờ khác chưa có kho.
+
+- **Dữ liệu**: `data/games/<biến thể>/NN.pgn`, mỗi file 5 000 ván, mới nhất trước; thẻ `Event`, `Date`, `Result`, `PlyCount`; cờ tướng thêm `Red`, `Black`, `RedTeam`, `BlackTeam`, nước đi viết kiểu Việt Nam; cờ vua thêm `Round`, `White`, `Black`, `WhiteElo`, `BlackElo`. Nguồn và giấy phép: [credits.md](../credits.md#kho-ván). Thêm kho cho một loại cờ khác = thêm thư mục mang id biến thể của phòng học; host không cần sửa.
+- **Làm lại kho**: `node scripts/games-library.mjs --in <thư mục nguồn> [--variant xiangqi|standard] [--elo 2500]` (cần `chess-host` bản release). Script bỏ ván dưới 20 nước, ván trùng và ván host không đi hết được; phần đọc nguồn của từng loại cờ ở `scripts/lib/games-<loại cờ>.mjs`.
+- **Tên trong kho cờ tướng** (roadmap 66): kỳ thủ Trung Quốc viết tên Hán-Việt kèm tên nguồn trong ngoặc ("Hồ Vinh Hoa (Hu Ronghua)"), kỳ thủ Việt Nam có dấu, giải đấu viết tiếng Việt kèm năm ("Giải đồng đội toàn quốc Trung Quốc 1984"). Bảng tra là `scripts/lib/xiangqi-names.json` (`players`, `events`); tên không có trong bảng giữ như nguồn (30% lượt tên kỳ thủ, 4% số ván về tên giải). Thêm tên = thêm dòng vào bảng rồi chạy lại script; thứ tự ván không đổi vì ván xếp theo tên giải của nguồn. Ô tìm không phân biệt dấu nên gõ "ho vinh hoa" hay "hu ronghua" đều ra.
+- **Kho cờ vua** (roadmap 66): nguồn là các file PGN theo tháng của Lichess (ván của giải được phát sóng), đọc thẳng file `.pgn.zst`. Chỉ lấy ván mà cả hai kỳ thủ có Elo từ `--elo` tới dưới 3000, bỏ ván của engine, ván bullet, ván của tài khoản không có tên; mỗi kỳ thủ viết một kiểu ("Carlsen, Magnus"). Hai nước Vua vào giữa bàn ở cuối bản ghi (bàn điện tử báo kết quả) bị cắt.
+- **Host** (`library.rs`): `Library` trả đầu ván của cả kho, `LibraryGame` trả một ván. File chỉ được đọc khi có người hỏi; host nhớ chỗ của từng ván nên mở một ván không đọc lại cả kho.
+- **Giao diện** (`shelf.ts`, `StudyPage.tsx`): đầu ván của kho thành `StudyHead` có id `shelf:<số>` và đi qua đúng danh sách, ô tìm, bộ lọc, bảng thống kê của Kỳ phổ. Danh sách của host chỉ xin một lần cho mỗi loại cờ. Mở ván thì xem, phân tích, đoán nước, chơi tiếp, quay video như ván của mình; nó chỉ vào IndexedDB khi bấm "Lưu vào kỳ phổ". Ván của kho không xóa được.
+- **Lọc theo giải đấu và cặp đấu** (có ở cả Kỳ phổ): ô "Giải đấu" tìm theo từng từ trong tên giải; bảng "Cặp đấu" liệt kê mười cặp gặp nhau nhiều nhất trong các ván đang lọc, bấm vào thì lọc đúng hai người đó.
+- **Lọc theo Elo**: ô "Elo tối thiểu" chỉ hiện ở kho có Elo (cờ vua) và so với Elo **thấp hơn** của hai kỳ thủ (`StudyHead.elo`); ván không ghi Elo bị loại khi ô có số. Nguồn cờ tướng không ghi Elo.
+
 ## Không có, và vì sao
 
-- **Kho 120 000 ván của Kỳ Viện**: là dữ liệu của họ. Người chơi nhập file PGN mình có.
+- **Ván bình chú, thế cờ và kho 120 000 ván của Kỳ Viện**: là dữ liệu của họ. Kho ván đi kèm game lấy từ nguồn mở (mục "Kho ván"); file họ xuất ra thì nhập được vào Kỳ phổ.
 - **Khóa học video**: là nội dung của họ trên YouTube.
 - **Bảng xếp hạng tàn cuộc hằng tháng**: cần server. Thay vào đó mỗi người có hạng tàn cuộc và số bài đạt trong tháng ở máy mình.

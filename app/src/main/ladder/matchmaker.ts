@@ -3,7 +3,7 @@
 // the other. From there on they talk sealed for each other's search key, so that nobody else learns
 // the code of their room. Every message may be lost or come twice: it is sent again until the next
 // step came, and a step that came before is answered again.
-import crypto from 'node:crypto';
+import { bytesToHex } from '@noble/hashes/utils.js';
 import {
   type Card,
   type Contract,
@@ -159,7 +159,7 @@ export const isSeek = (value: unknown): value is Seek =>
   Object.values(value.ratings).every((rating) => Number.isInteger(rating)) &&
   typeof value.direct === 'boolean';
 
-export const newMatchId = (): string => crypto.randomBytes(ID_BYTES).toString('hex');
+export const newMatchId = (): string => bytesToHex(crypto.getRandomValues(new Uint8Array(ID_BYTES)));
 
 /** Terms for a game of any of `wants`, under a new key. */
 export function newTerms(book: Book, protocol: number, wants: string[], direct: boolean): Terms {
@@ -232,7 +232,9 @@ export class Matchmaker {
   /** Starts to look for a game of any of `ladders` at any of `tempos`. */
   start(ladders: readonly string[], tempos: readonly string[], direct: boolean): void {
     this.stop();
-    const wants = ladders.flatMap((ladder) => tempos.map((pace) => wantId(ladder, pace))).filter((want) => parseWant(want) !== null);
+    const wants = ladders
+      .flatMap((ladder) => tempos.map((pace) => wantId(ladder, pace)))
+      .filter((want) => parseWant(want) !== null);
     if (wants.length === 0) throw new Error('nothing to look for');
     this.ladders = LADDERS.map((ladder) => ladder.id).filter((id) => ladders.includes(id));
     this.tempos = [...tempos];
@@ -356,7 +358,7 @@ export class Matchmaker {
       .filter((entry) => entry.gap <= allowed);
     const closest = Math.min(...wants.map((entry) => entry.gap));
     const best = wants.filter((entry) => entry.gap === closest);
-    return best.length === 0 ? null : best[crypto.randomInt(best.length)];
+    return best.length === 0 ? null : best[crypto.getRandomValues(new Uint32Array(1))[0] % best.length];
   }
 
   // ---------- setting a game up ----------
@@ -381,7 +383,10 @@ export class Matchmaker {
   private sayHere(now: number): void {
     const crowd = Math.max(1, this.others.size / SEEK_SLOWER_FROM);
     this.nextSeek = now + Math.min(SEEK_LASTS_MS / 3, SEEK_EVERY_MS * crowd);
-    this.hooks.publish(SEEK_TOPIC, JSON.stringify({ ...this.seek, sig: this.seekSignature, since: Math.round((now - this.began) / 1000) }));
+    this.hooks.publish(
+      SEEK_TOPIC,
+      JSON.stringify({ ...this.seek, sig: this.seekSignature, since: Math.round((now - this.began) / 1000) }),
+    );
   }
 
   private invite(): void {
@@ -444,7 +449,8 @@ export class Matchmaker {
     const pairing = this.pairing;
     if (pairing) {
       // The answer to it was lost.
-      if (pairing.m === m && pairing.with === from && pairing.step === 'accepted') this.whisper(from, { t: 'accept', m, card: pairing.mine });
+      if (pairing.m === m && pairing.with === from && pairing.step === 'accepted')
+        this.whisper(from, { t: 'accept', m, card: pairing.mine });
       else if (pairing.m !== m) this.whisper(from, { t: 'no', m });
       return;
     }
@@ -482,7 +488,9 @@ export class Matchmaker {
   /** Whether this is the invitation the appointment is about. */
   private isAwaited(seek: Seek, m: string): boolean {
     const { appointment } = this;
-    return appointment !== null && !appointment.invites && appointment.player === seek.player && appointment.match === m;
+    return (
+      appointment !== null && !appointment.invites && appointment.player === seek.player && appointment.match === m
+    );
   }
 
   /** The card a player shows of `ladder`, when it can be trusted. */
@@ -566,7 +574,13 @@ export class Matchmaker {
         side,
         name: pairing.mine.name,
         rating: pairing.mine.standing.rating,
-        opponent: { player: theirs.player, tag: tagOf(theirs.player), name: theirs.name, rating: theirs.standing.rating, rd: theirs.standing.rd },
+        opponent: {
+          player: theirs.player,
+          tag: tagOf(theirs.player),
+          name: theirs.name,
+          rating: theirs.standing.rating,
+          rd: theirs.standing.rd,
+        },
         hidden: !pairing.direct,
       },
     };
@@ -596,6 +610,9 @@ export class Matchmaker {
 
   private whisper(to: string, whisper: Whisper): void {
     if (!this.meeting) return;
-    this.hooks.publish(topicFor(to), JSON.stringify({ f: this.meeting.publicKey, b: sealFor(this.meeting, to, whisper) }));
+    this.hooks.publish(
+      topicFor(to),
+      JSON.stringify({ f: this.meeting.publicKey, b: sealFor(this.meeting, to, whisper) }),
+    );
   }
 }

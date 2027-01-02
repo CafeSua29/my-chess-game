@@ -5,6 +5,7 @@ name_en = "Hex Camel"
 symbol = "L"
 value = 250
 family = "hex_fairy"
+traits = ["beast", "rider"]
 icon = "zebra"
 
 [[moves]]

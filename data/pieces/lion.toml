@@ -6,6 +6,7 @@ symbol = "N"
 glyph = "獅"
 value = 1400
 family = "shogi"
+traits = ["beast", "leader"]
 
 [[moves]]
 kind = "leap"

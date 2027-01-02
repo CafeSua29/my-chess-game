@@ -6,6 +6,7 @@ name_en = "Heroic Tank"
 symbol = "W"
 value = 300
 family = "commander"
+traits = ["construct", "rider"]
 icon = "tank_hero"
 tags = ["land", "tank"]
 carries = 1

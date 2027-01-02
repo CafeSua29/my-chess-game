@@ -5,6 +5,7 @@ name_en = "Hex Inquisitor"
 symbol = "Q"
 value = 800
 family = "hex_arcane"
+traits = ["human", "mage"]
 icon = "mitre_cross"
 withdraws = true
 converts = true

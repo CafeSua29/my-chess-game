@@ -3,6 +3,7 @@ name = "Dragon"
 symbol = "D"
 value = 1200
 family = "original"
+traits = ["dragon", "warrior"]
 icon = "dragon"
 # Flies: crosses rocks and water in one slide, and may land on a rock.
 tags = ["flying"]

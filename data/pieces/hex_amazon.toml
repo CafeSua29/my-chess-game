@@ -5,6 +5,7 @@ name_en = "Hex Amazon"
 symbol = "M"
 value = 1250
 family = "hex_fairy"
+traits = ["human", "warrior"]
 icon = "crown"
 
 [[moves]]

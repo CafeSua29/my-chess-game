@@ -5,6 +5,7 @@ symbol = "C"
 glyph = "Ca"
 value = 600
 family = "fairy"
+traits = ["human", "leader"]
 icon = "turban"
 
 [[moves]]

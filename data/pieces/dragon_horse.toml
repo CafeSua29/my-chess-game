@@ -5,6 +5,7 @@ symbol = "H"
 glyph = "馬"
 value = 550
 family = "shogi"
+traits = ["dragon", "rider"]
 
 [[moves]]
 kind = "slide"

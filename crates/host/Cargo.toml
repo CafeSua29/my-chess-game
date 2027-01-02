@@ -8,12 +8,13 @@ publish.workspace = true
 
 [features]
 # Derives ts-rs bindings for the protocol types (and for the core types they contain).
-ts = ["dep:ts-rs", "chess-core/ts"]
+ts = ["dep:ts-rs", "chess-core/ts", "chess-quest/ts"]
 
 [dependencies]
 chess-core = { workspace = true }
 chess-data = { workspace = true }
 chess-brain = { workspace = true }
+chess-quest = { workspace = true }
 chess-fsf = { workspace = true }
 chess-pikafish = { workspace = true }
 chess-stockfish = { workspace = true }

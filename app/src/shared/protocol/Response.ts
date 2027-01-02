@@ -9,6 +9,7 @@ import type { GameRecord } from "./GameRecord";
 import type { HintLine } from "./HintLine";
 import type { LessonInfo } from "./LessonInfo";
 import type { LessonView } from "./LessonView";
+import type { LibraryHead } from "./LibraryHead";
 import type { ModeInfo } from "./ModeInfo";
 import type { Move } from "./Move";
 import type { Obstacle } from "./Obstacle";
@@ -18,6 +19,8 @@ import type { PieceSheet } from "./PieceSheet";
 import type { PlayerView } from "./PlayerView";
 import type { PuzzleSet } from "./PuzzleSet";
 import type { PuzzleView } from "./PuzzleView";
+import type { QuestCodex } from "./QuestCodex";
+import type { QuestView } from "./QuestView";
 import type { RoomView } from "./RoomView";
 import type { SandboxView } from "./SandboxView";
 import type { SaveInfo } from "./SaveInfo";
@@ -26,13 +29,18 @@ import type { Square } from "./Square";
 import type { StudyLine } from "./StudyLine";
 import type { StudyView } from "./StudyView";
 import type { TileInfo } from "./TileInfo";
+import type { TraitInfo } from "./TraitInfo";
 import type { TriedMove } from "./TriedMove";
 import type { TurnAnalysis } from "./TurnAnalysis";
 import type { VariantInfo } from "./VariantInfo";
 import type { VariantSummary } from "./VariantSummary";
 import type { ViewCell } from "./ViewCell";
 
-export type Response = { "type": "Hello", protocol: number, version: string, } | { "type": "Variants", variants: Array<VariantSummary>, } | { "type": "Brains", brains: Array<BrainInfo>, } | { "type": "Modes", modes: Array<ModeInfo>, boards: Array<BoardInfo>, } | { "type": "Pieces", pieces: Array<PieceEntry>, } | { "type": "Sheet", sheet: PieceSheet, } | { "type": "Tiles", tiles: Array<TileInfo>, } | { "type": "Preview", info: VariantInfo, 
+export type Response = { "type": "Hello", protocol: number, version: string, } | { "type": "Variants", variants: Array<VariantSummary>, } | { "type": "Brains", brains: Array<BrainInfo>, } | { "type": "Modes", modes: Array<ModeInfo>, boards: Array<BoardInfo>, } | { "type": "Pieces", pieces: Array<PieceEntry>, 
+/**
+ * The races and classes the pieces are sorted into, with their tiers (roadmap 52).
+ */
+traits: Array<TraitInfo>, } | { "type": "Sheet", sheet: PieceSheet, } | { "type": "Tiles", tiles: Array<TileInfo>, } | { "type": "Preview", info: VariantInfo, 
 /**
  * The starting position, indexed like `PlayerView::cells`; never `Fog`.
  */
@@ -58,7 +66,7 @@ chance?: number,
  * Roadmap 39: up to two other moves that do nearly as well, the better first, judged the same
  * way from the same view.
  */
-others: Array<HintLine>, } | { "type": "ArmyRules", rules: ArmyRules, } | { "type": "Army", army: Array<ArmySlot>, } | { "type": "Ban", piece?: string, } | { "type": "Explained", obstacle?: Obstacle, } | { "type": "Analysis", turns: Array<TurnAnalysis>, total: number, by: string, } | { "type": "Sandbox", sandbox: SandboxView, } | { "type": "Puzzles", sets: Array<PuzzleSet>, } | { "type": "Puzzle", info: VariantInfo, puzzle: PuzzleView, } | { "type": "PuzzleBoard", puzzle: PuzzleView, } | { "type": "Lessons", lessons: Array<LessonInfo>, } | { "type": "Lesson", info: VariantInfo, lesson: LessonView, } | { "type": "LessonBoard", lesson: LessonView, } | { "type": "Openings", openings: Array<OpeningInfo>, } | { "type": "Endgames", endgames: Array<EndgameInfo>, } | { "type": "Study", info: VariantInfo, study: StudyView, } | { "type": "Lines", lines: Array<StudyLine>, by: string, } | { "type": "Tried", tried: TriedMove, by: string, } | { "type": "Records", records: Array<GameRecord>, } | { "type": "Fen", fen: string, } | { "type": "Best", mv?: Move, notation?: string, 
+others: Array<HintLine>, } | { "type": "ArmyRules", rules: ArmyRules, } | { "type": "Army", army: Array<ArmySlot>, } | { "type": "Ban", piece?: string, } | { "type": "Explained", obstacle?: Obstacle, } | { "type": "Threats", squares: Array<Square>, } | { "type": "Foresight", gains: Array<Square>, losses: Array<Square>, exposed: Array<Square>, } | { "type": "Analysis", turns: Array<TurnAnalysis>, total: number, by: string, } | { "type": "Sandbox", sandbox: SandboxView, } | { "type": "Puzzles", sets: Array<PuzzleSet>, } | { "type": "Puzzle", info: VariantInfo, puzzle: PuzzleView, } | { "type": "PuzzleBoard", puzzle: PuzzleView, } | { "type": "Lessons", lessons: Array<LessonInfo>, } | { "type": "Lesson", info: VariantInfo, lesson: LessonView, } | { "type": "LessonBoard", lesson: LessonView, } | { "type": "Openings", openings: Array<OpeningInfo>, } | { "type": "Endgames", endgames: Array<EndgameInfo>, } | { "type": "Study", info: VariantInfo, study: StudyView, } | { "type": "Lines", lines: Array<StudyLine>, by: string, } | { "type": "Tried", tried: TriedMove, by: string, } | { "type": "Records", records: Array<GameRecord>, } | { "type": "Library", games: Array<LibraryHead>, } | { "type": "Fen", fen: string, } | { "type": "Best", mv?: Move, notation?: string, 
 /**
  * The move in the Vietnamese way, as [`MoveRecord::traditional`].
  */
@@ -67,4 +75,4 @@ traditional?: string, score: number, } | { "type": "Saved", save: SaveInfo, } | 
  * Roadmap 45: the last game on this computer that was not played to its end. The host
  * keeps it by itself; `LoadGame` goes on with it, `DeleteSave` forgets it.
  */
-current?: SaveInfo, } | { "type": "Room", room: RoomView, } | { "type": "Joined", token: string, room: RoomView, info: VariantInfo, game?: Snapshot, } | { "type": "Done" } | { "type": "Error", message: string, };
+current?: SaveInfo, } | { "type": "Room", room: RoomView, } | { "type": "Joined", token: string, room: RoomView, info: VariantInfo, game?: Snapshot, } | { "type": "QuestCodex", codex: QuestCodex, } | { "type": "Quest", quest?: QuestView, } | { "type": "Done" } | { "type": "Error", message: string, };

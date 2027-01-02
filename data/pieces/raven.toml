@@ -5,7 +5,8 @@ symbol = "R"
 glyph = "Rv"
 value = 900
 family = "fairy"
-icon = "bird"
+traits = ["avian", "assassin"]
+icon = "raven"
 
 [[moves]]
 kind = "slide"

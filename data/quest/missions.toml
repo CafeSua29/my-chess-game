@@ -1,0 +1,82 @@
+# Missions (roadmap 60): something to do in a day for a few shards. The interface chooses three a
+# day and counts them over the runs that ended that day.
+
+[[mission]]
+id = "skirmisher"
+icon = "sword"
+name = "Xung trận"
+name_en = "Skirmisher"
+description = "Thắng 5 trận."
+description_en = "Win 5 battles."
+goal = { kind = "battles", count = 5 }
+shards = 15
+
+[[mission]]
+id = "veteran"
+icon = "banner"
+name = "Dày dạn"
+name_en = "Veteran"
+description = "Thắng 10 trận."
+description_en = "Win 10 battles."
+goal = { kind = "battles", count = 10 }
+shards = 30
+
+[[mission]]
+id = "elite_hunter"
+icon = "axe"
+name = "Săn tinh binh"
+name_en = "Elite Hunter"
+description = "Thắng 2 trận tinh nhuệ."
+description_en = "Win 2 elite battles."
+goal = { kind = "elites", count = 2 }
+shards = 20
+
+[[mission]]
+id = "kingslayer"
+icon = "crown"
+name = "Hạ trùm"
+name_en = "Kingslayer"
+description = "Hạ 1 trùm."
+description_en = "Beat 1 boss."
+goal = { kind = "bosses", count = 1 }
+shards = 25
+
+[[mission]]
+id = "wanderer"
+icon = "boots"
+name = "Lữ khách"
+name_en = "Wanderer"
+description = "Đi 15 bước trên đường."
+description_en = "Take 15 steps of the way."
+goal = { kind = "steps", count = 15 }
+shards = 15
+
+[[mission]]
+id = "restless_soul"
+icon = "flag"
+name = "Không ngồi yên"
+name_en = "Restless"
+description = "Kết thúc 2 hành trình, thắng hay thua."
+description_en = "End 2 runs, won or lost."
+goal = { kind = "runs", count = 2 }
+shards = 15
+
+[[mission]]
+id = "victor"
+icon = "trophy"
+name = "Khải hoàn"
+name_en = "Victor"
+description = "Thắng 1 hành trình."
+description_en = "Win 1 run."
+goal = { kind = "wins", count = 1 }
+shards = 40
+
+[[mission]]
+id = "high_score"
+icon = "crystal"
+name = "Điểm cao"
+name_en = "High Score"
+description = "Đạt 400 điểm trong một hành trình."
+description_en = "Score 400 in one run."
+goal = { kind = "score", count = 400 }
+shards = 30

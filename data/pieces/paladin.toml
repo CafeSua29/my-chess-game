@@ -6,6 +6,7 @@ symbol = "P"
 glyph = "Pd"
 value = 650
 family = "original"
+traits = ["human", "guardian"]
 icon = "shield"
 shields = 1
 

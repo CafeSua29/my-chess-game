@@ -6,7 +6,8 @@ symbol = "C"
 glyph = "Co"
 value = 450
 family = "legion"
-icon = "flag"
+traits = ["human", "leader"]
+icon = "banner"
 coordinates = true
 
 [[moves]]

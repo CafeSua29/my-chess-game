@@ -6,6 +6,7 @@ symbol = "H"
 glyph = "Hg"
 value = 450
 family = "arcane"
+traits = ["undead", "mage"]
 icon = "plague"
 perishes = true
 spares_royal = true

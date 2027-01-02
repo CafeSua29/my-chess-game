@@ -6,6 +6,7 @@ symbol = "Q"
 glyph = "Rg"
 value = 1000
 family = "legion"
+traits = ["human", "leader"]
 icon = "crown"
 coordinates = true
 

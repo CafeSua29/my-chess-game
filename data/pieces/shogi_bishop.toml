@@ -4,6 +4,7 @@ symbol = "B"
 glyph = "角"
 value = 330
 family = "shogi"
+traits = ["eastern", "mage"]
 promotes_to = ["dragon_horse"]
 promotes_in = "promotion_zone"
 

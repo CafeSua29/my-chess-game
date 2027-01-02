@@ -1,5 +1,7 @@
-// The "done" gate: formatting, lints, Rust tests, protocol types in sync, TypeScript, UI tests.
-// Stops at the first failing step and names it. Usage: npm run check
+// The "done" gate: formatting, lints, documents, Rust tests, protocol types and piece art in sync,
+// TypeScript, UI tests. Stops at the first failing step and names it. Usage: npm run check
+//
+// Checks that only read files run together. Tests run alone: some of them have time limits.
 //
 // Fairy-Stockfish (roadmap 05) is downloaded first when missing. Once it is there, the Rust tests
 // run with FOG_CHESS_FSF_REQUIRED=1, so its tests cannot skip themselves. Offline, they skip with a
@@ -9,11 +11,14 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { docProblems } from './check-docs.mjs';
+import { GLYPHS, pieceArt } from './gen-piece-art.mjs';
 import { genTypes, readProtocolFiles } from './gen-types.mjs';
 import { ensureFsf } from './lib/fsf.mjs';
 import { hasPikafish } from './lib/pikafish.mjs';
 import { hasStockfish } from './lib/stockfish.mjs';
-import { repoRoot, toolEnv } from './lib/proc.mjs';
+import { repoRoot, runTogether, toolEnv } from './lib/proc.mjs';
+import { lintJobs } from './lint.mjs';
 
 const appDir = path.join(repoRoot, 'app');
 
@@ -30,11 +35,39 @@ function nodeTool(relativeScript, args) {
   exec(process.execPath, [path.join(appDir, 'node_modules', ...relativeScript), ...args], appDir);
 }
 
+/** Runs jobs that do not depend on each other at the same time, and fails with the names of the bad ones. */
+async function together(jobs) {
+  const failed = await runTogether(jobs);
+  if (failed.length > 0) throw new Error(`failed: ${failed.join(', ')}`);
+}
+
+async function checkSources() {
+  await together([['cargo fmt', 'cargo', ['fmt', '--all', '--check']], ...lintJobs()]);
+}
+
+function checkDocs() {
+  const problems = docProblems();
+  if (problems.length > 0) throw new Error(`the documents are not in order:\n${problems.join('\n')}`);
+  console.log('The documents are in order.');
+}
+
+async function checkTypeScript() {
+  const tsc = path.join(appDir, 'node_modules', 'typescript', 'bin', 'tsc');
+  const job = (name, project) => [name, process.execPath, [tsc, '--noEmit', '-p', path.join(appDir, project)]];
+  await together([
+    job('main, preload', 'tsconfig.node.json'),
+    job('renderer', 'tsconfig.web.json'),
+    job('phones', 'tsconfig.mobile.json'),
+  ]);
+}
+
 function checkTypesInSync() {
   const before = readProtocolFiles();
   genTypes();
   const after = readProtocolFiles();
-  const changed = [...new Set([...before.keys(), ...after.keys()])].filter((name) => before.get(name) !== after.get(name));
+  const changed = [...new Set([...before.keys(), ...after.keys()])].filter(
+    (name) => before.get(name) !== after.get(name),
+  );
   if (changed.length > 0) {
     throw new Error(
       `the generated protocol types were out of date: ${changed.sort().join(', ')}.\n` +
@@ -42,6 +75,13 @@ function checkTypesInSync() {
     );
   }
   console.log(`${after.size} generated files are up to date.`);
+}
+
+function checkArtInSync() {
+  if (fs.readFileSync(path.join(repoRoot, GLYPHS), 'utf8') !== pieceArt()) {
+    throw new Error(`${GLYPHS} is not what the drawings of app/art give: run "npm run gen:art".`);
+  }
+  console.log('The piece art is up to date.');
 }
 
 /** The engines that are there have to be tested. */
@@ -54,12 +94,13 @@ function required() {
 }
 
 const steps = [
-  ['cargo fmt', () => exec('cargo', ['fmt', '--all', '--check'])],
+  ['documents', checkDocs],
+  ['formatting and lints (cargo fmt, prettier, eslint)', checkSources],
   ['cargo clippy', () => exec('cargo', ['clippy', '--workspace', '--all-targets', '--', '-D', 'warnings'])],
   ['cargo test', () => exec('cargo', ['test', '--workspace'], repoRoot, required())],
   ['protocol types in sync', checkTypesInSync],
-  ['tsc (main, preload)', () => nodeTool(['typescript', 'bin', 'tsc'], ['--noEmit', '-p', 'tsconfig.node.json'])],
-  ['tsc (renderer)', () => nodeTool(['typescript', 'bin', 'tsc'], ['--noEmit', '-p', 'tsconfig.web.json'])],
+  ['piece art in sync', checkArtInSync],
+  ['tsc', checkTypeScript],
   ['vitest', () => nodeTool(['vitest', 'vitest.mjs'], ['run'])],
 ];
 
@@ -73,20 +114,25 @@ try {
   await ensureFsf();
   fsfReady = true;
 } catch (error) {
-  console.warn(`warning: Fairy-Stockfish is missing and could not be downloaded (${error.message}). Its tests will be skipped.`);
+  console.warn(
+    `warning: Fairy-Stockfish is missing and could not be downloaded (${error.message}). Its tests will be skipped.`,
+  );
 }
 
 const started = Date.now();
 for (const [index, [name, run]] of steps.entries()) {
   console.log(`\n=== [${index + 1}/${steps.length}] ${name} ===`);
   try {
-    run();
+    await run();
   } catch (error) {
     console.error(`\ncheck FAILED at step "${name}": ${error.message}`);
+    if (name.startsWith('formatting'))
+      console.error('"npm run format" and "cargo fmt --all" repair what can be repaired.');
     process.exit(1);
   }
 }
 console.log(`\ncheck passed: ${steps.length} steps in ${((Date.now() - started) / 1000).toFixed(1)}s`);
 if (!hasPikafish()) console.log('note: Pikafish is not installed (npm run setup:pikafish), so its tests were skipped.');
-if (!hasStockfish()) console.log('note: Stockfish is not installed (npm run setup:stockfish), so its tests were skipped.');
+if (!hasStockfish())
+  console.log('note: Stockfish is not installed (npm run setup:stockfish), so its tests were skipped.');
 if (!fsfReady) console.warn('warning: the Fairy-Stockfish tests were skipped (binary missing).');

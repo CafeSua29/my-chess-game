@@ -7,6 +7,7 @@ symbol = "K"
 glyph = "ĐV"
 value = 350
 family = "draughts"
+traits = ["construct", "leader"]
 icon = "checker_king"
 
 [[moves]]

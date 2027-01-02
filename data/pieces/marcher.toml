@@ -6,6 +6,7 @@ symbol = "M"
 glyph = "Ma"
 value = 130
 family = "rogue"
+traits = ["human", "soldier"]
 icon = "helmet"
 promotes_to = ["queen"]
 

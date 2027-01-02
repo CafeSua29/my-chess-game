@@ -7,10 +7,10 @@ User yêu cầu 24/12/2026: "làm nốt các việc còn thiếu/còn lại/chư
 | Việc | Kết quả | Từ |
 |---|---|---|
 | Lịch dời cổng | Ở cách chơi "Cổng dời chỗ" chọn được số chỗ (2, 3, 4, 6) và số ply giữa hai lần dời (4, 6, 10, 16, 24) ([map.md](../rules/map.md#chỉnh-lượng-từng-thứ)) | 36 |
-| `[scatter]` rải cổng và bốc sự kiện | Cổng, chỗ cổng dời tới, ô sẽ biến đổi: chỗ bốc theo seed, lịch ghi trong file. Biến thể mới `scattered-gates`, `scattered-gates-hex` ([map.md](../rules/map.md#rải-địa-hình-theo-seed-scatter)) | 37 |
+| `[scatter]` rải cổng và bốc sự kiện | Cổng, chỗ cổng dời tới, ô sẽ biến đổi: chỗ bốc theo seed, lịch ghi trong file. Biến thể mới `scattered-gates`, `scattered-gates-hex` ([map.md](../rules/map-boards.md#rải-địa-hình-theo-seed-scatter)) | 37 |
 | Sông trên bàn 9 hàng | Bàn shogi có cách chơi Sông, một hàng nước ở giữa ([map.md](../rules/map.md#sông-cửa-và-cần-gạt-của-ván-ghép)) | 33 |
-| Bàn hình khác | Bát giác, kim cương, vành khuyên; mỗi hình một bàn hai người, một bàn bốn người ([game.md](../rules/game.md#bàn-databoardsidtoml)) | 15 |
-| Quân khách trên bàn Cờ Tư Lệnh | Quân nhảy qua ngòi, cản chân, phong cấp, có kỹ năng đánh được cạnh quân Cờ Tư Lệnh; loại cờ `legion` chơi được trên bàn này ([game.md](../rules/game.md#quân-của-cờ-khác-trên-bàn-cờ-tư-lệnh)) | 37 |
+| Bàn hình khác | Bát giác, kim cương, vành khuyên; mỗi hình một bàn hai người, một bàn bốn người ([game.md](../rules/modes.md#bàn-databoardsidtoml)) | 15 |
+| Quân khách trên bàn Cờ Tư Lệnh | Quân nhảy qua ngòi, cản chân, phong cấp, có kỹ năng đánh được cạnh quân Cờ Tư Lệnh; loại cờ `legion` chơi được trên bàn này ([game.md](../rules/commander.md#quân-của-cờ-khác-trên-bàn-cờ-tư-lệnh)) | 37 |
 | Fairy-Stockfish phân tích sau ván | Chấm 17 biến thể nó chơi được và ván ghép nào nó biểu diễn được; giao diện nói máy nào chấm ([fsf.md](../rules/fsf.md#máy-phân-tích)) | 17 |
 
 ## Cách hiểu của Claude

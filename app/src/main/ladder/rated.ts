@@ -14,7 +14,7 @@ import {
   isResult,
   otherSide,
 } from '../../shared/ladder';
-import type { Response, RoomView, TimeControl } from '../../shared/protocol';
+import type { Response, RoomView, TimeControl } from '../../shared/protocol/index';
 import type { Book } from './book';
 import type { Agreed } from './matchmaker';
 import { contractSigned, offSigned, resultSigned, signContract, signOff } from './proof';
@@ -166,14 +166,16 @@ export class RatedGame {
 
   /** Every reply and event the local player gets: the game began, or ended. */
   onLocal(message: unknown): void {
-    if (!isFields(message) || !isFields(message.game) || !isFields(message.game.view) || this.theirStart === undefined) return;
+    if (!isFields(message) || !isFields(message.game) || !isFields(message.game.view) || this.theirStart === undefined)
+      return;
     if (!this.begun) this.begin();
     const { outcome } = message.game.view;
     this.watchFirst(message.game.view);
     if (!this.playing || this.decided || !isFields(outcome)) return;
     const reason = isReason(outcome.reason) ? outcome.reason : ABANDONED;
     if (outcome.type === 'Draw') this.end('draw', reason);
-    else if (outcome.winner === 'White' || outcome.winner === 'Black') this.end(outcome.winner === 'White' ? 'white' : 'black', reason);
+    else if (outcome.winner === 'White' || outcome.winner === 'Black')
+      this.end(outcome.winner === 'White' ? 'white' : 'black', reason);
   }
 
   // ---------- a game nobody plays ----------
@@ -283,7 +285,11 @@ export class RatedGame {
     const { contract } = this.agreed;
     const mine = signContract(account, contract);
     try {
-      this.book.begin({ contract, start: this.side === 'white' ? { white: mine, black: this.theirStart } : { white: this.theirStart, black: mine } });
+      this.book.begin({
+        contract,
+        start:
+          this.side === 'white' ? { white: mine, black: this.theirStart } : { white: this.theirStart, black: mine },
+      });
     } catch (error) {
       console.warn(`a rated game does not count: ${error instanceof Error ? error.message : String(error)}`);
       return;
@@ -310,7 +316,11 @@ export class RatedGame {
       this.drop('offline');
       return;
     }
-    const { game, signature } = this.book.finish(result, reason, this.claim?.result === result ? this.claim.sig : undefined);
+    const { game, signature } = this.book.finish(
+      result,
+      reason,
+      this.claim?.result === result ? this.claim.sig : undefined,
+    );
     this.ended = { result, reason, sig: signature };
     this.send({ t: 'end', ...this.ended });
     this.hooks.counted(game);

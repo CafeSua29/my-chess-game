@@ -1,0 +1,745 @@
+# Relics (roadmap 51): what a run keeps to its end. `effect.kind` is one of the effects the code
+# knows; everything else is data.
+
+# --- common ---
+
+[[relic]]
+id = "coin_purse"
+icon = "coin"
+name = "Túi tiền"
+name_en = "Coin Purse"
+description = "Mỗi trận thắng thêm 8 vàng."
+description_en = "8 more gold after every battle won."
+rarity = "common"
+effect = { kind = "gold_per_win", amount = 8 }
+
+[[relic]]
+id = "merchant_seal"
+icon = "seal"
+name = "Ấn thương nhân"
+name_en = "Merchant's Seal"
+description = "Mọi giá trong cửa hàng giảm 20%."
+description_en = "Every price in a shop is 20% lower."
+rarity = "common"
+effect = { kind = "discount", percent = 20 }
+
+[[relic]]
+id = "field_rations"
+icon = "bread"
+name = "Lương khô"
+name_en = "Field Rations"
+description = "Thắng trận mà không mất quân nào: thêm 15 vàng."
+description_en = "15 more gold for a battle won without losing a unit."
+rarity = "common"
+effect = { kind = "flawless", amount = 15 }
+
+[[relic]]
+id = "potion_belt"
+icon = "belt"
+name = "Đai thuốc"
+name_en = "Potion Belt"
+description = "Mang thêm được một lọ thuốc."
+description_en = "Room for one more potion."
+rarity = "common"
+effect = { kind = "potion_slots", slots = 1 }
+
+[[relic]]
+id = "militia_banner"
+icon = "banner"
+name = "Cờ dân quân"
+name_en = "Militia Banner"
+description = "Mỗi trận có thêm một Tốt đánh thuê, nếu đội hình còn ô trống."
+description_en = "A hired pawn fights in every battle, where the army has a free square."
+rarity = "common"
+effect = { kind = "reinforce", piece = "pawn" }
+
+[[relic]]
+id = "hourglass"
+icon = "hourglass"
+name = "Đồng hồ cát"
+name_en = "Hourglass"
+description = "Mỗi trận được đi lại một nước."
+description_en = "One move may be taken back in each battle."
+rarity = "common"
+effect = { kind = "takebacks", moves = 1 }
+
+[[relic]]
+id = "bounty_board"
+icon = "scroll"
+name = "Bảng truy nã"
+name_en = "Bounty Board"
+description = "Mỗi quân địch bị ăn trong trận thắng: thêm 2 vàng."
+description_en = "2 gold for every enemy piece taken in a battle won."
+rarity = "common"
+effect = { kind = "bounty", amount = 2 }
+
+# --- uncommon ---
+
+[[relic]]
+id = "war_chest"
+icon = "chest"
+name = "Rương quân nhu"
+name_en = "War Chest"
+description = "Vàng từ các trận thắng tăng 50%."
+description_en = "Battles pay 50% more gold."
+rarity = "uncommon"
+effect = { kind = "gold_percent", percent = 50 }
+
+[[relic]]
+id = "spy_network"
+icon = "eye"
+name = "Mạng lưới gián điệp"
+name_en = "Spy Network"
+description = "Kẻ địch bắt đầu mỗi trận thiếu một quân ở hàng đầu."
+description_en = "The enemy starts every battle one front piece short."
+rarity = "uncommon"
+effect = { kind = "sabotage", pieces = 1 }
+
+[[relic]]
+id = "field_medic"
+icon = "cross"
+name = "Quân y"
+name_en = "Field Medic"
+description = "Sau mỗi trận thắng, quân đắt nhất bị ăn được cứu: nó không bị thương, không hy sinh."
+description_en = "After every battle won the dearest unit taken is saved: neither wounded nor lost."
+rarity = "uncommon"
+effect = { kind = "medic", units = 1 }
+
+[[relic]]
+id = "lucky_die"
+icon = "die"
+name = "Xúc xắc may mắn"
+name_en = "Lucky Die"
+description = "Mỗi phần thưởng có thêm một lựa chọn."
+description_en = "One more thing to choose from in every reward."
+rarity = "uncommon"
+effect = { kind = "extra_choice" }
+
+[[relic]]
+id = "stone_charm"
+icon = "rock"
+name = "Bùa đá"
+name_en = "Stone Charm"
+description = "Mỗi trận có sẵn một lọ Tường đá, dùng không mất."
+description_en = "Every battle starts with a Rock Wall potion of its own."
+rarity = "uncommon"
+effect = { kind = "battle_potion", item = "rock_wall" }
+
+[[relic]]
+id = "ledger"
+icon = "book"
+name = "Sổ cái"
+name_en = "Ledger"
+description = "Sau mỗi trận thắng nhận lãi 10% số vàng đang có, tối đa 15."
+description_en = "After every battle won, 10% of the gold held is added, 15 at most."
+rarity = "uncommon"
+effect = { kind = "interest", percent = 10, most = 15 }
+
+# --- rare ---
+
+[[relic]]
+id = "heartstone"
+icon = "heart"
+name = "Đá sinh mệnh"
+name_en = "Heartstone"
+description = "Thêm một mạng tối đa, và hồi ngay một mạng."
+description_en = "One more life at most, and a life given back at once."
+rarity = "rare"
+effect = { kind = "max_lives", lives = 1 }
+
+[[relic]]
+id = "dread_totem"
+icon = "totem"
+name = "Vật tổ kinh hoàng"
+name_en = "Totem of Dread"
+description = "Đội quân địch yếu đi 12%."
+description_en = "Enemy armies are 12% weaker."
+rarity = "rare"
+effect = { kind = "enemy_budget", percent = 12 }
+
+[[relic]]
+id = "fools_crown"
+icon = "jester"
+name = "Vương miện kẻ khờ"
+name_en = "Fool's Crown"
+description = "Bot địch nghĩ nông đi một bậc."
+description_en = "The enemy thinks one level lower."
+rarity = "rare"
+effect = { kind = "enemy_level", levels = 1 }
+
+[[relic]]
+id = "time_crystal"
+icon = "crystal"
+name = "Pha lê thời gian"
+name_en = "Time Crystal"
+description = "Mỗi trận được đi lại ba nước."
+description_en = "Three moves may be taken back in each battle."
+rarity = "rare"
+effect = { kind = "takebacks", moves = 3 }
+
+[[relic]]
+id = "knight_errant"
+icon = "knight"
+name = "Hiệp sĩ lang thang"
+name_en = "Knight Errant"
+description = "Mỗi trận có thêm một Mã đánh giúp, nếu đội hình còn ô trống."
+description_en = "A knight fights along in every battle, where the army has a free square."
+rarity = "rare"
+effect = { kind = "reinforce", piece = "knight" }
+
+# --- left by bosses ---
+
+[[relic]]
+id = "crown_of_command"
+icon = "crown"
+name = "Vương miện thống lĩnh"
+name_en = "Crown of Command"
+description = "Thêm hai mạng tối đa, và hồi ngay hai mạng."
+description_en = "Two more lives at most, and two lives given back at once."
+rarity = "boss"
+effect = { kind = "max_lives", lives = 2 }
+
+[[relic]]
+id = "dragon_hoard"
+icon = "chest"
+name = "Kho báu của rồng"
+name_en = "Dragon's Hoard"
+description = "Vàng từ các trận thắng tăng gấp đôi."
+description_en = "Battles pay twice the gold."
+rarity = "boss"
+effect = { kind = "gold_percent", percent = 100 }
+
+[[relic]]
+id = "black_banner"
+icon = "banner"
+name = "Hắc kỳ"
+name_en = "Black Banner"
+description = "Kẻ địch bắt đầu mỗi trận thiếu hai quân ở hàng đầu."
+description_en = "The enemy starts every battle two front pieces short."
+rarity = "boss"
+effect = { kind = "sabotage", pieces = 2 }
+
+[[relic]]
+id = "phoenix_feather"
+icon = "feather"
+name = "Lông phượng hoàng"
+name_en = "Phoenix Feather"
+description = "Hạ một trùm thì hồi một mạng."
+description_en = "A life comes back after every boss."
+rarity = "boss"
+effect = { kind = "boss_heal" }
+
+[[relic]]
+id = "war_horn"
+icon = "horn"
+name = "Tù và xung trận"
+name_en = "War Horn"
+description = "Mỗi trận có thêm một Xe đánh giúp, nếu đội hình còn ô trống."
+description_en = "A rook fights along in every battle, where the army has a free square."
+rarity = "boss"
+effect = { kind = "reinforce", piece = "rook" }
+
+[[relic]]
+id = "storm_font"
+icon = "bolt"
+name = "Suối nguồn giông bão"
+name_en = "Font of Storms"
+description = "Mỗi trận có sẵn một lọ Sét đánh, dùng không mất."
+description_en = "Every battle starts with a Lightning potion of its own."
+rarity = "boss"
+effect = { kind = "battle_potion", item = "lightning" }
+
+# --- roadmap 63: relics that make pieces stronger (`boon`: the `Boon` of races and classes, for the
+# pieces `to` names, of the race or class `kin` when one is named), and those of the new steps ---
+
+[[relic]]
+id = "drill_manual"
+icon = "book"
+name = "Sách luyện binh"
+name_en = "Drill Manual"
+description = "Quân hàng trước của bạn (Tốt và quân rẻ như Tốt) bước thêm được một ô sang ngang, không ăn quân."
+description_en = "Your front-rank pieces (pawns and what is as cheap) may also step one square sideways, without capturing."
+rarity = "common"
+
+[relic.effect]
+kind = "boon"
+to = "soldiers"
+
+[relic.effect.boon]
+value = 15
+
+[[relic.effect.boon.moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "mirror"
+mode = "move"
+
+[[relic]]
+id = "scout_lanterns"
+icon = "lantern"
+name = "Đèn trinh sát"
+name_en = "Scouts' Lanterns"
+description = "Trong sương, mọi quân của bạn thấy thêm mọi ô quanh mình trong một bước, và phát hiện quân mai phục xa hơn một ô."
+description_en = "Under fog every piece of yours also sees every square one step around it, and notices pieces in ambush a square further."
+rarity = "common"
+effect = { kind = "boon", boon = { sight = 1, detect = 1, value = 10 } }
+
+[[relic]]
+id = "long_spears"
+icon = "sword"
+name = "Giáo dài cho cả hàng"
+name_en = "Spears for the Line"
+description = "Quân hàng trước của bạn ăn được quân đứng ngay trước mặt."
+description_en = "Your front-rank pieces may also take the piece right in front of them."
+rarity = "common"
+
+[relic.effect]
+kind = "boon"
+to = "soldiers"
+
+[relic.effect.boon]
+value = 25
+
+[[relic.effect.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+mode = "capture"
+
+[[relic]]
+id = "book_of_problems"
+icon = "scroll"
+name = "Sách cờ thế"
+name_en = "Book of Problems"
+description = "Ở chặng cờ thế, bạn được đi sai thêm một nước."
+description_en = "At a puzzle you may make one more wrong move."
+rarity = "common"
+effect = { kind = "puzzle_tries", tries = 1 }
+
+[[relic]]
+id = "long_glass"
+icon = "hourglass"
+name = "Đồng hồ cát lớn"
+name_en = "Long Glass"
+description = "Mỗi thử thách có thêm 2 lượt."
+description_en = "Every trial lasts 2 turns longer."
+rarity = "common"
+effect = { kind = "trial_turns", turns = 2 }
+
+[[relic]]
+id = "market_pass"
+icon = "shop"
+name = "Thẻ chợ"
+name_en = "Market Pass"
+description = "Mỗi cửa hàng bày thêm 2 món."
+description_en = "Every shop shows 2 wares more."
+rarity = "common"
+effect = { kind = "shop_wares", count = 2 }
+
+[[relic]]
+id = "royal_stirrups"
+icon = "horse"
+name = "Bàn đạp hoàng gia"
+name_en = "Royal Stirrups"
+description = "Thủ lĩnh của bạn đi thêm được như Mã."
+description_en = "Your leader may also move like a knight."
+rarity = "uncommon"
+effect = { kind = "boon", to = "leader", boon = { moves_of = "knight", value = 150 } }
+
+[[relic]]
+id = "banner_of_the_wind"
+icon = "wings"
+name = "Cờ hiệu gió"
+name_en = "Banner of the Wind"
+description = "Quân hàng sau của bạn (trừ thủ lĩnh) bay: đá, nước và vực không cản đường chúng."
+description_en = "Your back-rank pieces (the leader aside) fly: rocks, water and chasms do not stop them."
+rarity = "uncommon"
+effect = { kind = "boon", to = "officers", boon = { tags = ["flying"], value = 30 } }
+
+[[relic]]
+id = "mint"
+icon = "anvil"
+name = "Xưởng đúc tiền"
+name_en = "Mint"
+description = "Vàng từ huân chương của các quân tăng gấp đôi."
+description_en = "The medals of your units pay twice as much gold."
+rarity = "uncommon"
+effect = { kind = "medal_gold", percent = 100 }
+
+[[relic]]
+id = "iron_discipline"
+icon = "gear"
+name = "Kỷ luật thép"
+name_en = "Iron Discipline"
+description = "Quân hàng sau của bạn (trừ thủ lĩnh) đi thêm được một ô theo hàng ngang, dọc."
+description_en = "Your back-rank pieces (the leader aside) may also step one square along a file or rank."
+rarity = "uncommon"
+effect = { kind = "boon", to = "officers", boon = { moves_of = "wazir", value = 50 } }
+
+[[relic]]
+id = "blast_wards"
+icon = "shield"
+name = "Bùa chống nổ"
+name_en = "Blast Wards"
+description = "Bom của bản đồ không làm gì được quân của bạn, và nước dịch chuyển không ăn được chúng."
+description_en = "The bombs of the map do not hurt your pieces, and no teleporting capture takes them."
+rarity = "uncommon"
+effect = { kind = "boon", boon = { bomb_proof = true, warded = true, value = 15 } }
+
+[[relic]]
+id = "riders_pennant"
+icon = "flag"
+name = "Cờ đuôi nheo kỵ binh"
+name_en = "Riders' Pennant"
+description = "Quân hệ Kỵ binh của bạn đi thêm được một ô theo đường chéo."
+description_en = "Your pieces of the class Rider may also step one square diagonally."
+rarity = "uncommon"
+effect = { kind = "boon", kin = "rider", boon = { moves_of = "ferz", value = 50 } }
+
+[[relic]]
+id = "mages_orb"
+icon = "crystal"
+name = "Cầu pháp sư"
+name_en = "Mages' Orb"
+description = "Trong sương, quân hệ Pháp sư của bạn thấy thêm mọi ô quanh mình trong hai bước, và phát hiện quân mai phục xa hơn một ô."
+description_en = "Under fog your pieces of the class Mage also see every square two steps around them, and notice pieces in ambush a square further."
+rarity = "uncommon"
+effect = { kind = "boon", kin = "mage", boon = { sight = 2, detect = 1, value = 20 } }
+
+[[relic]]
+id = "vanguard_standard"
+icon = "banner"
+name = "Quân kỳ tiên phong"
+name_en = "Vanguard Standard"
+description = "Quân hàng trước của bạn ăn quân xong thì đi thêm một nước nữa trong cùng lượt."
+description_en = "Your front-rank pieces move once more in the same turn after a capture."
+rarity = "rare"
+effect = { kind = "boon", to = "soldiers", boon = { moves_again = true, value = 60 } }
+
+[[relic]]
+id = "war_crown"
+icon = "crown"
+name = "Vương miện chiến trận"
+name_en = "War Crown"
+description = "Thủ lĩnh của bạn ăn quân xong thì đi thêm một nước nữa trong cùng lượt."
+description_en = "Your leader moves once more in the same turn after a capture."
+rarity = "rare"
+effect = { kind = "boon", to = "leader", boon = { moves_again = true, value = 80 } }
+
+[[relic]]
+id = "martyrs_oath"
+icon = "skull"
+name = "Lời thề tử sĩ"
+name_en = "Martyrs' Oath"
+description = "Quân nào ăn một quân hàng trước của bạn cũng chết theo."
+description_en = "A piece that takes one of your front-rank pieces dies with it."
+rarity = "rare"
+effect = { kind = "boon", to = "soldiers", boon = { kills_captor = true, value = 60 } }
+
+[[relic]]
+id = "conquerors_brand"
+icon = "seal"
+name = "Ấn chinh phục"
+name_en = "Conqueror's Brand"
+description = "Quân bị quân hàng sau của bạn ăn không chết mà đổi sang phe bạn, đứng ở ô quân ấy vừa rời (thủ lĩnh thì không)."
+description_en = "A piece one of your back-rank pieces takes does not die: it joins your side on the square that piece left (a leader does not)."
+rarity = "boss"
+effect = { kind = "boon", to = "officers", boon = { converts = true, value = 150 } }
+
+[[relic]]
+id = "eternal_legion"
+icon = "infinity"
+name = "Quân đoàn bất tử"
+name_en = "Eternal Legion"
+description = "Quân hàng trước của bạn chết trong trận thì hiện lại ở góc bàn của bạn."
+description_en = "Your front-rank pieces come back in your corner of the board when they die in a battle."
+rarity = "boss"
+effect = { kind = "boon", to = "soldiers", boon = { respawns = true, value = 80 } }
+
+# --- roadmap 67: relics that count something of the run (`gold_per`, `weaker_per`: `count` is
+# bosses | sides | relics | room | lost | detours | decorated), that ask for a kind of army (boon
+# `to = "twins" | "loners"`, boon `few`), `copy`, `unbound`, `last_stand`, `cheaper`, `restocks`,
+# `kin`, `find_potion`; and `drawback`, what a relic costs for as long as it is held ---
+
+# common
+
+[[relic]]
+id = "spare_tents"
+icon = "camp"
+name = "Lều trống"
+name_en = "Spare Tents"
+description = "Sau mỗi trận thắng: 2 vàng cho mỗi chỗ còn trống trong đội quân."
+description_en = "After every battle won: 2 gold for every place the army has left."
+rarity = "common"
+effect = { kind = "gold_per", count = "room", amount = 2 }
+
+[[relic]]
+id = "peddlers_bell"
+icon = "shop"
+name = "Chuông gọi hàng"
+name_en = "Peddler's Bell"
+description = "Ở mỗi cửa hàng, lần đổi hàng đầu tiên không tốn vàng."
+description_en = "In every shop the first restock is free."
+rarity = "common"
+effect = { kind = "restocks", free = 1 }
+
+[[relic]]
+id = "herbalists_sign"
+icon = "leaf"
+name = "Biển hiệu thầy thuốc"
+name_en = "Herbalist's Sign"
+description = "Thuốc ở cửa hàng rẻ hơn một nửa."
+description_en = "Potions cost half as much in a shop."
+rarity = "common"
+effect = { kind = "cheaper", loot = "potion", percent = 50 }
+
+[[relic]]
+id = "muster_roll"
+icon = "banner"
+name = "Sổ tuyển quân"
+name_en = "Muster Roll"
+description = "Quân ở cửa hàng rẻ hơn 30%."
+description_en = "Units cost 30% less in a shop."
+rarity = "common"
+effect = { kind = "cheaper", loot = "unit", percent = 30 }
+
+[[relic]]
+id = "lucky_flask"
+icon = "flask"
+name = "Bình may mắn"
+name_en = "Lucky Flask"
+description = "Sau mỗi trận thắng: 30% cơ hội nhặt được một lọ thuốc, nếu còn chỗ."
+description_en = "After every battle won: a 30% chance of finding a potion, where there is room."
+rarity = "common"
+effect = { kind = "find_potion", percent = 30 }
+
+[[relic]]
+id = "twin_banners"
+icon = "flag"
+name = "Cờ song sinh"
+name_en = "Twin Banners"
+description = "Quân nào có ít nhất một quân cùng loại trong đội thì bước ngang được một ô, không ăn quân."
+description_en = "A piece with at least one other of its kind in the army may step one square sideways, without capturing."
+rarity = "common"
+
+[relic.effect]
+kind = "boon"
+to = "twins"
+
+[relic.effect.boon]
+value = 20
+
+[[relic.effect.boon.moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "mirror"
+mode = "move"
+
+# uncommon
+
+[[relic]]
+id = "display_case"
+icon = "chest"
+name = "Tủ trưng bày"
+name_en = "Display Case"
+description = "Sau mỗi trận thắng: 3 vàng cho mỗi di vật đang có."
+description_en = "After every battle won: 3 gold for every relic held."
+rarity = "uncommon"
+effect = { kind = "gold_per", count = "relics", amount = 3 }
+
+[[relic]]
+id = "honor_roll"
+icon = "trophy"
+name = "Bảng vàng"
+name_en = "Honour Roll"
+description = "Sau mỗi trận thắng: 5 vàng cho mỗi quân mang huân chương."
+description_en = "After every battle won: 5 gold for every unit that bears a medal."
+rarity = "uncommon"
+effect = { kind = "gold_per", count = "decorated", amount = 5 }
+
+[[relic]]
+id = "trophy_wall"
+icon = "skull"
+name = "Tường chiến tích"
+name_en = "Trophy Wall"
+description = "Sau mỗi trận thắng: 10 vàng cho mỗi trùm đã hạ trong hành trình này."
+description_en = "After every battle won: 10 gold for every boss beaten in this run."
+rarity = "uncommon"
+effect = { kind = "gold_per", count = "bosses", amount = 10 }
+
+[[relic]]
+id = "waymarks"
+icon = "wind"
+name = "Cột mốc lối vòng"
+name_en = "Waymarks"
+description = "Sau mỗi trận thắng: 6 vàng cho mỗi lối vòng đã đi trong hành trình này."
+description_en = "After every battle won: 6 gold for every detour taken in this run."
+rarity = "uncommon"
+effect = { kind = "gold_per", count = "detours", amount = 6 }
+
+[[relic]]
+id = "memorial"
+icon = "ruins"
+name = "Đài tưởng niệm"
+name_en = "Memorial"
+description = "Mỗi quân bạn đã mất hay bị thương trong hành trình này làm kẻ địch yếu đi 2%, tối đa 20%."
+description_en = "Every unit lost or wounded in this run makes the enemies 2% weaker, 20% at most."
+rarity = "uncommon"
+effect = { kind = "weaker_per", count = "lost", percent = 2, most = 20 }
+
+[[relic]]
+id = "scholars_notes"
+icon = "puzzle"
+name = "Sổ tay học giả"
+name_en = "Scholar's Notes"
+description = "Mỗi thử thách đạt và mỗi cờ thế giải được làm kẻ địch yếu đi 3%, tối đa 21%."
+description_en = "Every trial met and every puzzle solved makes the enemies 3% weaker, 21% at most."
+rarity = "uncommon"
+effect = { kind = "weaker_per", count = "sides", percent = 3, most = 21 }
+
+[[relic]]
+id = "lone_wolf_pelt"
+icon = "cloak"
+name = "Da sói đơn độc"
+name_en = "Lone Wolf Pelt"
+description = "Quân nào là quân duy nhất thuộc loại của nó trong đội thì đi thêm được một ô chéo."
+description_en = "A piece that is the only one of its kind in the army may also step one square diagonally."
+rarity = "uncommon"
+effect = { kind = "boon", to = "loners", boon = { moves_of = "ferz", value = 50 } }
+
+[[relic]]
+id = "engravers_guild"
+icon = "seal"
+name = "Phường khắc dấu"
+name_en = "Engravers' Guild"
+description = "Dấu ấn ở cửa hàng rẻ hơn 40%."
+description_en = "Marks cost 40% less in a shop."
+rarity = "uncommon"
+effect = { kind = "cheaper", loot = "mark", percent = 40 }
+
+[[relic]]
+id = "devils_bargain"
+icon = "skull"
+name = "Giao kèo của quỷ"
+name_en = "Devil's Bargain"
+description = "Vàng từ trận đánh tăng gấp đôi. Đổi lại: mất một mạng tối đa."
+description_en = "Battles bring twice the gold. Its price: one life less at most."
+rarity = "uncommon"
+effect = { kind = "gold_percent", percent = 100 }
+drawback = { kind = "frail", lives = 1 }
+
+[[relic]]
+id = "gamblers_purse"
+icon = "die"
+name = "Túi con bạc"
+name_en = "Gambler's Purse"
+description = "Mỗi phần thưởng có thêm một lựa chọn. Đổi lại: mọi giá ở cửa hàng tăng 30%."
+description_en = "One more thing to choose from in every reward. Its price: everything in a shop costs 30% more."
+rarity = "uncommon"
+effect = { kind = "extra_choice" }
+drawback = { kind = "dearer", percent = 30 }
+
+# rare
+
+[[relic]]
+id = "small_band"
+icon = "fist"
+name = "Biệt đội tinh nhuệ"
+name_en = "Small Band"
+description = "Khi đội có không quá 6 quân (tính cả thủ lĩnh): quân nào ăn xong cũng đi thêm một nước nữa."
+description_en = "While the army has 6 units at most, the leader too: every piece moves once more after a capture."
+rarity = "rare"
+effect = { kind = "boon", few = 6, boon = { moves_again = true, value = 80 } }
+
+[[relic]]
+id = "bronze_mirror"
+icon = "mirror"
+name = "Gương đồng"
+name_en = "Bronze Mirror"
+description = "Lặp lại tác dụng của di vật đầu tiên bạn có, trong số những di vật có hai cái thì mạnh gấp đôi (thêm vàng, giảm giá, viện binh, thuốc đầu trận, địch yếu đi...)."
+description_en = "Does again what the first relic you hold does, among those that are twice as good in pairs (more gold, lower prices, reinforcements, a potion to start with, weaker enemies...)."
+rarity = "rare"
+effect = { kind = "copy" }
+
+[[relic]]
+id = "banner_of_nations"
+icon = "banner"
+name = "Cờ vạn quốc"
+name_en = "Banner of Nations"
+description = "Thủ lĩnh được tính vào mọi tộc."
+description_en = "The leader counts as a piece of every race."
+rarity = "rare"
+effect = { kind = "kin", to = "leader", wild = "races" }
+
+[[relic]]
+id = "guild_charter"
+icon = "book"
+name = "Hiến chương phường hội"
+name_en = "Guild Charter"
+description = "Thủ lĩnh được tính vào mọi hệ."
+description_en = "The leader counts as a piece of every class."
+rarity = "rare"
+effect = { kind = "kin", to = "leader", wild = "classes" }
+
+[[relic]]
+id = "guardian_charm"
+icon = "heart"
+name = "Bùa hộ mệnh"
+name_en = "Guardian Charm"
+description = "Lần tới bạn thua một trận: không mất mạng, bùa vỡ."
+description_en = "The next battle lost costs no life: the charm breaks instead."
+rarity = "rare"
+effect = { kind = "last_stand" }
+
+[[relic]]
+id = "counter_charm"
+icon = "totem"
+name = "Bùa giải chú"
+name_en = "Counter-Charm"
+description = "Cấm chế của kẻ địch không có tác dụng với bạn."
+description_en = "The bans of enemies do nothing to you."
+rarity = "rare"
+effect = { kind = "unbound" }
+
+[[relic]]
+id = "tyrants_sceptre"
+icon = "staff"
+name = "Vương trượng bạo chúa"
+name_en = "Tyrant's Sceptre"
+description = "Mọi sĩ quan đi thêm được như Mã. Đổi lại: kẻ địch đông hơn 15%."
+description_en = "Every officer may also move like a knight. Its price: enemies come with 15% more."
+rarity = "rare"
+effect = { kind = "boon", to = "officers", boon = { moves_of = "knight", value = 170 } }
+drawback = { kind = "enemy_stronger", percent = 15 }
+
+[[relic]]
+id = "blood_banner"
+icon = "flag"
+name = "Huyết kỳ"
+name_en = "Blood Banner"
+description = "Mọi lính đi và ăn được một ô theo hàng hay cột. Đổi lại: quân bị ăn trong trận thắng chịu nặng hơn một bậc (đang trở lại ngay thì nghỉ một trận, đang nghỉ thì mất hẳn)."
+description_en = "Every soldier may move and capture one square along files and ranks. Its price: units taken in a battle won fare one step worse (they sit out a battle where they would be back, and are gone where they would sit out)."
+rarity = "rare"
+effect = { kind = "boon", to = "soldiers", boon = { moves_of = "wazir", value = 60 } }
+drawback = { kind = "grim" }
+
+# left by bosses
+
+[[relic]]
+id = "golden_age"
+icon = "crown"
+name = "Thời hoàng kim"
+name_en = "Golden Age"
+description = "Sau mỗi trận thắng: 15 vàng cho mỗi trùm đã hạ trong hành trình này."
+description_en = "After every battle won: 15 gold for every boss beaten in this run."
+rarity = "boss"
+effect = { kind = "gold_per", count = "bosses", amount = 15 }
+
+[[relic]]
+id = "warlords_pact"
+icon = "sword"
+name = "Minh ước chiến tướng"
+name_en = "Warlords' Pact"
+description = "Mỗi trùm đã hạ trong hành trình này làm kẻ địch yếu đi 6%, tối đa 30%."
+description_en = "Every boss beaten in this run makes the enemies 6% weaker, 30% at most."
+rarity = "boss"
+effect = { kind = "weaker_per", count = "bosses", percent = 6, most = 30 }

@@ -4,6 +4,7 @@ name = "Wizard"
 symbol = "W"
 value = 380
 family = "fairy"
+traits = ["human", "mage"]
 icon = "wizard"
 
 [[moves]]

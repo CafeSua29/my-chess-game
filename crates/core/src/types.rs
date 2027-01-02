@@ -214,6 +214,22 @@ impl Move {
         }
     }
 
+    /// The use of the item `item` on `square` (roadmap 51), written `e4e4=lightning*use`.
+    pub fn item(square: Square, item: &str) -> Move {
+        Move {
+            from: square,
+            to: square,
+            promotion: Some(item.to_string()),
+            action: Some(crate::items::USE_ACTION.to_string()),
+            unit: None,
+        }
+    }
+
+    /// True for the use of an item ([`Move::item`]): `promotion` names the item, not a piece.
+    pub fn is_use(&self) -> bool {
+        self.action.as_deref() == Some(crate::items::USE_ACTION)
+    }
+
     /// True for a drop of a piece from the hand ([`Move::drop`]).
     pub fn is_drop(&self) -> bool {
         self.action.as_deref() == Some(crate::game::DROP_ACTION)
@@ -225,7 +241,7 @@ impl Move {
     }
 
     /// True for an action of the piece on `from` that neither moves it nor captures: an ambush, a
-    /// stop, a drop. `to` equals `from` then.
+    /// stop, a drop, the use of an item. `to` equals `from` then.
     pub fn is_in_place(&self) -> bool {
         self.action.is_some() && !self.is_fire()
     }

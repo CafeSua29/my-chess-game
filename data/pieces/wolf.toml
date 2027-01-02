@@ -6,7 +6,8 @@ glyph = "Wo"
 value = 450
 cost = 620
 family = "arcane"
-icon = "cat"
+traits = ["beast", "rider"]
+icon = "wolf"
 
 [[moves]]
 kind = "path"

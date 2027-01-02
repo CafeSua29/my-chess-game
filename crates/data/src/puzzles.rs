@@ -30,8 +30,12 @@ pub struct Puzzle {
     pub rating: u32,
     /// What it is about: `sacrifice`, `quiet`, `promotion`, `drop`; where something is won also `check`
     /// and `capture`, for the first move; where two teams play `partner`, when the two mate together; in
-    /// xiangqi the name of the mate at the end (roadmap 49).
+    /// xiangqi the name of the mate at the end (roadmap 49); `master` for a position of a shipped game
+    /// (roadmap 61).
     pub themes: Vec<String>,
+    /// The game it was found in, for a position of the shipped games (roadmap 61): who played, and
+    /// where.
+    pub source: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -53,11 +57,12 @@ struct PuzzleDef {
     rating: u32,
     #[serde(default)]
     themes: Vec<String>,
+    source: Option<String>,
 }
 
 /// The themes the app has words for. From `horse_cannon` on they are the mates of xiangqi that have a
 /// name (roadmap 49), told by `chess_brain::patterns`.
-const THEMES: [&str; 21] = [
+const THEMES: [&str; 22] = [
     "sacrifice",
     "quiet",
     "promotion",
@@ -65,6 +70,7 @@ const THEMES: [&str; 21] = [
     "check",
     "capture",
     "partner",
+    "master",
     "horse_cannon",
     "double_cannon",
     "smothered",
@@ -124,6 +130,7 @@ pub(crate) fn load(dir: &Path, variants: &[Variant]) -> Result<Vec<Puzzle>, Data
                 gain: file.gain,
                 rating: def.rating,
                 themes: def.themes,
+                source: def.source,
             });
         }
     }

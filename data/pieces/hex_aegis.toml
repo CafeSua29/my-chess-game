@@ -6,6 +6,7 @@ name_en = "Hex Aegis"
 symbol = "A"
 value = 330
 family = "hex_arcane"
+traits = ["spirit", "guardian"]
 icon = "shield"
 guards = 1
 

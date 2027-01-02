@@ -6,6 +6,7 @@ symbol = "N"
 glyph = "Nc"
 value = 550
 family = "original"
+traits = ["undead", "mage"]
 icon = "skull"
 leaves = "skeleton"
 

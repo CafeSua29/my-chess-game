@@ -5,6 +5,7 @@ symbol = "Z"
 glyph = "Mr"
 value = 550
 family = "rogue"
+traits = ["human", "warrior"]
 icon = "axe"
 steps = 3
 

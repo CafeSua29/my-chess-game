@@ -6,6 +6,7 @@ symbol = "A"
 glyph = "Al"
 value = 400
 family = "arcane"
+traits = ["human", "mage"]
 icon = "gem"
 
 [[moves]]

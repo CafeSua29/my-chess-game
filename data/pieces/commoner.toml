@@ -4,6 +4,7 @@ name = "Commoner"
 symbol = "M"
 value = 300
 family = "fairy"
+traits = ["human", "soldier"]
 icon = "cap"
 
 [[moves]]

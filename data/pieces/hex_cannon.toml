@@ -5,6 +5,7 @@ name_en = "Hex Cannon"
 symbol = "O"
 value = 400
 family = "hex_fairy"
+traits = ["construct", "ranger"]
 icon = "cannon"
 
 [[moves]]

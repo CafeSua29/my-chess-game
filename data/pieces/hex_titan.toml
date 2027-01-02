@@ -5,6 +5,7 @@ name_en = "Hex Titan"
 symbol = "T"
 value = 1000
 family = "hex_legion"
+traits = ["giant", "warrior"]
 icon = "hammer"
 pushes = true
 

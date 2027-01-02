@@ -5,6 +5,7 @@ symbol = "K"
 glyph = "麒"
 value = 300
 family = "shogi"
+traits = ["dragon", "mage"]
 
 [[moves]]
 kind = "leap"

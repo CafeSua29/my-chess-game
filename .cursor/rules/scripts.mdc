@@ -1,0 +1,7 @@
+---
+description: "Quy tắc khi sửa script"
+globs: scripts/**,package.json,app/e2e/**
+alwaysApply: false
+---
+
+Trước khi sửa các file này, đọc `.claude/rules/scripts.md` và làm theo: đó là quy tắc và bẫy của vùng code này.

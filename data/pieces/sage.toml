@@ -6,6 +6,7 @@ symbol = "S"
 glyph = "Sa"
 value = 300
 family = "original"
+traits = ["human", "mage"]
 icon = "book"
 grants = "bishop"
 

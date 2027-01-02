@@ -7,6 +7,7 @@ symbol = "B"
 glyph = "Bz"
 value = 550
 family = "original"
+traits = ["human", "warrior"]
 icon = "axe"
 moves_again = true
 

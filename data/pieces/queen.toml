@@ -3,6 +3,7 @@ name = "Queen"
 symbol = "Q"
 value = 900
 family = "chess"
+traits = ["human", "leader"]
 
 [[moves]]
 kind = "slide"

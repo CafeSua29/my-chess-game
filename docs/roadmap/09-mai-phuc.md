@@ -36,7 +36,7 @@
 ## Còn lại
 
 - **Bot**: `random` và `greedy` dùng mai phục ngẫu nhiên và không đề phòng quân ẩn. `alphabeta` tránh quân ẩn từ [roadmap 39](39-viec-con-lai-3.md).
-- **Mai phục cùng `checkmate`**: đang bị từ chối. Muốn có thì phải định nghĩa "chiếu bởi quân mình không thấy" (đề xuất: chiếu chỉ tính với quân mình thấy; vua đi vào ô bị quân ẩn khống chế thì bị bắt, ván kết thúc như `capture_royal`).
+- ~~**Mai phục cùng `checkmate`**~~: xong ở [roadmap 50](50-viec-con-lai-7.md), theo đúng đề xuất này. Trước đó bị từ chối: muốn có thì phải định nghĩa "chiếu bởi quân mình không thấy" (đề xuất: chiếu chỉ tính với quân mình thấy; vua đi vào ô bị quân ẩn khống chế thì bị bắt, ván kết thúc như `capture_royal`).
 - ~~**Địa hình "rừng"** (quân đứng trong rừng tự ẩn)~~: xong ở [roadmap 10](10-co-che-moi.md).
 - **Giao diện**: hiệu ứng khi quân lộ ra, lịch sử nước đi có ghi va chạm (roadmap 06).
 

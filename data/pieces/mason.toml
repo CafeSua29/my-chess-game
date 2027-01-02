@@ -6,6 +6,7 @@ symbol = "M"
 glyph = "Ms"
 value = 300
 family = "original"
+traits = ["human", "guardian"]
 icon = "hammer"
 leaves_tile = "rock"
 

@@ -6,6 +6,7 @@ symbol = "I"
 glyph = "Iq"
 value = 700
 family = "arcane"
+traits = ["human", "mage"]
 icon = "mitre"
 withdraws = true
 converts = true

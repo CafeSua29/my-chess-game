@@ -1,0 +1,67 @@
+id = "avian"
+axis = "race"
+order = 4
+name = "Vũ tộc"
+name_en = "Winged"
+description = "Chim chóc và những kẻ có cánh."
+description_en = "Birds and other winged folk."
+icon = "bird"
+
+[[tiers]]
+count = 2
+description = "Quân Vũ tộc bay qua địa hình chặn đường và nhảy thẳng được hai ô (không ăn)."
+description_en = "Winged pieces fly over terrain that bars the way and may leap two squares along files and ranks (without capturing)."
+
+[tiers.boon]
+tags = ["flying"]
+value = 30
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 2]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 4
+description = "Quân Vũ tộc giá tới 3 điểm ăn được bằng cú nhảy hai ô đó."
+description_en = "Winged pieces worth up to 3 points capture with that leap as well."
+max_cost = 300
+
+[tiers.boon]
+value = 40
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 2]]
+symmetry = "rotate4"
+mode = "capture"
+
+# On the board of Cờ Tư Lệnh, whose troops take new ways to move and shoot, and no skills.
+[[commander]]
+count = 2
+description = "Quân Vũ tộc nhảy thẳng được hai ô (không ăn)."
+description_en = "Winged pieces may leap two squares along files and ranks (without capturing)."
+
+[commander.boon]
+value = 25
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[0, 2]]
+symmetry = "rotate4"
+mode = "move"
+
+[[commander]]
+count = 4
+description = "Quân Vũ tộc ăn được quân cách đúng hai ô theo tám hướng, kể cả có quân chắn giữa."
+description_en = "Winged pieces may take a piece exactly two squares away in any direction, over anything in between."
+
+[commander.boon]
+value = 60
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[0, 2], [2, 2]]
+symmetry = "rotate4"
+mode = "capture"

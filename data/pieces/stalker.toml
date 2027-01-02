@@ -5,6 +5,7 @@ symbol = "S"
 glyph = "St"
 value = 450
 family = "arcane"
+traits = ["beast", "assassin"]
 icon = "cat"
 stealth = true
 

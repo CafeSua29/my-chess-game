@@ -7,6 +7,7 @@ symbol = "S"
 glyph = "Sr"
 value = 130
 family = "original"
+traits = ["human", "soldier"]
 icon = "spear"
 promotes_to = ["queen"]
 

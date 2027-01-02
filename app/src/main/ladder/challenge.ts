@@ -50,7 +50,8 @@ const CHECKS_WITHIN_MS = 10_000;
 const MAX_ANSWERED = 100;
 
 type Refusal = 'declined' | 'busy' | 'silent' | 'away';
-const isRefusal = (value: unknown): value is Refusal => value === 'declined' || value === 'busy' || value === 'silent' || value === 'away';
+const isRefusal = (value: unknown): value is Refusal =>
+  value === 'declined' || value === 'busy' || value === 'silent' || value === 'away';
 
 type Note =
   | { t: 'dare'; m: string; want: string; seek: Seek; sig: string; card: Card }
@@ -126,7 +127,10 @@ export class Duels {
 
   /** What to listen to, beside what the matchmaker does. */
   get topics(): string[] {
-    const door = this.listening || (this.duel !== null && !this.duel.mine) || this.hooks.awaits?.() ? [topicFor(this.door.publicKey)] : [];
+    const door =
+      this.listening || (this.duel !== null && !this.duel.mine) || this.hooks.awaits?.()
+        ? [topicFor(this.door.publicKey)]
+        : [];
     return [...(this.listening ? [WHO_TOPIC] : []), ...door, ...(this.watching ? [HERE_TOPIC] : [])];
   }
 
@@ -215,7 +219,17 @@ export class Duels {
     this.leave();
     this.refuseAll('busy');
     const terms = newTerms(this.book, this.protocol, [want], direct);
-    this.duel = { mine: false, m: id, with: offer.from, want, to: seek.k, terms, step: 'shown', until: offer.until, sentAt: 0 };
+    this.duel = {
+      mine: false,
+      m: id,
+      with: offer.from,
+      want,
+      to: seek.k,
+      terms,
+      step: 'shown',
+      until: offer.until,
+      sentAt: 0,
+    };
     this.hooks.meet({ terms, match: id, want, player: seek.player, invites: seek });
     this.keepTime();
     this.hooks.changed();
@@ -280,7 +294,9 @@ export class Duels {
   /** The players who can be challenged now. */
   get here(): string[] {
     const own = this.book.me?.player;
-    return [...this.present].filter(([player, { k }]) => k !== '' && player !== own && !this.book.isBlocked(player)).map(([player]) => player);
+    return [...this.present]
+      .filter(([player, { k }]) => k !== '' && player !== own && !this.book.isBlocked(player))
+      .map(([player]) => player);
   }
 
   /** Returns whether the message was one about challenges. */
@@ -298,7 +314,8 @@ export class Duels {
       return true;
     }
     // The address of a challenge: the matchmaker listens there too, for the invitation.
-    if (this.duel?.mine && topic === topicFor(this.duel.terms.meeting.publicKey)) this.onAnswer(this.duel, readJson(text));
+    if (this.duel?.mine && topic === topicFor(this.duel.terms.meeting.publicKey))
+      this.onAnswer(this.duel, readJson(text));
     return false;
   }
 
@@ -351,7 +368,11 @@ export class Duels {
     if (known && known.at >= at) return;
     if (!known && this.present.size >= MAX_PRESENT) return;
     if (!verify(player, 'here', signed, sig)) return;
-    const open = t === 'here' && signed.protocol === this.protocol && isBytes(signed.k, KEY_BYTES) && reachable(this.door, signed.k);
+    const open =
+      t === 'here' &&
+      signed.protocol === this.protocol &&
+      isBytes(signed.k, KEY_BYTES) &&
+      reachable(this.door, signed.k);
     this.present.set(player, { k: open ? (signed.k as string) : '', at, heard: this.now() });
     if ((known?.k ?? '') !== (this.present.get(player)?.k ?? '')) this.hooks.changed();
   }
@@ -390,8 +411,16 @@ export class Duels {
     if (!this.mayCheck()) return;
     const { seek, sig, want, card } = note;
     const parsed = typeof want === 'string' ? parseWant(want) : null;
-    if (!parsed || !isSeek(seek) || seek.k !== from || seek.protocol !== this.protocol || !seek.wants.includes(want as string)) return;
-    if (typeof sig !== 'string' || !verify(seek.player, 'seek', seek, sig) || seek.player === this.book.me?.player) return;
+    if (
+      !parsed ||
+      !isSeek(seek) ||
+      seek.k !== from ||
+      seek.protocol !== this.protocol ||
+      !seek.wants.includes(want as string)
+    )
+      return;
+    if (typeof sig !== 'string' || !verify(seek.player, 'seek', seek, sig) || seek.player === this.book.me?.player)
+      return;
     // Who is blocked is not told so.
     if (this.book.isBlocked(seek.player)) return;
     if ((this.resting.get(seek.player) ?? 0) > this.now()) {

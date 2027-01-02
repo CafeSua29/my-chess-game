@@ -6,6 +6,7 @@ symbol = "G"
 glyph = "Cg"
 value = 500
 family = "legion"
+traits = ["human", "rider"]
 icon = "horse_moon"
 approaches = true
 

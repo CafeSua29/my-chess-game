@@ -1,0 +1,319 @@
+# Gear (roadmap 51): one unit wears one piece of gear, and is its piece with these changes for as
+# long as it wears it.
+
+# --- common ---
+
+[[gear]]
+id = "lantern"
+icon = "lantern"
+name = "Đèn lồng"
+name_en = "Lantern"
+description = "Trong sương, quân này thấy thêm mọi ô quanh nó trong một bước, và phát hiện quân mai phục xa hơn một ô."
+description_en = "Under fog the unit also sees every square one step around it, and notices pieces in ambush a square further."
+rarity = "common"
+sight = 1
+detect = 1
+value = 20
+
+[[gear]]
+id = "iron_boots"
+icon = "boots"
+name = "Giày sắt"
+name_en = "Iron Boots"
+description = "Quân này đi thêm được một ô theo hàng ngang, dọc."
+description_en = "The unit may also step one square along a file or rank."
+rarity = "common"
+moves_of = "wazir"
+value = 60
+
+[[gear]]
+id = "wind_cloak"
+icon = "cloak"
+name = "Áo choàng gió"
+name_en = "Wind Cloak"
+description = "Quân này đi thêm được một ô theo đường chéo."
+description_en = "The unit may also step one square diagonally."
+rarity = "common"
+moves_of = "ferz"
+value = 60
+
+[[gear]]
+id = "blast_plate"
+icon = "shield"
+name = "Giáp chống nổ"
+name_en = "Blast Plate"
+description = "Bom của bản đồ không làm gì được quân này: nó bước lên bom và sống sót qua vụ nổ."
+description_en = "The bombs of the map do not hurt the unit: it steps on one and survives the blast."
+rarity = "common"
+bomb_proof = true
+value = 20
+
+# --- uncommon ---
+
+[[gear]]
+id = "thorn_mail"
+icon = "thorns"
+name = "Giáp gai"
+name_en = "Thorn Mail"
+description = "Quân nào ăn quân này cũng chết theo."
+description_en = "A piece that takes the unit dies with it."
+rarity = "uncommon"
+kills_captor = true
+value = 100
+
+[[gear]]
+id = "powder_vest"
+icon = "bomb"
+name = "Áo thuốc nổ"
+name_en = "Powder Vest"
+description = "Khi chết, quân này nổ: mọi quân quanh nó trong một ô đều chết, kể cả quân vừa ăn nó."
+description_en = "When it dies the unit blows up: every piece one step around dies, the one that took it too."
+rarity = "uncommon"
+explodes = 1
+value = 60
+
+[[gear]]
+id = "wings"
+icon = "wings"
+name = "Đôi cánh"
+name_en = "Wings"
+description = "Quân này bay: nó vào được ô đá và bay qua đá, nước."
+description_en = "The unit flies: it lands on rocks and crosses rocks and water."
+rarity = "uncommon"
+tags = ["flying"]
+value = 40
+
+[[gear]]
+id = "camel_saddle"
+icon = "saddle"
+name = "Yên lạc đà"
+name_en = "Camel Saddle"
+description = "Quân này nhảy thêm được như Camel: ba ô theo một chiều rồi một ô ngang."
+description_en = "The unit may also leap like a camel: three squares one way and one across."
+rarity = "uncommon"
+moves_of = "camel"
+value = 110
+
+# --- rare ---
+
+[[gear]]
+id = "spurs"
+icon = "spur"
+name = "Đinh thúc ngựa"
+name_en = "Spurs"
+description = "Quân này nhảy thêm được như Mã."
+description_en = "The unit may also leap like a knight."
+rarity = "rare"
+moves_of = "knight"
+value = 170
+
+[[gear]]
+id = "phoenix_charm"
+icon = "feather"
+name = "Bùa phượng hoàng"
+name_en = "Phoenix Charm"
+description = "Khi chết, quân này sống lại ở ô trống đầu tiên trong góc bàn của bạn."
+description_en = "When it dies the unit comes back on the first free square of your corner."
+rarity = "rare"
+respawns = true
+value = 150
+
+[[gear]]
+id = "berserker_axe"
+icon = "axe"
+name = "Rìu cuồng nộ"
+name_en = "Berserker's Axe"
+description = "Sau một nước ăn quân, quân này phải đi thêm một nước nữa trong cùng lượt."
+description_en = "After a move that captures, the unit moves once more in the same turn."
+rarity = "rare"
+moves_again = true
+value = 200
+
+# --- roadmap 63: gear with a `boon` of its own (rules and skills the fields above do not name) ---
+
+[[gear]]
+id = "straw_sandals"
+icon = "boots"
+name = "Dép rơm"
+name_en = "Straw Sandals"
+description = "Quân này bước thêm được một ô sang ngang, không ăn quân."
+description_en = "The unit may also step one square sideways, without capturing."
+rarity = "common"
+value = 25
+
+[[gear.boon.moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "mirror"
+mode = "move"
+
+[[gear]]
+id = "warding_amulet"
+icon = "seal"
+name = "Bùa hộ thân"
+name_en = "Warding Amulet"
+description = "Nước dịch chuyển không ăn được quân này."
+description_en = "No teleporting capture takes the unit."
+rarity = "common"
+warded = true
+value = 20
+
+[[gear]]
+id = "spyglass"
+icon = "eye"
+name = "Ống nhòm"
+name_en = "Spyglass"
+description = "Trong sương, quân này thấy thêm mọi ô quanh nó trong hai bước."
+description_en = "Under fog the unit also sees every square two steps around it."
+rarity = "common"
+sight = 2
+value = 25
+
+[[gear]]
+id = "pike"
+icon = "sword"
+name = "Giáo dài"
+name_en = "Pike"
+description = "Quân này ăn được quân đứng ngay trước mặt nó."
+description_en = "The unit may also take the piece right in front of it."
+rarity = "common"
+value = 40
+
+[[gear.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+mode = "capture"
+
+[[gear]]
+id = "pickaxe"
+icon = "anvil"
+name = "Cuốc chim"
+name_en = "Pickaxe"
+description = "Quân này dừng được lên đá và phá nó thành ô thường."
+description_en = "The unit may stop on a rock, and breaks it into a plain square."
+rarity = "common"
+tags = ["breaker"]
+value = 20
+
+[[gear]]
+id = "hunting_bow"
+icon = "bow"
+name = "Cung săn"
+name_en = "Hunting Bow"
+description = "Quân này ăn được quân cách nó đúng hai ô theo hàng ngang hay dọc, nhảy qua quân chắn giữa."
+description_en = "The unit may also take a piece exactly two squares away along a file or rank, jumping over what stands between."
+rarity = "uncommon"
+value = 90
+
+[[gear.boon.moves]]
+kind = "leap"
+vectors = [[0, 2]]
+symmetry = "rotate4"
+mode = "capture"
+
+[[gear]]
+id = "elephant_tusks"
+icon = "bull"
+name = "Ngà voi"
+name_en = "Elephant Tusks"
+description = "Quân này nhảy thêm được hai ô theo đường chéo."
+description_en = "The unit may also leap two squares diagonally."
+rarity = "uncommon"
+moves_of = "alfil"
+value = 70
+
+[[gear]]
+id = "command_banner"
+icon = "banner"
+name = "Cờ lệnh"
+name_en = "Command Banner"
+description = "Quân của bạn đứng cạnh quân này đi thêm được một ô theo hàng ngang, dọc."
+description_en = "Your pieces next to the unit may also step one square along a file or rank."
+rarity = "uncommon"
+value = 60
+boon = { grants = "wazir" }
+
+[[gear]]
+id = "getaway_rope"
+icon = "belt"
+name = "Dây rút lui"
+name_en = "Getaway Rope"
+description = "Ăn quân xong, quân này quay về ô nó vừa rời."
+description_en = "After a capture the unit goes back to the square it came from."
+rarity = "uncommon"
+value = 50
+boon = { returns = true }
+
+[[gear]]
+id = "seven_league_boots"
+icon = "boots"
+name = "Giày bảy dặm"
+name_en = "Seven-League Boots"
+description = "Quân này trượt thêm được tới hai ô theo hàng ngang, dọc, không ăn quân."
+description_en = "The unit may also slide up to two squares along a file or rank, without capturing."
+rarity = "uncommon"
+value = 70
+
+[[gear.boon.moves]]
+kind = "slide"
+vectors = [[1, 0]]
+symmetry = "rotate4"
+mode = "move"
+max = 2
+
+[[gear]]
+id = "zebra_saddle"
+icon = "saddle"
+name = "Yên ngựa vằn"
+name_en = "Zebra Saddle"
+description = "Quân này nhảy thêm được như Ngựa vằn: ba ô theo một chiều, hai ô theo chiều kia."
+description_en = "The unit may also leap like a zebra: three squares one way and two the other."
+rarity = "uncommon"
+moves_of = "zebra"
+value = 110
+
+[[gear]]
+id = "lance"
+icon = "dagger"
+name = "Thương kỵ"
+name_en = "Lance"
+description = "Sau một nước đi thẳng, quân địch đứng ngay trước mũi quân này (thêm một ô cùng hướng) bị ăn."
+description_en = "After a move along a straight line, the enemy piece right in front of the unit (one more step the same way) is taken."
+rarity = "rare"
+value = 120
+boon = { approaches = true }
+
+[[gear]]
+id = "silver_tongue"
+icon = "horn"
+name = "Lưỡi bạc"
+name_en = "Silver Tongue"
+description = "Quân bị quân này ăn không chết mà đổi sang phe bạn, đứng ở ô quân này vừa rời (thủ lĩnh thì không)."
+description_en = "A piece the unit takes does not die: it joins your side on the square the unit left (a leader does not)."
+rarity = "rare"
+value = 150
+boon = { converts = true }
+
+[[gear]]
+id = "dragon_scale"
+icon = "dragon"
+name = "Vảy rồng"
+name_en = "Dragon Scale"
+description = "Quân nào ăn quân này cũng chết theo; bom và nước dịch chuyển không làm gì được nó."
+description_en = "A piece that takes the unit dies with it; bombs and teleporting captures do not harm it."
+rarity = "rare"
+kills_captor = true
+bomb_proof = true
+warded = true
+value = 130
+
+[[gear]]
+id = "mitre"
+icon = "cross"
+name = "Mũ giám mục"
+name_en = "Mitre"
+description = "Quân này đi thêm được như Tượng."
+description_en = "The unit may also move like a bishop."
+rarity = "rare"
+moves_of = "bishop"
+value = 250

@@ -1,164 +1,633 @@
-# Made by `chess-cli puzzles --variant horde --count 45 --moves 3 --seed 1000`: positions with one
+# Made by `chess-cli puzzles --variant horde --count 90 --moves 3 --seed 1000`: positions with one
 # way to win in the fewest moves. Not written by hand.
 variant = "horde"
 
 [[puzzles]]
-id = "horde-459d773d"
-fen = "r1bqkbnr/ppppp2p/n4HH1/1HH3HH/HHHH1HHH/HHHHHHH1/HHHHHHHH/HHHHHHHH w kq - 1 6"
-moves = "f6f7"
+id = "horde-0910396c"
+fen = "4Q1b1/4r3/p2Hk3/H1H1H1pp/HH2HH1H/H3H1HH/H5HH/1HHH2HH w - - 1 53"
+moves = "e8e7"
+rating = 500
+themes = []
+
+[[puzzles]]
+id = "horde-a4b005d7"
+fen = "2Qr2k1/HH3p1p/2H4H/4H1H1/3HH1HH/HH2H3/2H3H1/HH4HH w - - 1 56"
+moves = "c8d8"
+rating = 510
+themes = []
+
+[[puzzles]]
+id = "horde-ec80146a"
+fen = "8/kr1Q2H1/8/2HB3H/2H1HHH1/5H2/H4HHH/H4HHH w - - 4 61"
+moves = "d7b7"
+rating = 520
+themes = []
+
+[[puzzles]]
+id = "horde-6375d43a"
+fen = "1Q1r1k2/H5p1/2HH2H1/3HHH1H/2H3HH/3H4/6H1/HH1HHH1H w - - 1 65"
+moves = "b8d8"
+rating = 530
+themes = []
+
+[[puzzles]]
+id = "horde-e177334e"
+fen = "2b5/1p6/5Qqk/HH5H/H1HH2H1/1H2HHH1/H1H1H1HH/HHHHHHHH w - - 5 28"
+moves = "f6g6"
+rating = 530
+themes = []
+
+[[puzzles]]
+id = "horde-f3a899ec"
+fen = "4k3/1bH1n3/r4H2/1H2Q3/H2H4/1H1H4/HH2HH1H/HHH3H1 w - - 1 49"
+moves = "e5e7"
+rating = 530
+themes = []
+
+[[puzzles]]
+id = "horde-22f2de01"
+fen = "Q7/2b3H1/1pn5/1H1kHH2/H2H2r1/1HH3H1/3HHH1H/HHHH1HHH w - - 3 47"
+moves = "a8c6"
+rating = 530
+themes = []
+
+[[puzzles]]
+id = "horde-2e446da8"
+fen = "7r/4Q3/4Qpk1/2H3p1/HH1HH1H1/1HH1HH1H/HHH2HHH/HH1HHHHH w - - 1 41"
+moves = "e6f6"
 rating = 550
 themes = []
 
 [[puzzles]]
-id = "horde-6981e368"
-fen = "rn3Q2/1b1kH2p/1p5H/1HpH2HH/H1H1HHHH/HHH2HHH/HH6/HHH3HH w - - 3 50"
-moves = "f8d8"
-rating = 590
+id = "horde-fecb7b4d"
+fen = "3k4/qb1H4/3QH2p/3HH2H/H1H3H1/HH3HHH/HH4H1/H2H1H2 w - - 1 60"
+moves = "e6e7"
+rating = 570
 themes = []
 
 [[puzzles]]
-id = "horde-1f88a429"
-fen = "8/8/8/1HQ5/k2H1HHH/H1H1H1H1/1H1H1H1H/H2H1H2 w - - 3 56"
-moves = "c5b4"
+id = "horde-580430f5"
+fen = "1Q6/p3H3/H4k2/1H3H2/HH1HHHHp/4H2H/HH4bH/1H2H2H w - - 1 60"
+moves = "b8f8"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "horde-ea550cee"
+fen = "1n4r1/3p1k2/3Q1H1p/bH2H2H/H1H3H1/HH2HH2/1HHHH3/HHHq4 w - - 3 29"
+moves = "d6e7"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "horde-0f0890d2"
+fen = "1nQ5/8/1H1k1H2/3H4/r1H2H1r/H2HH2H/HH1H1HHH/HH1H2HH w - - 1 41"
+moves = "c8c7"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "horde-1381cf51"
+fen = "3Q4/8/8/2HHH2H/Hk6/1H6/HHH5/1H2H3 w - - 5 84"
+moves = "d8b6"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "horde-825ded23"
+fen = "5r2/p2Q4/HkH5/1H2H3/1H1HHH1H/HHH3HH/HHHHHHHH/HHHH1H1H w - - 3 30"
+moves = "d7b7"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "horde-360998f7"
+fen = "n5r1/p1H2Q1p/H3H2p/HHH2HkH/HH1HH1H1/4H1HH/1H1H2HH/H2HHHHH w - - 5 46"
+moves = "f7e7"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "horde-c21b5ccd"
+fen = "6k1/1Q6/4HH2/r4H1p/HHH1HH1H/3HHH1b/HHH3HH/HH1H3H w - - 3 52"
+moves = "b7g7"
 rating = 610
 themes = []
 
 [[puzzles]]
-id = "horde-492f35d6"
-fen = "2k3r1/H2p1p2/3H1H1p/6HH/1H3H1H/2H1HH2/HH1H3H/HHH4H w - - 0 39"
-moves = "a7a8=queen"
-rating = 620
-themes = ["promotion"]
+id = "horde-2e0c8608"
+fen = "6k1/3Q4/5H2/2HH1HH1/H3H1b1/3HH3/H1H4H/HHH1n3 w - - 11 60"
+moves = "d7g7"
+rating = 610
+themes = []
 
 [[puzzles]]
-id = "horde-eb6085da"
-fen = "2k5/4Q3/1H6/3H4/H7/1HH1HH2/HH3HHH/6H1 w - - 1 61"
-moves = "e7c7"
+id = "horde-18322933"
+fen = "3k1b2/1Q3H2/1H1p4/H3H3/1nH2H1H/6HH/HH1HHH1H/HHHHHHHH w - - 1 41"
+moves = "b7c7"
 rating = 620
 themes = []
 
 [[puzzles]]
-id = "horde-22b511d0"
-fen = "rn1k4/1b2r2p/1p1H1Q1H/1HpH2HH/H1H1HHHH/HHH2HHH/HH6/HHH3HH w - - 3 48"
-moves = "f6e7 d8c8 e7e8"
-rating = 1030
+id = "horde-7bb87600"
+fen = "4B3/2Q2H2/4k3/2H5/6Hp/5H1H/r3H2H/3HHHHH w - - 0 46"
+moves = "c7d6"
+rating = 620
 themes = []
 
 [[puzzles]]
-id = "horde-ef21821b"
-fen = "Q7/H1k2pH1/2H2n2/4H1H1/1HbH1HpH/8/6H1/6HH w - - 0 51"
-moves = "a8b7 c7d8 a7a8=queen"
+id = "horde-bbf99eb8"
+fen = "4kn2/2Q5/p2H3p/H6H/1H1H2H1/1HHH3q/2H1HH2/HHHH2HH w - - 3 50"
+moves = "c7e7"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "horde-008be34a"
+fen = "6rk/1Q6/4H3/5HNn/4HH2/2HH2H1/6H1/1H6 w - - 5 82"
+moves = "b7h7"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "horde-3eb9c1f8"
+fen = "4k3/1Q5p/5H1H/4H1H1/H1H2H1H/4HHH1/2H3HH/HH6 w - - 1 69"
+moves = "b7e7"
+rating = 630
+themes = []
+
+[[puzzles]]
+id = "horde-42bb3f4f"
+fen = "8/Q7/3HN1k1/3HH3/4H1H1/HHH3r1/2HHH3/HHHH4 w - - 5 55"
+moves = "a7g7"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "horde-63abf2e7"
+fen = "Q7/8/7p/3H1H1H/3QH1HH/1k2H1HH/7H/6H1 w - - 3 69"
+moves = "a8a4"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "horde-7bd2275d"
+fen = "7Q/3Q4/kp6/1p6/3H1q2/HHH4H/1H4HH/H5HH w - - 0 54"
+moves = "h8a8"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "horde-f7267e02"
+fen = "2Q2Q2/4b3/1H1k4/H6H/2HH3H/4HHHH/HH2HHHH/HHHHHHHH w - - 1 45"
+moves = "f8f4"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "horde-70dc9031"
+fen = "2Q4r/H7/5k2/H4H2/2HHH3/1H3HQ1/H4H2/H3H3 w - - 5 68"
+moves = "c8e6"
+rating = 670
+themes = []
+
+[[puzzles]]
+id = "horde-3b61936b"
+fen = "6Q1/p3k3/Q7/1H6/H2H2H1/H3H3/HHH1H1HH/HHnHHHHH w - - 0 45"
+moves = "a6e6"
+rating = 670
+themes = []
+
+[[puzzles]]
+id = "horde-4f6a858a"
+fen = "5Q2/1k6/4Q3/H2HH1H1/1HH5/4HHH1/HH6/1H2H1HH w - - 1 65"
+moves = "e6b6"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "horde-e89fdcf0"
+fen = "5Q2/2Q5/2H5/1HHHH1H1/2H2H1H/1H3QH1/H1H4k/1HHH1H1H w - - 3 60"
+moves = "f3g2"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "horde-71f9a124"
+fen = "5N2/6kH/3H2b1/1p2H2H/5HQ1/r1b3H1/7H/8 w - - 3 62"
+moves = "g4g6 g7f8 g6g8"
+rating = 1050
+themes = []
+
+[[puzzles]]
+id = "horde-bd12651a"
+fen = "5Q2/qbkH4/3rH2p/3HH2H/H1H3H1/HH3HHH/HH4H1/H2H1H2 w - - 1 59"
+moves = "f8d6 c7d8 e6e7"
+rating = 1070
+themes = []
+
+[[puzzles]]
+id = "horde-8e09c75f"
+fen = "1QQ4r/H7/5k2/H4H2/2HHH3/1H3H2/H4H2/H3H3 w - - 1 66"
+moves = "c8h8 f6f7 b8e8"
+rating = 1090
+themes = []
+
+[[puzzles]]
+id = "horde-f459f468"
+fen = "4krQ1/p7/H1H5/1H2H3/1H1HH2H/HHH2HHH/HHHHHHHH/HHHH1H1H w - - 0 27"
+moves = "g8e6 e8d8 e6d7"
+rating = 1130
+themes = []
+
+[[puzzles]]
+id = "horde-afe22a5c"
+fen = "5knQ/1bHp4/1H1HrH2/2HHH2H/H1HH2H1/1H2HH2/HH2Hq2/1H5H w - - 1 57"
+moves = "h8g7 f8e8 f6f7"
+rating = 1130
+themes = []
+
+[[puzzles]]
+id = "horde-cb7e7079"
+fen = "1n3kr1/3p4/5H1p/bH1QH2H/H1H3H1/HH2HH2/1HHHH3/HHHq4 w - - 1 28"
+moves = "d5d6 f8f7 d6e7"
 rating = 1140
 themes = []
 
 [[puzzles]]
-id = "horde-6a2f575f"
-fen = "1Q6/2p5/2n1H3/4H3/HHHH2k1/H2H4/2HH3Q/1HH5 w - - 0 55"
-moves = "b8g8 g4f3 g8g3"
+id = "horde-9337384d"
+fen = "8/r1pH1Q2/Hn3H1k/1H1HH3/qHHH1H2/H2H1H1r/1HH1H2H/1H2H1HH w - - 3 48"
+moves = "f7g7 h6h5 g7h7"
+rating = 1140
+themes = []
+
+[[puzzles]]
+id = "horde-0e203fa3"
+fen = "2b4Q/1p5q/7k/HH5H/H1HH2H1/1H2HHH1/H1H1H1HH/HHHHHHHH w - - 3 27"
+moves = "h8f6 h7g6 f6g6"
+rating = 1150
+themes = []
+
+[[puzzles]]
+id = "horde-82fa574f"
+fen = "6Q1/1p6/8/p4kH1/H1H4H/HH4H1/HH3HH1/HHHH1HHH w - - 0 42"
+moves = "g8f7 f5e5 f7d5"
+rating = 1150
+themes = []
+
+[[puzzles]]
+id = "horde-33813ea7"
+fen = "6r1/1Q3Nk1/4H3/5H1n/4HH2/2HH2H1/6H1/1H6 w - - 3 81"
+moves = "f7g5 g7h6 b7h7"
+rating = 1160
+themes = []
+
+[[puzzles]]
+id = "horde-41a687e6"
+fen = "3k1n2/8/p1QH3p/H6H/1H1H2H1/1HHH3q/2H1HH2/HHHH2HH w - - 1 49"
+moves = "c6c7 d8e8 c7e7"
+rating = 1170
+themes = []
+
+[[puzzles]]
+id = "horde-6d1b6ba3"
+fen = "6b1/3rH3/p2Hk3/H1H1H1pp/HH2HH1H/H3H1HH/H5HH/1HHH2HH w - - 0 52"
+moves = "e7e8=queen d7e7 e8e7"
+rating = 1170
+themes = ["promotion"]
+
+[[puzzles]]
+id = "horde-351822ef"
+fen = "2Q5/p2H4/4HHk1/nH5p/H2H2H1/HH2H2H/HHH1H1HH/HHHHHHHH w - - 0 40"
+moves = "c8g8 g6f6 d7d8=queen"
 rating = 1180
 themes = []
 
 [[puzzles]]
-id = "horde-d5b819e6"
-fen = "N3Q3/7k/2Q5/3HH3/1H1H4/3H1H2/6qH/7H w - - 2 53"
-moves = "h1g2 h7g7 c6g6"
-rating = 1360
+id = "horde-342f7c3f"
+fen = "8/1k6/3QB1H1/2H4H/2H1HHH1/5H2/H4HHH/HHr2HHH w - - 0 58"
+moves = "d6b6 b7a8 e6d5"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "horde-19dc63cd"
+fen = "1Q4Q1/8/5H2/8/6HH/4HH2/3k1HH1/5HHH w - - 1 74"
+moves = "g8a2 d2d1 b8b1"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "horde-239a00f4"
+fen = "2Q5/p6b/H3Hk2/3Q4/HH1H3r/2H1H2H/1H4H1/HH2H2H w - - 1 52"
+moves = "c8f8 f6g6 d5f5"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "horde-597b0cbe"
+fen = "5Q2/2Hkb3/1H6/H6H/2HH3H/4HHHH/HH2HHHH/HHHHHHHH w - - 1 44"
+moves = "c7c8=queen d7d6 f8f4"
+rating = 1240
+themes = ["promotion"]
+
+[[puzzles]]
+id = "horde-6b956de6"
+fen = "2NQQ3/1b3p2/k1r5/H3HHH1/1H1HHH1H/H7/1HH2HHH/1HH1HqHH w - - 1 48"
+moves = "e8c6 b7c6 d8b6"
+rating = 1270
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "horde-d9cf2be1"
+fen = "1b4Q1/8/kHH5/8/2HH1HHH/HH2H2b/HHH5/1H2H3 w - - 1 64"
+moves = "g8b8 h3g4 b8a7"
+rating = 1310
 themes = ["quiet"]
 
 [[puzzles]]
-id = "horde-6563901b"
-fen = "5k2/1p5p/1H1HHH1H/2H3H1/2HHH2H/H2HH1H1/H1H3H1/HHH2HHH w - - 1 47"
-moves = "d6d7 f8g8 d7d8=queen"
+id = "horde-0166dab1"
+fen = "Q5r1/1bH5/2H1Hk2/5H2/1HHHH2H/H3HHH1/1HH1HH2/HH6 w - - 0 67"
+moves = "a8g8 b7c6 g8f8"
+rating = 1320
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-b199e42c"
+fen = "4k1r1/4H2p/1rHHH2H/nH1H1H2/H4H2/8/2q2H2/H7 w - - 1 53"
+moves = "f5f6 c2f2 d6d7"
+rating = 1330
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-32933e24"
+fen = "2n4Q/p7/H1H2H2/kHH5/H1QH1H2/1H2r1H1/HH5H/HH4H1 w - - 1 70"
+moves = "h8c8 e3g3 c8d8"
+rating = 1340
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-8f51d045"
+fen = "rn2bb1r/1p5p/1H2HHkH/p1HH2H1/H1HH1H1H/HHH2H2/HHH3HH/HHHH2HH w - - 1 37"
+moves = "g2g4 e8a4 f4f5"
+rating = 1350
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-5d942012"
+fen = "8/H7/3H3Q/1H3H2/2n3H1/HH3k2/H2H4/HH4Q1 w - - 7 66"
+moves = "b3c4 f3e2 h6e3"
 rating = 1370
 themes = ["quiet"]
 
 [[puzzles]]
-id = "horde-c613ffd6"
-fen = "3Q3r/H7/1H1H1H2/2HQH1k1/HHH3Hp/7H/H3H2H/HHHH1HHH w - - 1 52"
-moves = "d8h8 g5g6 d5g8"
-rating = 1390
-themes = ["quiet"]
-
-[[puzzles]]
-id = "horde-ad326e7a"
-fen = "8/8/8/kH6/2QH1HHH/H1H1H1H1/1H1H1H1H/H2H1H2 w - - 1 55"
-moves = "c4c5 a5a4 c5b4"
+id = "horde-4e73f93f"
+fen = "8/1Q6/2p4k/1p3H2/1H1HH2H/H1H1HH2/HHHH4/HH4HH w - - 3 53"
+moves = "b7f7 c6c5 f7g6"
 rating = 1410
 themes = ["quiet"]
 
 [[puzzles]]
-id = "horde-62e30f9b"
-fen = "1k6/4Q3/8/1H1H4/H7/1HH1HH2/HH3HHH/6H1 w - - 3 60"
-moves = "b5b6 b8c8 e7c7"
-rating = 1430
+id = "horde-c0e1035f"
+fen = "4Q1Q1/k7/8/4H3/8/H2H3H/HH4H1/HH3HHH w - - 1 65"
+moves = "g8b3 a7a6 e8a8"
+rating = 1460
 themes = ["quiet"]
 
 [[puzzles]]
-id = "horde-69f9c698"
-fen = "2b4r/1p3p1p/n1H1k2n/7H/3b3q/8/8/5r2 b - - 0 50"
-moves = "h4h5 c6b7 c8b7"
-rating = 1450
+id = "horde-dbdf1a9d"
+fen = "Q3Q3/7p/7k/4b3/H1H2Hp1/1H2H1H1/5H1H/4HH2 w - - 0 61"
+moves = "a8d8 e5f4 d8f6"
+rating = 1460
 themes = ["quiet"]
 
 [[puzzles]]
-id = "horde-fe027090"
-fen = "Q7/2H2pp1/1k3p2/5H2/3HH1H1/2H2H2/1H6/1HH1r3 w - - 0 45"
-moves = "c7c8=queen e1c1 a8a6"
+id = "horde-53ed9863"
+fen = "3Q4/4H2k/5H2/4H1bH/1HH3H1/3H4/r3H1H1/6H1 w - - 1 80"
+moves = "e7e8=queen a2e2 e8h8"
+rating = 1470
+themes = ["quiet", "promotion"]
+
+[[puzzles]]
+id = "horde-e2999c3e"
+fen = "1Q2Q2Q/8/1H6/1H3HH1/7H/6HH/kH3H2/H7 w - - 1 88"
+moves = "e8e4 a2a1 b8a8"
+rating = 1480
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-c75693c5"
+fen = "Q7/H1Hp1k2/6p1/2HHH1Hp/2H1HH1H/4H2H/H1HH1HH1/HHHHH1HH w - - 1 42"
+moves = "c7c8=queen d7d6 a8b7"
 rating = 1480
 themes = ["quiet", "promotion"]
 
 [[puzzles]]
-id = "horde-6e5420af"
-fen = "3Q4/1H4k1/2p3H1/6HH/HH1H1Hb1/1H2H1H1/1HH2H1H/H2H2HH w - - 1 53"
-moves = "b7b8=queen g4d1 b8b7"
-rating = 1510
-themes = ["quiet", "promotion"]
+id = "horde-d407a053"
+fen = "Rr3k2/3H1H2/1p2H3/H3HH2/HHHH3H/H2H4/3H2HH/r7 w - - 0 60"
+moves = "a8b8 f8g7 f7f8=queen g7h7 f8h8"
+rating = 1570
+themes = []
 
 [[puzzles]]
-id = "horde-47bbf740"
-fen = "8/p5H1/H4k2/1H1Q3H/H4H2/1H4H1/HHH1H2H/HHH2H2 w - - 1 59"
-moves = "g7g8=queen f6e7 d5d8"
-rating = 1530
-themes = ["quiet", "promotion"]
+id = "horde-78621901"
+fen = "6Q1/1bpk1p2/5H2/p3HHH1/H1HH3H/3HHH2/H1HH1HHH/HHbH1HHH w - - 0 31"
+moves = "g8f7 d7d8 f7e7 d8c8 e7e8"
+rating = 1600
+themes = []
 
 [[puzzles]]
-id = "horde-079d2dec"
-fen = "4kb2/8/n3H3/4Q2H/r2H2HH/Hp5H/1H2n3/H7 w - - 3 60"
-moves = "e5b5 e8e7 b5d7 e7f6 d7f7"
+id = "horde-3fec730b"
+fen = "r4bnr/1pq3p1/1p2H1k1/1H1H2Hp/H1H2HHH/HHH3HH/HHH1HHHH/HHHHHHHH w - h6 0 19"
+moves = "f4f5 g6h7 g5g6 h7h6 g4g5"
+rating = 1650
+themes = []
+
+[[puzzles]]
+id = "horde-27b721b0"
+fen = "1r6/2H1H2p/7H/1kHHp1H1/4H2H/2HH1HH1/1H4HH/qHH1H1HH w - - 0 42"
+moves = "c7b8=queen b5a5 b8b6 a5a4 b6b4"
+rating = 1660
+themes = ["promotion"]
+
+[[puzzles]]
+id = "horde-90ca6bd2"
+fen = "2b1r3/3H4/1pH1HHk1/1H4H1/rHH1H2H/HHH5/H5HH/4HH1H w - - 0 57"
+moves = "d7e8=queen g6h7 e8e7 h7h8 e7g7"
+rating = 1660
+themes = ["promotion"]
+
+[[puzzles]]
+id = "horde-9b94dbb9"
+fen = "1Q1N1k2/8/3H4/3HH3/4H1H1/HHH3r1/2HHH3/HHHH4 w - - 1 53"
+moves = "d8e6 f8f7 b8f8 f7g6 f8g7"
 rating = 1690
 themes = []
 
 [[puzzles]]
-id = "horde-95b889e7"
-fen = "r1bk1b2/1p3n2/1HpHH1Q1/H4HH1/1H1HH2H/1HH2HH1/HHHH1HHH/HHHHHHHH w - - 1 24"
-moves = "g6f6 d8e8 d6d7 c8d7 e6f7"
+id = "horde-bf9dbef1"
+fen = "6Q1/1p1k4/1H3H2/5HH1/5HnH/4H3/8/5H1H w - - 1 64"
+moves = "g8e6 d7d8 e6e7 d8c8 e7e8"
+rating = 1690
+themes = []
+
+[[puzzles]]
+id = "horde-205f259a"
+fen = "8/3k4/2pH1H2/2Qb3H/1H1H4/3H2HH/H4H1H/1H2HH2 w - - 1 48"
+moves = "c5a7 d7d8 a7c7 d8e8 c7e7"
+rating = 1690
+themes = []
+
+[[puzzles]]
+id = "horde-09a297f1"
+fen = "4Q3/6bp/H6k/4H3/H1H2Hp1/1H2H1H1/5H1H/4HH2 w - - 1 59"
+moves = "e8e6 h6h5 e6f5 h5h6 f5g5"
 rating = 1700
 themes = []
 
 [[puzzles]]
-id = "horde-8a18bdc3"
-fen = "1Q5Q/2p5/2n1H3/4H3/HHHH1kH1/H2H4/2HH4/1HH5 w - - 0 54"
-moves = "h8h2 f4g4 b8g8 g4f3 g8g3"
+id = "horde-f4ba8086"
+fen = "8/2p5/2H5/1HH1Q1Hk/rHH1H1bH/H2H4/2H5/H4H1H w - - 4 59"
+moves = "e5h8 h5g6 h8g8 g6h5 g8h7"
+rating = 1700
+themes = []
+
+[[puzzles]]
+id = "horde-cc3d11a9"
+fen = "rn3bnr/pQ6/1p2kp2/HHH3p1/HHHHH1H1/1HH1HH1H/HHH2HHH/HH1HHHHH w - - 0 24"
+moves = "d4d5 e6e5 b7c7 f8d6 c7d6"
+rating = 1700
+themes = []
+
+[[puzzles]]
+id = "horde-c0c20424"
+fen = "6Q1/8/H1H5/2b1kH2/1HH1H3/5HHH/H1H1H1H1/HH2r3 w - - 0 48"
+moves = "g8g7 e5d6 e4e5 d6c6 g7b7"
+rating = 1710
+themes = []
+
+[[puzzles]]
+id = "horde-4fd8d68a"
+fen = "Q7/6H1/2p2p1n/3H1H1k/pHHH3q/H1H1H2H/6HH/HHH3H1 w - - 1 55"
+moves = "a8e8 h6f7 e8f7 h5g5 f7g6"
+rating = 1710
+themes = []
+
+[[puzzles]]
+id = "horde-1fe80592"
+fen = "2b5/1p1q4/7k/HH2Q2H/H1HH2H1/1H2HHH1/H1H1H1HH/HHHHHHHH w - - 1 26"
+moves = "e5h8 d7h7 h8f6 h7g6 f6g6"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "horde-85df20db"
+fen = "4k3/1H2H1H1/5H2/7H/1H1H4/HbH3H1/3H4/1H6 w - - 1 80"
+moves = "b7b8=queen e8f7 e7e8=queen f7f6 b8e5"
+rating = 1720
+themes = ["promotion"]
+
+[[puzzles]]
+id = "horde-edb418a6"
+fen = "6r1/1Q6/3NH2k/5H1n/4HH2/2HH2H1/6H1/1H6 w - - 1 80"
+moves = "d6f7 h6h7 f7g5 h7h6 b7h7"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "horde-c152e047"
+fen = "5QQ1/4r2r/3k4/1p5H/1H3HHH/H1H2HHH/1HbH4/H1H2HHH w - - 1 44"
+moves = "f8d8 e7d7 d8b6 d6e7 b6e6"
 rating = 1730
 themes = []
 
 [[puzzles]]
-id = "horde-b45c01cb"
-fen = "2b4r/1p1k1p1p/n3H2n/2H4H/3b3q/8/8/5r2 b - - 0 49"
-moves = "d7e6 c5c6 h4h5 c6b7 c8b7"
-rating = 1780
-themes = ["quiet"]
-
-[[puzzles]]
-id = "horde-159eb8c6"
-fen = "8/4H3/2k5/6H1/3Q3H/1HH2HH1/2H3H1/HHHHH1HH w - - 1 62"
-moves = "e7e8=queen c6c7 d4c5 c7b7 e8c8"
-rating = 1820
+id = "horde-a66dcf59"
+fen = "6k1/1H6/4HH2/r4H1p/HHH1HH1H/3HHH1b/HHH3HH/HH1H3H w - - 0 50"
+moves = "b7b8=queen g8h7 b8b7 h7h6 b7g7"
+rating = 1730
 themes = ["promotion"]
 
 [[puzzles]]
-id = "horde-14941da7"
-fen = "1r1k2r1/HH1p1p2/3b1H1p/2H3HH/1H3H1H/2H1HH2/HH1H3H/HHH4H w - - 0 37"
-moves = "c5d6 b8b7 a7a8=queen b7b8 a8b8"
-rating = 1850
+id = "horde-66e5fcb2"
+fen = "2QQ4/p6b/H3H3/3rk3/HH5r/2HHH2H/1H4H1/HH2H2H w - - 0 50"
+moves = "d8g5 h7f5 g5g7 e5d6 g7c7"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "horde-c0de6d08"
+fen = "5Q2/H7/3H4/1HQ2H2/2n3H1/HH6/H2H3k/HH6 w - - 3 64"
+moves = "c5f2 h2h3 f8h8 h3g4 h8h4"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "horde-6d2644a7"
+fen = "1Q6/8/5q2/2H3k1/2H1Qp2/H2H3H/H2HHHHH/H1rH2HH w - - 5 44"
+moves = "b8g8 g5h5 e4h7 f6h6 g8g4"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "horde-834c08ba"
+fen = "2k5/3r3H/4HH1H/Q4H2/2H3H1/pH1H1H2/H3H3/6H1 w - - 1 89"
+moves = "h7h8=queen d7d8 a5a8 c8c7 h8d8"
+rating = 1780
+themes = ["promotion"]
+
+[[puzzles]]
+id = "horde-ea6f2a54"
+fen = "2k4r/2H2p2/rHbH1H1H/H2H1HHH/HH2HHHH/1HHHHHH1/1H6/1H4H1 w - - 0 60"
+moves = "d5c6 a6b6 a5b6 h8h6 b6b7"
+rating = 1800
 themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-e0c9cc62"
+fen = "1Q3bnr/p2b1kpp/1H3p2/H1HHHHHH/HHHHHHHH/HHHHHHH1/1HHH4/2H2q2 w - - 1 41"
+moves = "g5g6 h7g6 h5g6 f7e7 d5d6"
+rating = 1860
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "horde-a6549497"
+fen = "3n1k1r/3Q2p1/2HHHqHn/5H2/1HH1Hp1p/H1HH1H1H/1H4HH/HHH2HHH w - - 0 42"
+moves = "e6e7 f6e7 d6e7 f8g8 d7d8"
+rating = 1860
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "horde-f8c7fa5a"
+fen = "5r2/2k3H1/2H5/3HH3/1HH3H1/2HH4/1H3H1H/6H1 w - - 0 54"
+moves = "g7f8=queen c7b6 f8b8 b6a6 b8b7"
+rating = 1900
+themes = ["quiet", "promotion"]
+
+[[puzzles]]
+id = "horde-d1d6539c"
+fen = "2b4k/1pH4H/5HH1/H1HH1H2/HHH1H2H/1HHH4/HHH5/H1H2HHH w - - 1 53"
+moves = "f6f7 c8e6 c7c8=queen e6c8 f7f8=queen"
+rating = 1920
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-ba5de22e"
+fen = "rnb4k/1p1p3H/1H1H1HH1/H1HHHH2/HHHHH1HH/1HHH1HH1/8/HHH2HHH w - - 1 50"
+moves = "f6f7 h8g7 f7f8=queen g7f8 h7h8=queen"
+rating = 1920
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-63d2d46a"
+fen = "b3k3/H1p1N3/H1H2HH1/1H1HH3/HHHH3H/1H2H3/3H2H1/HHHH2HH w - - 1 60"
+moves = "g6g7 a8c6 g7g8=queen e8d7 b5c6"
+rating = 1940
+themes = ["quiet"]
+
+[[puzzles]]
+id = "horde-9923a0ed"
+fen = "rnr2k2/2p2H1p/p1H1HH1H/H1HHHHHH/HHHH1HH1/HHHH4/1H6/HH1H3H w - - 1 51"
+moves = "g5g6 h7g6 f5g6 b8c6 g6g7"
+rating = 2070
+themes = ["sacrifice", "quiet"]

@@ -6,11 +6,11 @@ User yêu cầu 26/12/2026: "làm nốt các việc để lại của roadmap 46
 
 | Việc | Kết quả |
 |---|---|
-| Đồng đội nhờ nhau ở `bughouse` | Bảng dưới bàn cờ: "cần quân này", "đừng để mất quân này". Chỉ đồng đội thấy, trong phòng online cũng vậy. Bot nghe theo, và bot đồng đội tự nói khi một quân chắc chắn làm nó thắng hay thua ([game.md](../rules/game.md#luật), [bots.md](../rules/bots.md#phối-hợp-ở-bughouse-roadmap-48)) |
+| Đồng đội nhờ nhau ở `bughouse` | Bảng dưới bàn cờ: "cần quân này", "đừng để mất quân này". Chỉ đồng đội thấy, trong phòng online cũng vậy. Bot nghe theo, và bot đồng đội tự nói khi một quân chắc chắn làm nó thắng hay thua ([game.md](../rules/game.md#luật), [bots.md](../rules/bots-fog.md#phối-hợp-ở-bughouse-roadmap-48)) |
 | Bot phối hợp | `alphabeta` tìm đòn thắng cần nước của cả hai đồng đội, ở thread riêng nên không mất giờ nghĩ: 59,2% ± 4,8 trước bản cũ |
 | Câu đố `bughouse` | 38 câu; người chơi đi cho cả hai đồng đội ([club.md](../rules/club.md)) |
 | Câu đố `banqi` | 36 câu tàn cuộc, đã lật hết quân |
-| Fairy-Stockfish chơi `bughouse` | Bot `fsf` ngồi được mọi ghế ([fsf.md](../rules/fsf.md#bughouse-roadmap-48)): thắng `alphabeta` 198–2 |
+| Fairy-Stockfish chơi `bughouse` | Bot `fsf` ngồi được mọi ghế ([fsf.md](../rules/fsf-variants.md#bughouse-roadmap-48)): thắng `alphabeta` 198–2 |
 
 Kèm theo, vì ba việc trên cần tới:
 
@@ -25,7 +25,7 @@ Kèm theo, vì ba việc trên cần tới:
 
 ## Đã thử, không dùng
 
-Số đo ở [bots.md](../rules/bots.md#phối-hợp-ở-bughouse-roadmap-48).
+Số đo ở [bots.md](../rules/bots-fog.md#phối-hợp-ở-bughouse-roadmap-48).
 
 - Cho bot dành một phần giờ nghĩ xem bàn kia, hay tìm đòn chung: yếu đi, vì ở bughouse 100 ms chỉ đủ nghĩ khoảng 2 nước.
 - Tránh đòn chung của đối thủ: không hơn rõ.

@@ -1,0 +1,7 @@
+---
+description: "Quy tắc khi sửa phòng online, tài khoản, xếp hạng"
+globs: app/src/main/online.ts,app/src/main/ladder/**,app/src/renderer/net/**,app/src/renderer/src/features/online/**,app/src/renderer/src/features/ladder/**,app/src/shared/online*,app/src/shared/ladder*,app/src/shared/turn*,app/src/shared/room-code*,app/e2e/online.mjs,app/e2e/ladder.mjs,app/e2e/broker.mjs,app/e2e/turn.mjs
+alwaysApply: false
+---
+
+Trước khi sửa các file này, đọc `.claude/rules/app-online.md` và làm theo: đó là quy tắc và bẫy của vùng code này.

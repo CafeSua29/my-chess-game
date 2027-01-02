@@ -1,13 +1,14 @@
 // UI test of roadmap 47: the study room of xiangqi (openings, books, training, the quiz, records,
-// guessing moves, a video), endings by theme, puzzles of the middlegame, the mirror, moves written as in
-// Vietnam, and Pikafish and Stockfish as bots of their own.
+// guessing moves, a video), the games shipped with the app and the puzzles found in them (roadmap 61),
+// endings by theme, puzzles of the middlegame, the mirror, moves written as in Vietnam, and Pikafish and
+// Stockfish as bots of their own.
 // Needs "electron-vite build" output in app/out and a debug chess-host; "npm run e2e" does both.
 // Usage: node app/e2e/study.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { hasPikafish } from '../../scripts/lib/pikafish.mjs';
 import { hasStockfish } from '../../scripts/lib/stockfish.mjs';
-import { launchApp, outDir, rerunUnderXvfb } from './launch.mjs';
+import { launchApp, openPage, outDir, rerunUnderXvfb, openSettings, unfold } from './launch.mjs';
 
 const TIMEOUT_MS = 300_000;
 const shotsDir = path.join(outDir, 'study');
@@ -60,7 +61,12 @@ async function run() {
   // Without the engine: a folder with nothing in it, so that not even the copy of the repository is used.
   const empty = path.join(outDir, 'no-engine');
   fs.rmSync(empty, { recursive: true, force: true });
-  const none = { FOG_CHESS_PIKAFISH_DIR: empty, FOG_CHESS_PIKAFISH: '', FOG_CHESS_STOCKFISH_DIR: path.join(empty, 'stockfish'), FOG_CHESS_STOCKFISH: '' };
+  const none = {
+    FOG_CHESS_PIKAFISH_DIR: empty,
+    FOG_CHESS_PIKAFISH: '',
+    FOG_CHESS_STOCKFISH_DIR: path.join(empty, 'stockfish'),
+    FOG_CHESS_STOCKFISH: '',
+  };
   await withApp('profile-no-engine', none, 60_000, withoutEngine);
 }
 
@@ -74,7 +80,7 @@ async function open(app) {
     if (message.type() === 'error') errors.push(message.text());
   });
   page.on('pageerror', (error) => errors.push(String(error)));
-  await page.waitForSelector('[data-menu="study"]', { timeout: 30_000 });
+  await page.waitForSelector('[data-menu="games"]', { timeout: 30_000 });
   page.setDefaultTimeout(15_000);
   return {
     page,
@@ -87,7 +93,12 @@ async function open(app) {
       console.log(`  screenshot: ${path.relative(process.cwd(), file)}`);
       const wide = await page.evaluate(() =>
         [...document.querySelectorAll('body *')]
-          .filter((element) => element.scrollWidth > element.clientWidth + 1 && ['auto', 'scroll'].includes(getComputedStyle(element).overflowX) && element.checkVisibility())
+          .filter(
+            (element) =>
+              element.scrollWidth > element.clientWidth + 1 &&
+              ['auto', 'scroll'].includes(getComputedStyle(element).overflowX) &&
+              element.checkVisibility(),
+          )
           .map((element) => element.className),
       );
       check(wide.length === 0, `${name}: nothing has to be scrolled sideways, found ${wide.join('; ')}`);
@@ -108,7 +119,8 @@ async function scenario(app) {
   }, files);
   const saved = async (name) => {
     const file = path.join(files, name);
-    for (let tries = 0; tries < 100 && !(fs.existsSync(file) && fs.statSync(file).size > 0); tries += 1) await page.waitForTimeout(50);
+    for (let tries = 0; tries < 100 && !(fs.existsSync(file) && fs.statSync(file).size > 0); tries += 1)
+      await page.waitForTimeout(50);
     check(fs.existsSync(file), `the file "${name}" was saved, found ${fs.readdirSync(files).join(', ')}`);
     return fs.readFileSync(file);
   };
@@ -121,7 +133,7 @@ async function scenario(app) {
   const depth = async () => Number(await page.locator(explorer).getAttribute('data-study-depth'));
 
   // ---------- openings with a name ----------
-  await page.click('[data-menu="study"]');
+  await openPage(page, 'study');
   await page.waitForSelector('[data-study="openings"] [data-opening-card]');
   const cards = await count('[data-opening-card]');
   check(cards >= 25, `openings: all of them are shown, found ${cards}`);
@@ -146,14 +158,20 @@ async function scenario(app) {
   const by = await page.locator('.engine-lines').getAttribute('data-engine-by');
   check(judge === undefined || by === judge, `explorer: Pikafish judges where it is installed, found ${by}`);
   await page.locator('.engine-move').nth(1).click();
-  await page.waitForFunction((before) => Number(document.querySelector('.study-tree')?.getAttribute('data-study-moves')) === before + 1, moves);
+  await page.waitForFunction(
+    (before) => Number(document.querySelector('.study-tree')?.getAttribute('data-study-moves')) === before + 1,
+    moves,
+  );
   check((await depth()) === moves + 1, 'explorer: a move of the engine is played and kept');
   await page.click('[data-mark="!?"]');
   await page.fill('[name="study-note"]', 'Phi đao đáng nhớ');
   await page.waitForSelector('.engine-lines li:nth-child(5)', { timeout: 30_000 });
   // The line the engine shows goes into the book whole; its moves have no score yet.
   await page.locator('.engine-add').first().click();
-  await page.waitForFunction((before) => Number(document.querySelector('.study-tree')?.getAttribute('data-study-moves')) > before + 2, moves);
+  await page.waitForFunction(
+    (before) => Number(document.querySelector('.study-tree')?.getAttribute('data-study-moves')) > before + 2,
+    moves,
+  );
   check((await depth()) === moves + 1, 'explorer: adding a line of the engine leaves the board where it was');
   await page.click('[data-score-line="start"]');
   await page.waitForSelector('[data-score-line]', { state: 'detached', timeout: 60_000 });
@@ -163,7 +181,10 @@ async function scenario(app) {
   await page.fill('[name="study-name"]', 'Sách của tôi');
   await page.click('[data-study-save="pgn"]');
   const pgn = (await saved('Sách của tôi.pgn')).toString('utf8');
-  check(pgn.includes('{Phi đao đáng nhớ}') && pgn.includes('!?') && pgn.includes('[VariantId "xiangqi"]'), `export: the PGN has the note and the mark, found\n${pgn}`);
+  check(
+    pgn.includes('{Phi đao đáng nhớ}') && pgn.includes('!?') && pgn.includes('[VariantId "xiangqi"]'),
+    `export: the PGN has the note and the mark, found\n${pgn}`,
+  );
   await page.click('.study-back');
   await page.click('[data-study-tab="books"]');
   await page.waitForSelector('[data-docs="1"]');
@@ -238,7 +259,10 @@ async function scenario(app) {
   check(video.includes('soun'), 'video: it has the sound of the moves');
   // The film is played by a page of its own, inside it: a frame of it can be looked at then.
   const cinema = path.join(shotsDir, 'video.html');
-  fs.writeFileSync(cinema, `<!doctype html><video muted src="data:video/mp4;base64,${video.toString('base64')}"></video>`);
+  fs.writeFileSync(
+    cinema,
+    `<!doctype html><video muted src="data:video/mp4;base64,${video.toString('base64')}"></video>`,
+  );
   const played = await app.evaluate(async ({ BrowserWindow }, file) => {
     const window = new BrowserWindow({ show: false });
     try {
@@ -265,7 +289,10 @@ async function scenario(app) {
   }, cinema);
   const { frame, ...film } = played;
   fs.writeFileSync(path.join(shotsDir, 'video-frame.png'), Buffer.from(frame.split(',')[1] ?? '', 'base64'));
-  check(played.duration === 11 && played.width > 300 && !played.error, `video: it plays for eleven seconds, found ${JSON.stringify(film)}`);
+  check(
+    played.duration === 11 && played.width > 300 && !played.error,
+    `video: it plays for eleven seconds, found ${JSON.stringify(film)}`,
+  );
   step(`filmed the game: ${played.width}×${played.height}, ${(video.length / 1000).toFixed(0)} kB`);
 
   // ---------- guessing the moves ----------
@@ -290,21 +317,109 @@ async function scenario(app) {
   await page.click('[data-study-play]');
   await page.waitForSelector('.stage .board .piece', { timeout: 30_000 });
   await page.waitForSelector('.status:not([data-waiting])', { timeout: 60_000 });
-  await page.waitForFunction(() => document.querySelectorAll('.stage ~ * .move-list .move[data-turn], .move-list .move[data-turn]').length >= 2);
-  check((await text('.move-list .move[data-turn="1"]')).startsWith('P2-5'), 'game: the moves are written as in Vietnam');
+  await page.waitForFunction(
+    () => document.querySelectorAll('.stage ~ * .move-list .move[data-turn], .move-list .move[data-turn]').length >= 2,
+  );
+  check(
+    (await text('.move-list .move[data-turn="1"]')).startsWith('P2-5'),
+    'game: the moves are written as in Vietnam',
+  );
+  await unfold(page, 'details.game-tools');
   await page.click('button.keep-game');
   await page.waitForFunction(() => document.querySelector('.notice')?.textContent?.includes('kỳ phổ'));
   await shot('07-play-on.png');
-  await page.click('[data-nav="study"]');
+  await openPage(page, 'study');
   await page.click('[data-study-tab="games"]');
   await page.waitForSelector('[data-docs="3"]');
   step('played on from the game against a bot and kept that game as well');
 
+  // ---------- the games shipped with the app ----------
+  const shelved = () => page.locator('.doc-list').getAttribute('data-docs').then(Number);
+  const shelfOf = (least, most) =>
+    page.waitForFunction(
+      ([from, to]) => {
+        const games = Number(document.querySelector('.doc-list')?.getAttribute('data-docs'));
+        return games >= from && games <= to;
+      },
+      [least, most],
+      { timeout: 60_000 },
+    );
+  let began = Date.now();
+  await page.click('[data-study-tab="shelf"]');
+  await shelfOf(30_000, 1_000_000);
+  const listed = Date.now() - began;
+  const shipped = await shelved();
+  check((await count('.doc-list > li')) === 60, 'shelf: the list shows its first rows only');
+  check((await count('[data-doc-remove]')) === 0, 'shelf: what comes with the app cannot be deleted');
+  await page.click('.library > summary');
+  check(
+    (await count('.library-table [data-library-row*="|"]')) === 10,
+    'shelf: the pairs that met most often are told',
+  );
+  began = Date.now();
+  await page.fill('[name="library-player"]', 'ho vinh hoa');
+  await shelfOf(300, 5000);
+  const filtered = Date.now() - began;
+  const hero = await shelved();
+  check(
+    Number(await page.locator('.library-scores').getAttribute('data-library-games')) === hero,
+    'shelf: the score is that of the games found',
+  );
+  await page.fill('[name="library-event"]', 'dong doi toan quoc');
+  await page.selectOption('[name="library-result"]', '1-0');
+  await shelfOf(1, hero - 1);
+  check((await page.locator('.library').getAttribute('data-library-filters')) === '3', 'shelf: three filters are on');
+  await shot('07b-shelf.png');
+  const title = await text('.doc-open strong');
+  check(title.includes('Hồ Vinh Hoa'), `shelf: the games of Hồ Vinh Hoa are found, the first is "${title}"`);
+  await page.click('.doc-open');
+  await page.waitForSelector(`${explorer} .board .piece`);
+  await page.keyboard.press('End');
+  check((await depth()) >= 20, 'shelf: the game can be played through');
+  await page.click('[data-study-keep]');
+  await page.click('.study-back');
+  await shelfOf(1, hero - 1);
+  await page.click('[data-study-tab="games"]');
+  await page.waitForSelector('[data-docs="4"]');
+  check(
+    (await page.locator('.doc-open strong', { hasText: title }).count()) === 1,
+    'shelf: the game kept is now one of the own games',
+  );
+  step(
+    `listed the ${shipped} games that come with the app in ${listed} ms, found ${hero} of one master in ${filtered} ms and kept one`,
+  );
+
+  // The chess games (roadmap 66) tell the rating of their players, the xiangqi games do not.
+  check((await count('[name="library-elo"]')) === 0, 'shelf: games without ratings are not asked for one');
+  await page.click('[data-study-kind="standard"]');
+  await page.click('[data-study-tab="shelf"]');
+  await shelfOf(30_000, 1_000_000);
+  const masters = await shelved();
+  await unfold(page, 'details.library');
+  await page.fill('[name="library-player"]', 'carlsen');
+  await shelfOf(100, masters - 1);
+  const champion = await shelved();
+  await page.fill('[name="library-elo"]', '2780');
+  await shelfOf(1, champion - 1);
+  await shot('07c-shelf-chess.png');
+  const pairing = await text('.doc-open strong');
+  check(pairing.includes('Carlsen'), `shelf: the games of Carlsen are found, the first is "${pairing}"`);
+  await page.click('.doc-open');
+  await page.waitForSelector(`${explorer} .board .piece`);
+  await page.keyboard.press('End');
+  check((await depth()) >= 18, 'shelf: the chess game can be played through');
+  await page.click('.study-back');
+  await shelfOf(1, champion - 1);
+  step(
+    `listed ${masters} chess games, ${champion} of Carlsen, ${await shelved()} of them against players rated 2780 or more`,
+  );
+  await page.click('[data-study-kind="xiangqi"]');
+
   // ---------- endings by theme ----------
-  await page.click('[data-nav="practice"]');
-  await page.waitForSelector('[data-endgames="108"]');
+  await openPage(page, 'practice');
+  await page.waitForSelector('[data-endgames="288"]');
   await page.click('[data-endgame-theme="chariot"]');
-  await page.waitForFunction(() => document.querySelectorAll('.endgame-card').length === 9);
+  await page.waitForFunction(() => document.querySelectorAll('.endgame-card').length === 24);
   await shot('08-endings.png');
   await page.click('[data-endgame-next]');
   await page.waitForSelector('.stage .board .piece', { timeout: 30_000 });
@@ -314,43 +429,85 @@ async function scenario(app) {
   step('began the ending that suits the player');
 
   // ---------- puzzles of the middlegame ----------
-  await page.click('[data-nav="puzzles"]');
+  await openPage(page, 'puzzles');
   await page.waitForSelector('[data-puzzle]');
   await page.selectOption('[name="puzzle-variant"]', 'xiangqi');
   await page.selectOption('[name="puzzle-kind"]', 'gain');
   await page.waitForFunction(() => document.querySelector('.puzzle-story')?.textContent?.includes('ưu thế'));
   await shot('09-puzzle.png');
   step('was asked for a move that wins an advantage');
+  await page.selectOption('[name="puzzle-kind"]', 'mate');
+  await page.selectOption('[name="puzzle-theme"]', 'master');
+  await page.waitForSelector('[data-puzzle-source]');
+  const source = await text('[data-puzzle-source]');
+  check(source.includes(' – '), `puzzles: a position of a real game names the players, found "${source}"`);
+  await shot('09b-master.png');
+  step(`was asked to end a game of masters: ${source}`);
 
   // ---------- the mirror and the notation ----------
-  const corner = () => page.evaluate(() => {
-    const board = document.querySelector('.stage .board') ?? document.querySelector('.board');
-    const [a, i] = ['a1', 'i1'].map((name) => board.querySelector(`[data-square="${name}"]`).getBoundingClientRect().left);
-    return a < i;
-  });
-  await page.click('[data-nav="settings"]');
+  const corner = () =>
+    page.evaluate(() => {
+      const board = document.querySelector('.stage .board') ?? document.querySelector('.board');
+      const [a, i] = ['a1', 'i1'].map(
+        (name) => board.querySelector(`[data-square="${name}"]`).getBoundingClientRect().left,
+      );
+      return a < i;
+    });
+  /** What is written along the two edges of the studied board, from left to right. */
+  const edges = () =>
+    page.evaluate((selector) => {
+      const read = (labels) =>
+        [...document.querySelectorAll(`${selector} .board ${labels}`)]
+          .filter((label) => label.getClientRects().length > 0)
+          .map((label) => label.textContent)
+          .join('');
+      return { near: read('.coord.count:not(.far)'), far: read('.coord.count.far'), letters: read('.coord.file') };
+    }, explorer);
+  await openSettings(page, 'more');
   await page.waitForSelector('[data-pikafish]');
-  check((await page.locator('[data-pikafish]').getAttribute('data-pikafish')) === (pikafish ? 'ready' : 'absent'), 'settings: whether Pikafish is there');
-  check((await page.locator('[data-stockfish]').getAttribute('data-stockfish')) === (stockfish ? 'ready' : 'absent'), 'settings: whether Stockfish is there');
+  check(
+    (await page.locator('[data-pikafish]').getAttribute('data-pikafish')) === (pikafish ? 'ready' : 'absent'),
+    'settings: whether Pikafish is there',
+  );
+  check(
+    (await page.locator('[data-stockfish]').getAttribute('data-stockfish')) === (stockfish ? 'ready' : 'absent'),
+    'settings: whether Stockfish is there',
+  );
+  await page.click('[data-settings-section="board"]');
   await page.click('[data-setting="mirror"] input');
-  await page.click('[data-nav="study"]');
+  await openPage(page, 'study');
   await page.locator('[data-opening-show]').first().click();
   await page.waitForSelector(`${explorer} .board .piece`);
   check(!(await corner()), 'mirror: the a-file is on the right');
+  const counted = await edges();
+  check(
+    counted.near === '123456789' && counted.far === '987654321' && counted.letters === '',
+    `mirror: each file keeps its number from the right hand of its player, found ${JSON.stringify(counted)}`,
+  );
   await shot('10-mirror.png');
-  await page.click('[data-nav="settings"]');
+  await openSettings(page, 'board');
   await page.click('[data-setting="mirror"] input');
   await page.click('[data-setting="traditional"] input');
-  await page.click('[data-nav="study"]');
+  await openPage(page, 'study');
   const plain = await page.locator('[data-opening-card] .study-line').first().innerText();
-  check(/[a-i]\d/.test(plain) && plain !== line, `notation: the names of the squares are used instead, found "${plain}"`);
-  await page.click('[data-nav="settings"]');
+  check(
+    /[a-i]\d/.test(plain) && plain !== line,
+    `notation: the names of the squares are used instead, found "${plain}"`,
+  );
+  await page.locator('[data-opening-show]').first().click();
+  await page.waitForSelector(`${explorer} .board .piece`);
+  const lettered = await edges();
+  check(
+    lettered.near === '' && lettered.far === '' && lettered.letters === 'abcdefghi',
+    `notation: the files have their letters again, found ${JSON.stringify(lettered)}`,
+  );
+  await openSettings(page, 'board');
   await page.click('[data-setting="traditional"] input');
   step('mirrored the board and changed how moves are written');
 
   // ---------- Pikafish as a bot ----------
   if (pikafish) {
-    await page.click('[data-nav="play"]');
+    await openPage(page, 'play');
     await page.click('[data-tab="setup"]');
     await page.click('button[data-step="game"]');
     await page.click('[data-game="xiangqi"]');
@@ -362,7 +519,9 @@ async function scenario(app) {
     await page.click('button.start-game');
     await page.waitForSelector('.setup.wizard', { state: 'detached', timeout: 30_000 });
     await play('.stage', 'h3', 'e3');
-    await page.waitForFunction(() => document.querySelectorAll('.move-list .move[data-turn]').length === 2, undefined, { timeout: 30_000 });
+    await page.waitForFunction(() => document.querySelectorAll('.move-list .move[data-turn]').length === 2, undefined, {
+      timeout: 30_000,
+    });
     step('played a move against Pikafish');
   } else {
     console.log('  Pikafish is not here ("npm run setup:pikafish"): the bot was not tried');
@@ -370,12 +529,15 @@ async function scenario(app) {
 
   // ---------- Stockfish as a bot ----------
   if (stockfish) {
-    await page.click('[data-nav="play"]');
+    await openPage(page, 'play');
     if ((await count('[data-tab="setup"]')) > 0) await page.click('[data-tab="setup"]');
     await page.click('button[data-step="game"]');
     await page.click('[data-game="chess"]');
     await page.waitForSelector('[data-setup-step="level"]');
-    check((await count('select[name="bot"] option[value="stockfish"]:not([disabled])')) === 1, 'bots: Stockfish plays chess as the menu sets it up');
+    check(
+      (await count('select[name="bot"] option[value="stockfish"]:not([disabled])')) === 1,
+      'bots: Stockfish plays chess as the menu sets it up',
+    );
     check((await count('.stockfish.offer')) === 0, 'Stockfish: nothing is offered once it is here');
     await page.selectOption('select[name="bot"]', 'stockfish');
     check((await count('option[value="fsf"]')) >= 1, 'bots: Fairy-Stockfish is still offered');
@@ -384,14 +546,19 @@ async function scenario(app) {
     await page.click('button.start-game');
     await page.waitForSelector('.setup.wizard', { state: 'detached', timeout: 30_000 });
     await play('.stage', 'e2', 'e4');
-    await page.waitForFunction(() => document.querySelectorAll('.move-list .move[data-turn]').length === 2, undefined, { timeout: 30_000 });
+    await page.waitForFunction(() => document.querySelectorAll('.move-list .move[data-turn]').length === 2, undefined, {
+      timeout: 30_000,
+    });
     step('played a move against Stockfish');
     // It is no bot of another game.
     await page.click('[data-tab="setup"]');
     await page.click('button[data-step="game"]');
     await page.click('[data-game="xiangqi"]');
     await page.waitForSelector('[data-setup-step="level"]');
-    check((await count('select[name="bot"] option[value="stockfish"]:not([disabled])')) === 0, 'bots: Stockfish does not play xiangqi');
+    check(
+      (await count('select[name="bot"] option[value="stockfish"]:not([disabled])')) === 0,
+      'bots: Stockfish does not play xiangqi',
+    );
   } else {
     console.log('  Stockfish is not here ("npm run setup:stockfish"): the bot was not tried');
   }
@@ -402,10 +569,10 @@ async function scenario(app) {
 /** The same app without the engine: it says where it comes from, and the bot is not offered. */
 async function withoutEngine(app) {
   const { page, errors, count, text, shot } = await open(app);
-  await page.click('[data-menu="settings"]');
+  await openSettings(page, 'more');
   await page.waitForSelector('[data-pikafish="absent"]');
   check(/GPL/.test(await text('.pikafish-licence')), 'Pikafish: its licence is told before it is downloaded');
-  await page.click('[data-nav="play"]');
+  await openPage(page, 'play');
   await page.click('[data-game="xiangqi"]');
   await page.waitForSelector('[data-setup-step="level"]');
   check((await count('select[name="bot"] option[value="pikafish"]')) === 0, 'Pikafish: it is no bot yet');
@@ -414,12 +581,12 @@ async function withoutEngine(app) {
   step('without Pikafish the app offers to get it');
 
   // Stockfish likewise, for chess: where it is from, how much there is to get, under which licence.
-  await page.click('[data-nav="settings"]');
+  await openSettings(page, 'more');
   await page.waitForSelector('[data-stockfish="absent"]');
   check(/GPL/.test(await text('.stockfish-licence')), 'Stockfish: its licence is told before it is downloaded');
   check(/8\d MB/.test(await text('.engine-card.stockfish')), 'Stockfish: the card says how much there is to download');
   check((await count('[data-stockfish-install]')) === 1, 'Stockfish: there is a button to get it');
-  await page.click('[data-nav="play"]');
+  await openPage(page, 'play');
   if ((await count('[data-tab="setup"]')) > 0) await page.click('[data-tab="setup"]');
   await page.click('button[data-step="game"]');
   await page.click('[data-game="chess"]');

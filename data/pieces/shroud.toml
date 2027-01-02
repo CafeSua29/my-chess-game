@@ -6,7 +6,8 @@ symbol = "D"
 glyph = "Sh"
 value = 600
 family = "legion"
-icon = "ghost"
+traits = ["undead", "assassin"]
+icon = "spectre"
 cloaks = true
 stealth = true
 

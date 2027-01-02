@@ -6,6 +6,7 @@ symbol = "P"
 glyph = "Pc"
 value = 300
 family = "arcane"
+traits = ["beast", "warrior"]
 icon = "crab"
 pinches = true
 

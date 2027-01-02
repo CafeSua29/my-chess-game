@@ -1,39 +1,45 @@
 # Packaging; run it through "npm run dist" from the repo root (scripts/dist.mjs), which first puts the
-# host and the engine of the target OS into target/dist-stage/<win|linux>/. Windows is packaged on
-# Windows; Linux on Linux, or on Windows with "npm run dist -- --linux" (docs/dev/environment.md).
+# host and the engines of the target OS into target/dist-stage/<win|linux|mac>-<x64|arm64>/. Windows is
+# packaged on Windows; Linux and macOS there, or on Windows with "npm run dist -- --linux --mac"
+# (docs/dev/environment.md).
 appId: com.fogchess.app
 productName: Fog Chess
 copyright: Fog Chess
 
+# buildResources holds the icons: icon.ico for Windows, icon.icns for macOS, icons/NxN.png for Linux.
 directories:
   output: dist
+  buildResources: build
 
 # Vite has already bundled everything into out/. out/.host holds dev copies of the host binary
-# and must never be shipped.
+# and must never be shipped; out/mobile is the page of the apps for phones.
 files:
   - out/**/*
   - "!out/.host/**"
+  - "!out/mobile/**"
   - package.json
 
-# ${os} is the OS of the package ("win" or "linux"), not the one the build runs on.
+# ${os} and ${arch} are those of the package ("win", "linux" or "mac"), not of the computer that builds
+# it. scripts/lib/mac.mjs reads this list too.
 extraResources:
-  - from: ../target/dist-stage/${os}/bin
+  - from: ../target/dist-stage/${os}-${arch}/bin
     to: bin
   - from: ../data
     to: data
   # Fairy-Stockfish (GPL-3) runs as its own program; its licence and source address go with it.
-  - from: ../target/dist-stage/${os}/fairy-stockfish
+  - from: ../target/dist-stage/${os}-${arch}/fairy-stockfish
     to: engines/fairy-stockfish
   # Stockfish (GPL-3) and Pikafish (GPL-3; its network not for commercial use) likewise, since
   # 27/12/2026: programs of their own, each with its licences and the address of its source code.
-  - from: ../target/dist-stage/${os}/stockfish
+  - from: ../target/dist-stage/${os}-${arch}/stockfish
     to: engines/stockfish
-  - from: ../target/dist-stage/${os}/pikafish
+  - from: ../target/dist-stage/${os}-${arch}/pikafish
     to: engines/pikafish
 
 # An installer since 27/12/2026: the portable file unpacked itself into %TEMP% at every start, and
 # with Stockfish and Pikafish inside that is some 570 MB each time. The installer unpacks once.
 win:
+  icon: build/icon.ico
   target:
     - target: nsis
       arch:
@@ -58,11 +64,25 @@ nsis:
   # No updates are downloaded, so the block map for them is not made.
   differentialPackage: false
 
+# Signed "ad hoc": without an account with Apple the app still opens, after a warning the first time
+# (README.md). Apple's hardened runtime would refuse the frameworks of Electron under such a signature.
+# On Windows scripts/lib/mac.mjs does this part, and takes icon and category from here.
+mac:
+  icon: build/icon.icns
+  category: public.app-category.board-games
+  identity: "-"
+  hardenedRuntime: false
+  artifactName: FogChess-${version}-mac-${arch}.${ext}
+  target:
+    - dmg
+
+# The .deb is not made here but by scripts/lib/deb.mjs, on Windows and on Linux.
 linux:
+  icon: build/icons
   target:
     - AppImage
   category: Game
-  # Also the name of the program in the package; scripts/lib/appimage.mjs reads it.
+  # Also the name of the program in the packages; scripts/lib/appimage.mjs and deb.mjs read it.
   executableName: fog-chess
 
 appImage:

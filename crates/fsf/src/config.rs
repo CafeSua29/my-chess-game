@@ -347,6 +347,7 @@ fn abilities(kind: &PieceKind) -> Vec<&'static str> {
         (kind.immobile, "immobile"),
         (kind.spares_royal, "spares_royal"),
         (kind.respawns, "respawns"),
+        (kind.revives_as.is_some(), "revives_as"),
         (kind.mirrors, "mirrors"),
         (kind.returns, "returns"),
         (kind.leaves.is_some(), "leaves"),
@@ -1183,6 +1184,9 @@ fn section(variant: &Variant, placed: bool) -> Result<FsfVariant, Vec<String>> {
     let race_or_horde = builtin_race_or_horde(variant);
     if variant.duck.is_some() {
         reasons.push("Sau mỗi nước phải dời con vịt (duck).".to_string());
+    }
+    if variant.has_items() {
+        reasons.push("Mỗi bên mang vật phẩm dùng thay cho một nước đi (items).".to_string());
     }
     if variant.teams && !bughouse {
         reasons.push("Hai đội chơi trên hai bàn (tables), quân ăn được vào tay đồng đội.".to_string());

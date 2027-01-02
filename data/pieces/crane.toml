@@ -5,6 +5,7 @@ symbol = "C"
 glyph = "鶴"
 value = 240
 family = "shogi"
+traits = ["avian", "ranger"]
 
 [[moves]]
 kind = "leap"

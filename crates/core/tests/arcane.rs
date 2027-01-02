@@ -473,6 +473,7 @@ fn a_marseillais_turn_is_two_moves_with_any_pieces() {
             deploy: false,
             again: None,
             duck: false,
+            spares_royals: false,
             spent: Vec::new(),
         })
     );

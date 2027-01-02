@@ -1,6 +1,6 @@
 # Lịch sử roadmap 07: Online
 
-Xong 15/12/2026, làm cùng roadmap 06 ([06-ui.md](06-ui.md)). Đặc tả gốc và việc để lại: [roadmap/07-online.md](../roadmap/07-online.md). Giao thức phòng, đường đi của dữ liệu, mã phòng và kênh: [protocol.md](../protocol.md), mục "Chơi online".
+Xong 15/12/2026, làm cùng roadmap 06 ([06-ui.md](06-ui.md)). Đặc tả gốc và việc để lại: [roadmap/07-online.md](../roadmap/07-online.md). Giao thức phòng, đường đi của dữ liệu, mã phòng và kênh: [protocol-online.md](../protocol-online.md), mục "Chơi online".
 
 User chốt 15/12/2026: "tôi không có server, kiến trúc online bạn tự chốt sao cho hợp lý, tối ưu nhất là được, không cần tài khoản, dùng mã phòng là được".
 
@@ -45,7 +45,7 @@ User yêu cầu (15/12/2026): "làm thêm phương án chuyển ván qua broker 
 
 Đã làm:
 
-- **Relay** (`app/src/renderer/net/relay.ts`): khách thử nối thẳng 15 giây (dừng sớm khi WebRTC báo `failed`); không được thì các dòng của ván đi qua chính hai broker MQTT. Offer và answer mang thêm `k` (khóa công khai ECDH P-256); field tùy chọn, nên app cũ và app mới vẫn nối thẳng được với nhau. Khung dòng như DataChannel, có số thứ tự, xác nhận, gửi lại, ping, `x` khi rời phòng. Đặc tả: `docs/protocol.md`, mục "Relay qua broker".
+- **Relay** (`app/src/renderer/net/relay.ts`): khách thử nối thẳng 15 giây (dừng sớm khi WebRTC báo `failed`); không được thì các dòng của ván đi qua chính hai broker MQTT. Offer và answer mang thêm `k` (khóa công khai ECDH P-256); field tùy chọn, nên app cũ và app mới vẫn nối thẳng được với nhau. Khung dòng như DataChannel, có số thứ tự, xác nhận, gửi lại, ping, `x` khi rời phòng. Đặc tả: `docs/protocol-online.md`, mục "Relay qua broker".
 - `SignalLink` có thêm `listen` (topic thô, cả trên broker nối lại sau), `publish`, `stayConnected` (khách đi qua relay cũng nối lại broker mất). Chủ phòng bỏ qua offer gửi lại trong lúc đang làm answer (trước đây có thể sinh hai kết nối cho cùng một khách).
 - Giao diện khách hiện ghi chú khi đi qua relay (`OnlineReply.via`); hai lỗi mới được dịch: phòng chạy bản cũ không relay được, và cả relay cũng không qua.
 - **Hướng dẫn Radmin VPN**: mục "Không vào được phòng? Chơi qua Radmin VPN" trong màn "Chơi online" (tiếng Việt và tiếng Anh, 4 bước), và mục "Chơi online" trong `README.md`.
@@ -64,3 +64,9 @@ Cách hiểu của Claude (đổi được):
 - "Khi WebRTC lỗi" hiểu là khi không mở được kênh trong 15 giây sau answer. Kênh WebRTC đang chơi mà đứt thì vẫn như cũ: khách bấm "Kết nối lại", lần nối lại đó tự thử relay nếu cần. Không tự chuyển giữa chừng.
 - Chủ phòng không được báo khách đang đi qua relay (chỉ khách thấy ghi chú).
 - "Hướng dẫn dùng Radmin VPN" đặt ở mục trợ giúp của màn "Chơi online" và ở README; các lỗi không nối được trỏ tới mục đó. ZeroTier, Tailscale chỉ được nhắc tên (cho máy Linux).
+
+## Chuyển từ `docs/progress.md` (27/12/2026)
+
+### Chơi thử bằng tay và việc chỉ user làm được
+
+- **Thử online với một người ở máy khác** (chỉ user làm được): e2e đã chạy hai app trên cùng một máy, cả qua broker giả lẫn broker công khai thật, kể cả relay (app khách bị tắt UDP), nhưng chưa thử hai mạng khác nhau. Hai máy không nối thẳng được thì ván tự đi qua relay (chậm hơn, khoảng 15 giây chờ lúc vào phòng); muốn nối thẳng thì dùng chung Radmin VPN theo hướng dẫn trong app (mục "Không vào được phòng?") hoặc `README.md`, mục "Chơi online". Cách Claude hiểu yêu cầu relay (không tự chuyển giữa ván, chủ phòng không được báo): cuối `docs/history/07-online.md`.

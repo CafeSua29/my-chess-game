@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use chess_brain::position::position_key;
 use chess_brain::search::{Limits, search};
 use chess_core::{
-    Choices, Color, GameState, Outcome, PieceDef, PlacedPiece, PositionDef, Rng, Square, Variant, piece_cost,
+    Choices, Color, GameState, KindId, Outcome, PieceDef, PlacedPiece, PositionDef, Rng, Square, Variant, piece_cost,
     position_start,
 };
 use chess_data::Catalog;
@@ -37,13 +37,46 @@ const PLACES: [(&str, u32); 3] = [("knight", 300), ("rook", 500), ("queen", 900)
 const ELO_PER_PAWN: f64 = 60.0;
 /// Random plies at the start of a game.
 const OPENING: u32 = 4;
-/// A lead that decides a game, in hundredths of a pawn, when it lasts this many plies.
+/// A lead that decides a game, in hundredths of a pawn, and after how many plies it is broken off.
 const DECIDED: i32 = 1100;
-const DECIDED_PLIES: u32 = 6;
 const LONGEST: u32 = 200;
+/// A lead that counts as a win when the game is broken off.
+const CLEAR: i32 = 300;
+/// How many plies a lead has to last to decide a game.
+const DECIDED_PLIES: u32 = 6;
 /// Games between two looks at the result, and how close to the cost the measure must be to stop.
 const ROUND: u32 = 12;
 const CLOSE: f64 = 100.0;
+
+/// How long the search thinks about a move and how long a game goes on.
+#[derive(Clone, Copy)]
+pub(crate) struct Pace {
+    pub nodes: u64,
+    /// A lead that decides a game, in hundredths of a pawn.
+    pub decided: i32,
+    /// Plies after which the game is broken off.
+    pub longest: u32,
+}
+
+/// A game to be played, and what makes its pieces look better than they were.
+pub(crate) struct Game {
+    pub variant: Variant,
+    pub start: GameState,
+    /// By kind, in hundredths of a pawn: what is left out when a game that was broken off is judged.
+    pub gained: Vec<i32>,
+}
+
+impl Game {
+    /// What the pieces of `side` are worth, but for what they gained, beyond those of one other player.
+    fn lead(&self, state: &GameState, side: Color, worth: impl Fn(KindId) -> i32) -> i32 {
+        let others = i32::try_from(self.variant.players().len()).unwrap_or(2) - 1;
+        let sum = |own: bool| -> i32 {
+            let pieces = state.board.pieces().filter(|(_, piece)| (piece.color == side) == own);
+            pieces.map(|(_, piece)| worth(piece.kind)).sum()
+        };
+        sum(true) - sum(false) / others.max(1)
+    }
+}
 
 struct Trial<'a> {
     piece: &'a PieceDef,
@@ -113,7 +146,7 @@ fn appraise(catalog: &Catalog, home: &[(Square, &PieceDef)], trial: &Trial, want
     let copies = home.iter().filter(|(_, piece)| piece.id == trial.place).count();
     let usual = catalog.compose(MODE, BOARD, 1)?;
     // The game with the new army as White, and as Black.
-    let games: Vec<(Variant, GameState)> = [Color::White, Color::Black]
+    let games: Vec<Game> = [Color::White, Color::Black]
         .into_iter()
         .map(|tried| {
             let mut pieces = Vec::new();
@@ -146,7 +179,11 @@ fn appraise(catalog: &Catalog, home: &[(Square, &PieceDef)], trial: &Trial, want
             };
             let variant = catalog.compose_with(MODE, BOARD, 1, &choices)?;
             let start = position_start(&variant, &position, &usual).map_err(|error| error.to_string())?;
-            Ok((variant, start))
+            Ok(Game {
+                variant,
+                start,
+                gained: Vec::new(),
+            })
         })
         .collect::<Result<_, String>>()
         .map_err(|message| format!("'{}': {message}", trial.piece.id))?;
@@ -154,10 +191,15 @@ fn appraise(catalog: &Catalog, home: &[(Square, &PieceDef)], trial: &Trial, want
     let mut scores: Vec<f64> = Vec::new();
     let mut found = (0.0, 0.0);
     for number in 0..wanted.games {
-        let (variant, start) = &games[usize::from(number % 2 == 1)];
+        let game = &games[usize::from(number % 2 == 1)];
         let mut rng = Rng::new(wanted.seed + u64::from(number / 2));
-        let white = play(variant, start, wanted.nodes, &mut rng);
-        scores.push(if number % 2 == 0 { white } else { 1.0 - white });
+        let side = if number % 2 == 0 { Color::White } else { Color::Black };
+        let pace = Pace {
+            nodes: wanted.nodes,
+            decided: DECIDED,
+            longest: LONGEST,
+        };
+        scores.push(play(game, pace, &mut rng, side));
         if (number + 1) % ROUND == 0 || number + 1 == wanted.games {
             found = worth(&scores, trial.worth, copies);
             if (found.0 - cost).abs() + found.1 < CLOSE {
@@ -178,7 +220,7 @@ fn appraise(catalog: &Catalog, home: &[(Square, &PieceDef)], trial: &Trial, want
 
 /// What one of `copies` pieces is worth that were swapped for pieces worth `replaced`, by the
 /// scores of their army, with the standard error.
-fn worth(scores: &[f64], replaced: u32, copies: usize) -> (f64, f64) {
+pub(crate) fn worth(scores: &[f64], replaced: u32, copies: usize) -> (f64, f64) {
     let games = scores.len() as f64;
     // Half a game each way keeps a clean sweep finite.
     let score = (scores.iter().sum::<f64>() + 0.5) / (games + 1.0);
@@ -190,14 +232,27 @@ fn worth(scores: &[f64], replaced: u32, copies: usize) -> (f64, f64) {
     (f64::from(replaced) + elo * per_copy, error * per_copy)
 }
 
-/// One game of the search against itself; what White scored.
-fn play(variant: &Variant, start: &GameState, nodes: u64, rng: &mut Rng) -> f64 {
-    let mut state = start.clone();
+/// `scores` of one side against several others as they would be against a single one: whoever wins no
+/// more often than the others scores a half.
+pub(crate) fn even(scores: &[f64], players: usize) -> Vec<f64> {
+    let others = players.saturating_sub(1).max(1) as f64;
+    let score = scores.iter().sum::<f64>() / scores.len().max(1) as f64;
+    let scale = 1.0 / (score + (1.0 - score) / others);
+    scores.iter().map(|one| one * scale).collect()
+}
+
+/// One game of the search against itself; what `side` scored.
+pub(crate) fn play(game: &Game, pace: Pace, rng: &mut Rng, side: Color) -> f64 {
+    let variant = &game.variant;
+    let gained = |kind: KindId| game.gained.get(usize::from(kind.0)).copied().unwrap_or(0);
+    // Against several the search counts them all together, which tells little of who is ahead.
+    let several = variant.players().len() > 2;
+    let mut state = game.start.clone();
     let mut decided = 0;
-    let mut last = 0;
+    let mut lead = 0;
     // Told to the search, so that whoever is ahead does not repeat the position.
     let mut seen: Vec<u64> = Vec::new();
-    for ply in 0..LONGEST {
+    for ply in 0..pace.longest {
         if state.outcome.is_some() {
             break;
         }
@@ -209,13 +264,21 @@ fn play(variant: &Variant, start: &GameState, nodes: u64, rng: &mut Rng) -> f64 
         let mv = if ply < OPENING {
             legal[rng.index(legal.len())].clone()
         } else {
-            let result = search(variant, &state, &legal, &seen, Limits::nodes(nodes));
-            last = if state.to_move == Color::White {
-                result.score
+            let result = search(variant, &state, &legal, &seen, Limits::nodes(pace.nodes));
+            lead = if several {
+                game.lead(&state, side, |kind| {
+                    let kind_value = i32::try_from(variant.kind(kind).value).unwrap_or(0);
+                    kind_value - gained(kind)
+                })
             } else {
-                -result.score
+                let score = if state.to_move == side {
+                    result.score
+                } else {
+                    -result.score
+                };
+                score - game.lead(&state, side, gained)
             };
-            decided = if last.abs() >= DECIDED { decided + 1 } else { 0 };
+            decided = if lead.abs() >= pace.decided { decided + 1 } else { 0 };
             if decided >= DECIDED_PLIES {
                 break;
             }
@@ -226,11 +289,10 @@ fn play(variant: &Variant, start: &GameState, nodes: u64, rng: &mut Rng) -> f64 
         }
     }
     match state.outcome {
-        Some(Outcome::Win { winner, .. }) => f64::from(u8::from(winner == Color::White)),
-        Some(Outcome::Draw { .. }) => 0.5,
+        Some(Outcome::Win { winner, .. }) => f64::from(u8::from(winner == side)),
         // Broken off: whoever was clearly ahead.
-        None if last >= 300 => 1.0,
-        None if last <= -300 => 0.0,
-        None => 0.5,
+        None if lead >= CLEAR => 1.0,
+        None if lead <= -CLEAR => 0.0,
+        Some(Outcome::Draw { .. }) | None => 1.0 / variant.players().len() as f64,
     }
 }

@@ -6,6 +6,7 @@ symbol = "S"
 glyph = "Sc"
 value = 150
 family = "original"
+traits = ["construct", "guardian"]
 icon = "scarecrow"
 immobile = true
 freezes = true

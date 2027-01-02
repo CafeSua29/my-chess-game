@@ -6,6 +6,7 @@ symbol = "O"
 glyph = "Go"
 value = 300
 family = "original"
+traits = ["giant", "guardian"]
 icon = "golem"
 tags = ["breaker"]
 only_royal_captures = true

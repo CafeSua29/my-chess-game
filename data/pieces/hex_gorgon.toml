@@ -5,7 +5,8 @@ name_en = "Hex Gorgon"
 symbol = "G"
 value = 850
 family = "hex_arcane"
-icon = "snake"
+traits = ["dragon", "mage"]
+icon = "medusa"
 paralyzes = true
 
 [[moves]]

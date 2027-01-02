@@ -4,6 +4,7 @@ symbol = "L"
 glyph = "香"
 value = 180
 family = "shogi"
+traits = ["eastern", "soldier"]
 promotes_to = ["gold"]
 promotes_in = "promotion_zone"
 

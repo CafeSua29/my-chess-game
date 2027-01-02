@@ -6,6 +6,7 @@ symbol = "T"
 glyph = "Tc"
 value = 650
 family = "legion"
+traits = ["human", "leader"]
 icon = "eye"
 coordinates = true
 withdraws = true

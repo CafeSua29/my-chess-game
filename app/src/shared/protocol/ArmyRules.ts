@@ -2,6 +2,7 @@
 import type { ArmySlot } from "./ArmySlot";
 import type { PoolPiece } from "./PoolPiece";
 import type { Square } from "./Square";
+import type { TraitInfo } from "./TraitInfo";
 
 /**
  * The rules an army is built under (`GetArmyRules`).
@@ -44,4 +45,9 @@ builds: boolean,
 /**
  * Ids of the pieces that may stand in a position set up by hand; empty where none can be.
  */
-placeable: Array<string>, };
+placeable: Array<string>, 
+/**
+ * The races and classes that count in this mode, in their usual order (roadmap 52); empty when
+ * it does not count them.
+ */
+traits?: Array<TraitInfo>, };

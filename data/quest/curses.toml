@@ -1,0 +1,113 @@
+# Curses (roadmap 60): what makes a run harder for a better score. A run begun at level `n` bears
+# the first `n` by `order`; a mode with `curses` draws its own from the seed. `heat` is the percent
+# a curse adds to the score. `effect.kind` is one of the effects of relics.
+
+[[curse]]
+id = "strong_foes"
+order = 1
+icon = "fist"
+name = "Địch đông"
+name_en = "Larger Hosts"
+description = "Kẻ địch mang thêm 15% quân."
+description_en = "Enemies come with 15% more."
+heat = 10
+effect = { kind = "enemy_stronger", percent = 15 }
+
+[[curse]]
+id = "costly"
+order = 2
+icon = "shop"
+name = "Chợ đắt"
+name_en = "Dear Markets"
+description = "Mọi giá trong cửa hàng tăng 25%."
+description_en = "Every price in a shop is 25% higher."
+heat = 5
+effect = { kind = "dearer", percent = 25 }
+
+[[curse]]
+id = "frail"
+order = 3
+icon = "heart"
+name = "Mỏng manh"
+name_en = "Frail"
+description = "Khởi đầu ít hơn một mạng (luôn còn ít nhất một)."
+description_en = "One life less from the start (one is always left)."
+heat = 10
+effect = { kind = "frail", lives = 1 }
+
+[[curse]]
+id = "cunning"
+order = 4
+icon = "eye"
+name = "Địch tinh ranh"
+name_en = "Cunning Foes"
+description = "Bot địch nghĩ sâu hơn một bậc."
+description_en = "The enemy thinks a level deeper."
+heat = 15
+effect = { kind = "enemy_smarter", levels = 1 }
+
+[[curse]]
+id = "meager"
+order = 5
+icon = "coin"
+name = "Chiến lợi phẩm còm"
+name_en = "Meager Spoils"
+description = "Vàng từ mỗi trận giảm 25%."
+description_en = "25% less gold from every battle."
+heat = 5
+effect = { kind = "poorer", percent = 25 }
+
+[[curse]]
+id = "narrow"
+order = 6
+icon = "cards"
+name = "Ít lựa chọn"
+name_en = "Narrow Choices"
+description = "Mỗi phần thưởng bớt một món để chọn."
+description_en = "One thing less to choose from in every reward."
+heat = 5
+effect = { kind = "fewer_choices" }
+
+[[curse]]
+id = "grim"
+order = 7
+icon = "skull"
+name = "Tàn khốc"
+name_en = "Grim"
+description = "Quân bị ăn trong trận thắng chịu nặng hơn một bậc: đáng lẽ về ngay thì phải nghỉ một trận, đáng lẽ nghỉ thì mất hẳn."
+description_en = "Units taken in a battle won fare a step worse: they sit out a battle where they would be back at once, and are gone where they would sit out."
+heat = 15
+effect = { kind = "grim" }
+
+[[curse]]
+id = "restless"
+order = 8
+icon = "camp"
+name = "Không ngơi nghỉ"
+name_en = "No Rest"
+description = "Trại không cho nghỉ: không hồi mạng, không chữa quân. Pha thuốc, luyện quân và gọi quân vẫn được."
+description_en = "A camp gives no rest: no life back and no unit healed. Brewing, training and mustering still work."
+heat = 10
+effect = { kind = "no_rest" }
+
+[[curse]]
+id = "legion"
+order = 9
+icon = "banner"
+name = "Binh đoàn"
+name_en = "Legions"
+description = "Kẻ địch mang thêm 25% quân nữa."
+description_en = "Enemies come with another 25% more."
+heat = 15
+effect = { kind = "enemy_stronger", percent = 25 }
+
+[[curse]]
+id = "mastermind"
+order = 10
+icon = "crown"
+name = "Bậc thầy"
+name_en = "Masterminds"
+description = "Bot địch nghĩ sâu thêm một bậc nữa."
+description_en = "The enemy thinks one more level deeper."
+heat = 20
+effect = { kind = "enemy_smarter", levels = 1 }

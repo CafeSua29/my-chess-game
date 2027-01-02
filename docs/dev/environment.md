@@ -22,7 +22,7 @@ Thiếu công cụ nào thì **tự cài** bằng trình cài chính thức rồ
 
 Đang dùng (đã chạy qua `npm run check`, smoke test và đóng gói ngày 14/12/2026):
 
-Rust 1.100.1 · Node 24.22 (máy build) · crates: `serde 1`, `serde_json 1`, `toml 1`, `ts-rs 12`, `clap 4` · npm: `electron 45.7`, `electron-vite 6.0`, `vite 8.4`, `@vitejs/plugin-react 6.3`, `react 19.3`, `react-dom 19.3`, `typescript ~5.9.3`, `vitest 5.1`, `electron-builder 26.18`, `playwright-core 1.66`, `ws 8.23` và `@types/ws 8.18` (chỉ cho broker MQTT giả của e2e, roadmap 07), `@types/node 24`, `@types/react 19`, `@types/react-dom 19`. Lớp online không thêm gói nào vào app: client MQTT tự viết (`app/src/renderer/net/mqtt.ts`), WebRTC và Web Crypto có sẵn trong Chromium.
+Rust 1.100.1 · Node 24.22 (máy build) · crates: `serde 1`, `serde_json 1`, `toml 1`, `ts-rs 12`, `clap 4` · npm: `electron 45.7`, `electron-vite 6.0`, `vite 8.4`, `@vitejs/plugin-react 6.3`, `react 19.3`, `react-dom 19.3`, `typescript ~5.9.3`, `vitest 5.1`, `electron-builder 26.18`, `playwright-core 1.66`, `ws 8.23` và `@types/ws 8.18` (chỉ cho broker MQTT giả của e2e, roadmap 07), `@types/node 24`, `@types/react 19`, `@types/react-dom 19`. Kiểm code (31/12/2026): `eslint 9.39`, `typescript-eslint 8.79`, `eslint-plugin-react 7.37`, `eslint-plugin-react-hooks 7.1`, `prettier 3.10`; ESLint giữ ở 9 vì `eslint-plugin-react` chưa nhận 10. Roadmap 59 (01/01/2027): `@noble/curves`, `@noble/ciphers`, `@noble/hashes` (khóa của tài khoản, thay `node:crypto`), `@capacitor/core`, `cli`, `android`, `ios`, `app` 9. Lớp online không thêm gói nào vào app: client MQTT tự viết (`app/src/renderer/net/mqtt.ts`), WebRTC và Web Crypto có sẵn trong Chromium.
 
 Quy tắc chọn phiên bản:
 
@@ -54,27 +54,34 @@ Quy tắc chọn phiên bản:
 
 ## Đóng gói (`npm run dist`)
 
+macOS, Android, iOS: [packaging.md](packaging.md).
+
 | Lệnh | Chạy trên | Kết quả trong `app/dist/` |
 |---|---|---|
 | `npm run dist` | Windows | `FogChess-<phiên bản>-setup.exe` (bản cài đặt) |
-| `npm run dist` | Linux | `FogChess-<phiên bản>.AppImage` |
-| `npm run dist -- --linux` | Windows | `FogChess-<phiên bản>.AppImage` (build chéo) |
-| `npm run dist -- --win --linux` | Windows | cả hai |
+| `npm run dist` | Linux | `FogChess-<phiên bản>.AppImage`, `FogChess-<phiên bản>-amd64.deb` |
+| `npm run dist -- --linux` | Windows | hai file trên (build chéo) |
+| `npm run dist -- --win --linux` | Windows | cả ba |
+| `npm run dist -- --win --linux --mac --android` | Windows | cả ba, hai file `.zip` của macOS và file `.apk` |
 
-- `scripts/dist.mjs` đặt host và ba engine (Fairy-Stockfish, Stockfish, Pikafish) **của hệ điều hành đích** vào `target/dist-stage/<win|linux>/`; `electron-builder.yml` lấy từ đó qua macro `${os}`. Vì vậy thư mục `engines/fairy-stockfish/` chứa được cả hai bản engine mà gói nào chỉ mang bản của nó.
+- `scripts/dist.mjs` đặt host và ba engine (Fairy-Stockfish, Stockfish, Pikafish) **của hệ điều hành đích** vào `target/dist-stage/<win|linux|mac>-<x64|arm64>/`; `electron-builder.yml` lấy từ đó qua macro `${os}-${arch}`. Vì vậy thư mục `engines/fairy-stockfish/` chứa được cả hai bản engine mà gói nào chỉ mang bản của nó.
 - Gói vừa làm xong mà máy này chạy được thì **được mở thử** bằng `app/e2e/packaged.mjs` (Playwright mở thư mục `win-unpacked` hay `linux-unpacked`: menu hiện, host trả lời, `alphabeta`, Fairy-Stockfish, Stockfish và Pikafish mỗi bot đi một nước, hai engine sau có đủ file giấy phép trong gói, thẻ của chúng ghi "Có sẵn trong app"). Hỏng thì `dist` hỏng.
 - **Bản Linux build từ Windows** (`scripts/lib/cross.mjs`, `appimage.mjs`), vì máy Windows không phải lúc nào cũng có WSL hay Docker:
   - `chess-host` biên dịch cho `x86_64-unknown-linux-gnu` bằng `cargo-zigbuild` (linker là Zig), nhắm glibc 2.17: chạy trên mọi Ubuntu còn dùng. Zig, cargo-zigbuild và squashfs-tools-ng được tải vào `target/tools/` (gitignore, kiểm SHA-256, không cài vào hệ thống); `rustup target add` thêm target vào toolchain.
   - electron-builder chỉ dựng thư mục (`--linux dir`): bước làm AppImage của nó cần `mksquashfs`, chỉ có cho Linux và macOS. `appimage.mjs` ghép phần còn lại: script `AppRun` lấy từ chính code của electron-builder, runtime lấy từ bộ công cụ electron-builder tải về (cùng bản với build trên Linux), ảnh squashfs do `gensquashfs` viết.
   - **Windows không giữ quyền file kiểu Unix**, nên quyền được đặt trong file liệt kê của `gensquashfs`: file ELF và script (`#!`) là 0755, còn lại 0644. Sau khi viết, ảnh được đọc lại bằng `rdsquashfs` để kiểm các file phải chạy được.
-  - Bản build chéo **không được mở thử trên Windows**. Cách đã dùng để thử (26/12/2026): QEMU không cần quyền admin, ảnh Ubuntu 24.04 cloud, xem `docs/progress.md`.
+  - Bản build chéo **không được mở thử trên Windows**. Cách đã dùng để thử (26 và 30/12/2026): QEMU không cần quyền admin, ảnh Ubuntu 24.04 cloud, xem `docs/history/dong-goi-va-engine.md`.
+- **Gói `.deb`** (roadmap 50, `scripts/lib/deb.mjs`): electron-builder làm `.deb` bằng fpm (Ruby), không chạy trên Windows, nên script tự ghép từ thư mục `linux-unpacked`: file `ar` gồm phiên bản, `control.tar.gz` và `data.tar.gz`, rồi đọc lại file vừa viết để kiểm. App nằm ở `/opt/fog-chess`, lệnh `fog-chess` trong `/usr/bin`, mục trong menu và biểu tượng các cỡ trong `/usr/share`. Quyền file lấy như AppImage (`modeOf` trong `lib/linux.mjs`), riêng `chrome-sandbox` là 4755 của root. `DEPENDS` ở đầu file là tên gói của các thư viện Electron cần; nâng Electron thì xem lại. Gói không có script chạy lúc cài.
+- **Biểu tượng** (`app/build/`): `icon.ico` cho file `.exe` và trình cài, `icons/NxN.png` (16 tới 512) cho hai gói Linux và cửa sổ trên Linux. Đổi biểu tượng thì thay đủ mọi cỡ.
+- **Ký số**: chưa có. Cần chứng chỉ ký mã; có rồi thì khai trong `win` của `app/electron-builder.yml`.
 - Nâng phiên bản Zig, cargo-zigbuild, squashfs-tools-ng: sửa hằng số và SHA-256 ở đầu `scripts/lib/cross.mjs`. Nâng electron-builder thì chạy lại `npm run dist -- --linux`: `appimage.mjs` gọi hai hàm nội bộ của nó (`getAppImageTools`, `generateAppRunScript`) và sẽ báo lỗi rõ nếu chúng đổi chỗ.
 
 ## Fairy-Stockfish
 
 - `scripts/lib/fsf.mjs` tải bản chính thức `fairy_sf_14_0_1_xq` (largeboard x86-64; Windows `.exe`, Linux; mỗi file khoảng 24 MB vì kèm mạng NNUE của cờ tướng và janggi) từ GitHub release, kiểm SHA-256 ghim trong script, rồi ghi `engines/fairy-stockfish/fairy-stockfish[.exe]`, `Copying.txt` (GPL-3, cũng kiểm SHA-256) và `SOURCE.txt` (tác giả, giấy phép, link mã nguồn và link, SHA-256 của cả hai bản binary, nên cùng một file đi vào gói của cả hai hệ điều hành). `ensureFsf('linux')` trên Windows tải thêm bản Linux cho gói build chéo. Thư mục `engines/` nằm trong `.gitignore`. File sai hash thì tải lại. Mỗi lần tải có giới hạn 120 giây.
 - `setup`, `check` và `e2e` tự tải khi thiếu; mất mạng thì chỉ cảnh báo (test FSF tự bỏ qua). `dist` thì **dừng** khi không có, vì bản đóng gói phải có đủ binary và giấy phép.
-- Máy không phải x86-64 (Linux ARM, Windows ARM): không có bản chính thức. Script báo lỗi rõ ràng; app chạy bình thường, chỉ không có bot `fsf`.
+- macOS và Android cũng không có bản chính thức: `scripts/lib/fsf-build.mjs` tự biên dịch ([packaging.md](packaging.md), mục "Fairy-Stockfish tự biên dịch").
+- Linux ARM, Windows ARM: không có bản nào. Script báo lỗi rõ ràng; app chạy bình thường, chỉ không có bot `fsf`.
 - Dùng binary khác: đặt biến môi trường `FOG_CHESS_FSF=<file>` (host, CLI, app khi dev và test Rust đều đọc). `FOG_CHESS_FSF_REQUIRED=1` làm test FSF fail thay vì bỏ qua khi không có binary (`check` tự đặt khi đã tải được).
 - Nâng phiên bản: đổi `FSF_VERSION` và các SHA-256 trong `scripts/lib/fsf.mjs`, rồi chạy `npm run check` (test so tập nước với core trên khoảng 3 500 thế) và `npm run e2e`. Trước khi đổi bản ghim có thể thử bản mới bằng `FOG_CHESS_FSF=<file> FOG_CHESS_FSF_REQUIRED=1 cargo test -p chess-fsf -p chess-pikafish`. Lần nâng 14 → 14.0.1 XQ (27/12/2026) phải đổi cách viết Vua (`kingType` → `king = k:W`) và một thế của test janggi. Các lỗi của bản 14 mà code đang né: `docs/rules/fsf.md`, mục "Lỗi của FSF 14 đã gặp".
 - Giấy phép GPL-3: FSF chạy là chương trình riêng; bản đóng gói kèm `Copying.txt` và `SOURCE.txt` cạnh binary. Xem `docs/rules/fsf.md`.
@@ -83,7 +90,7 @@ Quy tắc chọn phiên bản:
 
 - `npm run setup:pikafish` tải bản phát hành ghi trong `app/src/shared/pikafish.json` (khoảng 54 MB, kiểm SHA-256) rồi nhờ `chess-host --install-pikafish` giải nén vào `engines/pikafish/` (gitignore). Đã có file `.7z` thì thêm `-- --archive <file>`.
 - `setup`, `check`, `e2e` không tự tải nó và chạy bình thường khi thiếu. Có nó thì `check` đặt `FOG_CHESS_PIKAFISH_REQUIRED=1`, nên test của `chess-pikafish` không được tự bỏ qua.
-- **`dist` đưa nó vào bản đóng gói** (từ 27/12/2026, user yêu cầu): gói `.7z` được tải một lần vào `target/downloads/` (kiểm SHA-256 mỗi lần), chương trình của hệ điều hành đích vào `target/dist-stage/<win|linux>/pikafish/` cùng mạng và giấy phép. Không tải được thì `dist` **dừng**. Mạng nơ-ron cấm dùng thương mại: bán hay thu phí game thì phải bỏ nó khỏi gói; xem `docs/rules/pikafish.md`.
+- **`dist` đưa nó vào bản đóng gói** (từ 27/12/2026, user yêu cầu): gói `.7z` được tải một lần vào `target/downloads/` (kiểm SHA-256 mỗi lần), chương trình của hệ điều hành đích vào `target/dist-stage/<hệ>-<chip>/pikafish/` cùng mạng và giấy phép. Không tải được thì `dist` **dừng**. Mạng nơ-ron cấm dùng thương mại: bán hay thu phí game thì phải bỏ nó khỏi gói; xem `docs/rules/pikafish.md`.
 - Biến môi trường: `FOG_CHESS_PIKAFISH=<file>` (binary khác), `FOG_CHESS_PIKAFISH_DIR=<thư mục>` (chỗ app cài).
 - Nâng phiên bản: sửa `pikafish.json` (địa chỉ, dung lượng, SHA-256, dòng ghi nguồn), chạy `npm run setup:pikafish` rồi `npm run check`. Tên file trong gói có thể đổi giữa các bản: danh sách ở `crates/pikafish/src/install.rs`.
 
@@ -91,7 +98,7 @@ Quy tắc chọn phiên bản:
 
 - `npm run setup:stockfish` tải bản phát hành ghi trong `app/src/shared/stockfish.json` (Stockfish 19, gói `x86-64-universal` của hệ điều hành đang chạy, khoảng 81 MB, kiểm SHA-256) rồi nhờ `chess-host --install-stockfish` giải nén vào `engines/stockfish/` (gitignore; file chạy 103 MB). Đã có file `.zip` (Windows) hay `.tar.gz` (Linux) thì thêm `-- --archive <file>`.
 - `setup`, `check`, `e2e` không tự tải nó và chạy bình thường khi thiếu. Có nó thì `check` đặt `FOG_CHESS_STOCKFISH_REQUIRED=1`, nên test của `chess-stockfish` và `crates/host/tests/stockfish.rs` không được tự bỏ qua.
-- **`dist` đưa nó vào bản đóng gói** (từ 27/12/2026, user yêu cầu): gói của hệ điều hành đích được tải một lần vào `target/downloads/` (81 MB mỗi gói, kiểm SHA-256 mỗi lần), giải nén vào `target/dist-stage/<win|linux>/stockfish/` cùng giấy phép. Không tải được thì `dist` **dừng**. Hai engine làm mỗi bản đóng gói nặng thêm khoảng 120–126 MB (27/12/2026: bản Windows 235,2 MB, cài xong chiếm 570 MB; bản AppImage 248,0 MB; trước khi có hai engine là 114,0 và 121,6 MB). Bản Linux của hai engine là bản chính thức, liên kết động với glibc: Stockfish cần glibc 2.35 trở lên, Pikafish 2.38 trở lên (Ubuntu 24.04); máy cũ hơn thì bot đó không có và thẻ trong Cài đặt nói rõ. Muốn bỏ ra: `docs/rules/stockfish.md`.
+- **`dist` đưa nó vào bản đóng gói** (từ 27/12/2026, user yêu cầu): gói của hệ điều hành đích được tải một lần vào `target/downloads/` (81 MB mỗi gói, kiểm SHA-256 mỗi lần), giải nén vào `target/dist-stage/<hệ>-<chip>/stockfish/` cùng giấy phép. Không tải được thì `dist` **dừng**. Hai engine làm mỗi bản đóng gói nặng thêm khoảng 120–126 MB (27/12/2026: bản Windows 235,2 MB, cài xong chiếm 570 MB; bản AppImage 248,0 MB; trước khi có hai engine là 114,0 và 121,6 MB). Bản Linux của hai engine là bản chính thức, liên kết động với glibc: Stockfish cần glibc 2.35 trở lên, Pikafish 2.38 trở lên (Ubuntu 24.04); máy cũ hơn thì bot đó không có và thẻ trong Cài đặt nói rõ. Muốn bỏ ra: `docs/rules/stockfish.md`.
 - Biến môi trường: `FOG_CHESS_STOCKFISH=<file>` (binary khác), `FOG_CHESS_STOCKFISH_DIR=<thư mục>` (chỗ app cài).
 - Nâng phiên bản: sửa `stockfish.json` (tag, hai địa chỉ, dung lượng, SHA-256, dòng ghi nguồn), chạy `npm run setup:stockfish` rồi `npm run check`. Tên file trong gói nằm ở `WANTED` của `crates/stockfish/src/install.rs`; bản mới thêm luật gì cho FEN thì test so tập nước bắt được.
 - Giải nén dùng crate `flate2` (thuần Rust, backend `miniz_oxide`); bộ đọc zip và tar viết tay trong `install.rs`. Bản debug của ba crate đó được tối ưu (`[profile.dev.package.*]` trong `Cargo.toml`) để test cài không mất hàng chục giây.

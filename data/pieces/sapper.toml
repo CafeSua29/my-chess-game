@@ -6,6 +6,7 @@ symbol = "P"
 glyph = "Sa"
 value = 350
 family = "legion"
+traits = ["human", "soldier"]
 icon = "axe"
 approaches = true
 coordinates = true

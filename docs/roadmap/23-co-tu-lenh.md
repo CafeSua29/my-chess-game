@@ -19,7 +19,7 @@ Các nguồn không khớp nhau ở vài chỗ. **Thế ban đầu** lấy theo 
 
 ## Thiết kế
 
-Nguyên tắc: mọi thứ là **dữ liệu**, không viết riêng cho một quân. Luật đầy đủ: [rules/game.md](../rules/game.md#cờ-tư-lệnh).
+Nguyên tắc: mọi thứ là **dữ liệu**, không viết riêng cho một quân. Luật đầy đủ: [rules/game.md](../rules/commander.md#cờ-tư-lệnh).
 
 | Field | Ở đâu | Luật |
 |---|---|---|
@@ -46,7 +46,7 @@ Mỗi luật có test hành vi; hai thế chỉ khác nhau ở phần bị che c
 
 - 21 quân họ `commander`: 11 quân gốc và 10 quân anh hùng; ô `sea`, `ground`; biến thể `commander-chess`, `commander-fog`.
 - Core: `corps.rs`, lượt đổ quân (`Pending.deploy`), FEN và ký hiệu của nhóm quân. Host: danh sách nước (`NT`, `x`, `_`, `&`, `†`, `^`), lưu ván giữa lượt, phòng online.
-- Bot: cả ba bot chơi được hai biến thể; `alphabeta` hiểu quân được chở, lượt đổ quân, và trong sương nhớ nhóm quân, đoán khẩu súng vừa bắn rơi máy bay của nó. Số đo: [rules/bots.md](../rules/bots.md#cờ-tư-lệnh-roadmap-23).
+- Bot: cả ba bot chơi được hai biến thể; `alphabeta` hiểu quân được chở, lượt đổ quân, và trong sương nhớ nhóm quân, đoán khẩu súng vừa bắn rơi máy bay của nó. Số đo: [rules/bots.md](../rules/bots-measured.md#cờ-tư-lệnh-roadmap-23).
 - Giao diện: đĩa quân có hình binh chủng, quân được chở là đĩa nhỏ, dấu ngắm ở ô chỉ bắn được, hộp "Quân nào đi?", nút "Dừng lượt" khi đổ quân, chữ cho mọi luật (vi, en), mục trong Hướng dẫn, biển, bờ biển, sông có ngầm.
 - Sửa kèm theo: vạch sông (cả cờ tướng) không còn mất ở ô được tô sáng; quân nhảy tới mọi ô trong tầm được tả gọn ("Đi tối đa 4 ô theo mọi hướng, vượt qua mọi quân"); kịch bản e2e "mất quân trong sương" dùng seed cố định vì trước đó hỏng ngẫu nhiên 14/400 lần.
 

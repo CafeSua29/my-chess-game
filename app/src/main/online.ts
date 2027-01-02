@@ -2,9 +2,8 @@
 // chess-host with their `peer` number set here, never by the guest, and the host's lines for a
 // peer go back to that peer only. Joining: the game window's requests go to the room and its
 // replies and events come back. The network itself runs in the hidden network window.
-import crypto from 'node:crypto';
 import type { AppEvent, NetCommand, NetConfig, NetMessage, OnlineCommand, OnlineReply } from '../shared/online';
-import type { Event, Request, Response } from '../shared/protocol';
+import type { Event, Request, Response } from '../shared/protocol/index';
 import { normalizeRoomCode, roomCodeFromBytes } from '../shared/room-code';
 import { type TurnServer, isTurnServer, turnUrls } from '../shared/turn';
 import type { HostClient } from './host';
@@ -30,7 +29,7 @@ const MAX_LADDER_LINE = 1000;
 const CLOSE_DELAY_MS = 400;
 
 /** Where to signal and which STUN servers to use; tests point both at the local machine. */
-export function netConfig(env: NodeJS.ProcessEnv = process.env): NetConfig {
+export function netConfig(env: Record<string, string | undefined>): NetConfig {
   const list = (value: string | undefined, fallback: string[]): string[] => {
     if (value === undefined) return fallback;
     if (value.trim() === 'none') return [];
@@ -45,7 +44,9 @@ export function netConfig(env: NodeJS.ProcessEnv = process.env): NetConfig {
 export function isOnlineCommand(value: unknown): value is OnlineCommand {
   if (typeof value !== 'object' || value === null) return false;
   const command = value as Record<string, unknown>;
-  const turn = (command.turn === undefined || isTurnServer(command.turn)) && (command.match === undefined || typeof command.match === 'string');
+  const turn =
+    (command.turn === undefined || isTurnServer(command.turn)) &&
+    (command.match === undefined || typeof command.match === 'string');
   switch (command.type) {
     case 'leave':
     case 'call-off':
@@ -110,7 +111,10 @@ export class Online {
   private role: 'none' | 'host' | 'guest' = 'none';
   private waiting: Waiting | null = null;
   private readonly peers = new Set<number>();
-  private readonly remote = new Map<number, { resolve: (res: Response) => void; timer: ReturnType<typeof setTimeout> }>();
+  private readonly remote = new Map<
+    number,
+    { resolve: (res: Response) => void; timer: ReturnType<typeof setTimeout> }
+  >();
   private nextRemoteId = 1;
   /** The guest's connection to the room is up. */
   private connected = false;
@@ -194,7 +198,10 @@ export class Online {
         this.settle('joined', { ok: true, via: message.via });
         break;
       case 'turn-checked':
-        this.settle('turn-checked', message.ok ? { ok: true } : { ok: false, message: message.message ?? 'the TURN server did not answer' });
+        this.settle(
+          'turn-checked',
+          message.ok ? { ok: true } : { ok: false, message: message.message ?? 'the TURN server did not answer' },
+        );
         break;
       case 'failed':
         if (this.waiting && this.waiting.expect !== 'turn-checked') {
@@ -241,7 +248,11 @@ export class Online {
   }
 
   private configFor(turn: TurnServer | undefined): NetConfig {
-    return { ...this.config(), ...(turn ? { turn: turnConfig(turn) } : {}), ...(this.rated?.agreed.match.hidden ? { hide: true } : {}) };
+    return {
+      ...this.config(),
+      ...(turn ? { turn: turnConfig(turn) } : {}),
+      ...(this.rated?.agreed.match.hidden ? { hide: true } : {}),
+    };
   }
 
   /** Makes the room the one of the rated game of `match`. Returns false when there is no such game. */
@@ -270,15 +281,19 @@ export class Online {
   /** Asks the server for an address without touching a room. One thing at a time. */
   private async checkTurn(turn: TurnServer): Promise<OnlineReply> {
     if (this.waiting) return { ok: false, message: 'busy' };
-    return this.wait('turn-checked', TURN_CHECK_TIMEOUT_MS, () => this.net.send({ type: 'check-turn', turn: turnConfig(turn) }));
+    return this.wait('turn-checked', TURN_CHECK_TIMEOUT_MS, () =>
+      this.net.send({ type: 'check-turn', turn: turnConfig(turn) }),
+    );
   }
 
   private async startHosting(turn?: TurnServer, match?: string): Promise<OnlineReply> {
     this.leave();
     if (!this.rate(match, 'host')) return { ok: false, message: 'no such match' };
-    const code = roomCodeFromBytes(crypto.randomBytes(6));
+    const code = roomCodeFromBytes(crypto.getRandomValues(new Uint8Array(6)));
     this.role = 'host';
-    const reply = await this.wait('listening', LISTEN_TIMEOUT_MS, () => this.net.send({ type: 'host', code, config: this.configFor(turn) }));
+    const reply = await this.wait('listening', LISTEN_TIMEOUT_MS, () =>
+      this.net.send({ type: 'host', code, config: this.configFor(turn) }),
+    );
     if (!reply.ok) {
       this.role = 'none';
       this.net.send({ type: 'close' });
@@ -295,7 +310,9 @@ export class Online {
     this.leave();
     if (!this.rate(match, 'guest')) return { ok: false, message: 'no such match' };
     this.role = 'guest';
-    const reply = await this.wait('joined', JOIN_TIMEOUT_MS, () => this.net.send({ type: 'join', code, config: this.configFor(turn) }));
+    const reply = await this.wait('joined', JOIN_TIMEOUT_MS, () =>
+      this.net.send({ type: 'join', code, config: this.configFor(turn) }),
+    );
     if (!reply.ok) {
       this.role = 'none';
       this.net.send({ type: 'close' });

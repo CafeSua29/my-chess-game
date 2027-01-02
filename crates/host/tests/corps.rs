@@ -101,8 +101,11 @@ fn catalog_with(name: &str, file: &str, text: &str) -> Catalog {
     for entry in std::fs::read_dir(&shipped).expect("the shipped data").flatten() {
         let to = dir.join(entry.file_name());
         std::fs::create_dir_all(&to).expect("a folder of the test");
+        // Only what the catalog reads: the games shipped with the app lie a folder deeper.
         for data in std::fs::read_dir(entry.path()).expect("a data folder").flatten() {
-            std::fs::copy(data.path(), to.join(data.file_name())).expect("a copy of a data file");
+            if data.path().is_file() {
+                std::fs::copy(data.path(), to.join(data.file_name())).expect("a copy of a data file");
+            }
         }
     }
     std::fs::write(dir.join("variants").join(file), text).expect("the file of the test");

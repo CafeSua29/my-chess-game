@@ -6,7 +6,8 @@ symbol = "S"
 glyph = "Sj"
 value = 300
 family = "arcane"
-icon = "crab"
+traits = ["beast", "ranger"]
+icon = "scorpion"
 
 [[moves]]
 kind = "leap"

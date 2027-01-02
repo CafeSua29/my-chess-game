@@ -5,6 +5,7 @@ symbol = "K"
 glyph = "Sh"
 value = 0
 family = "historic"
+traits = ["human", "leader"]
 icon = "crown"
 royal = true
 

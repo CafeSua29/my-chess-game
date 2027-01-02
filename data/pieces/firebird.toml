@@ -5,7 +5,8 @@ symbol = "B"
 glyph = "Fb"
 value = 500
 family = "rogue"
-icon = "bird"
+traits = ["avian", "mage"]
+icon = "firebird"
 respawns = true
 
 [[moves]]

@@ -5,6 +5,7 @@ symbol = "R"
 glyph = "Rk"
 value = 500
 family = "historic"
+traits = ["construct", "rider"]
 icon = "tower"
 
 [[moves]]

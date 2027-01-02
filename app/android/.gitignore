@@ -1,0 +1,14 @@
+.gradle/
+build/
+.cxx/
+.idea/
+*.iml
+local.properties
+# The key releases are signed with.
+keystore.properties
+*.jks
+*.keystore
+# Written by "cap sync" (scripts/lib/android.mjs).
+capacitor-cordova-android-plugins/
+app/src/main/assets/
+app/src/main/res/xml/config.xml

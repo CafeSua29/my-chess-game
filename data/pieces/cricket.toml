@@ -6,6 +6,7 @@ symbol = "C"
 glyph = "Cr"
 value = 300
 family = "legion"
+traits = ["beast", "assassin"]
 icon = "grasshopper"
 
 [[moves]]

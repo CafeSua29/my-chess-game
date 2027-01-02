@@ -5,6 +5,7 @@ symbol = "H"
 glyph = "雉"
 value = 120
 family = "shogi"
+traits = ["avian", "soldier"]
 
 [[moves]]
 kind = "leap"

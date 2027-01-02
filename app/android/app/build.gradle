@@ -1,0 +1,71 @@
+import groovy.json.JsonSlurper
+
+apply plugin: 'com.android.application'
+
+// One version for the app on every system.
+def appVersion = new JsonSlurper().parse(file('../../package.json')).version
+def numbers = appVersion.tokenize('.')*.toInteger()
+
+// chess-host, the engines, the data and the licences: scripts/lib/apk.mjs puts them there.
+def stage = file('../../../target/dist-stage/android')
+
+// The key a release is signed with (docs/dev/packaging.md); without one the key for tests of this
+// computer signs it, and the file can still be installed by hand.
+def keyFile = rootProject.file('keystore.properties')
+def signing = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { signing.load(it) }
+
+android {
+    namespace = "com.fogchess.app"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.fogchess.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode numbers[0] * 10000 + numbers[1] * 100 + numbers[2]
+        versionName appVersion
+        ndk {
+            // Every phone of the last years, and Android on a computer.
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+    }
+    sourceSets {
+        main {
+            jniLibs.srcDirs = [new File(stage, 'lib')]
+            assets.srcDirs = ['src/main/assets', new File(stage, 'assets')]
+        }
+    }
+    packagingOptions {
+        jniLibs {
+            // Unpacked when the app is installed: Android starts programs from files only.
+            useLegacyPackaging = true
+            // They go in as they are: programs under the names of libraries, two of them of others.
+            keepDebugSymbols += '**/*.so'
+        }
+    }
+    signingConfigs {
+        if (keyFile.exists()) {
+            release {
+                storeFile rootProject.file(signing.storeFile)
+                storePassword signing.storePassword
+                keyAlias signing.keyAlias
+                keyPassword signing.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig = keyFile.exists() ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

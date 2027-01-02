@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { startBroker } from './broker.mjs';
-import { launchApp, outDir, rerunUnderXvfb } from './launch.mjs';
+import { launchApp, openPage, outDir, rerunUnderXvfb } from './launch.mjs';
 
 const TIMEOUT_MS = 400_000;
 const PUBLIC = process.argv.includes('--public');
@@ -35,7 +35,10 @@ async function run() {
     if (name.startsWith('ladder-')) fs.rmSync(path.join(outDir, name), { recursive: true, force: true });
   }
   const brokers = PUBLIC ? [] : [await startBroker(0, { keeps: true }), await startBroker()];
-  const env = { FOG_CHESS_ICE: 'none', ...(PUBLIC ? {} : { FOG_CHESS_SIGNAL_URLS: brokers.map((broker) => broker.url).join(',') }) };
+  const env = {
+    FOG_CHESS_ICE: 'none',
+    ...(PUBLIC ? {} : { FOG_CHESS_SIGNAL_URLS: brokers.map((broker) => broker.url).join(',') }),
+  };
   const apps = new Map();
   const errors = [];
   /** Starts the copy with the profile `name`; its console errors are collected. */
@@ -47,7 +50,7 @@ async function run() {
       if (message.type() === 'error') errors.push(`${name}: ${message.text()}`);
     });
     page.on('pageerror', (error) => errors.push(`${name}: ${error}`));
-    await page.waitForSelector('[data-menu="ladder"]', { timeout: 30_000 });
+    await page.waitForSelector('[data-menu="games"]', { timeout: 30_000 });
     return page;
   };
   let timer;
@@ -62,7 +65,10 @@ async function run() {
       const page = await app.electron.firstWindow().catch(() => null);
       if (!page) continue;
       await page.screenshot({ path: path.join(outDir, `ladder-failed-${name}.png`) }).catch(() => {});
-      const shown = await page.locator('.error, .notice').allTextContents().catch(() => []);
+      const shown = await page
+        .locator('.error, .notice')
+        .allTextContents()
+        .catch(() => []);
       if (shown.length > 0) console.error(`${name}: ${shown.join(' | ')}`);
     }
     throw error;
@@ -81,10 +87,13 @@ async function move(page, from, to) {
   await page.waitForSelector(`[data-square="${to}"].last-mine`, { timeout: 20_000 });
 }
 
-const plies = (page, count) => page.waitForFunction((wanted) => document.querySelectorAll('.move-list .move').length === wanted, count, { timeout: 20_000 });
+const plies = (page, count) =>
+  page.waitForFunction((wanted) => document.querySelectorAll('.move-list .move').length === wanted, count, {
+    timeout: 20_000,
+  });
 
 async function createAccount(page, name) {
-  await page.click('[data-menu="ladder"]');
+  await openPage(page, 'ladder');
   await page.fill('input[name="account-name"]', name);
   await page.click('button.create-account');
   await page.waitForSelector('[data-search="idle"]');
@@ -93,7 +102,8 @@ async function createAccount(page, name) {
 
 /** Waits until both sit at the board of a new game; returns who has which colour, and who hosts. */
 async function paired(first, second) {
-  for (const page of [first, second]) await page.waitForSelector('.board[data-variant="standard"] [data-square="e2"]', { timeout: 90_000 });
+  for (const page of [first, second])
+    await page.waitForSelector('.board[data-variant="standard"] [data-square="e2"]', { timeout: 90_000 });
   const topLeft = await first.locator('.board .square').first().getAttribute('data-square');
   const [white, black] = topLeft === 'a8' ? [first, second] : [second, first];
   const relayed = await first.locator('[data-via="relay"]').count();
@@ -113,15 +123,18 @@ async function scenario({ launch, apps, brokers }) {
   await an.click('.pick:has(input[value="xiangqi"])');
   await an.click('button.find-game');
   await an.waitForSelector('[data-search="looking"][data-brokers="2"]', { timeout: 30_000 });
-  await an.waitForSelector('[data-nav="ladder"] [data-searching]');
+  await an.waitForSelector('[data-nav="games"] [data-searching]');
   await shot(an, 'ladder-01-searching.png');
   await binh.click('button.find-game');
   let game = await paired(an, binh);
-  check((await game.guest.locator('[data-via="relay"]').count()) === 1, 'strangers should reach each other through the relay');
+  check(
+    (await game.guest.locator('[data-via="relay"]').count()) === 1,
+    'strangers should reach each other through the relay',
+  );
   for (const page of [an, binh]) {
     await page.waitForSelector('.room-rated');
     check((await page.locator('.ask-takeback').count()) === 0, 'no move is taken back in a rated game');
-    check((await page.locator('.room-code-box, .watchers').count()) === 0, 'the room of a rated game is nobody else\'s');
+    check((await page.locator('.room-code-box, .watchers').count()) === 0, "the room of a rated game is nobody else's");
   }
   step('both were paired for standard chess, 10+5, through the relay');
 
@@ -137,7 +150,10 @@ async function scenario({ launch, apps, brokers }) {
   await game.white.waitForSelector('.ladder-result[data-counted="loss"]', { timeout: 20_000 });
   const [up, down] = [await ratingAfter(game.black), await ratingAfter(game.white)];
   check(up > 1300 && up - 1200 === 1200 - down, `ratings after the mate: ${up} and ${down}`);
-  check((await game.black.locator('.end-rating').textContent()).includes(String(up)), 'the dialog should tell the new rating');
+  check(
+    (await game.black.locator('.end-rating').textContent()).includes(String(up)),
+    'the dialog should tell the new rating',
+  );
   check((await game.black.locator('.rematch, .end-rematch').count()) === 0, 'a rated game has no rematch');
   step(`Black mated: ratings ${up} and ${down}`);
   await shot(game.black, 'ladder-03-won.png');
@@ -157,23 +173,37 @@ async function scenario({ launch, apps, brokers }) {
   step('the one who left the second game lost it');
 
   // The page of ratings, and the leaderboard as a stranger sees it.
-  await game.black.click('[data-nav="ladder"]');
+  await openPage(game.black, 'ladder');
+  await game.black.click('[data-ladder-tab="games"]');
   await game.black.waitForSelector('.past-games[data-past="2"]');
-  await game.black.waitForSelector('.leaderboard[data-board-entries="2"]', { timeout: 30_000 });
   await game.black.waitForSelector('.seasons tr[data-season-row$=" standard"]');
-  await game.black.locator('.leaderboard').scrollIntoViewIfNeeded();
   await shot(game.black, 'ladder-04-page.png');
   // A row of the games stays one line, with its buttons and the rating at the end.
   const pastRows = await game.black.locator('.past-games .history li').evaluateAll((all) =>
     all.map((row) => {
-      const [text, rating] = ['.history-text', '.past-rating'].map((part) => row.querySelector(part).getBoundingClientRect());
-      return { buttons: row.querySelectorAll('button').length, inLine: rating.left >= text.right && rating.top < text.bottom && rating.bottom > text.top };
+      const [text, rating] = ['.history-text', '.past-rating'].map((part) =>
+        row.querySelector(part).getBoundingClientRect(),
+      );
+      return {
+        buttons: row.querySelectorAll('button').length,
+        inLine: rating.left >= text.right && rating.top < text.bottom && rating.bottom > text.top,
+      };
     }),
   );
-  check(pastRows.some((row) => row.buttons > 0) && pastRows.every((row) => row.inLine), `the past games keep to one line each: ${JSON.stringify(pastRows)}`);
-  const rows = async (page, attribute) => page.locator('.leaderboard [data-player]').evaluateAll((all, name) => all.map((row) => row.getAttribute(name)), attribute);
+  check(
+    pastRows.some((row) => row.buttons > 0) && pastRows.every((row) => row.inLine),
+    `the past games keep to one line each: ${JSON.stringify(pastRows)}`,
+  );
+  await game.black.click('[data-ladder-tab="board"]');
+  await game.black.waitForSelector('.leaderboard[data-board-entries="2"]', { timeout: 30_000 });
+  await shot(game.black, 'ladder-04b-board.png');
+  const rows = async (page, attribute) =>
+    page
+      .locator('.leaderboard [data-player]')
+      .evaluateAll((all, name) => all.map((row) => row.getAttribute(name)), attribute);
   // A broker first hands out the card the other one left after the first game; the new one follows.
-  for (const tag of [tagOfAn, tagOfBinh]) await game.black.waitForSelector(`.leaderboard [data-player="${tag}"][data-games="2"]`, { timeout: 30_000 });
+  for (const tag of [tagOfAn, tagOfBinh])
+    await game.black.waitForSelector(`.leaderboard [data-player="${tag}"][data-games="2"]`, { timeout: 30_000 });
   check((await rows(game.black, 'data-games')).join() === '2,2', 'both played two games this season');
   await game.black.click('[data-span="last"]');
   await game.black.waitForSelector('.leaderboard[data-board-span="last"][data-board-entries="0"] .board-note');
@@ -182,7 +212,7 @@ async function scenario({ launch, apps, brokers }) {
   await game.black.click('[data-span="now"]');
   step('the season: two games each, and nobody on the board of the last one');
   const chi = await launch('chi');
-  await chi.click('[data-menu="ladder"]');
+  await openPage(chi, 'ladder');
   await chi.waitForSelector(`[data-player="${tagOfAn}"]`, { timeout: 30_000 });
   await chi.waitForSelector(`[data-player="${tagOfBinh}"]`, { timeout: 30_000 });
   await shot(chi, 'ladder-05-leaderboard.png');
@@ -190,10 +220,11 @@ async function scenario({ launch, apps, brokers }) {
 
   // Every broker is gone for a moment in the middle of a game: it goes on.
   await game.white.click('button.leave-room');
-  for (const page of [an, binh]) await page.click('[data-nav="ladder"]');
+  for (const page of [an, binh]) await openPage(page, 'ladder');
 
   // An asks Bình, who does not want to.
   const challenge = async (page, tag, tempo, picture) => {
+    await page.click('[data-ladder-tab="board"]');
     await page.click(`[data-player="${tag}"] .challenge-player`, { timeout: 40_000 });
     await page.waitForSelector(`[data-player="${tag}"] [data-tempo="${tempo}"]`);
     if (picture) await shot(page, picture);
@@ -212,6 +243,7 @@ async function scenario({ launch, apps, brokers }) {
 
   // Friends (roadmap 46): An puts Bình on the list by the code, Bình does the same, and An asks Bình
   // into a room in which An plays without the queen.
+  for (const page of [an, binh]) await page.click('[data-ladder-tab="friends"]');
   const code = await binh.locator('input[name="own-friend-code"]').inputValue();
   check(code.startsWith('Bình@'), `friend code: ${code}`);
   await an.fill('input[name="friend-code"]', 'Bình@xyz');
@@ -221,14 +253,12 @@ async function scenario({ launch, apps, brokers }) {
   await an.click('.add-friend-code');
   await an.waitForSelector(`[data-friend="${tagOfBinh}"] [data-here="yes"]`, { timeout: 30_000 });
   await binh.waitForSelector(`[data-greeting="${tagOfAn}"]`, { timeout: 20_000 });
-  await binh.locator('.friends').scrollIntoViewIfNeeded();
   await shot(binh, 'ladder-11-greeting.png');
   await binh.click('.add-back');
   await binh.waitForSelector(`[data-friend="${tagOfAn}"]`);
   check((await binh.locator('[data-greeting]').count()) === 0, 'who is a friend greets no more');
-  await an.locator('.friends').scrollIntoViewIfNeeded();
   await shot(an, 'ladder-12-friends.png');
-  await an.click('[data-nav="online"]');
+  await openPage(an, 'online');
   await an.click('.online button[data-army="preset"]');
   await an.selectOption('select[name="online-variant"]', 'standard');
   await an.click('.online button[data-color="White"]');
@@ -245,9 +275,12 @@ async function scenario({ launch, apps, brokers }) {
   await binh.waitForSelector(`[data-room-invite="${tagOfAn}"]`);
   await shot(binh, 'ladder-15-invited.png');
   await binh.click('.accept-invite');
-  for (const page of [an, binh]) await page.waitForSelector('.board[data-variant="standard"]:visible', { timeout: 60_000 });
+  for (const page of [an, binh])
+    await page.waitForSelector('.board[data-variant="standard"]:visible', { timeout: 60_000 });
   for (const page of [an, binh]) {
-    const queens = await page.evaluate(() => ['d1', 'd8'].map((square) => document.querySelector(`.stage [data-square="${square}"] .piece`) !== null));
+    const queens = await page.evaluate(() =>
+      ['d1', 'd8'].map((square) => document.querySelector(`.stage [data-square="${square}"] .piece`) !== null),
+    );
     check(queens.join() === 'false,true', `odds: the queens of White and Black: ${queens}`);
     check((await page.locator('[data-clock="White"]').textContent()) === '5:00', 'odds: White has half the time');
     check((await page.locator('.room-odds[data-odds="creator"]').count()) === 1, 'odds: the room says who gives what');
@@ -255,7 +288,7 @@ async function scenario({ launch, apps, brokers }) {
   await shot(binh, 'ladder-16-friends-play.png');
   await binh.click('button.leave-room');
   await an.click('button.leave-room');
-  for (const page of [an, binh]) await page.click('[data-nav="ladder"]');
+  for (const page of [an, binh]) await openPage(page, 'ladder');
   step('An and Bình are friends: asked into a room, An plays without the queen and with half the time');
 
   // Then the other way round; An takes challenges on every page.
@@ -290,10 +323,14 @@ async function scenario({ launch, apps, brokers }) {
   const tag = leaver === 'an' ? tagOfAn : tagOfBinh;
   await apps.get(leaver).close();
   const back = await launch(leaver);
-  await back.click('[data-menu="ladder"]');
+  await openPage(back, 'ladder');
   await back.waitForSelector('.ladder-left', { timeout: 20_000 });
+  await back.click('[data-ladder-tab="games"]');
   check((await back.locator('.past-games').getAttribute('data-past')) === '3', 'the game that was left counts');
-  check((await back.locator('.club-page.ladder').getAttribute('data-ladder-account')) === tag, 'the same account after a restart');
+  check(
+    (await back.locator('.club-page.ladder').getAttribute('data-ladder-account')) === tag,
+    'the same account after a restart',
+  );
   await shot(back, 'ladder-06-left.png');
   await (game.guest === an ? binh : an).waitForSelector('.notice.warning', { timeout: 60_000 });
   step('closing the app during a rated game lost it');
@@ -313,14 +350,16 @@ async function scenario({ launch, apps, brokers }) {
   await chi.fill('input[name="restore-password"]', 'bí mật 123');
   await chi.click('button.restore');
   await chi.waitForSelector(`.club-page.ladder[data-ladder-account="${tag}"]`, { timeout: 20_000 });
+  await chi.click('[data-ladder-tab="games"]');
   await chi.waitForSelector('.past-games[data-past="3"]');
+  await chi.click('[data-ladder-tab="board"]');
   step('the backup brought the account and its games to another copy');
 
   // Both leave the leaderboard (also so that nothing of this test stays on the public brokers).
   const stayed = leaver === 'an' ? binh : an;
   const tagOfStayed = leaver === 'an' ? tagOfBinh : tagOfAn;
   await chi.waitForSelector(`[data-player="${tagOfStayed}"]`, { timeout: 30_000 });
-  await stayed.click('[data-nav="ladder"]');
+  await openPage(stayed, 'ladder');
   await stayed.click('button.manage-account');
   await stayed.uncheck('input[name="account-listed"]');
   await chi.waitForSelector(`[data-player="${tagOfStayed}"]`, { state: 'detached', timeout: 30_000 });

@@ -6,6 +6,7 @@ symbol = "J"
 glyph = "Je"
 value = 350
 family = "original"
+traits = ["fae", "assassin"]
 icon = "jester"
 copies = "last_enemy_mover"
 

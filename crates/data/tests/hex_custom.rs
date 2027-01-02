@@ -264,10 +264,10 @@ fn hexagonal_chess_for_two_is_won_by_checkmate() {
             .expect("the mode goes")
             .win
     };
-    for mode in ["classic", "custom", "eastern", "terrain", "checks", "drops"] {
+    for mode in ["classic", "custom", "eastern", "terrain", "checks", "drops", "ambush"] {
         assert_eq!(win(mode, "hex-11", false), WinCondition::Checkmate, "{mode}");
     }
-    for mode in ["fog", "ambush", "arcane"] {
+    for mode in ["fog", "arcane"] {
         assert_eq!(win(mode, "hex-11", false), WinCondition::CaptureRoyal, "{mode}");
     }
     assert_eq!(win("classic", "hex-11", true), WinCondition::CaptureRoyal);

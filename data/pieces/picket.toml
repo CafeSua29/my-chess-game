@@ -6,6 +6,7 @@ glyph = "Pk"
 value = 300
 cost = 170
 family = "historic"
+traits = ["human", "ranger"]
 icon = "mitre"
 
 [[moves]]

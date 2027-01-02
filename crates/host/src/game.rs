@@ -8,9 +8,10 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::time::Duration;
 
+use chess_brain::position::PositionError;
 use chess_brain::search::Limits;
 use chess_brain::seer::Seer;
-use chess_brain::{AlphaBetaBrain, Brain, Call, partner};
+use chess_brain::{AlphaBetaBrain, Brain, Call, lookout, partner, without_items};
 use chess_core::{
     ARRANGE_ACTION, COLORS, Color, GameState, Move, Obstacle, Outcome, PlayerView, Square, Variant, WinReason,
     revealed_view, view_for, watched_view,
@@ -22,7 +23,7 @@ use crate::engines::Engines;
 use crate::notation::{Step, describe};
 use crate::protocol::{
     MoveRecord, OfferInfo, PartnerCall, PartnerCalls, PlayerInfo, Response, SandboxView, Snapshot, TimeControl,
-    TurnAnalysis, WrittenMove,
+    TurnAnalysis, TurnMark, Verdict, WrittenMove,
 };
 use crate::series::Series;
 
@@ -30,6 +31,11 @@ use crate::series::Series;
 fn traditional(steps: &[Step]) -> Option<String> {
     let steps: Option<Vec<&str>> = steps.iter().map(|step| step.traditional.as_deref()).collect();
     steps.filter(|steps| !steps.is_empty()).map(|steps| steps.join(" → "))
+}
+
+/// The error of a view the host made itself and could not read back: never expected.
+fn unreadable(error: PositionError) -> String {
+    format!("the view cannot be read: {error:?}")
 }
 
 /// Who plays one side.
@@ -63,6 +69,18 @@ struct Turn {
     open: bool,
     /// How many entries the log had once this turn (so far) was played.
     log_end: usize,
+}
+
+/// A turn as the analysis weighs it: the log around it, and the scores for who played it.
+struct Weighed {
+    begin: usize,
+    end: usize,
+    color: Color,
+    before: i32,
+    after: i32,
+    /// The move the analyst prefers at its start.
+    best: Option<Move>,
+    verdict: Verdict,
 }
 
 /// One thing that happened in a game. Going through the log from the start gives the game again;
@@ -269,6 +287,26 @@ impl Match {
             return None;
         }
         self.state.obstacle(&self.variant, from, to)
+    }
+
+    /// Roadmap 64: the squares the enemy pieces `color` sees attack, or with `of` where the piece
+    /// in sight there can go. From `color`'s view alone, so the fog gives nothing away.
+    pub fn threats(&self, color: Color, of: Option<Square>) -> Result<Vec<Square>, String> {
+        let view = self.view(color);
+        match of {
+            Some(from) => lookout::reach(&self.variant, &view, from),
+            None => lookout::threats(&self.variant, &view),
+        }
+        .map_err(unreadable)
+    }
+
+    /// Roadmap 64: what `mv` would show, hide and put at risk, from `color`'s view alone.
+    pub fn foresee(&self, color: Color, mv: &Move) -> Result<lookout::Foresight, String> {
+        let view = self.view(color);
+        if !view.legal_moves.contains(mv) {
+            return Err(format!("{mv} is not a move {color:?} can play now"));
+        }
+        lookout::foresee(&self.variant, &view, mv).map_err(unreadable)
     }
 
     /// The position the game started from, which is no secret.
@@ -627,7 +665,12 @@ impl Match {
                     if let Some(call) = &call {
                         brain.hear(call);
                     }
-                    brain.choose_move(&self.variant, &view)
+                    // No bot knows what an item is good for, but the one that carries some (roadmap 57).
+                    if brain.uses_items() {
+                        brain.choose_move(&self.variant, &view)
+                    } else {
+                        brain.choose_move(&self.variant, &without_items(&view))
+                    }
                 }
                 Mind::Seer(seer) => seer.choose_move(&self.variant, &self.state),
             };
@@ -665,6 +708,7 @@ impl Match {
         {
             let view = view_for(&self.variant, &self.state, color);
             let view = with_earlier(view, self.series.as_ref());
+            let view = if brain.uses_items() { view } else { without_items(&view) };
             brain.observe(&self.variant, &view, mv);
         }
         if self.is_over() {
@@ -940,6 +984,26 @@ impl Match {
         })
     }
 
+    /// Roadmap 64: the position after `turn` turns as `eyes` saw it then, for `asker` (nobody: a
+    /// watcher). Only once the game is over, when nothing is hidden any more. What `eyes` carried
+    /// stays theirs to know.
+    pub fn position_through(&mut self, eyes: Color, asker: Option<Color>, turn: u32) -> Result<PlayerView, String> {
+        if !self.is_over() {
+            return Err("what another player saw opens once the game is over".to_string());
+        }
+        if !self.variant.plays(eyes) {
+            return Err(format!("nobody plays {eyes:?} in this game"));
+        }
+        let state = self.state_at_turn(turn, self.turns.len())?;
+        let mut view = view_for(&self.variant, &state, eyes);
+        view.legal_moves.clear();
+        view.continuation = None;
+        if asker != Some(eyes) {
+            view.items.clear();
+        }
+        Ok(view)
+    }
+
     /// The game after `turn` of the `listed` turns somebody is shown.
     fn state_at_turn(&mut self, turn: u32, listed: usize) -> Result<GameState, String> {
         let turn = usize::try_from(turn).unwrap_or(usize::MAX);
@@ -971,8 +1035,9 @@ impl Match {
         for entry in &self.log {
             if let Entry::Move(mv) = entry
                 && state.to_move == color
+                && !mv.is_use()
             {
-                brain.observe(&self.variant, &self.seen(&state, color), mv);
+                brain.observe(&self.variant, &without_items(&self.seen(&state, color)), mv);
             }
             if entry.apply(&self.variant, &mut state).is_err() {
                 break;
@@ -981,7 +1046,7 @@ impl Match {
         if let Some(partner) = self.variant.partner(color) {
             brain.hear(&self.calls[partner.index()]);
         }
-        let view = self.view(color);
+        let view = without_items(&self.view(color));
         // Against several opponents the bot's score is no chance to win, and nothing to compare by.
         // A player of a team has one, at their own table.
         let two = self.variant.players().len() == 2 || self.variant.teams;
@@ -1063,6 +1128,60 @@ impl Match {
         worth
     }
 
+    /// Turn `turn` (1 for the first) as the analysis weighs it.
+    fn weighed(&mut self, turn: usize) -> Weighed {
+        let (mut begin, end) = self.turn_bounds(turn);
+        let color = self.turns[turn - 1].color;
+        // With more than two players somebody may have left just before the turn.
+        while begin + 1 < end && !matches!(self.log[begin], Entry::Move(_)) {
+            begin += 1;
+        }
+        let (score, best, to_move) = self.judged_at(begin);
+        let before = analysis::score_for(score, to_move, color);
+        let after = if self.variant.players().len() > 2 {
+            self.worth_played(end)
+        } else {
+            let (after_score, _, after_to_move) = self.judged_at(end);
+            analysis::score_for(after_score, after_to_move, color)
+        };
+        let best_played = match (&best, &self.log[begin]) {
+            (Some(best), Entry::Move(played)) => best == played,
+            _ => false,
+        };
+        Weighed {
+            begin,
+            end,
+            color,
+            before,
+            after,
+            best,
+            verdict: analysis::verdict(before, after, best_played),
+        }
+    }
+
+    /// Roadmap 65: what stands out about turn `turn`, played at `state`: in a game of two, where the
+    /// turn was one move.
+    fn mark(&mut self, turn: usize, weighed: &Weighed, state: &GameState) -> Option<TurnMark> {
+        if self.variant.players().len() != 2 || weighed.end != weighed.begin + 1 {
+            return None;
+        }
+        let Entry::Move(played) = &self.log[weighed.begin] else {
+            return None;
+        };
+        if weighed.verdict == Verdict::Best {
+            let obvious =
+                weighed.begin > 0 && matches!(&self.log[weighed.begin - 1], Entry::Move(last) if last.to == played.to);
+            let scores = (weighed.before, weighed.after);
+            return analysis::mark_of_best(&mut self.analyst, (&self.variant, state), played, scores, obvious);
+        }
+        if turn < 2 {
+            return None;
+        }
+        let earlier = self.weighed(turn - 1);
+        let offered = earlier.color != weighed.color && matches!(earlier.verdict, Verdict::Mistake | Verdict::Blunder);
+        (offered && analysis::lets_go(-earlier.before, weighed.before, weighed.after)).then_some(TurnMark::Miss)
+    }
+
     /// Judges `count` turns from turn `from` (1 for the first), and tells how many turns there are.
     pub fn analyze(&mut self, from: u32, count: u32) -> Result<(Vec<TurnAnalysis>, u32), String> {
         self.check_analysis()?;
@@ -1071,42 +1190,32 @@ impl Match {
         let last = first
             .saturating_add(usize::try_from(count).unwrap_or(usize::MAX))
             .min(total + 1);
+        let opening = self.opening();
+        let start = self.state_after(opening);
+        let at_start = analysis::material(&self.variant, &start);
+        let players = self.variant.players().len();
         let mut turns = Vec::new();
         for turn in first..last {
-            let (mut begin, end) = self.turn_bounds(turn);
-            let color = self.turns[turn - 1].color;
-            // With more than two players somebody may have left just before the turn.
-            while begin + 1 < end && !matches!(self.log[begin], Entry::Move(_)) {
-                begin += 1;
-            }
-            let (score, best, to_move) = self.judged_at(begin);
-            let before = analysis::score_for(score, to_move, color);
-            let after = if self.variant.players().len() > 2 {
-                self.worth_played(end)
-            } else {
-                let (after_score, _, after_to_move) = self.judged_at(end);
-                analysis::score_for(after_score, after_to_move, color)
-            };
-            let best_played = match (&best, &self.log[begin]) {
-                (Some(best), Entry::Move(played)) => best == played,
-                _ => false,
-            };
-            let best_text = if best_played {
-                None
-            } else {
-                let state = self.state_after(begin);
-                best.as_ref()
-                    .and_then(|mv| analysis::written(&self.variant, &state, mv))
-            };
+            let weighed = self.weighed(turn);
+            let state = self.state_after(weighed.begin);
+            let best_played = weighed.verdict == Verdict::Best;
+            let best_text = weighed
+                .best
+                .as_ref()
+                .filter(|_| !best_played)
+                .and_then(|mv| analysis::written(&self.variant, &state, mv));
+            let round = u32::try_from((turn - 1) / players + 1).unwrap_or(u32::MAX);
             turns.push(TurnAnalysis {
                 turn: u32::try_from(turn).unwrap_or(u32::MAX),
-                color,
-                before,
-                after,
-                verdict: analysis::verdict(before, after, best_played),
+                color: weighed.color,
+                before: weighed.before,
+                after: weighed.after,
+                verdict: weighed.verdict,
                 best: best_text.as_ref().map(|written| written.notation.clone()),
                 best_traditional: best_text.and_then(|written| written.traditional),
-                best_move: if best_played { None } else { best },
+                mark: self.mark(turn, &weighed, &state),
+                phase: analysis::phase(round, analysis::material(&self.variant, &state), at_start),
+                best_move: if best_played { None } else { weighed.best },
             });
         }
         Ok((turns, u32::try_from(total).unwrap_or(u32::MAX)))

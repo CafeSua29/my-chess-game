@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use chess_core::{Color, Move, Outcome, PlayerView, ViewCell, WinReason};
 use chess_data::Catalog;
 use chess_host::protocol::{
-    Event, MoveRecord, OfferInfo, Request, Response, SandboxView, Snapshot, TurnAnalysis, Verdict,
+    Event, MoveRecord, OfferInfo, Phase, Request, Response, SandboxView, Snapshot, TurnAnalysis, TurnMark, Verdict,
 };
 use chess_host::{Client, Host};
 
@@ -281,6 +281,8 @@ fn a_game_of_four_is_judged_player_by_player() {
         // Even armies: nobody starts far behind, although each is one against three.
         assert!(turn.before.abs() < 1_500 && turn.after.abs() < 1_500, "{turn:?}");
         assert_eq!(turn.verdict == Verdict::Best, turn.best.is_none(), "{turn:?}");
+        // Roadmap 65: a move stands out against one opponent, not against three.
+        assert_eq!((turn.mark, turn.phase), (None, Phase::Opening), "{turn:?}");
     }
     let board = sandbox(host.handle(Request::AnalysisStart { turn: 4 }));
     assert_eq!(board.view.to_move, Color::White);
@@ -346,6 +348,53 @@ fn the_analysis_never_opens_on_a_game_that_still_hides_something() {
     assert!(game.analysis);
     snapshot(host.handle(Request::Resign));
     analysis(host.handle(Request::AnalyzeGame { from: 1, count: 1 }));
+}
+
+/// Roadmap 65: the queen goes where the rook takes it and the knight mates. Nothing else wins, so the
+/// sacrifice is brilliant; the mate is the only move that wins, and the move between them is forced.
+#[test]
+fn a_sacrifice_that_works_is_brilliant_and_the_only_move_is_great() {
+    let mut host = host();
+    let game = snapshot(host.handle(import(
+        "[FEN \"r4r1k/p5pp/7N/8/2Q5/8/1q4PP/7K w - - 0 1\"]\n\n1. Qg8+ Rxg8 2. Nf7# 1-0",
+    )));
+    assert!(matches!(
+        game.view.outcome,
+        Some(Outcome::Win {
+            winner: Color::White,
+            ..
+        })
+    ));
+    let (turns, _) = analysis(host.handle(Request::AnalyzeGame { from: 1, count: 3 }));
+    assert_eq!(
+        turns.iter().map(|turn| (turn.verdict, turn.mark)).collect::<Vec<_>>(),
+        [
+            (Verdict::Best, Some(TurnMark::Brilliant)),
+            (Verdict::Best, None),
+            (Verdict::Best, Some(TurnMark::Great)),
+        ]
+    );
+    // Three quarters of what the game started with still stand.
+    assert!(turns.iter().all(|turn| turn.phase == Phase::Opening));
+}
+
+/// Roadmap 65: Black walks into a mate in one and White develops a knight instead: a chance let go,
+/// not a blunder of White's own, who stands no worse than before.
+#[test]
+fn a_mate_not_given_is_a_miss() {
+    let mut host = host();
+    snapshot(host.handle(import("1. e4 e5 2. Qh5 Ke7 3. Nf3 *")));
+    let (turns, _) = analysis(host.handle(Request::AnalyzeGame { from: 4, count: 2 }));
+    assert_eq!(
+        turns
+            .iter()
+            .map(|turn| (turn.color, turn.verdict, turn.mark))
+            .collect::<Vec<_>>(),
+        [
+            (Color::Black, Verdict::Blunder, None),
+            (Color::White, Verdict::Blunder, Some(TurnMark::Miss)),
+        ]
+    );
 }
 
 #[test]

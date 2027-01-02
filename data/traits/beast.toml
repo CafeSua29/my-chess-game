@@ -1,0 +1,79 @@
+id = "beast"
+axis = "race"
+order = 3
+name = "Thú tộc"
+name_en = "Beasts"
+description = "Muông thú trên cạn, dưới nước và côn trùng."
+description_en = "Animals of land and water, and insects."
+icon = "bull"
+
+[[tiers]]
+count = 3
+description = "Quân Thú tộc giá tới 4 điểm bước thẳng được một ô theo bốn hướng (không ăn)."
+description_en = "Beasts worth up to 4 points may step one square along files and ranks (without capturing)."
+max_cost = 400
+
+[tiers.boon]
+value = 20
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 5
+description = "Quân Thú tộc giá tới 2 điểm ăn được bằng bước thẳng đó."
+description_en = "Beasts worth up to 2 points capture with that step as well."
+max_cost = 200
+
+[tiers.boon]
+value = 35
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+symmetry = "rotate4"
+mode = "capture"
+
+[[tiers]]
+count = 7
+description = "Quân Thú tộc giá tới 3 điểm đã ăn một quân thì mỗi lần ăn sau đó phải đi thêm một nước."
+description_en = "A Beast worth up to 3 points that has taken a piece must move once more after every further capture."
+max_cost = 300
+
+[tiers.boon]
+value = 10
+
+[tiers.boon.after_capture]
+moves_again = true
+value = 70
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 3
+description = "Quân Thú tộc nhảy được như Mã (không ăn)."
+description_en = "Beasts may leap like a knight (without capturing)."
+
+[hexagon.boon]
+value = 25
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]
+mode = "move"
+
+[[hexagon]]
+count = 5
+description = "Quân Thú tộc giá tới 3 điểm ăn được bằng cú nhảy đó."
+description_en = "Beasts worth up to 3 points capture with that leap as well."
+max_cost = 300
+
+[hexagon.boon]
+value = 80
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]
+mode = "capture"

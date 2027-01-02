@@ -5,6 +5,7 @@ symbol = "M"
 glyph = "雑"
 value = 400
 family = "shogi"
+traits = ["eastern", "leader"]
 
 [[moves]]
 kind = "slide"

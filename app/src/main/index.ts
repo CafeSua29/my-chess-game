@@ -1,8 +1,15 @@
 import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { app, BrowserWindow, clipboard, ClipboardItem, ipcMain, net } from 'electron';
-import { type EngineId, type EngineStatus, PIKAFISH, STOCKFISH, isEngineCommand, stockfishBuild } from '../shared/engine';
+import { app, BrowserWindow, clipboard, ClipboardItem, ipcMain, Menu, net } from 'electron';
+import {
+  type EngineId,
+  type EngineStatus,
+  PIKAFISH,
+  STOCKFISH,
+  isEngineCommand,
+  stockfishBuild,
+} from '../shared/engine';
 import {
   APP_EVENT_CHANNEL,
   COPY_IMAGE_CHANNEL,
@@ -14,16 +21,19 @@ import {
   ONLINE_COMMAND_CHANNEL,
   REMOTE_REQUEST_CHANNEL,
   TAKE_IMAGE_CHANNEL,
+  WINDOW_COMMAND_CHANNEL,
   readRect,
+  scaleRect,
 } from '../shared/ipc';
-import type { AppEvent, NetCommand, NetMessage } from '../shared/online';
+import type { AppEvent, NetCommand, NetMessage, OnlineReply } from '../shared/online';
 import type { LadderReply } from '../shared/ladder';
-import type { Request, Response } from '../shared/protocol';
-import { PROTOCOL_VERSION } from '../shared/protocol-version';
-import { HostClient } from './host';
+import type { Response } from '../shared/protocol/index';
+import { LEAST_PAGE, type WindowState, isWindowCommand } from '../shared/window';
+import windowIcon from '../../build/icons/256x256.png?asset';
+import { Backend, opensNet } from './backend';
+import { hostProcess } from './host-process';
 import { fileStore, systemBox } from './ladder/files';
-import { LadderService, isLadderCommand } from './ladder/service';
-import { Online, isOnlineCommand, netConfig } from './online';
+import { netConfig } from './online';
 import {
   bundledPikafish,
   bundledStockfish,
@@ -37,6 +47,7 @@ import {
   stockfishFolder,
 } from './paths';
 import { EngineInstaller } from './pikafish';
+import { GameWindow, openingPlace, ownBar } from './window/game-window';
 
 // Tests run two copies of the app side by side; each needs its own profile folder.
 if (process.env.FOG_CHESS_USER_DATA) app.setPath('userData', path.resolve(process.env.FOG_CHESS_USER_DATA));
@@ -46,11 +57,15 @@ if (process.env.FOG_CHESS_USER_DATA) app.setPath('userData', path.resolve(proces
 app.commandLine.appendSwitch('disable-features', 'WebRtcHideLocalIpsWithMdns');
 
 let gameWindow: BrowserWindow | null = null;
+/** What the game page may do with its window. */
+let frame: GameWindow | null = null;
 let netWindow: BrowserWindow | null = null;
 /** Commands sent before the network page finished loading. */
 let netQueue: NetCommand[] | null = null;
 
 function emit(event: AppEvent): void {
+  // The player may be doing something else while the app looks for an opponent.
+  if (event.type === 'ladder' && event.event.type === 'match') frame?.attention();
   if (gameWindow && !gameWindow.isDestroyed()) gameWindow.webContents.send(APP_EVENT_CHANNEL, event);
 }
 
@@ -59,7 +74,10 @@ const getting = (engine: EngineId) => ({
   // Of Chromium: it knows the proxy of the system.
   fetch: (url: string, signal: AbortSignal) => net.fetch(url, { signal }),
   unpack: async (archive: string, folder: string): Promise<void> => {
-    await promisify(execFile)(resolveHostPaths().binary, [`--install-${engine}`, archive, '--into', folder], { windowsHide: true, timeout: 180_000 });
+    await promisify(execFile)(resolveHostPaths().binary, [`--install-${engine}`, archive, '--into', folder], {
+      windowsHide: true,
+      timeout: 180_000,
+    });
   },
   onStatus: (status: EngineStatus) => emit({ type: 'engine', engine, status }),
 });
@@ -87,41 +105,20 @@ const stockfish = stockfishArchive
     })
   : null;
 
-const host = new HostClient(() => ({ ...resolveHostPaths(), pikafish: pikafish.places, stockfish: stockfish?.places ?? otherStockfish() }), {
-  onEvent: (event) => {
-    online.onHostSays(event);
-    emit({ type: 'host', event });
-  },
-  onPeerLine: (peer, line) => online.onHostPeerLine(peer, line),
-  onGone: () => online.onHostGone(),
-});
-
-const ladderFile = (name: string): string => path.join(app.getPath('userData'), 'ladder', name);
-const ladder = new LadderService({
-  accounts: fileStore(ladderFile('account.json')),
-  players: fileStore(ladderFile('players.json')),
+const backend = new Backend({
+  openHost: hostProcess(() => ({
+    ...resolveHostPaths(),
+    pikafish: pikafish.places,
+    stockfish: stockfish?.places ?? otherStockfish(),
+  })),
+  store: (name) => fileStore(path.join(app.getPath('userData'), 'ladder', `${name}.json`)),
   box: systemBox,
-  protocol: PROTOCOL_VERSION,
-  net: { send: sendToNet },
-  brokers: () => netConfig().signal,
-  emit: (event) => {
-    // The player may be doing something else while the app looks for an opponent.
-    if (event.type === 'match' && gameWindow && !gameWindow.isDestroyed() && !gameWindow.isFocused()) {
-      const window = gameWindow;
-      window.flashFrame(true);
-      window.once('focus', () => window.flashFrame(false));
-    }
-    emit({ type: 'ladder', event });
-  },
+  sendToNet,
+  config: () => netConfig(process.env),
+  emit,
   // Two copies of the app may run; only one of them at a time has the account.
   alone: () => app.requestSingleInstanceLock(),
 });
-
-const online = new Online(host, { send: sendToNet }, emit, () => netConfig(), ladder);
-
-function isRequest(value: unknown): value is Request {
-  return typeof value === 'object' && value !== null && typeof (value as { type?: unknown }).type === 'string';
-}
 
 const securePreferences = (preload: string): Electron.WebPreferences => ({
   preload: path.join(__dirname, `../preload/${preload}`),
@@ -151,21 +148,31 @@ function lockDown(window: BrowserWindow): void {
 }
 
 function createGameWindow(): void {
+  const store = fileStore(path.join(app.getPath('userData'), 'window.json'));
+  const { place, maximized } = openingPlace(store);
   const window = new BrowserWindow({
     width: 1320,
     height: 860,
-    minWidth: 1000,
-    minHeight: 640,
+    ...place,
+    minWidth: LEAST_PAGE.width,
+    minHeight: LEAST_PAGE.height,
     show: false,
+    // The border cannot be taken off later, for the borderless mode: where there is one, the page draws
+    // the title bar (roadmap 53).
+    frame: !ownBar,
     autoHideMenuBar: true,
     title: 'Fog Chess',
     backgroundColor: '#302e2b',
+    // Windows takes the icon out of the program; an AppImage has nothing on the desktop to take it from.
+    ...(process.platform === 'linux' ? { icon: windowIcon } : {}),
     webPreferences: securePreferences('index.js'),
   });
   gameWindow = window;
-  window.once('ready-to-show', () => window.show());
+  // Shows the window, once the page has said in which mode.
+  frame = new GameWindow(window, maximized, store, (event) => emit({ type: 'window', event }));
   window.on('closed', () => {
     gameWindow = null;
+    frame = null;
     // The hidden network window would keep the app running.
     if (netWindow && !netWindow.isDestroyed()) netWindow.destroy();
   });
@@ -176,7 +183,7 @@ function createGameWindow(): void {
 /** The hidden window that runs the WebSocket and WebRTC connections; created on first use. */
 function sendToNet(command: NetCommand): void {
   if (!netWindow || netWindow.isDestroyed()) {
-    if (command.type === 'close' || command.type === 'bus-publish' || (command.type === 'bus' && command.topics.length === 0)) return;
+    if (!opensNet(command)) return;
     // Never shown: without this Chromium would slow its timers down (to one a minute in the end), and
     // the pings that keep a room alive would come too late.
     const window = new BrowserWindow({
@@ -200,37 +207,24 @@ function sendToNet(command: NetCommand): void {
   else netWindow.webContents.send(NET_COMMAND_CHANNEL, command);
 }
 
-// Failures are returned as protocol errors, so the renderer has a single way to handle them.
 ipcMain.handle(HOST_REQUEST_CHANNEL, async (event, request: unknown): Promise<Response> => {
   if (event.sender !== gameWindow?.webContents) return { type: 'Error', message: 'not allowed' };
-  if (!isRequest(request)) return { type: 'Error', message: 'invalid request: expected an object with a string "type"' };
-  // Only main may say which guest a request comes from.
-  if (request.type === 'PeerLeft') return { type: 'Error', message: 'not allowed' };
-  try {
-    const response = await host.request(request);
-    online.onHostSays(response);
-    return response;
-  } catch (error) {
-    return { type: 'Error', message: error instanceof Error ? error.message : String(error) };
-  }
+  return backend.request(request);
 });
 
 ipcMain.handle(REMOTE_REQUEST_CHANNEL, async (event, request: unknown): Promise<Response> => {
   if (event.sender !== gameWindow?.webContents) return { type: 'Error', message: 'not allowed' };
-  if (!isRequest(request)) return { type: 'Error', message: 'invalid request: expected an object with a string "type"' };
-  return online.remoteRequest(request);
+  return backend.remote(request);
 });
 
-ipcMain.handle(ONLINE_COMMAND_CHANNEL, async (event, command: unknown) => {
+ipcMain.handle(ONLINE_COMMAND_CHANNEL, async (event, command: unknown): Promise<OnlineReply> => {
   if (event.sender !== gameWindow?.webContents) return { ok: false, message: 'not allowed' };
-  if (!isOnlineCommand(command)) return { ok: false, message: 'invalid online command' };
-  return online.command(command);
+  return backend.online(command);
 });
 
 ipcMain.handle(LADDER_COMMAND_CHANNEL, async (event, command: unknown): Promise<LadderReply> => {
   if (event.sender !== gameWindow?.webContents) return { ok: false, message: 'not allowed' };
-  if (!isLadderCommand(command)) return { ok: false, message: 'invalid ladder command' };
-  return ladder.command(command);
+  return backend.ladder(command);
 });
 
 ipcMain.handle(ENGINE_COMMAND_CHANNEL, (event, command: unknown): EngineStatus => {
@@ -243,7 +237,10 @@ ipcMain.handle(ENGINE_COMMAND_CHANNEL, (event, command: unknown): EngineStatus =
 async function takeImage(sender: Electron.WebContents, part: unknown): Promise<Electron.NativeImage | null> {
   if (!gameWindow || sender !== gameWindow.webContents) return null;
   const [width, height] = gameWindow.getContentSize();
-  const rect = readRect(part, { width, height });
+  // The page measures in its own pixels, which the zoom makes larger or smaller than those of the window.
+  const zoom = sender.getZoomFactor();
+  const asked = readRect(part, { width: width / zoom, height: height / zoom });
+  const rect = asked && scaleRect(asked, zoom, { width, height });
   if (!rect) return null;
   try {
     const image = await sender.capturePage(rect);
@@ -262,26 +259,45 @@ ipcMain.handle(COPY_IMAGE_CHANNEL, async (event, part: unknown): Promise<boolean
   const image = await takeImage(event.sender, part);
   if (!image) return false;
   try {
-    await clipboard.write([new ClipboardItem({ 'image/png': new Blob([new Uint8Array(image.toPNG())], { type: 'image/png' }) })]);
+    await clipboard.write([
+      new ClipboardItem({ 'image/png': new Blob([new Uint8Array(image.toPNG())], { type: 'image/png' }) }),
+    ]);
     return true;
   } catch {
     return false;
   }
 });
 
+ipcMain.handle(WINDOW_COMMAND_CHANNEL, (event, command: unknown): WindowState | null => {
+  if (!frame || event.sender !== gameWindow?.webContents || !isWindowCommand(command)) return null;
+  return frame.command(command);
+});
+
 ipcMain.on(NET_MESSAGE_CHANNEL, (event, message: NetMessage) => {
   if (!netWindow || event.sender !== netWindow.webContents) return;
-  if (message.type === 'bus-state') ladder.onBusState(message.brokers);
-  else if (message.type === 'bus-message') ladder.onBusMessage(message.topic, message.text);
-  else online.onNetMessage(message);
+  backend.onNetMessage(message);
 });
 
 app.on('window-all-closed', () => {
-  host.dispose();
+  backend.dispose();
   app.quit();
 });
 
+/** The menu of Electron takes keys the game uses (F11, Ctrl and +) or should not have (Ctrl+R throws the
+ * page away, Ctrl+W closes it). While the app is made, the tools for that stay. */
+function setMenu(): void {
+  const tools: Electron.MenuItemConstructorOptions[] = app.isPackaged
+    ? []
+    : [{ label: 'Dev', submenu: [{ role: 'reload' }, { role: 'forceReload' }, { role: 'toggleDevTools' }] }];
+  // On a Mac the menu is always there, and is what makes copying, pasting and quitting work.
+  const system: Electron.MenuItemConstructorOptions[] =
+    process.platform === 'darwin' ? [{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }] : [];
+  const items = [...system, ...tools];
+  Menu.setApplicationMenu(items.length > 0 ? Menu.buildFromTemplate(items) : null);
+}
+
 void app.whenReady().then(() => {
   cleanDevHostCopies();
+  setMenu();
   createGameWindow();
 });

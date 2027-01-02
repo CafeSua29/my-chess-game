@@ -5,6 +5,7 @@ name_en = "Hex Lion"
 symbol = "N"
 value = 850
 family = "hex_eastern"
+traits = ["beast", "leader"]
 icon = "lion"
 
 [[moves]]

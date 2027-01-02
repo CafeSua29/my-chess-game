@@ -5,7 +5,8 @@ name_en = "Hex Ram"
 symbol = "W"
 value = 250
 family = "hex_fairy"
-icon = "bull"
+traits = ["construct", "warrior"]
+icon = "ram"
 
 [[moves]]
 kind = "leap"

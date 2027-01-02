@@ -6,7 +6,8 @@ symbol = "R"
 glyph = "Ra"
 value = 450
 family = "legion"
-icon = "hammer"
+traits = ["construct", "warrior"]
+icon = "ram"
 pushes = true
 
 [[moves]]

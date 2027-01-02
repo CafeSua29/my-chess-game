@@ -1,0 +1,461 @@
+# Enemies (roadmap 51): a leader and what its army is drawn from. The army is drawn anew for each
+# battle, as strong as the floor asks, times `budget` percent. `kind`: `battle`, `elite`, `boss`.
+
+# --- battles ---
+
+[[foe]]
+id = "patrol"
+icon = "king"
+name = "Đội tuần tra"
+name_en = "The Patrol"
+description = "Một toán quân cờ vua đi tuần."
+description_en = "A patrol of chess pieces."
+kind = "battle"
+leader = "king"
+families = ["chess"]
+
+[[foe]]
+id = "bandits"
+icon = "pawn"
+name = "Băng cướp"
+name_en = "Bandits"
+description = "Lính đánh thuê và kẻ lang bạt dưới tay một thủ lĩnh."
+description_en = "Hired blades and drifters under a warlord."
+kind = "battle"
+leader = "warlord"
+families = ["rogue"]
+front = ["marcher", "pawn"]
+
+[[foe]]
+id = "beasts"
+icon = "knight"
+name = "Bầy thú hoang"
+name_en = "Wild Beasts"
+description = "Những quân nhảy và quân cờ tiên kỳ lạ, đi lối không ai ngờ."
+description_en = "Leapers and strange fairy pieces that come from where nobody looks."
+kind = "battle"
+leader = "royal_knight"
+families = ["fairy"]
+
+[[foe]]
+id = "acolytes"
+icon = "mage"
+name = "Môn đồ"
+name_en = "Acolytes"
+description = "Tín đồ của một hoàng đế bị lãng quên, với những quân chỉ game này có."
+description_en = "Followers of a forgotten emperor, with pieces only this game has."
+kind = "battle"
+leader = "emperor"
+families = ["original"]
+front = ["torchbearer", "spearman", "shieldbearer", "skeleton"]
+
+[[foe]]
+id = "ronin"
+icon = "cannon"
+name = "Lãng khách phương Đông"
+name_en = "Eastern Wanderers"
+description = "Quân shogi, cờ tướng và cờ Triều Tiên không còn chủ."
+description_en = "Masterless pieces of shogi, xiangqi and janggi."
+kind = "battle"
+leader = "crown_prince"
+families = ["shogi", "xiangqi", "janggi"]
+
+[[foe]]
+id = "caravan_guards"
+icon = "rook"
+name = "Hộ vệ đoàn buôn"
+name_en = "Caravan Guards"
+description = "Quân cờ cổ canh giữ hàng hóa của một Shah."
+description_en = "Pieces of the old games guarding the goods of a shah."
+kind = "battle"
+acts = [1, 2]
+leader = "shah"
+families = ["historic", "makruk", "chess"]
+front = ["baidaq"]
+
+[[foe]]
+id = "undead"
+icon = "skull"
+name = "Đội quân xương"
+name_en = "The Bone Host"
+description = "Bộ xương, bóng ma và những thứ không chịu nằm yên."
+description_en = "Skeletons, ghosts and things that will not lie still."
+kind = "battle"
+acts = [2, 3]
+leader = "emperor"
+pieces = ["ghost", "shade", "vampire", "necromancer", "undying", "wraith", "plaguebearer"]
+front = ["skeleton"]
+
+[[foe]]
+id = "conclave_foe"
+icon = "mage"
+name = "Hội kín"
+name_en = "The Secret Circle"
+description = "Pháp sư và sinh vật huyền bí của bộ quân Arcane."
+description_en = "Mages and creatures of the arcane army."
+kind = "battle"
+acts = [2, 3]
+leader = "emperor"
+families = ["arcane"]
+front = ["pawn", "spearman"]
+potions = ["lightning"]
+
+# --- elites ---
+
+[[foe]]
+id = "champions"
+icon = "sword"
+name = "Đội vô địch"
+name_en = "The Champions"
+description = "Tinh binh do một Champion dẫn đầu."
+description_en = "Picked troops led by a champion."
+kind = "elite"
+leader = "king"
+families = ["fairy", "chess"]
+guards = ["champion"]
+front = ["pawn", "sergeant"]
+
+[[foe]]
+id = "warlocks"
+icon = "mage"
+name = "Hội phù thủy"
+name_en = "The Warlocks"
+description = "Một Wizard và đám tay chân của hắn."
+description_en = "A wizard and his creatures."
+kind = "elite"
+leader = "emperor"
+families = ["arcane", "original"]
+guards = ["wizard"]
+front = ["torchbearer", "spearman"]
+potions = ["spark", "drill"]
+
+[[foe]]
+id = "dragoons"
+icon = "dragon"
+name = "Kỵ sĩ rồng"
+name_en = "The Dragoons"
+description = "Rồng con và những kẻ cưỡi chúng."
+description_en = "Young dragons and those who ride them."
+kind = "elite"
+acts = [2, 3]
+leader = "warlord"
+families = ["rogue"]
+guards = ["wyrmling"]
+front = ["marcher"]
+
+[[foe]]
+id = "imperial_guard"
+icon = "cannon"
+name = "Cấm vệ quân"
+name_en = "The Imperial Guard"
+description = "Vệ binh shogi quanh một Dragon King."
+description_en = "Shogi guards around a dragon king."
+kind = "elite"
+acts = [2, 3]
+leader = "crown_prince"
+families = ["shogi"]
+guards = ["dragon_king"]
+
+[[foe]]
+id = "stalkers"
+icon = "ambush"
+name = "Toán phục kích"
+name_en = "The Stalkers"
+description = "Chúng chỉ đánh ở nơi nhìn không thấy gì."
+description_en = "They only fight where nothing can be seen."
+kind = "elite"
+leader = "warlord"
+families = ["rogue", "original"]
+front = ["marcher", "spearman"]
+arenas = ["mist", "woods", "ambush", "fogrocks"]
+
+# --- bosses ---
+
+[[foe]]
+id = "tyrant"
+icon = "crown"
+name = "Bạo chúa"
+name_en = "The Tyrant"
+description = "Một ông vua với Hậu và hai Xe luôn kề bên. Dưới ách của hắn, ăn được quân thì phải ăn."
+description_en = "A king who keeps a queen and two rooks at his side. Under his yoke, whoever can capture must."
+kind = "boss"
+leader = "king"
+families = ["chess"]
+guards = ["queen", "rook", "rook"]
+rules = "forced"
+
+[[foe]]
+id = "archmage"
+icon = "mage"
+name = "Đại pháp sư"
+name_en = "The Archmage"
+description = "Hoàng đế của phép thuật, có một Mage hộ giá và một túi thuốc của riêng mình."
+description_en = "The emperor of magic, with a mage in attendance and a satchel of potions of his own."
+kind = "boss"
+acts = [1, 2]
+leader = "emperor"
+families = ["arcane", "original"]
+guards = ["mage"]
+front = ["torchbearer", "spearman", "shieldbearer"]
+potions = ["lightning", "call_knight", "coronation"]
+
+[[foe]]
+id = "khan"
+icon = "knight"
+name = "Đại hãn"
+name_en = "The Great Khan"
+description = "Vua của thảo nguyên, hai Nightrider của ông, và một đạo quân đông tới ba hàng."
+description_en = "The king of the steppe, his two nightriders, and a horde three ranks deep."
+kind = "boss"
+acts = [2]
+leader = "royal_knight"
+families = ["fairy"]
+guards = ["nightrider", "nightrider"]
+ranks = 3
+
+[[foe]]
+id = "shogun"
+icon = "cannon"
+name = "Tướng quân"
+name_en = "The Shogun"
+description = "Thái tử cầm quân, có Dragon King và Dragon Horse bên cạnh. Trên chiến trường của hắn, quân bị ăn trở về ô xuất phát."
+description_en = "The crown prince in command, a dragon king and a dragon horse beside him. On his field, a piece that is taken comes back to the square it started on."
+kind = "boss"
+acts = [2, 3]
+leader = "crown_prince"
+families = ["shogi"]
+guards = ["dragon_king", "dragon_horse"]
+rules = "circe"
+
+[[foe]]
+id = "dragonlord"
+icon = "dragon"
+name = "Chúa rồng"
+name_en = "The Dragonlord"
+description = "Thủ lĩnh thuần phục được cả Dragon lẫn Drake."
+description_en = "The warlord who tamed a dragon and a drake."
+kind = "boss"
+acts = [3]
+leader = "warlord"
+families = ["rogue", "original"]
+guards = ["dragon", "drake"]
+front = ["marcher", "spearman"]
+
+[[foe]]
+id = "nightmare_king"
+icon = "skull"
+name = "Vua ác mộng"
+name_en = "The Nightmare King"
+description = "Hoàng đế cuối cùng, và con Ác mộng của hắn. Hắn mê hoặc quân của bạn và gọi thiên thạch xuống."
+description_en = "The last emperor, and his nightmare. He charms your pieces and calls meteors down."
+kind = "boss"
+acts = [3]
+leader = "emperor"
+families = ["original"]
+guards = ["nightmare"]
+front = ["skeleton", "spearman", "shieldbearer"]
+potions = ["charm", "meteor"]
+
+# --- met only where a mode names them: battles won by lasting ---
+
+[[foe]]
+id = "besiegers"
+icon = "castle"
+name = "Quân vây thành"
+name_en = "The Besiegers"
+description = "Đông gấp đôi quân bạn. Giữ thủ lĩnh sống sót 20 lượt là thắng."
+description_en = "Twice your numbers. Keep your leader alive for 20 turns to win."
+kind = "battle"
+leader = "king"
+families = ["chess", "fairy"]
+budget = 180
+survive = 20
+named = true
+
+[[foe]]
+id = "warhost"
+icon = "castle"
+name = "Đại quân"
+name_en = "The Warhost"
+description = "Một đạo quân tinh nhuệ. Giữ thủ lĩnh sống sót 25 lượt là thắng."
+description_en = "An army of picked troops. Keep your leader alive for 25 turns to win."
+kind = "elite"
+leader = "warlord"
+families = ["rogue", "fairy"]
+front = ["marcher", "pawn"]
+budget = 170
+survive = 25
+named = true
+
+[[foe]]
+id = "doom"
+icon = "skull"
+name = "Ngày tận thế"
+name_en = "Doomsday"
+description = "Tất cả những gì còn lại của kẻ địch. Giữ thủ lĩnh sống sót 30 lượt là thắng."
+description_en = "Everything the enemy has left. Keep your leader alive for 30 turns to win."
+kind = "boss"
+leader = "emperor"
+families = ["original", "arcane", "rogue"]
+guards = ["dragon"]
+front = ["skeleton", "spearman", "marcher"]
+budget = 170
+survive = 30
+named = true
+
+# --- the rivals of the league (roadmap 60), weakest first ---
+
+[[foe]]
+id = "rival_wardens"
+icon = "rook"
+name = "Đội Vệ Thành"
+name_en = "The Wardens"
+description = "Đội cờ vua chơi chắc tay, đứng cuối bảng mùa trước."
+description_en = "A steady team of chess pieces, last in the table a season ago."
+kind = "battle"
+leader = "king"
+families = ["chess"]
+budget = 90
+named = true
+
+[[foe]]
+id = "rival_hawks"
+icon = "bird"
+name = "Đội Chim Ưng"
+name_en = "The Hawks"
+description = "Toàn quân nhảy, thích đánh nhanh thắng nhanh."
+description_en = "Leapers all, fond of a quick win."
+kind = "elite"
+leader = "royal_knight"
+families = ["fairy"]
+budget = 95
+named = true
+
+[[foe]]
+id = "rival_monks"
+icon = "shrine"
+name = "Đội Thiền Viện"
+name_en = "The Monastery"
+description = "Quân shogi và cờ tướng, kiên nhẫn chờ bạn mắc lỗi."
+description_en = "Pieces of shogi and xiangqi, waiting patiently for your mistake."
+kind = "battle"
+leader = "crown_prince"
+families = ["shogi", "xiangqi"]
+budget = 105
+named = true
+
+[[foe]]
+id = "rival_dragons"
+icon = "dragon"
+name = "Đội Long Kỵ"
+name_en = "The Dragon Riders"
+description = "Ứng viên vô địch, có một con Drake trong đội hình."
+description_en = "Contenders for the title, with a drake in their line-up."
+kind = "elite"
+leader = "warlord"
+families = ["rogue", "original"]
+guards = ["drake"]
+budget = 110
+named = true
+
+[[foe]]
+id = "rival_crown"
+icon = "trophy"
+name = "Đương kim vô địch"
+name_en = "The Reigning Champions"
+description = "Nhà vô địch mùa trước, với Hậu và Champion bên cạnh nhà Vua. Vòng cuối bao giờ cũng gặp họ."
+description_en = "The champions of last season, a queen and a champion beside their king. The last round is always theirs."
+kind = "boss"
+leader = "king"
+families = ["chess", "fairy"]
+guards = ["queen", "champion"]
+budget = 115
+named = true
+
+# --- the shadow (roadmap 60): the army of the player, turned against it ---
+
+[[foe]]
+id = "shadow"
+icon = "mirror"
+name = "Cái bóng"
+name_en = "The Shadow"
+description = "Chính đội quân của bạn, đúng từng quân ở đúng từng ô, dưới tay một thủ lĩnh khác. Trang bị của bạn thì nó không có."
+description_en = "Your own army, piece for piece and square for square, under another leader. What your units wear it does not have."
+kind = "elite"
+leader = "emperor"
+mirror = true
+named = true
+
+# --- roadmap 67: enemies that forbid the player something (`bans`: potions | gear | marks |
+# blessings | tiers | takebacks). The ban is told before the battle and does not bind the enemy ---
+
+[[foe]]
+id = "inquisitors"
+icon = "cross"
+name = "Tòa thẩm tra"
+name_en = "The Inquisitors"
+description = "Họ xóa mọi dấu khắc lạ: trong trận này dấu ấn của quân bạn không có tác dụng."
+description_en = "They strike out every strange engraving: in this battle the marks of your units do nothing."
+kind = "elite"
+leader = "king"
+families = ["chess", "historic"]
+guards = ["bishop", "bishop"]
+bans = ["marks"]
+
+[[foe]]
+id = "rust_monks"
+icon = "anvil"
+name = "Dòng tu gỉ sét"
+name_en = "The Rust Monks"
+description = "Sắt thép tới gần họ là mục: trong trận này trang bị của quân bạn không có tác dụng."
+description_en = "Iron rots near them: in this battle the gear of your units does nothing."
+kind = "elite"
+acts = [2, 3]
+leader = "crown_prince"
+families = ["xiangqi", "janggi"]
+bans = ["gear"]
+
+[[foe]]
+id = "silent_abbot"
+icon = "hourglass"
+name = "Viện chủ câm lặng"
+name_en = "The Silent Abbot"
+description = "Trong tu viện của ông không ai mở được nắp lọ, và không nước đi nào rút lại được: bạn không dùng được thuốc, không được đi lại."
+description_en = "In his abbey no flask opens and no move is unmade: you use no potion and take no move back."
+kind = "boss"
+acts = [1, 2]
+leader = "emperor"
+families = ["original", "arcane"]
+guards = ["sage"]
+front = ["torchbearer", "spearman", "shieldbearer"]
+bans = ["potions", "takebacks"]
+
+[[foe]]
+id = "leveller"
+icon = "field"
+name = "Kẻ san bằng"
+name_en = "The Leveller"
+description = "Trước hắn mọi đạo quân như nhau: mốc tộc hệ của bạn không tính, di vật không ban sức mạnh cho quân."
+description_en = "Before him every army is alike: your races and classes do not count, and no relic strengthens your pieces."
+kind = "boss"
+acts = [2, 3]
+leader = "warlord"
+families = ["rogue", "fairy"]
+guards = ["champion"]
+front = ["marcher", "pawn"]
+bans = ["tiers", "blessings"]
+
+[[foe]]
+id = "iconoclast"
+icon = "ruins"
+name = "Kẻ phá ấn"
+name_en = "The Iconoclast"
+description = "Hắn tước mọi thứ quân bạn mang trên mình: trang bị và dấu ấn đều không có tác dụng. Đội của hắn nhỏ hơn thường lệ."
+description_en = "He strips your units of all they bear: neither gear nor marks do anything. His own army is smaller than usual."
+kind = "boss"
+acts = [3]
+leader = "shah"
+families = ["historic", "makruk", "chess"]
+guards = ["rukh"]
+budget = 90
+bans = ["gear", "marks"]

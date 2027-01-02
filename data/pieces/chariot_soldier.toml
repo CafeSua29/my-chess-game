@@ -5,6 +5,7 @@ symbol = "C"
 glyph = "車兵"
 value = 780
 family = "shogi"
+traits = ["eastern", "rider"]
 
 [[moves]]
 kind = "slide"

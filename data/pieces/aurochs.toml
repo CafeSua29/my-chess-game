@@ -6,6 +6,7 @@ symbol = "A"
 glyph = "Au"
 value = 700
 family = "legion"
+traits = ["beast", "rider"]
 icon = "bull"
 pushes = true
 

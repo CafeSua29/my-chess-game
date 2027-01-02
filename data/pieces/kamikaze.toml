@@ -6,6 +6,7 @@ symbol = "K"
 glyph = "Kz"
 value = 350
 family = "original"
+traits = ["human", "assassin"]
 icon = "bomb"
 explodes = 1
 

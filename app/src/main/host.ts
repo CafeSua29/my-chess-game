@@ -1,28 +1,21 @@
-import { type ChildProcessWithoutNullStreams, spawn } from 'node:child_process';
-import readline from 'node:readline';
-import type { Event, Request, Response, ResponseEnvelope } from '../shared/protocol';
+import type { Event, Request, Response, ResponseEnvelope } from '../shared/protocol/index';
 
-export interface HostPaths {
-  /** The chess-host executable to spawn. */
-  binary: string;
-  /** Directory passed to the host as --data. */
-  dataDir: string;
-  /** The Fairy-Stockfish binary passed as --fsf, when it is installed. */
-  fsf?: string;
-  /** Where Pikafish may be, each passed as --pikafish: the host looks there whenever it is wanted. */
-  pikafish: readonly string[];
-  /** Where Stockfish may be, each passed as --stockfish. */
-  stockfish: readonly string[];
-  /** Folder of the saved games, passed as --saves. */
-  saves?: string;
+/** The way to a chess-host that runs: lines of JSON, without their line break. */
+export interface HostPipe {
+  write(line: string): void;
+  close(): void;
 }
+
+/** Starts a chess-host: a process of its own (host-process.ts), or what a phone has instead
+ * (mobile/host.ts). `onGone` says once or more that it stopped, also when it could not start. */
+export type OpenHost = (ends: { onLine(line: string): void; onGone(reason: string): void }) => HostPipe;
 
 export interface HostHandlers {
   /** An event for the local player. */
   onEvent(event: Event): void;
   /** A reply or event for the guest `peer`, as a line without the `peer` field. */
   onPeerLine(peer: number, line: string): void;
-  /** The host process stopped; whatever it held (a game, a room) is gone. */
+  /** The host stopped; whatever it held (a game, a room) is gone. */
   onGone(): void;
 }
 
@@ -32,28 +25,27 @@ interface Pending {
 }
 
 /**
- * Talks to the chess-host process over JSON lines. The host is spawned on the first request and
- * again on the first request after it died; the game it was holding is lost in that case, so the
- * UI has to start a new one. Lines carrying a `peer` belong to a guest of an online room and are
- * handed over untouched (minus that field); the local UI never sees them.
+ * Talks to chess-host over JSON lines. The host is started on the first request and again on the
+ * first request after it died; the game it was holding is lost in that case, so the UI has to start
+ * a new one. Lines carrying a `peer` belong to a guest of an online room and are handed over
+ * untouched (minus that field); the local UI never sees them.
  */
 export class HostClient {
-  private child: ChildProcessWithoutNullStreams | null = null;
+  private pipe: HostPipe | null = null;
   private readonly pending = new Map<number, Pending>();
   /** Request ids start at 1; the host uses 0 for lines it could not read. */
   private nextId = 1;
 
-  /** `resolvePaths` runs before every spawn, so dev mode can hand out a fresh copy of the binary. */
   constructor(
-    private readonly resolvePaths: () => HostPaths,
+    private readonly open: OpenHost,
     private readonly handlers: HostHandlers,
   ) {}
 
   request(req: Request): Promise<Response> {
     return new Promise<Response>((resolve, reject) => {
-      let child: ChildProcessWithoutNullStreams;
+      let pipe: HostPipe;
       try {
-        child = this.ensureChild();
+        pipe = this.ensurePipe();
       } catch (error) {
         reject(error instanceof Error ? error : new Error(String(error)));
         return;
@@ -61,64 +53,41 @@ export class HostClient {
       const id = this.nextId;
       this.nextId += 1;
       this.pending.set(id, { resolve, reject });
-      child.stdin.write(`${JSON.stringify({ id, req })}\n`);
+      pipe.write(JSON.stringify({ id, req }));
     });
   }
 
   /** Passes a request of the guest `peer` on; its reply comes back through `onPeerLine`. */
   forward(peer: number, id: number, req: unknown): void {
-    const child = this.child;
-    if (!child) return;
-    child.stdin.write(`${JSON.stringify({ id, req, peer })}\n`);
+    this.pipe?.write(JSON.stringify({ id, req, peer }));
   }
 
   get running(): boolean {
-    return this.child !== null;
+    return this.pipe !== null;
   }
 
-  /** Stops the host. Closing stdin lets it exit on its own; the kill is a fallback. */
   dispose(): void {
-    const child = this.child;
-    this.child = null;
+    const pipe = this.pipe;
+    this.pipe = null;
     this.rejectAll(new Error('the chess host was shut down'));
-    if (child) {
-      child.stdin.end();
-      child.kill();
-    }
+    pipe?.close();
   }
 
-  private ensureChild(): ChildProcessWithoutNullStreams {
-    if (this.child) return this.child;
-    const { binary, dataDir, fsf, pikafish, stockfish, saves } = this.resolvePaths();
-    const args = [
-      '--data',
-      dataDir,
-      ...(fsf ? ['--fsf', fsf] : []),
-      ...pikafish.flatMap((place) => ['--pikafish', place]),
-      ...stockfish.flatMap((place) => ['--stockfish', place]),
-      ...(saves ? ['--saves', saves] : []),
-    ];
-    // The binary is a real executable: spawned without a shell, so paths with spaces stay intact.
-    const child = spawn(binary, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
-    this.child = child;
-
-    readline.createInterface({ input: child.stdout }).on('line', (line) => this.onLine(line));
-    child.stderr.setEncoding('utf8');
-    child.stderr.on('data', (chunk: string) => console.error(`[chess-host] ${chunk.trimEnd()}`));
-    // Writes to a dead process surface here; the exit/error handlers below do the reporting.
-    child.stdin.on('error', () => {});
-
+  private ensurePipe(): HostPipe {
+    if (this.pipe) return this.pipe;
     let gone = false;
-    const onGone = (reason: string): void => {
-      if (gone) return;
-      gone = true;
-      if (this.child === child) this.child = null;
-      this.rejectAll(new Error(reason));
-      this.handlers.onGone();
-    };
-    child.on('error', (error) => onGone(`the chess host could not be started (${binary}): ${error.message}`));
-    child.on('exit', (code, signal) => onGone(`the chess host stopped (code ${code ?? 'none'}, signal ${signal ?? 'none'})`));
-    return child;
+    const pipe = this.open({
+      onLine: (line) => this.onLine(line),
+      onGone: (reason) => {
+        if (gone) return;
+        gone = true;
+        if (this.pipe === pipe) this.pipe = null;
+        this.rejectAll(new Error(reason));
+        this.handlers.onGone();
+      },
+    });
+    this.pipe = pipe;
+    return pipe;
   }
 
   private onLine(line: string): void {

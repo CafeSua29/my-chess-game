@@ -20,7 +20,7 @@ Phiên bản, địa chỉ, dung lượng, SHA-256 và lời ghi nguồn nằm �
 | Ai | Làm gì |
 |---|---|
 | Người chơi | Thẻ Pikafish (`PikafishCard.tsx`) → `engine:command` → `app/src/main/pikafish.ts` (`EngineInstaller`, dùng chung với [Stockfish](stockfish.md)): tải (hủy được), kiểm SHA-256, gọi `chess-host --install-pikafish <file> --into <thư mục>` để giải nén, đặt vào `<userData>/engines/pikafish/` |
-| Bản đóng gói | `scripts/dist.mjs` → `stagePikafish(target, …)`: gói `.7z` tải một lần vào `target/downloads/` (kiểm SHA-256 mỗi lần dùng), `chess-host --install-pikafish <file> --into <dir> --for <win32|linux>` lấy chương trình **của hệ điều hành đích** (một gói `.7z` chứa chương trình của mọi hệ điều hành), rồi electron-builder chép vào `resources/engines/pikafish/` |
+| Bản đóng gói | `scripts/dist.mjs` → `stagePikafish(target, …)`: gói `.7z` tải một lần vào `target/downloads/` (kiểm SHA-256 mỗi lần dùng), `chess-host --install-pikafish <file> --into <dir> --for <win32|linux|darwin|android>` lấy chương trình **của hệ điều hành đích** (một gói `.7z` chứa chương trình của mọi hệ điều hành), rồi electron-builder chép vào `resources/engines/pikafish/` |
 | Người phát triển | `npm run setup:pikafish` (thêm `-- --archive <file .7z>` nếu đã tải sẵn) → `engines/pikafish/`, đã gitignore |
 
 - `chess_pikafish::install` chỉ lấy đúng năm file theo tên: chương trình của hệ điều hành đang chạy, mạng, hai giấy phép, `AUTHORS`. Tên khác trong gói bị bỏ qua, nên gói hỏng không ghi được ra ngoài thư mục. Nó chạy thử engine rồi mới đổi tên file vào chỗ.
@@ -32,7 +32,7 @@ Phiên bản, địa chỉ, dung lượng, SHA-256 và lời ghi nguồn nằm �
 
 ## Chơi được gì
 
-Chỉ **cờ tướng không sương**, đúng luật: `chess_pikafish::plays` hỏi `chess_fsf::is_xiangqi`, hàm đó dịch biến thể sang `variants.ini` của Fairy-Stockfish rồi so với các dòng của cờ tướng (hằng `XIANGQI_RULES` trong `crates/fsf/src/config.rs`; cũng là điều kiện để bot `fsf` dùng cờ tướng có sẵn của nó, [fsf.md](fsf.md#cờ-tướng-bản-1401-xq)). Ván ghép từ menu, ván chấp quân, ván mở từ một thế cờ đều được. Thế cờ thiếu vài loại quân thì các dòng của loại đó được bỏ khỏi cả hai phía trước khi so. Khác một dòng nào còn lại là từ chối.
+Chỉ **cờ tướng không sương**, đúng luật: `chess_pikafish::plays` hỏi `chess_fsf::is_xiangqi`, hàm đó dịch biến thể sang `variants.ini` của Fairy-Stockfish rồi so với các dòng của cờ tướng (hằng `XIANGQI_RULES` trong `crates/fsf/src/config.rs`; cũng là điều kiện để bot `fsf` dùng cờ tướng có sẵn của nó, [fsf.md](fsf-variants.md#cờ-tướng-bản-1401-xq)). Ván ghép từ menu, ván chấp quân, ván mở từ một thế cờ đều được. Thế cờ thiếu vài loại quân thì các dòng của loại đó được bỏ khỏi cả hai phía trước khi so. Khác một dòng nào còn lại là từ chối.
 
 Pikafish **tự thoát** khi nhận một thế không ván cờ nào dẫn tới (hai Tướng một bên, Tượng qua sông, sáu Tốt…). `Placement::check` từ chối các thế đó trước. Engine vẫn chết giữa chừng thì được mở lại một lần; hỏng nữa thì `alphabeta` chơi nốt ván.
 
@@ -50,7 +50,7 @@ Pikafish không có tùy chọn giảm sức. Mức thấp vì thế xét nhiề
 | 4 | 0,5 giây | 1 | 0 | 0 |
 | 5 | 1,5 giây | 1 | 0 | 0 |
 
-Số đo ở [bots.md](bots.md#pikafish-đấu-các-bot-khác-roadmap-47).
+Số đo ở [bots.md](bots-measured.md#pikafish-đấu-các-bot-khác-roadmap-47).
 
 ## Máy chấm
 
@@ -58,4 +58,4 @@ Số đo ở [bots.md](bots.md#pikafish-đấu-các-bot-khác-roadmap-47).
 
 ## Test
 
-`crates/pikafish/tests/engine.rs` cần engine; thiếu thì in lời báo và qua, trừ khi `FOG_CHESS_PIKAFISH_REQUIRED` được đặt (`npm run check` đặt nó khi đã cài). Danh sách ở [testing.md](../dev/testing.md#pikafish-cratespikafishtests-roadmap-47).
+`crates/pikafish/tests/engine.rs` cần engine; thiếu thì in lời báo và qua, trừ khi `FOG_CHESS_PIKAFISH_REQUIRED` được đặt (`npm run check` đặt nó khi đã cài). Danh sách ở [testing.md](../dev/testing-brain.md#pikafish-cratespikafishtests-roadmap-47).

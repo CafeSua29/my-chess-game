@@ -6,7 +6,8 @@ symbol = "R"
 glyph = "SR"
 value = 500
 family = "legion"
-icon = "siege"
+traits = ["construct", "guardian"]
+icon = "ram"
 pushes = true
 guards = 1
 

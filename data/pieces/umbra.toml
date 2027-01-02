@@ -5,6 +5,7 @@ symbol = "U"
 glyph = "Ub"
 value = 1000
 family = "arcane"
+traits = ["undead", "mage"]
 icon = "witch"
 stealth = true
 

@@ -3,6 +3,7 @@ name = "Rook"
 symbol = "R"
 value = 500
 family = "chess"
+traits = ["construct", "guardian"]
 castle_partner = true
 
 [[moves]]

@@ -5,6 +5,7 @@ symbol = "G"
 glyph = "Gu"
 value = 330
 family = "arcane"
+traits = ["human", "guardian"]
 icon = "shield"
 guards = 1
 

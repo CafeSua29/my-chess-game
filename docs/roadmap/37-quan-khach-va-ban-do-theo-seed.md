@@ -6,8 +6,8 @@ User yêu cầu 22/12/2026: "ok tiếp tục đi", sau khi [roadmap 33](33-ban-d
 
 | Việc | Kết quả | Luật |
 |---|---|---|
-| 1. Quân của cờ khác đánh cạnh quân Cờ Tư Lệnh | Khoảng 130 quân chỉ nhảy và trượt vào được bàn `commander`: loại cờ `custom`, `arcane`, `eastern`, trộn, `uneven`, bộ quân theo điểm, cấm quân, thế cờ. Biến thể ghi chúng trong `enlisted` | [game.md](../rules/game.md#quân-của-cờ-khác-trên-bàn-cờ-tư-lệnh), [prepare.md](../rules/prepare.md#bàn-cờ-tư-lệnh) |
-| 2. `[scatter]` cho mọi bàn | Mọi số người, bàn chữ thập, lục giác, Tam Quốc, cùng `[[events]]` và `[portal_cycle]`. Biến thể `scattered-cross`, `scattered-hex`, `scattered-quake` | [map.md](../rules/map.md#rải-địa-hình-theo-seed-scatter) |
+| 1. Quân của cờ khác đánh cạnh quân Cờ Tư Lệnh | Khoảng 130 quân chỉ nhảy và trượt vào được bàn `commander`: loại cờ `custom`, `arcane`, `eastern`, trộn, `uneven`, bộ quân theo điểm, cấm quân, thế cờ. Biến thể ghi chúng trong `enlisted` | [game.md](../rules/commander.md#quân-của-cờ-khác-trên-bàn-cờ-tư-lệnh), [prepare.md](../rules/prepare.md#bàn-cờ-tư-lệnh) |
+| 2. `[scatter]` cho mọi bàn | Mọi số người, bàn chữ thập, lục giác, Tam Quốc, cùng `[[events]]` và `[portal_cycle]`. Biến thể `scattered-cross`, `scattered-hex`, `scattered-quake` | [map.md](../rules/map-boards.md#rải-địa-hình-theo-seed-scatter) |
 | Giao thức, file lưu | Không đổi: không có type mới trên đường host ↔ giao diện, ván cũ ra đúng thế cũ | |
 
 ## Cách hiểu của Claude

@@ -5,6 +5,7 @@ name_en = "Hex Wazir"
 symbol = "Z"
 value = 160
 family = "hex_light"
+traits = ["human", "soldier"]
 icon = "shield"
 
 [[moves]]

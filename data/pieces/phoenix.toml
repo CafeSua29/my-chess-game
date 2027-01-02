@@ -5,6 +5,7 @@ symbol = "X"
 glyph = "鳳"
 value = 300
 family = "shogi"
+traits = ["avian", "mage"]
 
 [[moves]]
 kind = "leap"

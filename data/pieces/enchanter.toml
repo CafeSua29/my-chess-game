@@ -5,6 +5,7 @@ symbol = "E"
 glyph = "En"
 value = 650
 family = "arcane"
+traits = ["fae", "mage"]
 icon = "wizard"
 converts = true
 

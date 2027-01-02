@@ -6,7 +6,8 @@ symbol = "W"
 glyph = "Wr"
 value = 300
 family = "legion"
-icon = "club"
+traits = ["giant", "warrior"]
+icon = "strongman"
 pushes = true
 
 [[moves]]

@@ -5,7 +5,8 @@ symbol = "R"
 glyph = "Ri"
 value = 420
 family = "arcane"
-icon = "bull"
+traits = ["beast", "warrior"]
+icon = "rhino"
 
 [[moves]]
 kind = "slide"

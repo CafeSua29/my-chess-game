@@ -1,12 +1,33 @@
-# Made by `chess-cli puzzles --variant minishogi --count 36 --moves 3 --seed 1000`: positions with one
+# Made by `chess-cli puzzles --variant minishogi --count 120 --moves 3 --seed 1000`: positions with one
 # way to win in the fewest moves. Not written by hand.
 variant = "minishogi"
 
 [[puzzles]]
-id = "minishogi-57be0e06"
-fen = "3rk/b1b2/KsS1p/p1GG1/4R[] w - - 0 14"
-moves = "e1e3"
-rating = 470
+id = "minishogi-ea82599d"
+fen = "3k1/Rs2p/1rg2/PS2B/1K3[GB] b - - 0 14"
+moves = "c3b2"
+rating = 450
+themes = []
+
+[[puzzles]]
+id = "minishogi-2feafb8a"
+fen = "2sb1/4p/1GSk1/K2p1/3RR[gb] w - - 0 10"
+moves = "d1d2"
+rating = 460
+themes = []
+
+[[puzzles]]
+id = "minishogi-8779ff50"
+fen = "r1s1k/3P1/1h1GG/P4/K1S1r[b] w - - 1 14"
+moves = "d3e4"
+rating = 530
+themes = []
+
+[[puzzles]]
+id = "minishogi-52855467"
+fen = "1Bdbk/KG~1gp/G3d/1s3/5[p] b - - 0 24"
+moves = "e3a3"
+rating = 540
 themes = []
 
 [[puzzles]]
@@ -17,239 +38,806 @@ rating = 540
 themes = []
 
 [[puzzles]]
-id = "minishogi-7d8a3206"
-fen = "3bG/K2k1/P1ssp/B1r2/5[Gr] w - - 0 27"
-moves = "a2d5=dragon_horse"
+id = "minishogi-ee4e71c9"
+fen = "rbs2/2g1k/S1P2/P4/K1Gd1[b] b - - 1 7"
+moves = "d1c1"
+rating = 540
+themes = []
+
+[[puzzles]]
+id = "minishogi-ba15ff5e"
+fen = "h2k1/B1Rs1/2G2/KG2p/5[Spr] w - - 0 24"
+moves = "c3d4"
 rating = 550
+themes = []
+
+[[puzzles]]
+id = "minishogi-12a9e60c"
+fen = "5/ks2D/s1G2/1P1G1/bKBr1[p] b - - 1 31"
+moves = "a1b2=dragon_horse"
+rating = 560
 themes = ["promotion"]
 
 [[puzzles]]
-id = "minishogi-85d356c7"
-fen = "1D3/4k/K2sB/2S1B/1G2R[Pgp] w - - 0 16"
-moves = "e2d3"
+id = "minishogi-31f02444"
+fen = "1HK1k/3g1/P1brp/1gS2/4R[S] b - - 1 33"
+moves = "d4d5"
 rating = 570
 themes = []
 
 [[puzzles]]
-id = "minishogi-47a6948d"
-fen = "G~D1G1/4p/2b1k/PSb2/K4[Rg] b - - 0 18"
-moves = "b1b1=gold*drop"
+id = "minishogi-96c578b6"
+fen = "1S2b/D1sk1/4g/1G1PR/K4[PB] w - - 1 13"
+moves = "a4c4"
+rating = 570
+themes = []
+
+[[puzzles]]
+id = "minishogi-f22c1116"
+fen = "1G~2k/3bg/1B3/PP3/KRd2[gs] b - - 0 15"
+moves = "d4b2"
+rating = 580
+themes = []
+
+[[puzzles]]
+id = "minishogi-322e4598"
+fen = "3r1/1g1sk/P3p/GBKb1/1S1R1[] b - - 2 17"
+moves = "d4d3"
+rating = 580
+themes = []
+
+[[puzzles]]
+id = "minishogi-d4dc323f"
+fen = "B2bk/P2gp/1g1r1/2s2/K1S2[R] b - - 1 21"
+moves = "b3a2"
+rating = 580
+themes = []
+
+[[puzzles]]
+id = "minishogi-c52c730a"
+fen = "Rbg1k/2B2/3Gs/1Kp2/2S1R[P] w - - 2 11"
+moves = "e1e3"
+rating = 580
+themes = []
+
+[[puzzles]]
+id = "minishogi-d531f8c5"
+fen = "p1k2/3sG/GS2p/4R/KB1r1[b] w - - 1 15"
+moves = "a3b4"
+rating = 580
+themes = []
+
+[[puzzles]]
+id = "minishogi-f9184173"
+fen = "4g/2H1k/4p/PG3/1K1hS[SRr] b - - 0 15"
+moves = "c1c1=shogi_rook*drop"
+rating = 600
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-38e58c4a"
+fen = "5/B1bgk/P2sp/5/1KSR1[Rg] b - - 0 11"
+moves = "a2a2=gold*drop"
+rating = 600
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-734b1583"
+fen = "3k1/hS1pp/5/K2h1/1GS2[Rgr] w - - 0 14"
+moves = "c5c5=shogi_rook*drop"
+rating = 620
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-8af7c09d"
+fen = "r2k1/1bg2/sB1P1/p2SR/1K3[G] w - - 0 14"
+moves = "d4d4=gold*drop"
+rating = 620
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-3c96f8ea"
+fen = "1S1g1/1R2p/P3k/1Bd2/Ks3[Bg] b - - 1 23"
+moves = "a2a2=gold*drop"
 rating = 630
 themes = ["drop"]
 
 [[puzzles]]
-id = "minishogi-5e0a900e"
-fen = "3k1/H2gp/2H2/GSK2/3R1[SRp] w - - 0 19"
-moves = "c3d4"
+id = "minishogi-4836eff0"
+fen = "4k/1s1r1/1sb2/P4/1GKB1[GRp] b - - 1 15"
+moves = "c3d2"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "minishogi-eff20b00"
+fen = "1r1k1/5/2g1p/P3g/K1R2[SSBb] b - - 0 20"
+moves = "c3b2"
 rating = 650
 themes = []
 
 [[puzzles]]
-id = "minishogi-6ba93bb0"
-fen = "HD1g1/3kp/K4/P2SR/1G1b1[S] w - - 0 13"
-moves = "a5c3"
-rating = 650
-themes = []
-
-[[puzzles]]
-id = "minishogi-e72292ad"
-fen = "r2B1/1k2g/P1h2/4p/1GK2[SRs] b - - 1 16"
-moves = "d2d2=silver*drop"
+id = "minishogi-125424ab"
+fen = "rbsg1/3kp/S4/P4/2Kb1[Rg] b - - 0 9"
+moves = "c2c2=gold*drop"
 rating = 650
 themes = ["drop"]
 
 [[puzzles]]
-id = "minishogi-bcba1011"
-fen = "3g1/1G1s1/PK3/1s1rk/1bh2[Rp] b - - 1 13"
-moves = "c1c2"
+id = "minishogi-c645b8c6"
+fen = "2s1k/5/S1gb1/P2g1/K1PBr[r] b - - 1 15"
+moves = "b1b1=shogi_rook*drop"
 rating = 670
-themes = []
-
-[[puzzles]]
-id = "minishogi-6f6b12af"
-fen = "4k/1DS1g/5/sKG1p/3BR[PB] w - - 0 13"
-moves = "b4c5"
-rating = 700
-themes = []
-
-[[puzzles]]
-id = "minishogi-cb850218"
-fen = "1D2s/1sB1k/2r1p/1K1g1/5[GPB] w - - 0 22"
-moves = "b5d5"
-rating = 740
-themes = []
-
-[[puzzles]]
-id = "minishogi-746fa45b"
-fen = "5/1Kbgk/4b/r2P1/1R3[Sgsp] b - - 1 17"
-moves = "b5b5=gold*drop"
-rating = 760
 themes = ["drop"]
 
 [[puzzles]]
-id = "minishogi-10ae96c6"
-fen = "H1g2/2k1S/1sb2/PR3/1K3[GPR] b - - 0 12"
-moves = "b3b2 b1c2 c1c1=shogi_rook*drop"
-rating = 1010
+id = "minishogi-0630f507"
+fen = "Rb2k/1g1sg/1B3/P4/1KS2[PR] w - - 0 11"
+moves = "d5d5=shogi_rook*drop"
+rating = 670
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-05631f3c"
+fen = "2sg1/5/P1G1d/K1Sk1/1D3[PBB] w - - 3 29"
+moves = "b1d1"
+rating = 680
 themes = []
 
 [[puzzles]]
-id = "minishogi-d226bca0"
-fen = "1k1gs/R4/1B1r1/PS2B/1GP1K[] w - - 1 15"
-moves = "e2d3 b5c5 a5a5=shogi_rook*drop"
-rating = 1030
+id = "minishogi-63593082"
+fen = "1r2k/2gs1/G3p/P4/K1SB1[rb] b - - 0 6"
+moves = "b1b1=shogi_rook*drop"
+rating = 690
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-e0ea9a28"
+fen = "r1gB1/3k1/2s1R/P4/K4[SPgb] b - - 0 11"
+moves = "b2b2=gold*drop"
+rating = 690
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-9afd2eab"
+fen = "1H1gk/1s3/2s1p/2p2/KR1d1[gb] b - - 0 12"
+moves = "b2b2=gold*drop"
+rating = 700
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-2f3b1f1d"
+fen = "2k2/4g/2H2/PB1S1/KG3[SRRp] w - - 1 9"
+moves = "c4c4=silver*drop"
+rating = 700
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-1f8fa114"
+fen = "5/1d2g~/P2b1/KG1h1/2rkt[Sg] b - - 1 43"
+moves = "a1a1=gold*drop"
+rating = 700
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-1b11fb6c"
+fen = "1D1gk/5/2b1p/s4/dBK2[GSP] w - - 3 38"
+moves = "e4e4=gold*drop"
+rating = 720
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-84262dc4"
+fen = "2s1k/R3p/1h3/2b2/K1Gr1[Gsp] b - - 3 24"
+moves = "b2b2=silver*drop"
+rating = 720
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-033b30d2"
+fen = "1rs2/5/1BS1k/1K1R1/3P1[GGPB] w - - 1 26"
+moves = "d3d3=gold*drop"
+rating = 740
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-9e657a64"
+fen = "2g1k/1Sb1p/5/5/K1S2[RRgpb] b - - 0 9"
+moves = "a2a2=gold*drop"
+rating = 740
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-fc43f526"
+fen = "THR2/3gk/K3p/2S1b/3R1[GS] w - - 1 26"
+moves = "e5e5=gold*drop"
+rating = 740
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-cb065268"
+fen = "rG~2k/B4/K1s2/3gp/1h3[gpr] b - - 0 18"
+moves = "b1b2"
+rating = 750
 themes = []
 
 [[puzzles]]
-id = "minishogi-3f91e286"
-fen = "5/1s1kp/P2g1/2SR1/K1G1R[Bb] w - - 0 9"
-moves = "c2d3 d4d5 d4d4=gold*drop"
-rating = 1080
+id = "minishogi-8489df4d"
+fen = "D1s2/H1b1k/5/4P/KGr2[gsp] b - - 1 21"
+moves = "a2a2=gold*drop"
+rating = 770
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-dd18ecae"
+fen = "3r1/K1k1p/2B2/3S1/1G2R[GSBp] w - - 0 18"
+moves = "b4b4=gold*drop"
+rating = 790
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-143150db"
+fen = "T4/1sk2/5/KSGR1/5[GPRBB] w - - 1 20"
+moves = "d4d4=gold*drop"
+rating = 840
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-828b9a2e"
+fen = "r2k1/Bb3/sg1P1/p2SR/1K3[g] w - - 0 13"
+moves = "a4b3 d5c5 c4c4=gold*drop"
+rating = 1000
 themes = []
 
 [[puzzles]]
-id = "minishogi-99cb2499"
-fen = "R1H1k/3g1/1s2p/P1S2/KG1B1[r] w - - 0 10"
-moves = "c5d4 e5d4 d3d3=gold*drop"
-rating = 1200
+id = "minishogi-e43d9a03"
+fen = "1G~2k/3bg/1B3/PP3/K1G1d[Rs] b - - 0 14"
+moves = "e1c1 b1b1=shogi_rook*drop d4b2"
+rating = 1050
+themes = []
+
+[[puzzles]]
+id = "minishogi-00181b56"
+fen = "H4/3kg/2s2/PB1S1/KG3[RRp] w - - 0 8"
+moves = "a5c3 d4d5 c4c4=silver*drop"
+rating = 1070
+themes = []
+
+[[puzzles]]
+id = "minishogi-585b448c"
+fen = "2sb1/4p/1GSk1/K4/1R2R[gpb] w - - 1 9"
+moves = "b1d1 d3c2 d1d2"
+rating = 1120
+themes = []
+
+[[puzzles]]
+id = "minishogi-5ffc21db"
+fen = "1D2B/2gsp/P2k1/1G2b/K1S1R[] w - - 0 13"
+moves = "b2c2 d3e3 c1d2"
+rating = 1130
+themes = []
+
+[[puzzles]]
+id = "minishogi-efc4b813"
+fen = "1g1r1/3sk/PK2p/GB1b1/1S1R1[] b - - 0 16"
+moves = "b5b4 b3c2 d4d3"
+rating = 1130
+themes = []
+
+[[puzzles]]
+id = "minishogi-528027be"
+fen = "2sgk/2G1p/1K3/P2R1/2h1r[sb] b - - 1 9"
+moves = "c5c4 b3b4 b5b5=gold*drop"
+rating = 1140
+themes = []
+
+[[puzzles]]
+id = "minishogi-5be3d0bf"
+fen = "p2k1/3s1/GS2p/4R/KB1r1[Gb] w - - 1 14"
+moves = "e4e4=gold*drop d5c5 a3b4"
+rating = 1170
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-76613b6f"
+fen = "5/ks2D/3G1/1P3/bKBr1[Gsp] w - - 0 30"
+moves = "b3b3=gold*drop a4a5 b3b4"
+rating = 1180
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-2ba4282c"
+fen = "2s1k/R1g2/2g2/PBB1p/K1SR1[] w - - 0 9"
+moves = "b2c3 c4c3 a4e4"
+rating = 1210
 themes = ["sacrifice"]
 
 [[puzzles]]
-id = "minishogi-16ddd42e"
-fen = "T3k/1K3/G1rbp/3s1/1bS2[Rg] b - - 1 21"
-moves = "c3c4 b4b5 c5c5=gold*drop"
-rating = 1210
-themes = []
+id = "minishogi-e33d8a1c"
+fen = "2r2/3k1/5/PSR1S/1K2h[GPgb] w - - 0 18"
+moves = "d3d3=shogi_pawn*drop d4e4 d4d4=gold*drop"
+rating = 1220
+themes = ["drop"]
 
 [[puzzles]]
-id = "minishogi-b8ed4367"
-fen = "1D1g1/2skp/P1R2/1K1S1/1G1b1[b] w - - 0 12"
-moves = "c3c4 d5c4 e5e5=silver*drop"
+id = "minishogi-5128bfa8"
+fen = "3rk/hSDpp/5/K2h1/1GS2[g] w - - 0 13"
+moves = "c4d5 e5d5 c5c5=shogi_rook*drop"
+rating = 1220
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-59df311c"
+fen = "4G/4p/1RS2/K1h1k/1r3[GBsp] b - - 0 39"
+moves = "b1b3=dragon_king a2a1 c2b1"
+rating = 1220
+themes = ["promotion"]
+
+[[puzzles]]
+id = "minishogi-e3f4c99d"
+fen = "4R/R1skp/4g/P1S2/KG1B1[b] w - - 1 11"
+moves = "a4c4 d4c4 c3c3=silver*drop"
+rating = 1220
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-b2e6cd77"
+fen = "2bd1/1p2k/3s1/S1G2/dG2K[Bp] b - - 1 33"
+moves = "a1b1 a2b1 e2e2=gold*drop"
 rating = 1230
 themes = ["sacrifice"]
 
 [[puzzles]]
-id = "minishogi-2fc1bb55"
-fen = "2gk1/H2sp/2HP1/GSK2/3R1[R] w - - 0 18"
-moves = "d3d4 c5d4 c3d4"
-rating = 1300
-themes = ["sacrifice"]
-
-[[puzzles]]
-id = "minishogi-d80bb90b"
-fen = "2sgk/4p/1GP1b/2Bdd/K4[s] b - - 1 16"
-moves = "d2c2 b3b4 c2c1"
-rating = 1330
-themes = ["quiet"]
-
-[[puzzles]]
-id = "minishogi-26fb5fd7"
-fen = "Db1gk/G~2pp/1B3/5/KGS2[R] w - - 0 14"
-moves = "a5b5 d4d3 b3d5=dragon_horse"
-rating = 1340
-themes = ["quiet"]
-
-[[puzzles]]
-id = "minishogi-1877ba12"
-fen = "H3k/3s1/1s2p/3Gd/2K2[GPBr] b - - 1 23"
-moves = "d1d1=shogi_rook*drop d2d1 e2b2"
-rating = 1350
-themes = ["sacrifice", "drop"]
-
-[[puzzles]]
-id = "minishogi-15d3f4c1"
-fen = "5/3gk/1K2b/r2P1/1R3[Sgspb] b - - 1 16"
-moves = "c4c4=shogi_bishop*drop b3b4 b5b5=gold*drop"
-rating = 1380
+id = "minishogi-a64eff55"
+fen = "1S1g1/1R2p/P3k/KBd2/5[Bgs] b - - 0 22"
+moves = "b1b1=silver*drop a2a1 a2a2=gold*drop"
+rating = 1250
 themes = ["drop"]
 
 [[puzzles]]
-id = "minishogi-86326479"
-fen = "3gk/1h1bp/P4/KSG2/3r1[Sr] b - - 1 11"
-moves = "a1a1=shogi_rook*drop b2a1 d1a1"
+id = "minishogi-faf303d2"
+fen = "4k/1s1r1/2b2/P1K2/1G1B1[GRsp] b - - 1 14"
+moves = "b3b3=silver*drop c2c1 c3d2"
+rating = 1250
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-3e05d8d0"
+fen = "r1s2/BPS1k/PG3/1Kb2/4d[g] b - - 2 21"
+moves = "c2b1=dragon_horse b2c3 e1c1"
+rating = 1250
+themes = ["promotion"]
+
+[[puzzles]]
+id = "minishogi-ee653981"
+fen = "4k/3g1/1Db1p/s4/dBK2[GSP] w - - 1 37"
+moves = "b3b5 d4d5 e4e4=gold*drop"
+rating = 1270
+themes = []
+
+[[puzzles]]
+id = "minishogi-71a0f604"
+fen = "1R3/K1Skp/3r1/P4/1GSBh[G] w - - 1 12"
+moves = "b5d5=dragon_king d4e3 d5d3"
+rating = 1280
+themes = ["promotion"]
+
+[[puzzles]]
+id = "minishogi-79413ac7"
+fen = "2s1k/R3p/2h2/K1b2/2Gr1[Gsp] b - - 1 23"
+moves = "c3b3 a2a1 b2b2=silver*drop"
+rating = 1280
+themes = []
+
+[[puzzles]]
+id = "minishogi-6fde1d7a"
+fen = "3gk/GBb2/3R1/PK2p/2S2[SR] w - - 0 10"
+moves = "e3e3=shogi_rook*drop d5e4 b4c3"
+rating = 1280
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-e2bc080b"
+fen = "rbsg1/2rkp/S4/PK3/2Gb1[] b - - 1 8"
+moves = "c4c1=dragon_king b2c1 c2c2=gold*drop"
+rating = 1280
+themes = ["sacrifice", "promotion"]
+
+[[puzzles]]
+id = "minishogi-127067ca"
+fen = "1BTbk/K2gp/G3d/2d2/5[Ss] b - - 0 22"
+moves = "e3a3 a4a3 c2b3"
+rating = 1290
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-e8fc98ce"
+fen = "1G1B1/1R3/K2p1/1B1k1/2R2[SPgs] w - - 0 27"
+moves = "e1e1=silver*drop d2e3 b2d4"
+rating = 1300
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-ef049b94"
+fen = "3pk/4p/1r1r1/K3B/1GS2[gsb] b - - 1 13"
+moves = "b3a3 a2b2 b3b3=gold*drop"
+rating = 1300
+themes = []
+
+[[puzzles]]
+id = "minishogi-e5c03f62"
+fen = "4k/1gb1p/2S2/rb1G1/1K2R[sp] b - - 0 13"
+moves = "a2a1=dragon_king b1c2 b4b3"
+rating = 1300
+themes = ["promotion"]
+
+[[puzzles]]
+id = "minishogi-8138db19"
+fen = "1Rgk1/Ds2p/2Gb1/P2S1/K2B1[] w - - 3 9"
+moves = "d2d3 b4c3 d3e4"
+rating = 1310
+themes = ["quiet"]
+
+[[puzzles]]
+id = "minishogi-d26040e9"
+fen = "r1sk1/5/1h1GG/P4/K1S1r[Pb] w - - 0 13"
+moves = "d4d4=shogi_pawn*drop c5d4 d3d4"
+rating = 1310
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "minishogi-5a0d60f8"
+fen = "2sg1/Bk3/3R1/P4/KG2r[spb] b - - 0 10"
+moves = "e5e5=shogi_bishop*drop d3d4 e5d4"
+rating = 1320
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-e220f37f"
+fen = "TH1k1/3g1/K3p/2S1b/3R1[GSR] w - - 0 25"
+moves = "c5c5=shogi_rook*drop d5e4 e5e5=gold*drop"
+rating = 1330
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-f718e829"
+fen = "D1s2/H1b1k/5/1G2P/K4[gspr] b - - 1 20"
+moves = "c1c1=shogi_rook*drop b2b1 a2a2=gold*drop"
+rating = 1350
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-83704b0e"
+fen = "TD1s1/4k/2DPg/5/KG1h1[SB] w - - 1 13"
+moves = "b5d5 e4d5 c3d4"
+rating = 1350
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-12267db6"
+fen = "h2ks/B1R2/3G1/KG2p/3R1[sp] w - - 1 22"
+moves = "c4d4 e5d4 d3d4"
+rating = 1350
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-c1b077c9"
+fen = "r1s1k/Bg2B/P1g2/K2s1/4d[p] b - - 0 17"
+moves = "c3b3 a4b3 b4a3"
+rating = 1380
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-c5260d94"
+fen = "1R3/Pb1gk/1R2p/1K2H/1GS2[S] w - - 1 14"
+moves = "d3d3=silver*drop d4d3 e2d3"
 rating = 1400
 themes = ["sacrifice", "drop"]
 
 [[puzzles]]
-id = "minishogi-9c96bc6e"
-fen = "k2g1/r3p/2R2/G3K/4b[SSPB] b - - 0 24"
-moves = "a4a2 c3c2 a2c2 e2e1 d2d2=gold*drop"
-rating = 1560
+id = "minishogi-52dfefbf"
+fen = "p3k/sK1gp/3B1/3R1/BGS1R[] w - - 1 10"
+moves = "b4c5 a4b3 a1d4"
+rating = 1410
+themes = ["quiet"]
+
+[[puzzles]]
+id = "minishogi-84ed1291"
+fen = "rTsg1/5/P2b1/KG3/2rk1[Bs] b - - 1 17"
+moves = "b3b3=silver*drop a2b3 d3c4"
+rating = 1410
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "minishogi-241c5d4e"
+fen = "1bg1k/2brp/r1s2/5/1KG1s[p] b - - 1 15"
+moves = "a3a2 c1d1 d4d1"
+rating = 1450
+themes = ["quiet"]
+
+[[puzzles]]
+id = "minishogi-dfc6ad11"
+fen = "2Hb1/D2r1/PG1sk/K1p2/2s2[g] w - - 0 32"
+moves = "a4d4 e3e2 d4e3 e2d1 e1e1=shogi_rook*drop"
+rating = 1550
 themes = []
 
 [[puzzles]]
-id = "minishogi-8830c9a0"
-fen = "2s1k/r2gp/1b1bR/PKG2/2S2[] b - - 1 5"
-moves = "a4a2 b2b1 d3c2 c1c2 b2b2=gold*drop"
-rating = 1580
+id = "minishogi-c692416e"
+fen = "1Hg1k/3s1/P2Sp/5/KG1R1[RB] w - - 0 7"
+moves = "b5c5 d4c5 e4e4=gold*drop"
+rating = 1590
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "minishogi-ed3b2c80"
+fen = "2sgk/2G1p/5/PK1R1/2Shr[b] b - - 1 8"
+moves = "d1c1 b2b3 c5c4 b3b4 b5b5=gold*drop"
+rating = 1620
 themes = []
 
 [[puzzles]]
-id = "minishogi-3809f98d"
-fen = "r2k1/3sp/1Sg2/1h3/3KR[GPB] b - - 3 16"
-moves = "b2b3 c2c2=gold*drop b3c2 d1e2 c2d2"
-rating = 1600
+id = "minishogi-8d74928f"
+fen = "RD1s1/2bkp/4g/P1S2/KG1B1[] w - - 0 17"
+moves = "b5c5 d4e5 c5c4 e3e2 c4d5"
+rating = 1670
 themes = []
 
 [[puzzles]]
-id = "minishogi-364583e9"
-fen = "5/k4/r1sb1/S1D2/2K2[GPBgp] b - - 0 26"
-moves = "c3c2 c1b2 c2c1 b2c1 c2c2=gold*drop"
-rating = 1680
+id = "minishogi-a8ed40bb"
+fen = "p4/2ks1/G3p/1S2R/KB1r1[Gb] w - - 0 13"
+moves = "b2b3 c4d5 e4e4=gold*drop d5c5 a3b4"
+rating = 1700
 themes = []
 
 [[puzzles]]
-id = "minishogi-2710cce1"
-fen = "Hs1g1/3kp/K4/PR1SR/1G3[b] w - - 0 12"
-moves = "a5c3 d4c5 b2b5 c5b5 c3b4"
-rating = 1680
+id = "minishogi-0f3c31ae"
+fen = "2G2/T1G1S/KRh1k/3g~1/4d[Pb] b - - 1 34"
+moves = "e1a1 a2a2=shogi_pawn*drop c1c1=shogi_bishop*drop b3b2 a1b2"
+rating = 1710
 themes = []
 
 [[puzzles]]
-id = "minishogi-2cdbbab7"
-fen = "5/P2k1/1Kbsp/4h/2G2[GSrr] b - - 1 22"
-moves = "d3c4 b3a3 a1a1=shogi_rook*drop a2a2=gold*drop b3b3=shogi_rook*drop"
+id = "minishogi-aedda9a0"
+fen = "2r2/S2b1/1B1sk/PGp2/1K1G1[R] w - - 0 33"
+moves = "e1e1=shogi_rook*drop d3e2 e1e2 e3d3 d1d2"
+rating = 1720
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-2b6b387d"
+fen = "2sk1/Bg2p/P4/1B3/KGS1R[R] w - - 1 6"
+moves = "e5e5=shogi_rook*drop d5c4 e1e4 c4d3 b1c2"
+rating = 1720
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-de2dba2d"
+fen = "B2bk/P2gp/K2G1/2s2/2S2[Rr] b - - 0 18"
+moves = "b3b3=shogi_rook*drop a3a2 b3b1=dragon_king a2a3 b1b3"
+rating = 1720
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-0cbd4cf4"
+fen = "1G~2k/3bg/1B3/PPG2/K1Sdd[] b - - 0 13"
+moves = "d1c1 c2c1 e1c1 b1b1=shogi_rook*drop d4b2"
+rating = 1730
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-7305d522"
+fen = "r1sgk/1g2h/5/PKB2/2S2[Pr] b - - 1 5"
+moves = "e4d4 c3c3=shogi_pawn*drop d4c3 b2b1 a1a1=shogi_rook*drop"
+rating = 1730
+themes = []
+
+[[puzzles]]
+id = "minishogi-68b67d11"
+fen = "1G2k/5/P3p/K1G1s/s2rh[Rb] b - - 0 18"
+moves = "b1b1=shogi_bishop*drop a2a1 b1c2=dragon_horse a1a2 d1b1=dragon_king"
 rating = 1740
-themes = []
+themes = ["drop"]
 
 [[puzzles]]
-id = "minishogi-99c47d56"
-fen = "2S2/b1sgk/G4/5/KR1dh[pp] b - - 1 10"
-moves = "e1c3 a1a2 d1b1 a2b1 a1a1=shogi_rook*drop"
-rating = 1760
-themes = []
+id = "minishogi-ddb0383c"
+fen = "1psgk/S3p/G1b2/K3h/5[Rr] b - - 1 9"
+moves = "a1a1=shogi_rook*drop a2b3 a1b1=dragon_king b3c3 c5d4"
+rating = 1750
+themes = ["drop"]
 
 [[puzzles]]
-id = "minishogi-8b5c4c0b"
-fen = "D2gk/rG~1pp/1B3/4b/KGS2[] w - - 0 13"
-moves = "b4a4 e2c4 b3c4 d4d3 c4d5=dragon_horse"
+id = "minishogi-052fe7af"
+fen = "GRs2/3k1/2g1p/PB3/K1SBR[] w - - 1 7"
+moves = "b2c3 d4c3 b5c5=dragon_king c3d3 d1c2"
+rating = 1750
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-138717f4"
+fen = "G~1k1g/R1s2/4p/P1GR1/K2B1[b] w - - 1 16"
+moves = "a4c4 c5c4 c2b3 c4c5 b4b4=silver*drop"
+rating = 1750
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-bbcf8d4f"
+fen = "3k1/GPsb1/3sr/PG1b1/K2R1[] b - - 0 16"
+moves = "d4b2 a1b2 d2c3 b2b1 b2b2=gold*drop"
+rating = 1770
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-487ba6a0"
+fen = "K1s2/1g1k1/4p/P4/1GSBR[RB] w - - 3 8"
+moves = "d2d2=shogi_rook*drop d4e4 d1c2 e4e5 e1e3"
+rating = 1770
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-8fa2d763"
+fen = "r3k/2Sg1/1RB2/pSK1P/g2B1[] w - - 0 17"
+moves = "c3d4 e5d4 b2c3 d4e4 d4d4=gold*drop"
+rating = 1770
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-005fad37"
+fen = "5/2bk1/2G1P/r4/h1K2[Gsspr] b - - 0 17"
+moves = "d4c3 b2b2=gold*drop a1b2 c1d1 a2a1"
 rating = 1780
 themes = ["quiet"]
 
 [[puzzles]]
-id = "minishogi-06d07c99"
-fen = "R4/2k2/Pg1sp/B2s1/1K3[Bgr] w - - 0 18"
-moves = "a2b3 c4b3 a5b5=dragon_king b3a3 a2a2=gold*drop"
+id = "minishogi-6d5797d2"
+fen = "2sk1/3gR/5/PGBS1/K4[PRb] w - - 0 8"
+moves = "e5e5=shogi_rook*drop d5c4 e4d4 c4d4 e5e4=dragon_king"
 rating = 1790
-themes = ["sacrifice"]
+themes = ["drop"]
 
 [[puzzles]]
-id = "minishogi-5c0e5342"
-fen = "1g1k1/D1s2/K2PB/2S1B/1G2R[P] w - - 1 12"
-moves = "a4b5 d5e4 b5e5 e4e5 d4d4=gold*drop"
+id = "minishogi-f4f39a0d"
+fen = "r1sk1/BP3/PG3/K4/4d[Sgb] b - - 0 19"
+moves = "b1b1=shogi_bishop*drop a2b2 e1c1 b2c1 c2c2=gold*drop"
+rating = 1790
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-ce4e5cb9"
+fen = "Tr1gk/KB3/2S1P/5/1d3[GBs] b - - 1 27"
+moves = "b5b4 c3b4 b3b3=silver*drop a4a3 b1b2"
 rating = 1800
 themes = ["sacrifice"]
 
 [[puzzles]]
-id = "minishogi-033d0797"
-fen = "2k2/1Pb1G/P1R1R/2s2/KG3[SB] w - - 0 15"
-moves = "c3c4 c5c4 c3c3=silver*drop c4c5 e4d4"
-rating = 1860
+id = "minishogi-545014b0"
+fen = "rbS1k/5/1R1gp/2G2/sK2h[p] b - - 1 17"
+moves = "d3c2 b1c2 c3c3=shogi_pawn*drop b3c3 b2b2=gold*drop"
+rating = 1800
 themes = ["sacrifice"]
 
 [[puzzles]]
-id = "minishogi-74cf301a"
-fen = "1k3/3r1/KSb1p/2G1d/2G2[spb] b - - 1 15"
-moves = "a4a4=silver*drop b3a4 d4a4 a3b3 b4b4=silver*drop"
-rating = 2040
+id = "minishogi-c6ce4836"
+fen = "1D1B1/P1gk1/1B1s1/G4/K2St[r] w - - 1 10"
+moves = "d5c4=dragon_horse d3c4 b5c4 d4e3 d2d2=gold*drop"
+rating = 1810
+themes = ["sacrifice", "promotion"]
+
+[[puzzles]]
+id = "minishogi-6ccb16a0"
+fen = "rTsg1/5/P2b1/1G3/K2k1[Bsr] b - - 0 16"
+moves = "c1c1=shogi_rook*drop a1a2 b3b3=silver*drop a2b3 d3c4"
+rating = 1810
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-ac1bc991"
+fen = "1B2k/rs3/2b1d/PG3/K2s1[Gp] b - - 1 11"
+moves = "c3b2 a1b2 e3c3 b2b1 b2b2=gold*drop"
+rating = 1820
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-9cea91df"
+fen = "2S2/kg2D/s2G1/1P3/bKBr1[p] w - - 0 29"
+moves = "c5b4=gold a3b4 b3b3=gold*drop a4a5 b3b4"
+rating = 1820
+themes = ["sacrifice", "promotion"]
+
+[[puzzles]]
+id = "minishogi-2211f870"
+fen = "2kg1/SRb2/1pG1R/K2s1/3B1[P] w - - 0 11"
+moves = "c3c4 d5c4 b4b5 c5d4 b5e5=dragon_king"
+rating = 1820
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-0fe267af"
+fen = "g2k1/B2sp/4P/KS3/3RR[Gb] w - - 0 19"
+moves = "d1d4 d5d4 c3c3=gold*drop d4d5 d4d4=silver*drop"
+rating = 1820
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-f12b78db"
+fen = "1H1kB/3gp/2s2/PS1R1/1K1Gd[] w - - 0 15"
+moves = "e5d4=dragon_horse c3d4 c4c4=gold*drop d5e5 c4d4"
+rating = 1830
+themes = ["sacrifice", "promotion"]
+
+[[puzzles]]
+id = "minishogi-935a55b0"
+fen = "S4/P2kp/1g3/1Sd1b/KG3[Br] b - - 3 14"
+moves = "c2b1 a1b1 a2a2=gold*drop b1c1 d1d1=shogi_rook*drop"
+rating = 1840
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-70f35218"
+fen = "rb1k1/3sR/5/PSB2/KG3[GP] w - - 1 6"
+moves = "e4d4 d5d4 c3c3=silver*drop d4d5 d4d4=gold*drop"
+rating = 1840
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-b9da22ff"
+fen = "r1s1k/4g/P1G2/1K1SR/3b1[PB] w - - 0 11"
+moves = "e2e4 e5e4 c3d3 e4e5 e4e4=gold*drop"
+rating = 1850
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-e1848a5c"
+fen = "2Drk/P3g/5/1K3/2G2[SSPBB] w - - 0 22"
+moves = "c3c3=shogi_bishop*drop e4d4 c3d4 e5e4 e3e3=gold*drop"
+rating = 1870
+themes = ["drop"]
+
+[[puzzles]]
+id = "minishogi-07d1ed21"
+fen = "r4/1g3/2k1p/P1B1b/K1S1R[gs] b - - 0 12"
+moves = "a5a2 a1a2 a3a3=gold*drop a2a1 a2a2=silver*drop"
+rating = 1870
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-a4e2771e"
+fen = "1r2k/2g1p/B1s2/P2R1/2K2[Sgb] b - - 0 12"
+moves = "c3d2 c1d2 d3d3=shogi_rook*drop d2e2 d2d2=gold*drop"
+rating = 1880
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "minishogi-1df4dc84"
+fen = "2s1k/P2g1/K3p/2S2/b2d1[GBr] b - - 1 24"
+moves = "a2a2=shogi_rook*drop a3a2 d1c2 a2a1 a2a2=silver*drop"
+rating = 1920
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "minishogi-f61ebd6d"
+fen = "r4/S2gk/2sb1/P4/K1GBP[r] b - - 0 6"
+moves = "b1b1=shogi_rook*drop c1b1 d3b1=dragon_horse a1b1 b2b2=gold*drop"
+rating = 1920
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "minishogi-96d6016d"
+fen = "1G1B1/1R1S1/2Bp1/Kp3/2k2[Rgs] w - - 1 22"
+moves = "b1b1=shogi_rook*drop b2b1=tokin b4b1 c1c2 d5b3"
+rating = 1930
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "minishogi-3cb3edbd"
+fen = "3g1/r1bsk/5/P1KG1/2SP1[rb] b - - 3 8"
+moves = "d3d3=shogi_bishop*drop d2d3 c4d3 c2d2 e2e2=gold*drop"
+rating = 1960
+themes = ["sacrifice", "drop"]
+
+[[puzzles]]
+id = "minishogi-18cb2741"
+fen = "T2sk/5/2DPg/1R3/KG1h1[SB] w - - 1 12"
+moves = "d4d4=silver*drop e5e4 d4d5 e4d5 c3d4"
+rating = 1990
 themes = ["sacrifice", "drop"]

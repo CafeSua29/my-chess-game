@@ -6,6 +6,7 @@ name_en = "Hex Ferz"
 symbol = "F"
 value = 130
 family = "hex_light"
+traits = ["human", "soldier"]
 icon = "turban"
 
 [[moves]]

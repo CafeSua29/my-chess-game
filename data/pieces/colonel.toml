@@ -5,6 +5,7 @@ symbol = "O"
 glyph = "Co"
 value = 650
 family = "fairy"
+traits = ["human", "leader"]
 icon = "helmet_plume"
 
 [[moves]]

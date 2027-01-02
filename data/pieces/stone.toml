@@ -5,6 +5,7 @@ symbol = "O"
 glyph = "石"
 value = 100
 family = "shogi"
+traits = ["eastern", "soldier"]
 
 [[moves]]
 kind = "leap"

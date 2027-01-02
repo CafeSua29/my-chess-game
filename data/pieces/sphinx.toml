@@ -5,7 +5,8 @@ symbol = "X"
 glyph = "Sp"
 value = 1000
 family = "rogue"
-icon = "lion"
+traits = ["spirit", "guardian"]
+icon = "sphinx"
 
 [[moves]]
 kind = "bent"

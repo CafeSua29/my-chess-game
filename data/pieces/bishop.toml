@@ -3,6 +3,7 @@ name = "Bishop"
 symbol = "B"
 value = 320
 family = "chess"
+traits = ["human", "mage"]
 
 [[moves]]
 kind = "slide"

@@ -6,6 +6,7 @@ symbol = "A"
 glyph = "士"
 value = 250
 family = "janggi"
+traits = ["eastern", "guardian"]
 
 [[moves]]
 kind = "leap"

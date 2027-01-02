@@ -4,6 +4,7 @@ name = "Bede"
 symbol = "B"
 value = 480
 family = "fairy"
+traits = ["human", "mage"]
 icon = "mitre"
 
 [[moves]]

@@ -5,6 +5,7 @@ symbol = "L"
 glyph = "豹"
 value = 260
 family = "shogi"
+traits = ["beast", "assassin"]
 
 [[moves]]
 kind = "leap"

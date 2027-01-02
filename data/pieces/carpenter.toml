@@ -5,6 +5,7 @@ symbol = "C"
 glyph = "Cp"
 value = 450
 family = "fairy"
+traits = ["human", "warrior"]
 icon = "hammer"
 
 [[moves]]

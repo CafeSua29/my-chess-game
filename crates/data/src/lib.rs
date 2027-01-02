@@ -10,13 +10,15 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use chess_core::{
     BoardDef, BoardInfo, COMBINE, Choices, CoreError, Guests, MapChoices, ModeClash, ModeDef, ModeInfo, ModeLayer,
-    Muster, PLAIN_TILE, PieceDef, Sources, TileDef, Variant, VariantDef, VariantSummary, compose_game, compose_variant,
+    Muster, PLAIN_TILE, PieceDef, Sources, TileDef, TraitDef, Variant, VariantDef, VariantSummary, compose_game,
     flipped, muster, placeable,
 };
 
 mod lessons;
 mod puzzles;
+mod quest;
 mod study;
+mod traits;
 
 pub use lessons::{LESSON_GROUPS, Lesson, LessonGoal, LessonStep};
 pub use puzzles::Puzzle;
@@ -109,6 +111,10 @@ pub struct Catalog {
     guests: Guests,
     /// Round boards take the pieces they took before roadmap 43.
     old_rounds: bool,
+    /// What the runs of the PvE modes are played with (roadmap 51).
+    quest: chess_quest::QuestData,
+    /// The races, then the classes, of the pieces (roadmap 52).
+    traits: Vec<TraitDef>,
 }
 
 /// Draws the terrain of a variant with a `[scatter]` table from the seed of a game.
@@ -165,6 +171,8 @@ impl Catalog {
                 tiles.push(tile);
             }
         }
+        let traits = traits::load(&dir.join("traits"), &dir.join("pieces"), &pieces)?;
+
         // References between files are checked once all of them are read: a typo would otherwise
         // only show up in the variant that uses the tile or the piece.
         for tile in &tiles {
@@ -288,6 +296,7 @@ impl Catalog {
             variants: &defs,
             guests: Guests::All,
             old_rounds: false,
+            traits: &traits,
         };
         let based = playable_on_based(&armies, &rules, &boards, &sources)?;
         let mut checks: Vec<(ModeDef, &BoardDef)> = Vec::new();
@@ -325,7 +334,11 @@ impl Catalog {
         }
         for checked in side_by_side(&checks, |(mode, board)| {
             for seed in CHECK_SEEDS {
-                compose_variant(mode, board, &pieces, &tiles, seed).map_err(|error| {
+                let plain = Sources {
+                    variants: &[],
+                    ..sources
+                };
+                compose_game(mode, board, &plain, seed, &Choices::default()).map_err(|error| {
                     DataError::Catalog(format!(
                         "{}: '{}' cannot be played on the board '{}' (seed {seed}): {error}",
                         modes_dir.display(),
@@ -363,7 +376,8 @@ impl Catalog {
             old_round.push((old, variant));
         }
 
-        Ok(Catalog {
+        let quest = quest::load(&dir.join("quest"), &pieces, &tiles)?;
+        let catalog = Catalog {
             dir: dir.to_path_buf(),
             pieces,
             tiles,
@@ -380,6 +394,36 @@ impl Catalog {
             old_round,
             guests: Guests::All,
             old_rounds: false,
+            quest,
+            traits,
+        };
+        // What the runs refer to in the catalog itself: modes, boards, pieces every arena takes.
+        if catalog.has_quest() {
+            catalog
+                .quest_world()
+                .and_then(|_| quest::check_puzzles(&catalog.quest, &catalog.puzzles))
+                .map_err(|error| DataError::Catalog(format!("{}: {error}", dir.join("quest").display())))?;
+        }
+        Ok(catalog)
+    }
+
+    /// Whether this data directory has runs to play (roadmap 51).
+    pub fn has_quest(&self) -> bool {
+        !self.quest.modes.is_empty()
+    }
+
+    /// What the runs are played with, as `data/quest/` declares it.
+    pub fn quest(&self) -> &chess_quest::QuestData {
+        &self.quest
+    }
+
+    /// The runs with the modes, boards and pieces of this catalog they are played with.
+    pub fn quest_world(&self) -> Result<chess_quest::World<'_>, String> {
+        if !self.has_quest() {
+            return Err("this data directory has no runs to play".to_string());
+        }
+        chess_quest::World::new(&self.quest, self.sources(), &self.boards, &self.modes, &|id| {
+            self.mode(id)
         })
     }
 
@@ -411,6 +455,11 @@ impl Catalog {
 
     pub fn tiles(&self) -> &[TileDef] {
         &self.tiles
+    }
+
+    /// The races, then the classes, of the pieces (roadmap 52).
+    pub fn traits(&self) -> &[TraitDef] {
+        &self.traits
     }
 
     pub fn variants(&self) -> &[Variant] {
@@ -593,6 +642,7 @@ impl Catalog {
             variants: &self.defs,
             guests: self.guests,
             old_rounds: self.old_rounds,
+            traits: &self.traits,
         }
     }
 
@@ -715,7 +765,7 @@ fn playable_on_based(
 /// items, so that of several errors the same one is always reported. Checking every rule on every
 /// board is most of the time it takes to load the data, which is most of the time the app takes to
 /// start.
-fn side_by_side<T: Sync, R: Send>(items: &[T], work: impl Fn(&T) -> R + Sync) -> Vec<R> {
+pub fn side_by_side<T: Sync, R: Send>(items: &[T], work: impl Fn(&T) -> R + Sync) -> Vec<R> {
     let threads = std::thread::available_parallelism()
         .map_or(1, usize::from)
         .min(items.len());

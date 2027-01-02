@@ -5,6 +5,7 @@ symbol = "R"
 glyph = "CR"
 value = 480
 family = "fairy"
+traits = ["construct", "rider"]
 icon = "tower"
 
 [[moves]]

@@ -47,7 +47,7 @@ Xong 15/12/2026. Đặc tả gốc và câu trả lời của user: [roadmap/03-
 | Gộp centipawn, kiểm trên bàn sau nước đi, luôn đoán | 86,0% | 91,0% |
 | **Gộp kỳ vọng thắng, kiểm trên bàn sau nước đi, luôn đoán (bản chốt)** | **94,0%** | **96,0%** |
 
-Sai số chuẩn của 200 ván quanh 90% là khoảng ±2%, nên chỉ bước đổi cách gộp là rõ ràng. Bảng đủ các biến thể có sương: [rules/bots.md](../rules/bots.md), mục "Kết quả đo". Trước roadmap 03 (100 ms/nước, bàn nhìn thấy): `fog` 69,5%, `fantasy-fog` 51,5%.
+Sai số chuẩn của 200 ván quanh 90% là khoảng ±2%, nên chỉ bước đổi cách gộp là rõ ràng. Bảng đủ các biến thể có sương: [rules/bots-measured.md](../rules/bots-measured.md), mục "Kết quả đo". Trước roadmap 03 (100 ms/nước, bàn nhìn thấy): `fog` 69,5%, `fantasy-fog` 51,5%.
 
 ## Cách hiểu của Claude
 
@@ -57,3 +57,16 @@ User có thể đổi các điểm sau.
 - Lúc đầu bot biết vị trí mọi quân địch, vì thế ban đầu của biến thể là công khai.
 - Quân địch biến mất khỏi ô đang thấy được coi là đã đi vào sương, kể cả ở biến thể có mai phục (có thể nó đang ẩn tại chỗ).
 - Hằng số của bot (`ROYAL_THREAT` 3 000, `DANGER` 10 000, `APPROACH` 200, 400 điểm là ¾ ván thắng, tối đa 48 lần đoán theo nút, 480 lần đoán mỗi giây theo thời gian) chỉnh theo kết quả đấu `greedy`.
+
+## Chuyển từ `docs/progress.md` (27/12/2026)
+
+### Nhật ký
+
+- **Bot yếu ở `dungeon-fog`** (16/12/2026, user yêu cầu tìm hiểu và sửa): hai nguyên nhân. (1) Mỗi lần đoán quá chậm (130–210 ms), nên ở 100 ms/nước 54% số nước rơi về bàn nhìn thấy. Sửa trong core, không đổi nước nào bot chọn: mặt nạ sương tính lười (`movegen::Unseen`), `movegen::captures_for` cho quiescence, `is_attacked` bỏ quân ngoài tầm ăn (`Variant::capture_reach`), đường tắt cho `threats`; thêm lỗi phụ: khóa thế của bot nay tính lưới ô khi có quân phá ô. (2) Bot lặp vòng tới hết 400 ply (quân hồi sinh ăn qua ăn lại; nước bị Basilisk trong sương chặn mà bot cứ đi lại): bot nay tin có quân ở ô chặn nước, và phạt nước đã đi từ cùng một cảnh. `dungeon-fog` **70,0% → 97,5%** (40 ván, 100 ms/nước; theo nút cũng 97,5%); đo lại cả bảng sương, không biến thể nào kém quá 1 ván. 5 test mới. → `docs/history/quan-game-khac.md` (phần 16/12/2026)
+
+### Cách hiểu của Claude (đổi được)
+
+- **Roadmap 03, cách hiểu của Claude** (đổi được, chi tiết ở `docs/history/03-bot-trong-suong.md`, mục cuối):
+  - `lost` chỉ nêu ô, không nêu quân nào ăn; gồm cả quân bị bom nổ do nước của địch.
+  - Lúc đầu bot biết vị trí mọi quân địch (thế ban đầu công khai). Quân địch biến mất khỏi ô đang thấy được coi là đã đi vào sương, kể cả ở biến thể có mai phục.
+  - Hằng số của bot chỉnh theo kết quả đấu `greedy`. Chưa làm bot nhìn xuyên sương (`OmniscientBrain`) và hướng Obscuro.

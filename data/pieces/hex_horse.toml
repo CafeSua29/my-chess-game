@@ -5,6 +5,7 @@ name_en = "Hex Dragon Horse"
 symbol = "H"
 value = 420
 family = "hex_fairy"
+traits = ["dragon", "rider"]
 icon = "horse_moon"
 
 [[moves]]

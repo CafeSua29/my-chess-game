@@ -4,12 +4,14 @@ import type { DropInfo } from "./DropInfo";
 import type { FrameInfo } from "./FrameInfo";
 import type { Geometry } from "./Geometry";
 import type { GoalInfo } from "./GoalInfo";
+import type { ItemDef } from "./ItemDef";
 import type { LineupInfo } from "./LineupInfo";
 import type { PerpetualInfo } from "./PerpetualInfo";
 import type { PieceInfo } from "./PieceInfo";
 import type { PointsInfo } from "./PointsInfo";
 import type { Portal } from "./Portal";
 import type { PortalCycle } from "./PortalCycle";
+import type { Synergy } from "./Synergy";
 import type { TerrainEvent } from "./TerrainEvent";
 import type { TileInfo } from "./TileInfo";
 import type { TradeInfo } from "./TradeInfo";
@@ -207,4 +209,18 @@ quiet_limit?: number,
  * The partner of each player, in turn order, where two teams play (bughouse): the partner of the
  * winner wins too, and gets what a player takes. Empty: everybody plays alone.
  */
-partners?: Array<Color>, };
+partners?: Array<Color>, 
+/**
+ * What the items of this game do (roadmap 51). What a player carries is in their view.
+ */
+items?: Array<ItemDef>, 
+/**
+ * The races and classes of the armies and the bonuses they reach (roadmap 52), where they count.
+ */
+synergy?: Synergy, 
+/**
+ * The moves are also written by the file a piece leaves, counted from each player's right hand
+ * (`P2-5`), so the files round the board may be numbered that way. Whoever writes the moves sets
+ * it: [`Variant::info`] leaves it off.
+ */
+counted_files?: boolean, };

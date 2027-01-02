@@ -45,7 +45,7 @@ Xong 15/12/2026. Đặc tả gốc và việc để lại: [roadmap/05-fairy-sto
 
 - Tập nước FSF và core: test mặc định so khoảng 3 480 thế (300 mỗi biến thể catalog, 120 mỗi biến thể phủ quân). Chạy thử 1 000 / 400 thế: **11 600 thế trên 17 biến thể, khớp hết** (2,5 giây).
 - 121 / 157 quân biểu diễn được; 8 / 21 biến thể.
-- `fsf` đấu `alphabeta` (200 ms/nước, 20 ván mỗi biến thể): **không thua ván nào**, 149 thắng 11 hòa trong 160 ván. 100% ở `standard`, `open`, `capablanca`, `xiangqi`; 97,5% `courier`, `shogi-lite`; 92,5% `shatranj`; 85% `makruk`. Bảng đủ: [rules/bots.md](../rules/bots.md), mục "Kết quả đo".
+- `fsf` đấu `alphabeta` (200 ms/nước, 20 ván mỗi biến thể): **không thua ván nào**, 149 thắng 11 hòa trong 160 ván. 100% ở `standard`, `open`, `capablanca`, `xiangqi`; 97,5% `courier`, `shogi-lite`; 92,5% `shatranj`; 85% `makruk`. Bảng đủ: [rules/bots-measured.md](../rules/bots-measured.md), mục "Kết quả đo".
 - Bản đóng gói: 106,4 MB (trước roadmap 05: 105,8 MB); binary FSF 1,9 MB.
 
 ## Cách hiểu của Claude
@@ -56,3 +56,17 @@ User có thể đổi các điểm sau.
 - `fsf` đứng cuối danh sách, `alphabeta` vẫn là bot mặc định.
 - Khi engine lỗi giữa ván, giao diện không báo gì: `alphabeta` chơi nốt, lỗi chỉ ghi ra stderr.
 - Bản đóng gói luôn chứa FSF (thêm khoảng 2 MB).
+
+## Chuyển từ `docs/progress.md` (27/12/2026)
+
+### Cách hiểu của Claude (đổi được)
+
+- **Roadmap 05, cách hiểu của Claude** (đổi được, chi tiết ở `docs/history/05-fairy-stockfish.md`, mục cuối):
+  - `fsf` ở mức 4 (mặc định) nghĩ 500 ms mỗi nước ở sức mạnh tối đa; mức thấp hơn dùng `Skill Level` (roadmap 06).
+  - `fsf` đứng cuối danh sách, `alphabeta` vẫn là bot mặc định; `fsf` bị làm mờ (không ẩn) ở biến thể nó không chơi.
+  - Engine lỗi giữa ván thì `alphabeta` chơi nốt, giao diện không báo.
+  - Chưa dùng FSF bên trong các lần đoán của bot trong sương (lý do ở `docs/rules/fsf.md`, mục "Chưa làm").
+
+### Chơi thử bằng tay và việc chỉ user làm được
+
+- **Phát hành bản đóng gói có Fairy-Stockfish** (roadmap 05): `app/dist/FogChess-0.1.0-setup.exe` (bản cài đặt từ 27/12/2026) chứa binary Fairy-Stockfish (GPL-3) cùng `Copying.txt` và `SOURCE.txt` (link mã nguồn đúng phiên bản). Đưa file này cho người khác là phân phối lại phần mềm GPL: giữ nguyên hai file đó. Claude không phải luật sư; nếu định phát hành công khai hay bán thì user nên tự xem lại điều khoản GPL-3. Không muốn kèm FSF thì bỏ mục `engines/fairy-stockfish` trong `app/electron-builder.yml` và bước `ensureFsf` trong `scripts/dist.mjs`; app vẫn chạy, chỉ thiếu bot `fsf`.

@@ -6,6 +6,7 @@ symbol = "S"
 glyph = "Sl"
 value = 90
 family = "original"
+traits = ["undead", "soldier"]
 icon = "skull"
 
 [[moves]]

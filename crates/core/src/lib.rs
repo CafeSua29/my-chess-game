@@ -19,14 +19,18 @@ mod facedown;
 mod fen;
 mod flip;
 mod game;
+mod ground;
+mod items;
 mod lay;
 pub mod movegen;
 mod piece;
 pub mod players;
+mod quick;
 mod repetition;
 mod rng;
 pub mod scatter;
 pub mod sheet;
+mod synergy;
 mod terrain;
 mod tile;
 mod types;
@@ -43,7 +47,7 @@ pub use choices::{
 };
 pub use compose::{
     BoardDef, BoardInfo, BoardShape, COMBINE, Clash, Guests, MapPart, ModeClash, ModeDef, ModeInfo, ModeLayer,
-    ModeTile, Sources, TileNeed, compose, compose_game, compose_variant, compose_with, muster, placeable,
+    ModeTile, Sources, TileNeed, add_items, compose, compose_game, compose_variant, compose_with, muster, placeable,
 };
 pub use corps::{flak_covers, is_shot_down};
 pub use error::CoreError;
@@ -54,12 +58,18 @@ pub use game::{
     ARRANGE_ACTION, Count, DROP_ACTION, DUCK_ACTION, DrawReason, FIRE_ACTION, FLIP_ACTION, GameState, Hands,
     LIFT_ACTION, MoveEvent, Outcome, PASS_ACTION, Pending, STOP_ACTION, Setup, WinReason, hands_of, perft,
 };
+pub use ground::Ground;
+pub use items::{ItemDef, ItemEffect, LEAST_HASTE, MAX_ITEMS, MAX_SATCHEL, USE_ACTION};
 pub use movegen::EnPassant;
 pub use piece::{Again, Copies, MAX_STEPS, MoveKind, MoveMode, MoveRule, PieceDef, Remote, Symmetry, Turn};
 pub use players::{Frame, Geometry};
 pub use repetition::{PerpetualDef, PerpetualInfo, PerpetualRules};
 pub use rng::Rng;
 pub use sheet::{PieceCard, PieceSheet, piece_card, piece_sheet};
+pub use synergy::{
+    Boon, GroundTiers, MADE_SEPARATOR, MadePiece, Recipients, Synergy, TierDef, TierInfo, TraitAxis, TraitCount,
+    TraitDef, TraitInfo, add_synergy, add_synergy_to, base_id, count_traits,
+};
 pub use terrain::Push;
 pub use tile::{Access, PLAIN_TILE, TileDef, TileInfo, TileKind};
 pub use types::{COLORS, Color, MAX_BOARD_SIZE, MAX_SECTORS, Move, Square};

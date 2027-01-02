@@ -6,6 +6,7 @@ symbol = "T"
 glyph = "Tk"
 value = 350
 family = "original"
+traits = ["fae", "assassin"]
 icon = "mask"
 
 [[moves]]

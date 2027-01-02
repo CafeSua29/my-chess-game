@@ -6,7 +6,8 @@ symbol = "K"
 glyph = "Kg"
 value = 400
 family = "legion"
-icon = "grasshopper"
+traits = ["beast", "rider"]
+icon = "kangaroo"
 
 [[moves]]
 kind = "leap"

@@ -6,6 +6,7 @@ symbol = "W"
 glyph = "Wd"
 value = 450
 family = "arcane"
+traits = ["spirit", "ranger"]
 icon = "lantern"
 withdraws = true
 

@@ -1,830 +1,1691 @@
-# Made by `chess-cli finds --kind gains --count 120 --seed 1000` with Pikafish: positions of games
+# Made by `chess-cli finds --kind gains --count 360 --seed 1000` with Pikafish: positions of games
 # where one move wins something and every other one is much worse. Not written by hand.
 variant = "xiangqi"
 gain = true
 
 [[puzzles]]
-id = "xiangqi-gain-00909d34"
-fen = "1h2gae2/4a2r1/r5c2/4s4/2R5s/6S2/s1S1S4/4ECc2/4A4/1H1RGAE2 w - - 1 20"
-moves = "c6c10"
+id = "xiangqi-gain-4d645db7"
+fen = "1R1ag1r2/3rah3/c3H2c1/s7s/2hS2s2/6S2/S5R1S/2s1C3E/4A4/2E1GA3 w - - 1 22"
+moves = "e8c7"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-b313799f"
-fen = "1he1ga3/4a1R2/2c1e1h2/5HC1s/2s1S4/2Er5/S1c3S1S/7C1/1r2A4/R2AG1E2 w - - 8 23"
-moves = "h3h10"
+id = "xiangqi-gain-f4438cc8"
+fen = "1h1aga3/7R1/4ec3/2SS4s/S5e2/6E2/8S/3h5/4A1H2/r2C1GE2 b - - 1 35"
+moves = "d3f4"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-d27391be"
-fen = "1he1ga3/4a4/4e1h2/s1s1sHs1s/3c5/S1S6/4R3S/4C4/9/1HEAGAEr1 w - - 9 20"
-moves = "f7g9"
+id = "xiangqi-gain-e0b9abed"
+fen = "1heag3r/4a4/r3e1h2/sH2C1s1s/1c7/4Sc3/S5S1S/2H5C/R8/2EAGAE1R w - - 3 12"
+moves = "b7c9"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-d1572d0d"
-fen = "1heaga3/7r1/4e4/7C1/s1S1s2Rs/9/4S1H2/c3E4/H8/3AGAE1c w - - 2 30"
-moves = "h7e7"
-rating = 850
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-7deab52a"
-fen = "1reag3C/9/h3eah1r/6sH1/s3s4/2s1S1S2/Sc6S/4E4/4AR3/RH2GAE2 w - - 2 18"
+id = "xiangqi-gain-34dbe31d"
+fen = "1re1gae1r/4a4/c1h3c2/s1s1s2Hs/7R1/2S6/S7S/H1C1E1s2/9/2EAGA2R w - - 2 14"
 moves = "h7g9"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-b49d25aa"
-fen = "1reaga2r/9/2c1e1h2/6scs/s1H6/6S2/2S1S3S/2H1C4/9/R1EAGAE1R w - - 1 12"
-moves = "c6d8"
+id = "xiangqi-gain-abbb39db"
+fen = "1reaga1hr/7R1/c3c3e/s3s1C1s/9/2s3S2/S1S1h3S/1C2E3H/R3A4/1HE1GA3 w - - 1 10"
+moves = "g7g10"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-bab82d25"
-fen = "2e1ga1h1/4a4/rc6e/s1sH4s/9/2S2hs2/S3S3S/2HCE1C2/4A4/R1E1G3c w - - 8 15"
+id = "xiangqi-gain-7b9b40d3"
+fen = "2Raga3/8r/c1h1e2c1/4s3s/s1s3s2/2S6/S3S3S/H2CE1H1h/4A4/2E1GA2R b - - 0 13"
+moves = "i3g2"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-4f693f17"
+fen = "2e1gae2/4a4/1c7/4R1C2/5S2s/2S1S4/8S/4E4/3CA4/r2HGA1r1 b - - 2 27"
+moves = "b8b1"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-21c545bb"
+fen = "2e1gae2/4a4/h8/2s3s1s/s2R3S1/S1S6/4c3S/4Ch2E/4A4/3A1G1c1 b - - 1 27"
+moves = "f3h2"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-ac6e3c36"
+fen = "2e1gae2/4a4/r1h6/1R2s1s2/2s2H2s/6S2/s3H4/3Ah4/9/2EAG1E2 b - - 1 29"
+moves = "e3g2"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-6af8a9ab"
+fen = "2e1gaer1/4a4/2h1c1c2/sHs1s1h1s/9/2S6/S3S1s1S/1CH4CR/9/2EAGAE2 w - - 4 13"
+moves = "b7c9"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-641f4c4d"
+fen = "2e2ar2/4gc3/4e4/SHs3S1s/3H2h2/3R5/8S/4E4/4G4/3A1A3 b - - 2 40"
+moves = "g6f4"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-2fec0479"
+fen = "2ea1g3/4a4/9/6s2/2r1S1e2/7sS/S3C1S2/1sc4R1/4A4/2E1G1E2 w - - 10 36"
+moves = "h3f3"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-3e16f423"
+fen = "2eag1e2/1r2a4/h3cCh2/s1s1C1s1s/4c1S2/S1S6/R3H3S/9/4A4/2EG1AEH1 b - - 8 18"
+moves = "b9d9"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-371f3427"
+fen = "2eag1er1/4a4/2h5h/2HHs1s1s/7rc/s5ScS/2S1S4/3CE4/4A4/R1EAG2R1 w - - 4 17"
 moves = "d7c9"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-aae3ea07"
-fen = "2e2a3/2Hg1c3/3ae4/1Rh6/5C3/8S/S8/4E4/4G4/2EA1r3 w - - 9 45"
-moves = "f6d6"
+id = "xiangqi-gain-1d22bd00"
+fen = "2eag4/4a4/2c1e3R/2h1s1s1s/s8/S3S1S1S/9/2rrE3H/3HA1C2/1R2G1E2 w - - 1 30"
+moves = "i8i10"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-27d428cc"
-fen = "2eag1e2/9/h2C4h/2sH3rs/s3s1s2/S1S6/4c1S1S/4EC3/4A4/2EAG1R2 w - - 1 16"
-moves = "d7f8"
+id = "xiangqi-gain-d715926f"
+fen = "2eag4/4a4/4e4/sr1cs1h1s/2Hh1S3/5r3/S1S1S2RS/H4C3/1cC1A4/1REAG1E2 w - - 5 18"
+moves = "h4h10"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-7a714f8b"
-fen = "2eag1eh1/1R2a4/5c2r/s1s2R2s/6s2/2S1ch3/S5S1S/2H5H/3C5/2EAGAE2 b - - 4 13"
-moves = "f8e8"
+id = "xiangqi-gain-facd2720"
+fen = "2eaga2r/9/4e4/2h5s/s3hRH2/2s1C4/S3S1S1S/2c1E4/4AH3/2EAG4 w - - 1 20"
+moves = "g6f8"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-134b5b1d"
-fen = "2eag1er1/4a4/1c7/8s/2s6/9/SCS5S/H2hEA3/6R1C/3G1AE2 b - - 2 27"
-moves = "b8d8"
+id = "xiangqi-gain-01616116"
+fen = "2eaga3/1H4c2/9/s3s4/3r5/2R5C/1h2S3S/5A3/9/2E1GA3 b - - 12 45"
+moves = "b4d3"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-875729bd"
-fen = "2eag2h1/4a4/4e4/S8/2s5s/4S1sH1/2S5S/9/3CG1h2/2E2A3 b - - 12 27"
-moves = "g2f4"
+id = "xiangqi-gain-107e05c6"
+fen = "2eaga3/1H4c2/9/s3s4/4r4/2R5C/1h2S3S/9/4A4/2E1GA3 w - - 11 45"
+moves = "b9d8"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-f5ecb61f"
-fen = "2eaga3/9/2h1H3h/s3s1s1s/9/2S3S2/S3S3S/C3E1H2/1RCr1c1c1/2EAGA3 w - - 1 16"
-moves = "e8c9"
+id = "xiangqi-gain-f60cbd12"
+fen = "2eaga3/9/4e1r2/3H3r1/1S7/2s2hs2/4S3R/4hA3/4A3H/3RG1E2 w - - 2 38"
+moves = "d7c9"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-6303dcc4"
-fen = "2eagaR2/3h5/9/s4r2s/4s3S/S1E4h1/4S1H2/9/4G4/2EA2C2 b - - 12 37"
-moves = "h5g3"
+id = "xiangqi-gain-5cf263b6"
+fen = "2eagaer1/3c5/h5h2/4s1s1s/C1S6/1r1H2S2/S3S3S/Rc2C3H/4A4/2E1GAE1R b - - 8 11"
+moves = "b3b1"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-2ccd2bd0"
-fen = "2eagh3/4a4/8e/2s6/s1S1s3C/S1H1c1R1S/9/E3r4/4A4/3AG4 b - - 4 31"
-moves = "e3g3"
+id = "xiangqi-gain-27fecdc9"
+fen = "2eagar2/7R1/H3e2c1/h3s3s/s8/2Sr2S2/4c3S/2C1E2H1/4A4/2EAG3R w - - 6 21"
+moves = "a8c9"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-4886d55f"
-fen = "3a1ge2/4a4/2h1e4/2s1s2r1/s4h3/2S1S3s/S8/3AER2E/9/3AG3C b - - 1 33"
-moves = "h7h1"
+id = "xiangqi-gain-8b82c18d"
+fen = "2eagc3/4ah3/4e4/s1s3s1C/r8/4C3c/2S3S2/2H6/7R1/2EAGAE2 w - - 0 22"
+moves = "i7i10"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-2309b9f1"
-fen = "3a1ger1/4a4/2h1e1h2/2s1s4/s8/2S1S1H1C/S8/3AE3E/9/3AG2R1 b - - 0 31"
-moves = "h10h1"
-rating = 850
-themes = ["check", "capture"]
-
-[[puzzles]]
-id = "xiangqi-gain-551fe0f8"
-fen = "4gae2/4a4/9/s7s/2H1c1s2/8S/S5h2/E3C4/4A4/3AG1E2 w - - 1 33"
-moves = "c6d8"
+id = "xiangqi-gain-aef4f3ee"
+fen = "2eagr3/4ah3/4e1R2/s3C1c2/9/1hE3S2/S3S3S/4E4/4AH3/3A1G3 b - - 1 24"
+moves = "g7f7"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-74f08241"
-fen = "5a3/3g5/3a5/9/s4R3/3h4s/S8/r4A3/4A4/2E1G1C2 w - - 6 36"
-moves = "f6f9"
-rating = 850
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-ad9612b3"
-fen = "9/3ga4/5a3/9/s8/S7s/9/3A1A3/8C/2EhG4 w - - 13 43"
+id = "xiangqi-gain-692935b5"
+fen = "2eg1aer1/r3a4/2h3h1c/s1s3s1s/9/2S1C1S1S/S3H4/6C1E/8R/1REAGA3 w - - 1 17"
 moves = "i2d2"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-09eb52b6"
-fen = "H1eag1eh1/3ca4/7r1/9/2s6/s1S6/4S1Shs/4E1C2/H3A4/2EAG3R b - - 9 23"
-moves = "h4g2"
+id = "xiangqi-gain-afba0c15"
+fen = "2rag4/c3a1h2/4e4/sR6r/S1s1s1s1s/9/2h2HS2/2H6/4C4/2EAGcER1 w - - 0 26"
+moves = "h1h10"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-ae10a3f9"
-fen = "r1e1ga1h1/4a4/h1c1e4/1Cs1s1s1s/s8/2S3C2/S3S1S2/H3E4/R3GH3/2EA1A2c b - - 5 15"
-moves = "i1i2"
+id = "xiangqi-gain-8b3350dc"
+fen = "3a2e2/4g4/4eH3/s8/5S3/2H1r4/S3C1S1s/4E4/4A3h/3AG4 w - - 9 42"
+moves = "c5d7"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-e2417239"
-fen = "r1e1gae1r/4a4/1c2c1h2/s3s1s1s/1R7/2s3S2/S1S1S3S/h3C1H2/H3A4/R1EAG1E2 b - - 1 13"
-moves = "a3c2"
+id = "xiangqi-gain-fe0e69ad"
+fen = "3ag1e2/4aR3/c1h1S4/s8/2s5s/6s2/c1S4rS/1rH1E3E/2R1C4/3AGA1H1 b - - 1 21"
+moves = "a4a1"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-56212233"
-fen = "r1eag2hr/c3a4/4e3c/4s1s2/s1s4Rs/6S2/S1ShS3S/5C3/4A1HC1/RHEAG1E2 b - - 25 13"
+id = "xiangqi-gain-5264fabb"
+fen = "3ag1e2/9/R3ea3/6s2/C7s/2s1ShS2/r2c4S/3HE4/9/3AGAEH1 w - - 6 25"
+moves = "a6e6"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-3f626d30"
+fen = "3ag1eh1/4a4/h3H2rc/2s3s2/s2C4s/6S2/S7S/6H2/4R3R/2rAGAE2 w - - 1 19"
+moves = "e8g9"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-ac296420"
+fen = "3aga3/4c4/e3e3r/s3s4/9/S1S1S1S1C/1c5RH/4E4/4A4/3AG1E2 b - - 7 28"
+moves = "b4b1"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-2e0b5feb"
+fen = "3agaR2/5H3/8S/s8/9/1r7/S3s4/6h2/2R1Ar3/2E1G1E2 w - - 11 35"
+moves = "f9d8"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-dcd4215c"
+fen = "3agae1r/4h3c/3rH4/s3h3s/2R2c3/2S4C1/S3S1S1S/8R/9/2EAGAEH1 w - - 1 15"
+moves = "e8g9"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-f99dbedb"
+fen = "3agae2/9/4c4/s7s/2R3s2/9/S1h3r1S/C1H2A3/9/2E1GAE2 b - - 4 27"
+moves = "c4e5"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-e06adba3"
+fen = "3aghe2/2c1a4/2h1e4/s5S1s/9/9/8S/1r2C2CH/c6R1/3AGAE2 b - - 1 29"
+moves = "a2a1"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-703b7e62"
+fen = "4g1e2/2c1a2RC/h2ae4/s3s3s/2s1c4/5rS2/S1S1S3S/2H1E1C2/4A3H/2EG1A3 w - - 1 21"
+moves = "i9i10"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-9feed55b"
+fen = "4g2h1/7H1/3ae4/7r1/1H2s1e1s/Sss6/8S/4E1R2/9/3AGAE2 w - - 5 40"
+moves = "h9f8"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-31cf6b71"
+fen = "4gCe1C/4a4/h2c1c3/s3s1s1s/2R6/9/S3S1S1S/4E2r1/9/1HEAGA3 w - - 1 16"
+moves = "c6c10"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-5405e012"
+fen = "4ga3/4a1h2/4H4/sR3S2s/9/9/S3S2R1/3rEs2E/5c3/4G3c w - - 1 43"
+moves = "b7b10"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-2ab3cb6a"
+fen = "4gae1r/4a4/4e4/2sR5/s3s3s/2S4C1/S3S1r1c/1R2E4/9/3AGAE2 w - - 2 23"
+moves = "b3b10"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-9cd17a66"
+fen = "4gae2/4a4/H6h1/sr6s/2e6/S3s4/2R5S/4E4/4A2H1/2EAG4 w - - 1 36"
+moves = "a8c9"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-433ca7b8"
+fen = "4gaehr/4a4/c3e1c2/s7s/3S5/4C4/Sr1hS1H1S/R1C1E4/4A4/2EAG2R1 b - - 3 19"
 moves = "d4c2"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-5d254360"
-fen = "rhe1ga3/4a4/4e1r2/s1s1C1s1s/7c1/6S2/S1S1S3S/E1H3cR1/R8/3AGAE2 b - - 2 13"
-moves = "h6e6"
+id = "xiangqi-gain-0c930082"
+fen = "C3ga3/5r3/e3ea3/4s2HS/2sR2s2/2S6/6S2/3GE4/1r2A4/5AE2 w - - 1 46"
+moves = "d6d10"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-29e982b5"
-fen = "rheag1e1r/4a4/4c1c2/s1s1s3s/6R2/2S1S4/S6CS/4h1H2/4A3R/1HE1GAE2 b - - 1 11"
-moves = "e3c2"
+id = "xiangqi-gain-c1e772fb"
+fen = "c3ga3/3r1h3/2RHe4/2s4Ss/2e6/4S4/S1r5S/4E4/3R5/3AGAE2 w - - 2 28"
+moves = "c8c10"
 rating = 850
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-a62ca475"
-fen = "1h1agaehr/4rC3/1c2e1c2/s3s3s/2s3s2/9/S1S1S1S1S/2H1E2CH/4A4/1REAGR3 w - - 16 9"
-moves = "h3h9"
+id = "xiangqi-gain-19489525"
+fen = "r1eag4/4a4/c1h1e1c1h/sHs1s1s1s/9/S6r1/2S1S1S1S/4C2C1/8R/1REAGAEH1 w - - 16 9"
+moves = "b7c9"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-99fc36e1"
+fen = "r2agae2/9/1ch6/s1s1s1s2/8s/6S2/S1S1S3S/H1C1h2rH/3RA4/2EAG3R b - - 1 13"
+moves = "e3g2"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-172a8db5"
+fen = "r2agae2/9/2h1e3H/4s3s/scs3s2/6S2/S1S1S3c/3CE3C/R8/1HEAGA3 w - - 1 15"
+moves = "i8g9"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-3bd75460"
+fen = "r3gae1r/4a4/c3ech2/s2Hs3s/3h2s2/2s5S/S3S1S2/H1C1E2C1/4A4/R1EAG2R1 w - - 2 12"
+moves = "d7c9"
+rating = 850
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-ba828693"
+fen = "1C2gae2/4a4/e4c3/r1s1s4/s4hs1s/1HS6/S3S1S1S/4E4/4A3R/R1E1GA1r1 b - - 2 18"
+moves = "a7b7"
 rating = 970
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-d234f6f8"
-fen = "1h1agce2/4a1r1H/9/4s3s/6s2/2s3S2/4S3S/4E1HC1/9/3AGAE1R w - - 1 25"
-moves = "i9h7"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-8fb68983"
-fen = "1r2gae2/3ca3h/9/4s4/s1r1h4/2C5S/S3S1R2/R1H1E4/4A4/4GAE1H b - - 12 26"
-moves = "e6d4"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-501d83c6"
-fen = "1re1gae2/4a4/4c4/2h1h4/4S1s2/2SR2S2/S7S/2H1ECH2/4A4/4GA3 w - - 4 23"
-moves = "d5d7"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-0dfcd29c"
-fen = "1re1gae2/4a4/h1H2c2r/2s5s/sc3hs2/2S6/S3S1S1S/4C1H1C/9/1REAGAER1 w - - 3 11"
-moves = "c8b10"
+id = "xiangqi-gain-494d604f"
+fen = "1ceagaeh1/7r1/2h3c2/S1s1s1s2/1r7/2S3Ss1/4S3S/1C2EC2H/4AR3/RH2GAE2 b - - 2 12"
+moves = "b10b3"
 rating = 970
 themes = ["capture"]
 
 [[puzzles]]
-id = "xiangqi-gain-832eb535"
-fen = "1reag4/2cCah2r/h3e4/4s1s1s/s1c6/2E3S2/S3S3S/3R2H2/H6CR/3AGAE2 b - - 4 16"
-moves = "c6i6"
+id = "xiangqi-gain-6097eca8"
+fen = "1h1ag1e2/2r1a4/1c2ec2h/s7C/2s3s1s/4C4/SRS1S1S1S/9/9/1HEAGAEH1 b - - 2 15"
+moves = "c9c7"
 rating = 970
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-9da93812"
-fen = "1reagh2r/4a4/2h1e4/4s1SR1/c1s2H2s/9/H1ScS3S/4EC3/4A1C2/2R1GAE2 w - - 3 17"
-moves = "f6d7"
+id = "xiangqi-gain-eb316e26"
+fen = "1h1ag1e2/4a4/c3e1h1c/s1s1s3s/6s2/2S6/S3S1S1S/2HCE1HRC/4A1r2/2EAG4 w - - 4 14"
+moves = "d3d2"
 rating = 970
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-5b8b7bad"
-fen = "2e1ga3/3ca1R2/h7e/C3h3s/4s1s2/2C6/S1r1S1S1S/2H1E4/R3H4/3AGAEr1 w - - 1 23"
-moves = "g9g7"
+id = "xiangqi-gain-0cb9f86d"
+fen = "1h1ag1e2/4ac3/1c2e1h2/r7s/2s1C4/4S1R1S/S1S6/H2R2H1C/6r2/2EAGAE2 b - - 2 16"
+moves = "f9g9"
 rating = 970
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-f3414503"
-fen = "2e1ga3/4a4/2h1e1h2/2s6/s5sS1/6S2/2S1c4/1C2E4/4A2rC/2EAG2HR b - - 7 23"
-moves = "e4i4"
+id = "xiangqi-gain-483d613c"
+fen = "1heaga2r/7c1/r3e1h2/s1s1s3s/6s2/1R7/2S1c1S1S/C6C1/2H6/2EAGAEHR b - - 3 9"
+moves = "a8d8"
 rating = 970
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-d762bd12"
-fen = "2ea1gC2/4ar3/hc7/2s5s/5R3/s8/S1S3C2/9/4A4/2E1G1E2 w - - 5 41"
-moves = "g4f4"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-673a750e"
-fen = "2ea5/4gh3/3ae4/S8/2s1H2S1/4S4/2S4s1/4E4/5G3/3ChA3 w - - 7 36"
-moves = "f2e2"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-c6ba0d4f"
-fen = "2eag1eh1/4a4/9/s5s1s/7S1/2s6/S3S3S/E1H1CA3/4G1R2/3A3rc b - - 1 20"
-moves = "c5c4"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-ab2968e4"
-fen = "2eag2r1/4a4/3ce4/6R1s/s2R5/1H1h5/Sh3r2S/4EC3/4A3C/4GAE2 b - - 2 27"
-moves = "h10h2"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-efc06df7"
-fen = "2eag4/4a4/h2ce1h2/s1s1sRH1r/9/SH2c1C1s/2S1C1S2/8E/4A4/2E1GA3 b - - 10 22"
-moves = "d8d7"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-097dfa55"
-fen = "2eaga3/2R5C/8e/s3Ch3/8S/3s2S2/3h1r3/8E/4A4/3G1A3 w - - 3 38"
-moves = "c9h9"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-0b060a2a"
-fen = "2eaga3/5r3/1h7/s7s/2eR5/S5S1S/4S1h2/3cE4/3HA4/2E1GAH2 b - - 7 30"
-moves = "d3c3"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-a512bfd1"
-fen = "2eagaR2/9/2c1h4/s1s5s/9/2SH5/S3S1S1S/4cr3/3H5/3AGAE2 b - - 2 24"
-moves = "f3f2"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-3ce017c9"
-fen = "2eagae1r/6h2/2h1cc3/s1s1s1s2/1r6s/6S1S/S1S1S4/H1C3HC1/5R3/2EAGAE1R w - - 16 9"
-moves = "f2f8"
-rating = 970
-themes = ["capture"]
-
-[[puzzles]]
-id = "xiangqi-gain-0c8d66d7"
-fen = "2eagae2/8r/3cc1h2/s1s1h3s/4s1S2/2S4C1/S3S3S/C3E1H2/4A4/1HEAG3R w - - 1 12"
-moves = "g6g7"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-6c170ed9"
-fen = "2eagae2/9/rch1c1h2/s3s3s/2s3sr1/5C3/S1S1S1S1S/C1H1E4/4A4/1REAG2HR w - - 16 9"
-moves = "f5a5"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-ecd1489c"
-fen = "2eagae2/h8/6h2/C1R1s4/r5s1s/3sS4/6S1S/4E4/6Hc1/2CAGAE2 b - - 1 31"
-moves = "h2h7"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-0b2b7dd8"
-fen = "2eagaer1/9/h5h2/s1s3s1s/5c3/2S1C2c1/S3S1S1S/6H1C/1r2A4/RHEAG1E1R b - - 10 10"
-moves = "f6a6"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-ea01bfcf"
-fen = "2eagh3/2S1a4/4ec3/s7s/1r3Hs2/4C4/S3S2rS/5R1c1/4A4/2EAG1ER1 w - - 6 20"
-moves = "f6d7"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-358b0ad6"
-fen = "2eg1ae2/4a4/3cC3h/s3s1s2/3h2r2/S1SH4R/9/Cr2E1H2/4A4/2EAG3R w - - 1 22"
-moves = "e8g8"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-0927e203"
-fen = "3ag1e1r/r3a2C1/cR2e1c1h/4s3s/2sh5/s7S/S1S1S4/2H1E2CH/4A4/2EAG3R b - - 3 15"
-moves = "e9f10"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-72ed5cee"
-fen = "3ag1e2/3ra4/4e4/s3CR2s/2s3s2/7R1/S1S1c1S1S/H3C4/4A4/2E1GArc1 w - - 8 19"
-moves = "h5h10"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-cbcb6ddd"
-fen = "3ag1er1/4a4/hc2e1h2/4s3s/6s2/1C1R5/2S1S1S1S/2H1EC1cH/1r2A4/3AG1ER1 b - - 8 16"
-moves = "a8b6"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-2ab9209a"
-fen = "3aga3/5h3/e8/2C1s2S1/S1c3e2/4h4/1H2H1s2/4E4/9/3AGAE2 b - - 1 29"
-moves = "c6e6"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-e2877086"
-fen = "3agae1r/r3h2R1/4e1c1h/s3s4/2s3s1s/1cC5S/S1S1S1S2/7C1/5R3/1HEAGAEH1 w - - 22 12"
-moves = "h9f9"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-abc646cd"
-fen = "3agae2/1r6h/1Ch1e4/s1s1s1S1R/9/9/S1S1S3S/4E4/4A1c2/2EAG1C2 b - - 2 29"
-moves = "g2i2"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-518ea404"
-fen = "3agae2/3r5/e5h2/s3s1s1s/2s6/5h3/S1S1S1ScS/2H5H/C8/2EAGAER1 b - - 5 14"
-moves = "d9d3"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-f051066d"
-fen = "3agae2/R2h1r3/4e3c/s1s3h1s/4s4/S5s1S/2S1S4/H3E2r1/4H3R/2EAGAC2 b - - 1 19"
-moves = "h3f3"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-6f717b6f"
-fen = "3agar2/9/ec1R5/4s3C/sr7/9/S2RS3S/4E4/5s3/2EAGA3 b - - 4 29"
-moves = "f10e9"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-47e20aec"
-fen = "4ga3/4a4/2h1e3h/s3s1s2/2e5s/R6R1/4S3S/C3H1H2/1r1r5/2EAG4 w - - 4 29"
-moves = "e3c4"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-3c454e3b"
-fen = "4gae2/3ha4/2S1e4/s3h1s2/8s/SH2s1S2/2R1c1r2/4E4/1C2A3H/2EAG4 w - - 17 31"
-moves = "c8c9"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-69bfde8c"
-fen = "4gae2/4a4/4e1h2/s7s/4C3r/2s1S4/S1hR4c/2H1EH3/4A4/2EAG4 w - - 2 25"
-moves = "f3g5"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-1d5b496d"
-fen = "4gae2/9/4ea3/1S2s4/4ch3/4ChE2/2H6/5A2s/4A4/4G2C1 w - - 0 41"
-moves = "h1f1"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-be99e8c2"
-fen = "c2agae2/1c2h4/3reR3/C2rs1sHs/S4S3/8S/2SsS4/4E3H/R8/3AGAE2 w - - 7 25"
-moves = "a2b2"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-7af507e1"
-fen = "r1e1gar2/4a4/3ce3h/C1H1s3s/6s2/S1s6/2S1S1S1S/2C1E1H2/R3Ac3/2EAG3R w - - 1 13"
-moves = "e2f3"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-191f9392"
-fen = "r1eag4/4a1h2/h3ec3/s1s1s3s/6s2/9/ScSRS1S1S/H3C4/3CA2r1/2E1GAEHR w - - 22 12"
-moves = "c4c5"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-191b97dc"
-fen = "r3gaehr/3ha4/1c2e4/s1s1C3s/3c2s2/9/S1S1S1S1S/5CH2/3RA4/1HEAG1E1R b - - 2 8"
-moves = "d6c6"
-rating = 970
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-0c9be19e"
-fen = "rh1agaeh1/9/3ce2r1/s1s1s3s/c8/6s2/S1S1S3S/HR2E2CR/6C2/2EAGA1H1 b - - 5 9"
+id = "xiangqi-gain-df69509b"
+fen = "1heagaer1/9/c7h/s1s1s1s1s/c8/6S2/2S5S/H1C1E2CR/4A4/2EAG2H1 b - - 1 11"
 moves = "a6i6"
 rating = 970
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-0a506298"
-fen = "1Reag1e1r/4a4/4c1h2/2s1s2rs/s8/2S4CS/S3S4/2H1hC1cH/9/3AGAER1 b - - 1 18"
-moves = "e3c2 e1e2 h3c3"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-bb9d307c"
-fen = "2Ca1ce2/3hg2r1/5a3/9/8S/4s1s2/4S4/4E3E/8H/3AGA2R w - - 6 34"
-moves = "c10c9 d9c7 c9h9"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-196492c7"
-fen = "2e1gae2/9/5a3/s3s4/6sC1/2S3S2/2c6/4E4/9/2EAGAC1c b - - 3 26"
-moves = "c4e4 d1e2 g6g5"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-31723d97"
-fen = "2eag4/4a1h2/4e4/2H1S1s2/5c3/2h3S2/1R4H2/9/1C7/2EAGA2r b - - 1 40"
-moves = "c5d3 b2d2 d3b4"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-8677a7bb"
-fen = "2eag4/4a3R/4e4/4s2rs/s1s3s2/9/S1S1S3S/2c1E3h/5R3/2EAGA3 w - - 2 22"
-moves = "i9i10 e8g10 i10g10"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-135d9737"
-fen = "2eag4/4a4/c3e1h2/3Hr1s1s/s2S5/4c1S2/8S/E1HC5/5r1R1/3AGAE2 w - - 0 26"
-moves = "d7c9 e10f10 h2f2"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-4add2074"
-fen = "2eaga1h1/9/4e4/2s1s1S1s/S8/2S1CrH1S/R3H4/4E4/4A2r1/2EAG4 b - - 4 26"
-moves = "h2h1 e3g1 h1g1"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-b0cd8c34"
-fen = "3a1g3/4a4/2h1R4/9/2sc4S/6Er1/2s1S1h2/C5C2/4A4/1HEAG4 b - - 2 36"
-moves = "h5h1 e2f1 h1f1"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-22881845"
-fen = "3ag4/4a4/9/s3hRs1s/2s4r1/2S3S2/S3S4/2H1E4/4G4/1HEA1A2c b - - 9 21"
-moves = "h6h2 f7f2 i1i2"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-ae99b35b"
-fen = "3agae2/5r3/ec6h/sH1hs1s2/8s/6S2/S6RS/4ECH2/4A4/1rR1GAE2 w - - 7 21"
-moves = "b7d8 f9d9 c1b1"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-af26c1f8"
-fen = "3g5/4a4/8e/2s6/4R1s2/1hE1S3S/1r7/9/4A4/4GAE2 b - - 5 44"
-moves = "b4b1 e2d1 b1d1"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-76f36e30"
-fen = "4gae2/4a3c/1h2e1h2/sr2sH2s/6s2/3s2S2/S3S3S/4E1Hr1/R1CR5/3AGAE2 w - - 2 21"
-moves = "f7g9 e10d10 d2d5"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-3fadecb7"
-fen = "4gae2/4a4/e8/sR2hrs2/9/2S1s3s/S3r1S1c/E3C2R1/4A1H2/3G1AE2 w - - 8 24"
-moves = "b7b10 e9d10 b10d10"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-f347b592"
-fen = "4gae2/4r4/5a3/6H2/5S1S1/8s/3h5/8E/4A4/3AG1R2 b - - 11 44"
-moves = "d4f3 e1f1 f3g1"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-9616f897"
-fen = "r1e1gae2/3c2r2/h4a3/4C4/2s4R1/9/S1S1S4/2HACs3/3c4R/2E1GAE2 w - - 3 23"
-moves = "e7a7 f3e3 a7a10"
-rating = 1030
-themes = ["check"]
-
-[[puzzles]]
-id = "xiangqi-gain-47f9d640"
-fen = "1heaga2r/9/r1c1e1h2/s1s1s1s1s/7c1/2S5S/S3S1S2/RCC1E3R/9/1H1AGAEH1 b - - 15 8"
-moves = "h6a6 a4a5 a6a3"
-rating = 1150
+id = "xiangqi-gain-3ba06198"
+fen = "1r1ag1e2/4a4/4ec2h/2s1s1s1s/s2H5/SC4S2/2S2h1rS/3CE4/4A4/RHEAG1R2 w - - 7 17"
+moves = "d3b3"
+rating = 970
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-7ac7f8ae"
-fen = "1re1gae2/4a4/2h6/s3scs2/2s2R3/3R2S1s/S8/H3E2rH/4A4/3AG1E2 b - - 1 19"
+id = "xiangqi-gain-54d6c34c"
+fen = "1r2ga3/2h1a4/4e4/R8/2s2Hs2/S8/2S6/4C2rs/3RA4/2EAG1c2 w - - 6 23"
+moves = "d2d9"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-b492682c"
+fen = "1r2gaeh1/4a1R2/h3e2C1/scsr5/4s1s1s/S1S1S4/6S1c/H2CE4/4A4/R3GAEH1 b - - 7 16"
+moves = "b7b9"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-9a3bdc37"
+fen = "1r2gaeh1/4a4/h2ce2cr/2s1s3s/s5s1S/2S6/S3S1S2/2H1C1H1C/9/R1EAGAE1R w - - 16 9"
+moves = "i6h6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-9f21beae"
+fen = "1re1ga3/4a4/2h1e3r/s1s3R2/4C4/3c2S1s/S1S1H4/E8/6R2/3AGAE2 w - - 1 22"
+moves = "e4d6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-9c5909dc"
+fen = "1reag4/2c6/hC1r2h2/1R2s3s/s1s2ce2/1R4S1S/S1S1SC3/4E3H/4A4/4GAE2 b - - 8 21"
+moves = "f6f7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-df9d2166"
+fen = "1reaga1r1/9/1ch1e1c2/s8/2s5s/4sH3/S1S1S3S/1CH1E4/6R1R/2EAGA3 b - - 5 19"
+moves = "b8a8"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-2a8e6bbd"
+fen = "1reagae2/4h3r/4cRh2/s3R4/2c3s2/9/S3S1s2/H1C1E1H2/4A2C1/2E1GA3 b - - 0 16"
+moves = "c6c8"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-4ac2271d"
+fen = "1reagae2/8r/h5h1c/s1s1s1s2/5c2s/2S3S2/S3S3S/RC2EC3/4A4/1HEAGH1R1 b - - 17 9"
+moves = "f6a6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-8aaf89e0"
+fen = "1reagaeh1/4c4/2h4c1/s1H3s1s/9/S1S3S2/4Hr2S/8C/3RC4/R1EAGAE2 w - - 1 15"
+moves = "c7e6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-6eb0eb85"
+fen = "1recgae2/4a4/h7r/2sR2s2/s7s/5hH2/S1S1S1S1S/H3EC3/4A3R/3AG4 b - - 2 16"
+moves = "g7g6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-ac1f1d8b"
+fen = "2C1g1e2/4a4/h4c2r/2shs3s/S5s2/2S2R3/6S1S/2c1C1HR1/1r2A4/2EAG1E2 w - - 3 19"
+moves = "h3h10"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-9cd46405"
+fen = "2Raga3/3h5/9/4s1s2/s2r4s/2s1SHS2/4c3S/4H4/4A4/2EA1GE2 b - - 5 29"
+moves = "d6f6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-f500d664"
+fen = "2c1ga3/4a4/e1h1e4/r1s3s1s/2h1s4/C7S/SRS1S1S1H/4E4/3HA4/3AG1E2 b - - 2 20"
+moves = "c6b4"
+rating = 970
+themes = ["capture"]
+
+[[puzzles]]
+id = "xiangqi-gain-34c6a739"
+fen = "2e1gae2/4a4/2h1c4/s1sR2s2/7Rs/4s4/cH4S1S/9/4A1C2/2rAG1EH1 b - - 1 24"
+moves = "a4a1"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-95a02474"
+fen = "2e1gae2/4a4/4h1c2/s1S1s4/6s1s/2S6/C3S1h1S/2H1E4/4A2r1/RH2GAE2 b - - 0 24"
+moves = "g4f2"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-eaf4df05"
+fen = "2e1gae2/4a4/9/r1s1h4/3R2s2/1sS3E2/c3S3S/H3C4/4c4/2EAG2H1 b - - 1 21"
+moves = "e7f5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-b3d19060"
+fen = "2e1gaeh1/4a3r/2h1cc2r/2s1s3s/s5s2/3C5/S1S1S1S1S/H3E1H1C/4A4/R1EAG3R w - - 22 12"
+moves = "d5i5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-3542e518"
+fen = "2e1gaeh1/h3a4/9/s5s1s/4S4/1r4S1S/S1R1c4/2C1E1H2/3cA4/3AG1E2 b - - 1 20"
+moves = "e4e5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-d77f3d2f"
+fen = "2ea1g3/4a4/3cer3/6R2/2h4cC/S8/8S/3RE4/4A4/2EAG4 b - - 2 29"
+moves = "h6e6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-eeef2cca"
+fen = "2ea1gH2/4a4/h3e4/2s2Cs2/s4r1c1/6S1s/4S3S/9/4A1H2/R1E1GAE2 w - - 1 27"
+moves = "g10h8"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-2ce2f383"
+fen = "2eag1cr1/4a4/2h1e2ch/s1r1s4/9/2SH4S/S3S4/4E3C/5H3/1REAGAR2 b - - 3 17"
+moves = "c7d7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-fb1e3e96"
+fen = "2eag1e2/4a4/7c1/2s3s2/srS6/S2H5/9/C3E2r1/4A4/R3GAE2 b - - 1 23"
+moves = "b6b3"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-338181ed"
+fen = "2eag1er1/r3a4/2h3h1c/s3s1R1s/2s6/6SC1/S1S1Sc2S/2H1C1H2/9/1REAGAE2 b - - 4 14"
+moves = "f4g4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-f6600ad5"
+fen = "2eag1r2/4a4/e5h2/2s1S3s/2c2H3/R8/1rS1S3S/1cH1E2CR/9/2EAGA3 w - - 5 20"
+moves = "a5g5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-a9588f79"
+fen = "2eag2h1/4a4/h1S1e4/s3sc2s/6s1c/9/S3S3H/2H6/2C6/C1EAGAE2 w - - 9 21"
+moves = "c8b8"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-9b7eaa05"
+fen = "2eag2r1/4a1c2/h3e3h/C3s3s/6s2/2E1R2H1/S3Sc2S/H1C6/4A4/2EAG4 w - - 7 23"
+moves = "h5f4"
+rating = 970
+themes = ["capture"]
+
+[[puzzles]]
+id = "xiangqi-gain-53d1c0e9"
+fen = "2eag4/R2Ca4/c3e1h2/s4rscs/4s4/S1R6/4S1r1S/H6C1/4H4/2EAGAE2 w - - 2 18"
+moves = "h3c3"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-23812ba5"
+fen = "2eaga1R1/5rC2/2h1e4/s1s3s1s/9/2r5S/6S2/4R2cH/4A4/3AG4 b - - 3 20"
+moves = "f9g9"
+rating = 970
+themes = ["capture"]
+
+[[puzzles]]
+id = "xiangqi-gain-bbf5c987"
+fen = "2eaga1h1/9/4e4/2s1s1s1s/Ch4S2/2S6/S3Sc2S/4E3H/1R1c1rC2/3AGAE2 b - - 2 22"
+moves = "b6c4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-138cb495"
+fen = "2eaga1hr/5c3/h2ce4/s3s1s1s/2s6/C8/S1S1S1S1S/HrC1E3H/5R3/R2AGAE2 b - - 19 10"
+moves = "b3c3"
+rating = 970
+themes = ["capture"]
+
+[[puzzles]]
+id = "xiangqi-gain-5a2814b5"
+fen = "2eaga1hr/8c/r1h1e2c1/s3s1s2/2s5s/7C1/S1S1S1S1S/2H1C3H/1R6R/2EAGAE2 w - - 16 9"
+moves = "h5a5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-faec846b"
+fen = "2eaga3/1C1H5/2c1e4/1h1S5/2s5s/9/S7S/4E4/4A3s/3AG1E2 w - - 4 42"
+moves = "d7c7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-6679773a"
+fen = "2eaga3/2C6/2cre1h1c/8s/4R1s2/8S/6S2/4E1H1H/9/3AGAE2 b - - 2 23"
+moves = "d8d9"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-f8d4f2cc"
+fen = "2eaga3/4h4/2h5e/s1s1s3s/6s2/S1r6/8S/E3H4/9/3GC2HR b - - 1 23"
+moves = "c5c3"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-a3a20635"
+fen = "2eagae2/1c7/2h6/s1s1s3S/5h2C/S1S1c4/9/2HrE4/4A1C2/1H1AG1E1R w - - 4 22"
+moves = "i1i5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-d98769bd"
+fen = "2eagae2/9/1ch2ch1r/s3s4/2S2rs1s/9/S3S1S1S/C1H1E1H1C/1R2A4/2EAG3R w - - 1 12"
+moves = "c6c7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-012b1157"
+fen = "2eagae2/9/h5h2/2s1s1S1s/s4r3/8S/S1S1S4/C2RE4/1c3H1r1/RHEAGA3 w - - 5 14"
+moves = "f2g4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-5bbef90f"
+fen = "2eagaeh1/9/c1h2c1r1/s3s1s1s/4r4/1Hs1C1S2/S3S3S/1C2E1H2/2R6/1REAGA3 w - - 2 13"
+moves = "b5c7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-362063e5"
+fen = "2erga3/4a4/4e1hR1/s1s1h4/6s1s/2S3S1c/SC3r3/2H1EC3/1R2A4/4GAE2 w - - 8 27"
+moves = "b4b10"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-09468f6c"
+fen = "2rag1e1r/4a3c/3ce4/1R2h4/6s2/2C5R/4S1S1S/4E3H/4A4/3AG1E2 b - - 1 21"
+moves = "e7g8"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-f8be2223"
+fen = "3ag1e2/1r1ha4/2H1e2ch/2s1s1s1s/s1r6/6S2/S1S1S3S/HC1C5/4A4/1REAG1E1R w - - 1 14"
+moves = "c8a7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-0227f8e1"
+fen = "3ag1e2/4a2H1/4e1h2/4h4/s5S1S/9/2s3c2/4EA1C1/3C5/4GAE2 w - - 1 31"
+moves = "g6g7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-76b93ec0"
+fen = "3ag1e2/4a4/2S5e/s3s4/S1R5s/1r4E1S/9/3A5/4As3/3G1CE2 w - - 9 40"
+moves = "f1e1"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-cc2e6359"
+fen = "3ag1e2/4a4/4ech2/s5r1s/4CR3/2S1c3s/6S2/H3E3H/4A4/4GAE2 b - - 3 25"
+moves = "g7e7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-e18f745d"
+fen = "3ag1e2/4a4/e1c6/s3s4/5H2s/2S6/S3S3S/9/4A2r1/3RGA1H1 b - - 5 26"
+moves = "c8h8"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-1463a1b8"
+fen = "3ag1e2/4a4/h1R1e4/s4cs1s/2c2C3/6S1S/2r1S4/2H1E4/4A4/2EAGH3 b - - 6 27"
 moves = "f7f8"
-rating = 1150
-themes = ["sacrifice", "quiet"]
+rating = 970
+themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-ed9eff11"
-fen = "2Rag1e1r/4a4/4c4/2s2Ch2/S7S/2S1s4/3RS4/4E1r2/4A4/3AG1E2 w - - 1 26"
-moves = "f7e7 e10f10 e7e9"
+id = "xiangqi-gain-aa8e144b"
+fen = "3ag1e2/4c4/h2ae4/2s1R4/4Srs1s/2S6/2s1H1S2/4C4/4A4/2EAG1E2 b - - 24 30"
+moves = "f6f4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-3cd51dca"
+fen = "3ag1eh1/4aR3/Hrh1e4/s3s1s1s/1r7/2SR5/7Hc/4E4/3CA4/2EAG4 b - - 8 28"
+moves = "b6h6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-474cb65b"
+fen = "3ag2Cr/3ha4/1c2e2ce/s1r6/2s5s/4C1E2/S1S1S3S/2H3H2/9/1REAGAR2 w - - 1 13"
+moves = "h10h9"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-48ecc59a"
+fen = "3ag2h1/4a4/4e3c/h3scs1s/sr7/2s5S/S3S1S2/H7H/2C4R1/2EAGAE2 b - - 1 23"
+moves = "h10f9"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-03bd6f52"
+fen = "3ag4/4a4/2hce1hR1/s1s1s3r/6S1s/2S1r4/8S/3RH3E/4A1C2/2EAG4 b - - 1 26"
+moves = "g8f10"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-834b271e"
+fen = "3aga3/6c1r/2hce1hR1/2s1s3s/2S6/1R4S2/2r1S3S/1CH1E1C2/4A4/2EAG4 b - - 1 22"
+moves = "g8f6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-198780a0"
+fen = "3agaR2/9/8S/s4rH2/9/1r7/S3s4/6h1E/2R1A4/2E1G4 b - - 10 34"
+moves = "e4d4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-e5c3db75"
+fen = "3agae1r/4c4/rc1Ce4/4s2Rs/sh3hs2/9/S1S1S1S1S/H3E1H1C/4A4/R1EAG4 b - - 18 17"
+moves = "b8b7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-d22a95b4"
+fen = "3agae2/1r6r/2c1e1h2/4s3C/s3h1s1R/2S6/S3S1S1S/2H1EC2H/4A4/4GAER1 b - - 2 17"
+moves = "e6d4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-3e5b5ebd"
+fen = "3agae2/3r5/e3c4/s1s3s2/8s/4S1S2/S7S/2h1E3H/2H1A4/1RE1GA3 b - - 1 27"
+moves = "d9d2"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-7ad6b8e0"
+fen = "3agae2/4c4/9/2r4S1/CR4s2/4s4/4H1S2/4E4/9/3AGAE2 w - - 1 38"
+moves = "e4g3"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-82fbf4c2"
+fen = "3agae2/8r/1h2e1c1h/4s1s1s/s8/4S1S1S/S2r5/5C2H/2H1A4/R1EAG1E1R w - - 2 14"
+moves = "c2d4"
+rating = 970
+themes = ["capture"]
+
+[[puzzles]]
+id = "xiangqi-gain-56a55c43"
+fen = "3agae2/9/4e2Rh/4s1s2/shs6/6S1S/3RSr3/1cH1ECH2/1r2A4/2EAG4 w - - 6 24"
+moves = "c3d5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-52a53ad4"
+fen = "3agae2/c8/1rh1e1hc1/s1R1s3s/2s3S2/S8/2S1S3S/H1C1C1H2/4A4/2EAG1E2 w - - 9 15"
+moves = "g6g7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-20f49dbc"
+fen = "3agaer1/r2h5/c3e1hc1/s3s3s/2s6/4S1s1S/S1S1H4/4C1H1C/R8/2EAGAE1R b - - 1 10"
+moves = "g5g4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-0d2b5970"
+fen = "3agce2/4a4/4S1h2/6s1s/s1r6/S1H2RS2/2h5S/3r4C/4R4/2EAGAE2 b - - 2 21"
+moves = "c6d6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-d462d9f7"
+fen = "4ga3/4a3r/4c2R1/8s/2e2rs2/1s7/2RhC3S/4E4/4A4/2EAG4 b - - 1 32"
+moves = "f6d6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-366d8087"
+fen = "4gae2/1r2a4/2h1e4/9/2S2R1hs/s3s4/8S/2H1C4/5R3/2EAGA1r1 b - - 1 32"
+moves = "h6g4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-7e11b04a"
+fen = "4gae2/4a2c1/4e2Cr/s3shshs/2s6/S1S2R3/4S1S1S/1r2E3H/9/2EAGAH1R b - - 26 19"
+moves = "f7g9"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-3b5a9b4a"
+fen = "4gae2/4a2c1/4ech2/s3s4/5S2s/S7S/4S4/H2AE1H2/3C5/3G1AE2 w - - 1 29"
+moves = "f6f7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-108cb80e"
+fen = "4gae2/4a4/4echc1/s3s4/5S2s/S7S/4S4/Hh1CE1H2/3CA4/3G1AE2 w - - 1 28"
+moves = "f6f7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-56b389aa"
+fen = "4gaeh1/4a4/e8/s1s1s1s1s/9/1rS4rS/S3S1S2/E1R6/H8/3AGAE1R b - - 9 18"
+moves = "b5b2"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-4ed79a62"
+fen = "4gaer1/2R1a4/1rh1e1h1c/s1s1s1s1s/9/1HS3S2/S3S3S/1R2C3H/9/2EAGAE2 b - - 6 15"
+moves = "i8i9"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-13b4826d"
+fen = "C2a1aeh1/1c1rg4/1h2e4/s1s1s1s1s/9/3R5/S1c3S2/2H1C1H2/4A4/2E1GAE2 w - - 8 17"
+moves = "a10a9"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-c607da8c"
+fen = "r1e1ga3/4ar3/1c2e4/s1s3sRs/9/3h2S2/S1c1S3S/2H1C3C/4A4/R1E1GAE2 b - - 7 12"
+moves = "d5b4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-91233f6f"
+fen = "r1eag2hr/4a2R1/1ch1e4/s3s3s/2s1S4/SC7/2S3s1S/2H1C1c2/9/R1EAGAE2 w - - 0 10"
+moves = "b5i5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-ae3aee70"
+fen = "r1eag2hr/4a4/2h1ec1c1/4R3s/s1s3s2/4S2C1/S1S3S1S/E3C4/9/1H1AGAEHR b - - 2 8"
+moves = "c8e7"
+rating = 970
+themes = ["capture"]
+
+[[puzzles]]
+id = "xiangqi-gain-95339448"
+fen = "r1eag3r/4a2c1/2c1e1h2/4s3s/shs3SC1/4S3S/SCS3R2/H3E3H/4A4/R3GAE2 w - - 1 15"
+moves = "g6g7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-390425db"
+fen = "r1eag4/4a4/2h1eC3/4sr2s/s1s4h1/8S/S1SRS1S1R/3C5/2H1A4/2E1GAE2 w - - 1 26"
+moves = "i4h4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-1e41f340"
+fen = "r1eagae1r/6C2/1ch6/3hs3s/s1s4c1/7H1/S1S3S2/2H1E1C2/R3A4/2E1GA1R1 w - - 11 12"
+moves = "h5f6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-9e8ac84f"
+fen = "r1eagae2/9/2h2ch2/s1s1s1s1s/c8/S1S3S2/4S3S/H1C1E4/4A1Cr1/R3GAEHR b - - 17 9"
+moves = "a6i6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-acdefae2"
+fen = "r1eagaer1/1R7/c1h5h/s1s1s1s1s/c8/6S2/2S5S/H1C1E1HCR/4A4/2EAG4 b - - 5 9"
+moves = "a6i6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-22ac2e9d"
+fen = "r2agae2/2h6/3ce1hcr/s3s3s/2s3s2/SC7/2S1S1S1S/H3C3H/6R2/2EAGAER1 w - - 16 9"
+moves = "b5i5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-52a3d261"
+fen = "r2agaeh1/1r7/H3ec3/4s1s1s/s2h5/S8/2S1S1S1S/1C2E3C/4A4/R2AG1EHR w - - 1 9"
+moves = "a8c7"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-325758e8"
+fen = "r3gaeh1/4a4/2c1e1c2/s1s1h4/6s1r/9/S1S1S1S1S/3C2H2/4A2R1/RHE1GAEC1 w - - 9 13"
+moves = "h1i1"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-527d0806"
+fen = "r3gaer1/4a4/1h2e1h2/s3s1s1s/2s6/6S1c/R1SR3c1/2C1C3H/4A4/1HE1GAE2 b - - 1 14"
+moves = "i5i4"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-bd77de59"
+fen = "rh2gae2/1R2ar3/4e2c1/s1s1s3s/6sh1/5C3/S3S1c1S/E3C1H2/4H4/3AGAE1R w - - 6 15"
+moves = "f5a5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-d58bcd45"
+fen = "rh2gaeh1/4a4/1c2ec3/4H1s1s/s1S6/9/S3S1S1S/3C3CR/3rA4/R1E1GAEH1 w - - 5 9"
+moves = "h3h2"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-82d7ae51"
+fen = "rh2gaeh1/4a4/4e1c2/s3s1s2/8C/Ss4S2/2R1S3S/2c3H1E/4A4/1HEAG4 b - - 1 13"
+moves = "c3b3"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-2ec73dd2"
+fen = "rh2gaehr/4a4/1c2ec3/s3s1s1s/9/2s6/S3S1S1S/2R1E1H1C/1CR6/1H1AGAE2 b - - 5 9"
+moves = "b8c8"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-369e5205"
+fen = "rheag1e2/3ra4/5ch2/s1s1s1s1s/9/5RS2/S1S1c3S/6H1C/2C6/1HEAGAE1R b - - 1 8"
+moves = "e4e6"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-0a6a029a"
+fen = "rheag2h1/4a4/4e2c1/s1s1s3s/6s2/2S4RS/S3S1S2/4E4/9/1HHAGAE2 b - - 1 18"
+moves = "h10f9"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-2362a96e"
+fen = "rheagae2/4hR3/4c4/3r4s/2s1s4/2S6/s3S3S/4E1H2/2H1AC3/1R2GA3 w - - 4 23"
+moves = "g3f5"
+rating = 970
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-b03b5c6e"
+fen = "1R1Cg1eh1/7c1/4e2cr/s1s1s4/6s2/8s/S1S1S1S1S/H3E4/9/2EAGA1H1 w - - 1 14"
+moves = "d10d9 e10e9 d9h9"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-23972688"
+fen = "1R1agae2/8h/e1S1c4/s5C2/8s/9/S3Scs1S/2Hr5/4A3H/2EAG1E2 w - - 7 23"
+moves = "g7e7 e8e4 e2d3"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-548e53cd"
+fen = "1h1ag1e2/4a4/1c2e2r1/1Hs1s1RS1/9/s1Sr2s2/R5S2/3C2C1H/4A4/1cEA1GE2 b - - 4 24"
+moves = "h8f8 f1e1 a5a4"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-844a0c98"
+fen = "1h1agae2/9/4e4/s8/1S2S1s2/2C1h4/6c2/H5H2/9/2EAGAE2 b - - 15 42"
+moves = "e5d3 e1e2 d3c5"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-da3fbefd"
+fen = "1h1agae2/9/e8/s5H2/2s1Ch2s/6E2/S1c1S3S/5c3/H3A4/3G1AE2 w - - 0 22"
+moves = "g7e8 f10e9 e8f6"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-496570e6"
+fen = "2C1g1eR1/4a4/1c4r2/2shs3s/1h4s2/2S2R3/6S1S/E1c1C1H2/2r1A4/3A1GE2 b - - 3 22"
+moves = "b8f8"
+rating = 1030
+themes = ["sacrifice", "check"]
+
+[[puzzles]]
+id = "xiangqi-gain-32845310"
+fen = "2ca1ae2/4g4/9/s3H3s/1re3s2/6S1S/S2CS4/4E4/1c2A4/1REAG4 w - - 1 27"
+moves = "e7c8 e9e10 c8b6"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-dc95a69a"
+fen = "2e6/2Hga4/2ha5/s5S2/8s/S2H4h/9/8E/4A4/3G1AE2 w - - 10 46"
+moves = "d5e7 d9d10 e7c8"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-23be1e87"
+fen = "2eag4/4a4/2h1e3r/2R1hH3/8s/s1S5S/6Cc1/4E3H/9/2EAGA3 w - - 3 27"
+moves = "f7g9 e10f10 g9i8"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-2986c24b"
+fen = "2eag4/4a4/9/4s4/s1s2Sers/2ShShc2/S4R2S/1C2E4/2H1A4/2EAG4 b - - 1 27"
+moves = "h6h1 f4f1 h1f1"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-4e95dbe7"
+fen = "2eag4/4ac3/4e2h1/8s/H1s3s2/c8/1hS3S1S/8H/C3A1C2/2EAG1E2 b - - 4 25"
+moves = "a5e5 g1e3 b4a6"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-74876780"
+fen = "2eag4/r3a4/hc2e4/2s1s4/s5s1s/2S2h3/S4rSRS/H2CE4/4A1H2/R2AG1E2 w - - 6 18"
+moves = "h4h10 e9f10 g2f4"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-82073180"
+fen = "2eagae2/8r/2h5h/s1s3s2/8s/2S1C4/S4cS2/H5H2/8C/2EAGAE2 w - - 5 18"
+moves = "i2e2 f4e4 g3e4"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-72b4d2de"
+fen = "3ag1c2/9/e2a3Re/s8/3CCh2s/S1S1c4/1r4s1S/4E4/4A3H/2EG1A3 b - - 8 37"
+moves = "b4d4 d1e1 d4d6"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-e8bc5482"
+fen = "3ag1e2/4a2c1/c3e1H2/C3R1s2/2sR4S/2S6/Sr1hS1S2/4E3H/7r1/2CAGAE2 b - - 0 23"
+moves = "d4c2 d6d2 h2d2"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-2a4d73c8"
+fen = "3agae1r/9/C1h1e1h2/s1s1s1s1s/9/2S1S4/S3c1SCS/4r3H/4A4/1RE1GAER1 b - - 7 13"
+moves = "e3b3 h4e4 b3b1"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-d2d88fc8"
+fen = "3agae2/1r2h4/4e3h/s2Hs4/3S3r1/9/S3S2cS/2R1E4/2C6/2EAGA1R1 w - - 6 19"
+moves = "d7c9"
+rating = 1030
+themes = ["sacrifice", "check"]
+
+[[puzzles]]
+id = "xiangqi-gain-0bebeae8"
+fen = "3agae2/8r/1rC2Rh2/4s4/s5s2/2R3S2/S3S4/4E4/2C1c1H2/1cEAG4 w - - 3 26"
+moves = "c8c10 d10e9 f8b8"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-95aec6c3"
+fen = "3hga3/9/3aC4/s2r5/c7s/6S2/4R4/3A4H/4A4/2EHG1c2 w - - 1 37"
+moves = "e8g8 f10e9 g8g1"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-5562e021"
+fen = "4ga3/4a4/2h1r4/9/s8/3Ch1R1c/S1S6/6H2/4A4/2E1GAE2 b - - 2 35"
+moves = "e5f3 e1d1 f3g5"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-1f662dad"
+fen = "4gae1r/4a4/4ecc1h/4s1s1s/s2h5/S1s2r3/2S1S1SRS/H2C2H2/1R7/2EAGAEC1 w - - 28 15"
+moves = "b2b10 e9d10 b10d10"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-898d4874"
+fen = "4gae2/9/h2ae4/6srs/9/S1E2H3/4S3S/3A2H2/R3G4/2C2Ac2 b - - 1 31"
+moves = "h7h2 e2e3 h2a2"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-222df53e"
+fen = "4gaeh1/1r2a4/4e4/sH3R1CS/2s1s4/9/S1S6/4EG3/4A2r1/1R1A2E1c w - - 34 39"
+moves = "b7d8"
+rating = 1030
+themes = ["sacrifice", "check"]
+
+[[puzzles]]
+id = "xiangqi-gain-13692086"
+fen = "6e2/2Hga4/2ha5/s5S1s/9/3H4h/S8/8E/4A4/3G1AE2 w - - 4 43"
+moves = "d5e7 d9d10 e7c8"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-f5122a78"
+fen = "CR1agae2/3r5/h3c2r1/s3s4/8s/2Eh1s3/S3S3S/6R2/3HA4/4GAEH1 w - - 5 19"
+moves = "b10b9 d10e9 b9d9"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-46de1a51"
+fen = "r1e1ga1hr/4a4/1c2e1c2/s3C3s/2s6/S3R1s2/4S3S/4E1HC1/1h6R/1HEAGA3 b - - 1 11"
+moves = "b2d3 i2d2 d3e5"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-9435aae6"
+fen = "r1eagae2/9/1ch1c1h2/s1sHs1s2/3r5/8C/S3S1S1S/C3E4/8R/R2AGAEH1 w - - 4 12"
+moves = "d7c9 d6d9 c9a10"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-eaeeab94"
+fen = "r3gae2/4a4/2h1e1c1h/1Hs1s1s2/1R7/2Sr5/S3ScS1s/3CC3E/4AH3/2EAG2R1 w - - 11 18"
+moves = "b7c9 d5d9 c9a10"
+rating = 1030
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-2ea418ab"
+fen = "1Ceaga1r1/1R2h4/4e1hc1/r1s5s/s3s1s2/9/S1S1S1S1S/2H6/5H2R/2EAGAE2 w - - 10 16"
+moves = "b9d9 e9g10 d9d10"
 rating = 1150
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-c7958cd0"
-fen = "2eag1e2/2h1c4/4h4/4R1s1s/C2S5/S5S1S/4H4/2HA5/2r6/3G1AE2 w - - 5 37"
-moves = "a6c6 e9e7 c6c2"
-rating = 1150
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-29eaed3d"
-fen = "2eag1e2/4a4/5rc2/2R3c1s/s5s2/9/S2sS4/4E4/H3A1r2/2EAG1HR1 b - - 1 31"
-moves = "g7f7"
+id = "xiangqi-gain-b5d485d5"
+fen = "1Re1gae2/4aR2c/3r2h2/2C5s/s1s1s1s2/9/S3S1c1S/4E1H2/3HA2rC/3G1AE2 b - - 1 21"
+moves = "h2f2"
 rating = 1150
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-fe45f4b2"
-fen = "2eag3r/2r1a4/hC1ce1h2/4s1s1s/s1s6/cH4S2/4S3S/E3CA2H/9/1R1AG1ER1 b - - 1 14"
+id = "xiangqi-gain-cc09960c"
+fen = "1c1agae2/r2h3r1/2c1e4/4s3s/sRs2hs2/2S5S/S2HS1S2/3C4H/3CA4/R1E1GAE2 b - - 27 14"
+moves = "c8b8"
+rating = 1150
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-0a6d92d0"
+fen = "1h1agae1r/9/4e1h1c/s3s1s2/2s3S2/S1S2H2s/4S3S/2CcE2r1/4A4/RHEAG1C1R b - - 23 12"
+moves = "i5h5 i1h1 h3h1"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-bbd6c42a"
+fen = "1h1agae2/9/2c1e3h/2s1s3s/sc3r2S/2S3C2/S1H1S4/4ECH2/4A4/1REAG4 w - - 9 19"
+moves = "c5c6"
+rating = 1150
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-18c178bd"
+fen = "1h1agae2/9/2c1e3h/2s1s4/sc5rs/2S3C2/SRH1S4/4ECH2/4A4/2EAG4 b - - 1 19"
+moves = "c8b8 b4b6 h6b6"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-a0ebe69b"
+fen = "1he1ga3/9/r2Re4/3H1r2h/s3S1s2/S8/9/H3E1s2/4A4/R3GAE2 w - - 1 36"
+moves = "d8d9 f7d7 d9d7"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-765641fb"
+fen = "1heagaer1/r8/4c4/s3s4/2R1h1s1s/SHS6/1C2S1S1S/6H2/9/2EAGAE1R b - - 2 12"
+moves = "e6d4 i1i2 d4c6"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-79d523e9"
+fen = "1re1ga3/4a4/2h1e3h/s3s4/1Cs3S1s/9/S1S1S3S/4R1H2/9/1HEAGAE2 w - - 1 14"
+moves = "b6b3"
+rating = 1150
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-dc2f77eb"
+fen = "1reag1r2/3ca4/2h1e1h2/s1s1s1R1s/6sc1/S1SH5/4S1S1S/4C1HC1/R8/2EAGAE2 b - - 21 11"
+moves = "d9d7 g7g8 g10g8"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-6c157077"
+fen = "1reag4/4a4/4ec2h/2s1s1s1s/s2H5/SC1h2S2/2S4rS/3CE4/4A4/RHEAGR3 w - - 5 16"
+moves = "d3b3 b10b5 d6b5"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-b1a1c62a"
+fen = "1reagae1r/4h4/4c2Rh/s1s1s3s/9/5s2H/S1S1S3S/2c3C1R/6C2/2EAGAE2 w - - 6 17"
+moves = "i5h7 c3f3 h8i8"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-2da8fef3"
+fen = "2Ragae2/2C2R2c/3r2h2/8s/s1s1s1s2/9/S3S1c1S/4E1H2/3HA2r1/3G1AE1C b - - 2 22"
+moves = "h2f2"
+rating = 1150
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-d094a559"
+fen = "2e1ga3/4a4/2h1eR2h/s1s3s1s/9/3r5/S1S3ScS/C3C3H/1r7/RHEAGAE2 b - - 8 14"
+moves = "e10d10 a3d3 d5d3"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-255088b9"
+fen = "2e1ga3/4a4/h7e/s5S2/4R4/S1S3C2/4c3r/E2rE4/4A4/3HG1R2 b - - 2 25"
+moves = "d3d2 e6e4 i4e4"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-7ba789cc"
+fen = "2ea1g1C1/r8/2hcca2e/2s1s4/S5sC1/2S5S/R3h4/4E4/4A4/2HAG1EH1 b - - 7 23"
+moves = "a9h9 i5i6 h9h10"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-b5d3d0e7"
+fen = "2eag1c2/4ah3/1r2e4/s2C4s/2s3S2/5H2S/ScS1h4/2HCE4/4A4/1R1AG1E2 w - - 2 17"
+moves = "d3d4"
+rating = 1150
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-fd23f7a4"
+fen = "2eag1c2/9/hC1Ce2R1/4s4/s5r2/S1S3E2/4S3s/9/1R2Ar3/4GAE2 b - - 2 38"
+moves = "g6b6"
+rating = 1150
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-82d32ce4"
+fen = "2eag1e1r/3ra4/hc4h2/s1s1s1s1s/9/6S2/S1S1S3S/C4C1c1/R3H3R/2EAGAEH1 b - - 15 8"
+moves = "b8b1 e2c3 h3c3"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-977fd83f"
+fen = "2eag1e2/4a4/4c4/s1s5s/4C4/4r4/S1S4rS/R7H/4A4/1HE1GAE1R w - - 2 19"
+moves = "a3e3"
+rating = 1150
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-81096253"
+fen = "2eag1eh1/4a4/hc4c2/s3s1s1s/1rs2C3/6S2/S1S1S3S/3CE4/4A4/RHEAG2H1 b - - 5 13"
 moves = "c6c5"
 rating = 1150
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-2b32000d"
-fen = "2eag4/4a4/2rc5/sh6s/6e2/C3s4/S6R1/2C1H4/4A4/2E1GAE2 w - - 0 28"
-moves = "e3c4"
+id = "xiangqi-gain-412635c3"
+fen = "2eag2hr/4a2R1/h2cec3/sr2s3s/2s3s2/1C7/S1S1S1S1S/2H1C1H2/4A4/1REAG1E2 w - - 20 11"
+moves = "b5i5 f8i8 b1b7"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-0d73fdb7"
+fen = "2eaga3/6c2/2h1e3h/s3sc2s/2sr2sr1/SR2S2CS/2S1H1S2/4E1H2/4AR3/2ECGA3 w - - 46 24"
+moves = "e5e6"
 rating = 1150
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-bff4e85c"
-fen = "2eagae2/4h3r/6cCh/s3s3s/2s3s2/S8/2S1S1S1S/1rH1E1H2/5R3/2EAGA1R1 w - - 11 12"
-moves = "h8h10 e9f7 f2f7"
-rating = 1150
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-0b1d093c"
-fen = "2eagae2/8r/2h1c4/sC2h1s1s/2s1s2r1/3R1HS2/S1S1S3S/2H1E2cC/9/3AGAER1 b - - 23 12"
-moves = "e6e5"
+id = "xiangqi-gain-74623498"
+fen = "2eagae2/1r7/2h1c1h2/sr5Rs/2S3s2/9/S3SHS1S/R1H6/4C4/2EAGAE2 w - - 11 18"
+moves = "c6c7"
 rating = 1150
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-010a27f8"
-fen = "2ragaeh1/5c3/4e4/s1h1s1s2/2s5s/3C2S2/ScS1S3S/HC2E4/5H3/R1EAGA3 b - - 3 16"
-moves = "c6c5"
+id = "xiangqi-gain-17d7a785"
+fen = "2eagae2/4h4/hc2c4/s1s1C1C1s/6s2/S1S2R2S/1r2S1S2/2H1E3H/2r6/3AGAE2 w - - 4 16"
+moves = "f1e2"
 rating = 1150
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-dbb642d1"
-fen = "3a1g2C/4a4/e1h1er2c/8s/2s2RS2/C7S/1c2S4/4E4/4A4/2E1GA3 w - - 3 35"
-moves = "a5f5 f10e10 f5f8"
+id = "xiangqi-gain-d29a9326"
+fen = "2eagae2/4r4/1c5cr/s1s1h3s/6s2/1HS1s1S2/S7S/C3C4/4A4/R1E1GAE1R b - - 1 12"
+moves = "e5e4 e3e7 e9e7"
 rating = 1150
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-d80c2f22"
-fen = "3ag1e2/3ha4/4e1crh/s1s1s1s2/6Scs/SHS6/4S3S/4C1C1H/4AR3/2EAG1E2 w - - 13 18"
-moves = "g3h3 h6h5 h3h8"
-rating = 1150
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-c1f4622a"
-fen = "3ag1e2/4a4/2h1e3h/s1c1s4/5C2s/S8/4S1S1S/E2CE1H2/3rA4/3AG2R1 w - - 13 24"
-moves = "f6f2 d2d3 e2d3"
-rating = 1150
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-6984ffe4"
-fen = "3ag1ehr/3ra4/1ch1ec3/s1C1C1s1s/9/S8/2S1S1S1S/6H2/9/RHEAGAER1 b - - 2 8"
-moves = "d9d7 e7e5 d7c7"
-rating = 1150
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-bd29c30d"
-fen = "3ag4/4a4/4e4/1hH1c3s/9/S5S1S/2s1H4/3AE4/9/2EAG4 b - - 1 25"
-moves = "c4d4 e1f1 d4e4"
-rating = 1150
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-e295afb4"
-fen = "3ag4/4a4/9/9/S5s2/2s4s1/Hr1hS4/H3E1R2/3GA4/2E2A3 w - - 1 32"
-moves = "a4b6"
+id = "xiangqi-gain-6b4a4983"
+fen = "2eagaehr/9/4c4/s3h1s1s/r1s6/4s1S2/S1H1c3S/2C1ECH2/2R1A4/2EAG3R w - - 4 13"
+moves = "a4a5"
 rating = 1150
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-d6c300c7"
-fen = "3agae1C/3rh4/c1h1e4/s1s5c/4C2r1/S1S1S1s2/6S2/H3E2H1/4A2R1/R1EAG4 w - - 4 22"
-moves = "h2f2 g5f5 f2f5"
-rating = 1150
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-2e62031a"
-fen = "3agaeh1/4hr3/e3c4/srs3s1s/c3s4/1CS3E1S/4S1S2/H1C6/4AHR2/1RE1GA3 w - - 6 16"
-moves = "c3b3 a6b6 b5b7"
-rating = 1150
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-4860f28b"
-fen = "3cgae2/h3a4/4e1h2/C1s1s1s1s/R2c5/S1Cr2SHS/2S1S4/4E4/4A4/1H2GAE2 b - - 2 21"
-moves = "c7c6"
+id = "xiangqi-gain-30909273"
+fen = "3ag1eR1/4a4/2h1e1h2/s3s4/2s3SRS/2S6/S3S4/2H1E4/4A1r2/2EAG4 w - - 1 25"
+moves = "h6h2"
 rating = 1150
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-f7b1b54b"
-fen = "4gaeh1/3ha4/4e2cr/2s6/S5s1s/9/4S1S1S/C8/1R1RG4/2cA1AEH1 b - - 1 15"
-moves = "h8h2 d2d9 h2b2"
+id = "xiangqi-gain-36baf4cc"
+fen = "3aga3/r8/2h1ech1e/s3s2Cs/2s3sc1/3R5/S1S1S1S1S/2H1EC3/6H2/3AGAE2 b - - 7 21"
+moves = "g8f6 d5h5 f8f3"
 rating = 1150
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-5066ce4d"
-fen = "r1e1ga1hr/4a4/2h1e4/s1s1s1S1s/5c3/8S/S3S4/4E1C2/1c5C1/RHEAGA1HR b - - 4 12"
-moves = "f6a6 a1a3 a6a3"
+id = "xiangqi-gain-8f01f7bf"
+fen = "3agae2/8r/c1h1e1c1h/s1srs1s1s/9/S1S3S2/4S3S/3CE1H2/2C1A4/RHE1GA2R w - - 18 10"
+moves = "c2d2 d7d3 e2d3"
 rating = 1150
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-a4ff314c"
-fen = "r1eag1e2/4a4/4c3h/h1sr2s2/8s/s1R3S2/cCS1S3S/H2CE1H2/4A4/2RAG1E2 b - - 7 18"
-moves = "a5b5"
+id = "xiangqi-gain-841af6b4"
+fen = "3agae2/9/4e4/4r4/sh1S4S/4SrE2/S6R1/9/4A1R2/3HGAE2 w - - 1 42"
+moves = "e5e6"
 rating = 1150
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-8f8dde0b"
-fen = "2eag1e1r/r3a4/c1h5h/s1s1s1s2/8s/9/S1S1S1SR1/4C2c1/4A4/RHEAGHE2 b - - 1 8"
-moves = "i10h10 h4h10 i8h10"
+id = "xiangqi-gain-2f33a607"
+fen = "3agaer1/1r7/c1h1e4/sCs1s3s/5h1c1/6E1S/S1S1S2R1/2H4CH/4A4/1R2GAE2 b - - 6 14"
+moves = "h6g6 h3g3 h10h4"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-12864a53"
+fen = "3agc1h1/4a4/4e3e/2s3s2/5C2s/s1S6/2r1S3S/ERH6/4A4/3AG1E2 w - - 16 25"
+moves = "f6f4 c4c3 b3c3"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-42114f0e"
+fen = "3hgaeC1/4a4/4ec3/s3s2Ss/1R7/4r4/2R5S/c2C4E/4AHr2/3HGA3 w - - 1 23"
+moves = "f2g4"
+rating = 1150
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-b6e47816"
+fen = "4ga1h1/4a2r1/cRh1ec2e/s1s5s/9/4C1E2/S1S1S3S/2Hr2C2/9/2EAGA1HR w - - 3 13"
+moves = "g5e3"
+rating = 1150
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-7f08408a"
+fen = "r1eag3r/4a4/hcC1e1c2/s3s3s/6s2/8h/S1S1S3S/4ECR2/1R1HA4/3AG1EH1 w - - 8 12"
+moves = "g3h3 g8c8 b2b8"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-116946bd"
+fen = "r1eagae2/1c7/2h3h2/s1s1s1s1s/9/9/S1S1H1S1S/7r1/1C6H/R1EAGAE1R b - - 1 8"
+moves = "b9e9 b2e2 e9e4"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-8e653189"
+fen = "rhe1gaeh1/4a4/7c1/s1s1s1s1s/3c3r1/2S3S2/S3S3S/RC1CE1H2/9/1HRAGAE2 b - - 17 9"
+moves = "d6a6 b3b7 a6a3"
+rating = 1150
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-fa56143a"
+fen = "1re1ga1R1/2c1a4/4e1c1r/s3s1s1s/2s6/S2H5/4S1S1S/4hC2H/R8/1C1AGAE2 b - - 1 13"
+moves = "e3c2 a2c2 c9c2"
+rating = 1210
+themes = ["sacrifice", "check"]
+
+[[puzzles]]
+id = "xiangqi-gain-01607459"
+fen = "2eCg1Hr1/4a4/2h1h4/2s1s1s2/s7s/2S2R3/S3S3c/E2RE4/1r2A3H/4GA3 w - - 1 29"
+moves = "g10f8 e9f8 d10h10"
+rating = 1210
+themes = ["sacrifice", "check"]
+
+[[puzzles]]
+id = "xiangqi-gain-80d32385"
+fen = "2eagae2/9/2h6/s1S1s3s/5R3/7r1/S2Cc1s1c/H3EC3/4A4/2EAGH3 b - - 1 21"
+moves = "i4i1 f1h2 h5h2 d4g4 h2h1"
+rating = 1210
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-13aaef0b"
+fen = "3g1ae1r/c8/2R1eah2/s3C4/3r2s1s/2s1S4/S5S1S/2H3C1H/4A4/2EAG1E2 w - - 1 16"
+moves = "g3d3 d6d3 e2d3"
+rating = 1210
+themes = ["sacrifice", "check"]
+
+[[puzzles]]
+id = "xiangqi-gain-654d7bd0"
+fen = "4gae2/4a4/2h1e4/s1C1h3s/3HC4/2S1c1S1S/6c2/3A5/9/2EAG2H1 b - - 13 28"
+moves = "g4e4 e1f1 e4e6 d6c8 e7c8"
+rating = 1210
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-bdbf0f76"
+fen = "4gae2/4a4/h3er3/s1s1s3s/9/1R1hScE1S/S1S6/6HC1/4GH3/2EA1A3 b - - 14 23"
+moves = "d5c3 h3c3 f5b5"
+rating = 1210
+themes = ["sacrifice", "check"]
+
+[[puzzles]]
+id = "xiangqi-gain-53c95aa4"
+fen = "1h1agae1r/r6C1/4e2Ch/5c3/s3s1s2/1H6R/S3S1S2/E3E4/4A4/2RAG2H1 w - - 1 17"
+moves = "h9c9 i10h10 i5h5"
 rating = 1330
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-100edebd"
-fen = "1reagae2/1r7/2h5h/s1s1s1s1s/c5SC1/2S6/S3c3S/H3ECH2/4A2R1/R3GAE2 b - - 5 11"
-moves = "a6a3"
-rating = 1390
-themes = ["sacrifice", "capture"]
+id = "xiangqi-gain-70ee8427"
+fen = "1re1gae2/4a4/1ch2c2h/s3srs1s/2s6/6S1S/S1S1S2R1/2H1C3E/4A4/R1EAGC1H1 w - - 24 13"
+moves = "e3f3 f7f3 e2f3"
+rating = 1330
+themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-61aac284"
-fen = "3ag1e2/1R2a1c2/2h1e2r1/s3s2S1/2S5s/9/S3S1h1S/1R1CE1H2/5r3/1HEAGA3 b - - 6 19"
-moves = "h8f8 d1e2 g9b9"
+id = "xiangqi-gain-c46db9e2"
+fen = "2eag1e2/4a4/6hr1/4s3s/s3S1S2/3h1H3/S1s5S/4E2C1/9/3A1GER1 w - - 3 23"
+moves = "f5h6 h8h6 g6h6"
+rating = 1330
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-9d1983c5"
+fen = "2eag4/4a2r1/1rhce4/s1s1s1h2/1R4sC1/S8/2S1SRc1S/H2CE4/4A3H/4GAE2 b - - 3 19"
+moves = "g7e6 b6e6 e7e6"
+rating = 1330
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-b198cea9"
+fen = "2rcgae2/2h1a4/4e4/s1s1s3s/4c4/S2h2C1S/4S1S2/H5Hr1/4C4/1REAGAER1 b - - 5 19"
+moves = "d5f4 e2e6 f4g2 e1e2 h3h1"
+rating = 1330
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-e7dda006"
+fen = "3ag1e2/4a4/3ce1h2/rc2s1s2/s1s5s/6S2/h1SRS3S/H1CCE1H2/4A4/2EAG4 b - - 1 18"
+moves = "b7d7 d3d7 d8d4"
+rating = 1330
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-60e2d133"
+fen = "3rgae2/4a4/2h1c4/2c3C2/s1R3S1s/1C1h5/S2sS3S/H3E1H2/4A4/3AG1E2 w - - 1 23"
+moves = "c6c5 c8e7 g7c7 d5c7 c5c7"
+rating = 1330
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-92b83a21"
+fen = "4gaeh1/3ha4/r2Ce4/3Rs1srs/s1s6/6S1S/S1S1S4/4E3H/3H4R/3AGAE2 w - - 1 18"
+moves = "d8c8 a8c8 d7d9"
+rating = 1330
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-2dbd368a"
+fen = "3ag1e2/4a4/4e1h2/s5r2/5R2s/S1E6/2H1S3S/2H1Cc3/1C2G4/2EA1A2c b - - 2 30"
+moves = "g7b7 f6d6 b7b2"
 rating = 1390
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-4eb6cc89"
-fen = "4gae2/4a3r/4e2ch/s3h1s1s/2s6/4S1S2/SrS1H3S/R3C4/9/2EAGAER1 w - - 2 12"
-moves = "e5e6 e7c8 h1h8"
-rating = 1390
-themes = ["quiet"]
+id = "xiangqi-gain-0cd1659c"
+fen = "2e1ga3/3Ca3h/2h2c2e/sRs5s/2r1s1R2/8S/4r4/E3C4/4A4/3AG1EH1 w - - 3 21"
+moves = "d9i9"
+rating = 1450
+themes = ["capture"]
 
 [[puzzles]]
-id = "xiangqi-gain-44f81f41"
-fen = "1he1ga3/4a4/7r1/7c1/H1S1s1eRs/6H2/4S4/4E4/4A4/c3GAE2 b - - 2 35"
-moves = "h7b7"
-rating = 1450
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-59cbeb9c"
-fen = "1re1ga3/4a4/h3e1h2/s1s1s2rs/7c1/2S1S3S/S6R1/1cH4CR/6C2/2EAGAEH1 b - - 14 16"
-moves = "h6e6 e5e6 h7h4"
-rating = 1450
-themes = ["sacrifice", "check"]
-
-[[puzzles]]
-id = "xiangqi-gain-cf066804"
-fen = "2eag1e2/4a4/4c4/8s/s5S1c/9/Sh2C3S/4ER3/4AH1r1/1HEAG4 b - - 8 32"
-moves = "b4c2 e1f1 h2g2 f3g3 g2g3"
-rating = 1450
+id = "xiangqi-gain-d7bc65cc"
+fen = "2e1ga3/4a4/2h1e4/s4H3/6s1S/4r4/S8/E1R4c1/4A4/4GA3 w - - 2 34"
+moves = "f7g9 e10d10 c3d3"
+rating = 1510
 themes = ["check"]
 
 [[puzzles]]
-id = "xiangqi-gain-17a4fda1"
-fen = "1C1a1ae2/c3gr3/4e4/srs1s3s/4chs2/2S5S/4S1S2/4E1C2/3HAR3/R3GAEH1 w - - 1 20"
-moves = "a1b1 b7b1 d2b1 f6e4 f2f9"
+id = "xiangqi-gain-2aa51262"
+fen = "4g1e2/4a4/4R4/s3C1shs/1r3S3/8S/S1S3S1c/9/4G4/3A1AE2 w - - 13 40"
+moves = "e8b8 e9d8 b8b6"
+rating = 1510
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-a8f8b15c"
+fen = "4g1e2/4a4/4R4/s3C1shs/1r3S3/8S/S1S3S1c/9/4G4/3A1AE2 w - - 9 38"
+moves = "e8b8 e9d8 b8b6"
+rating = 1510
+themes = ["check"]
+
+[[puzzles]]
+id = "xiangqi-gain-a05e2b00"
+fen = "4gae2/4a4/4e4/src1R3s/2sh2s2/9/S3S1S1S/4E4/R1C1Ar3/2EAG4 b - - 1 24"
+moves = "f2f7 e7f7 d6f7 c2c7 b7c7"
 rating = 1510
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-ee481b67"
-fen = "2e1ga3/4a2r1/h3ec3/s3H4/6s1s/S2R4c/4S1S2/r3C1H2/9/2RAGAE2 w - - 2 25"
-moves = "d5d9 a8c7 c1c7"
+id = "xiangqi-gain-5c8b2b21"
+fen = "1heag4/4a1c2/1R2e1h1r/r3sc1Rs/s1s3s2/9/S1S1S1S1S/2HCE1H2/4A4/2EAG4 b - - 1 15"
+moves = "a7b7 b8b7 f7b7"
+rating = 1570
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-f484e72f"
+fen = "2e1g4/4a2r1/h2ae1c2/4s4/6sS1/1cH2R1C1/2S1S3H/3CE3E/4Ah3/4GA3 w - - 17 44"
+moves = "d3d5 h9i9 d5b5"
+rating = 1570
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-c206946f"
+fen = "4gae2/4a4/2h1e2c1/2s1s4/2S1rh2s/S5E2/1cH1S3S/C5H2/C3A4/2R1GAE2 w - - 5 29"
+moves = "c6d6 e6e4 g3e4"
+rating = 1570
+themes = ["sacrifice", "quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-cbe342cc"
+fen = "2e1ga1rC/4a4/1R1he1c2/s5H2/4s4/2E3S1S/S3Sh3/3C1AH2/7c1/2EAG4 w - - 5 28"
+moves = "g7i8 g8h8 i8h10"
 rating = 1630
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-be1cdc56"
-fen = "2eag4/4a4/c2ce1h2/1r6s/C2hS1s2/8S/S1s3S2/3HEC2H/4A4/2R1GAE2 w - - 9 22"
-moves = "d3c5 b7b4 e6d6"
+id = "xiangqi-gain-91a7a59b"
+fen = "2eag4/4a4/S3e2c1/9/4C1h1S/1H3s3/6r2/2C1E4/4A4/3AG1ERc b - - 12 40"
+moves = "g6h4 h1i1 h4g2"
 rating = 1630
 themes = ["quiet"]
 
 [[puzzles]]
-id = "xiangqi-gain-1b85e822"
-fen = "2eagae2/1r7/h3c4/s1s1h3s/3Rs1sC1/S3c2RS/2S3S2/2H1E3H/4Ar3/2CAG1E2 b - - 21 16"
-moves = "b9f9 h5e5 e6e5"
+id = "xiangqi-gain-ad416e21"
+fen = "2eagae1r/1c7/1rh4c1/2s1s1s2/s6hs/2C6/S1S1S1S1S/R3C1H2/1R7/1HEAGAE2 w - - 16 9"
+moves = "e3e7"
 rating = 1630
-themes = ["quiet"]
-
-[[puzzles]]
-id = "xiangqi-gain-d5e489bc"
-fen = "2eag4/4a4/h2ce4/2s1C1S1s/6r2/2S1c1H2/S6rS/2C1E4/2R1A4/2EAG1R2 b - - 6 20"
-moves = "g6g5"
-rating = 1870
 themes = ["sacrifice", "capture"]
 
 [[puzzles]]
-id = "xiangqi-gain-104eeff9"
-fen = "3agae2/9/2h1e3r/s3s3s/2s3s2/2S3S2/7RS/1rC1E1H1R/4A1C2/c3GAE2 b - - 3 19"
-moves = "b3b1 e2d1 b1b4 e3c1 b4h4"
-rating = 1930
-themes = ["check"]
+id = "xiangqi-gain-aa442653"
+fen = "3agae2/9/e3cr3/2s6/s3S1S1s/2S6/S2RHr1ch/2H1E3C/4A4/2EAG1R2 w - - 5 28"
+moves = "c3d5 h4e4 d5f4"
+rating = 1630
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-53d16c09"
+fen = "4gaeh1/4a4/e3c4/s3C1r1s/2s1S1s2/8S/2SR2S2/9/4A1H2/2E1GAE2 w - - 1 23"
+moves = "e1d1 g7e7 e6e7"
+rating = 1630
+themes = ["quiet"]
+
+[[puzzles]]
+id = "xiangqi-gain-25b4d5d7"
+fen = "2eagae2/4cr1c1/2r2ChR1/s1s1s1s1s/5R3/9/S1S1S1S1S/4E4/5H3/1HEAGA3 w - - 2 14"
+moves = "f8e8 c10e8 f6f9"
+rating = 1690
+themes = ["sacrifice", "check"]
+
+[[puzzles]]
+id = "xiangqi-gain-ffd1884e"
+fen = "2ea1ge2/4a4/5c2h/s1s2Rs1s/2S6/S8/4S3S/4E1rr1/5C3/3AGAE1R b - - 1 20"
+moves = "g3f3 f7f3 h3f3"
+rating = 1810
+themes = ["sacrifice", "quiet"]

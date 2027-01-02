@@ -6,6 +6,7 @@ symbol = "H"
 glyph = "He"
 value = 600
 family = "rogue"
+traits = ["human", "leader"]
 icon = "coronet"
 shields = 3
 

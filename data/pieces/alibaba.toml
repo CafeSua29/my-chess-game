@@ -5,6 +5,7 @@ symbol = "A"
 glyph = "Ab"
 value = 220
 family = "fairy"
+traits = ["human", "assassin"]
 icon = "turban"
 
 [[moves]]

@@ -107,6 +107,16 @@ pub fn pick(catalog: &Catalog, wanted: &Wanted, seed: u32) -> Result<Running, St
     start(catalog, open[rng.index(open.len())])
 }
 
+/// The puzzle `id`, to solve it once more (roadmap 65).
+pub fn open(catalog: &Catalog, id: &str) -> Result<Running, String> {
+    let puzzle = catalog
+        .puzzles()
+        .iter()
+        .find(|puzzle| puzzle.id == id)
+        .ok_or_else(|| format!("there is no puzzle '{id}'"))?;
+    start(catalog, puzzle)
+}
+
 fn start(catalog: &Catalog, puzzle: &Puzzle) -> Result<Running, String> {
     let variant = catalog
         .variant(&puzzle.variant)
@@ -124,7 +134,7 @@ fn start(catalog: &Catalog, puzzle: &Puzzle) -> Result<Running, String> {
 
 impl Running {
     pub fn info(&self) -> VariantInfo {
-        self.variant.info()
+        crate::notation::info(&self.variant)
     }
 
     /// The position on the board, to be judged by an engine.
@@ -144,6 +154,7 @@ impl Running {
             gain: self.puzzle.gain,
             solver: self.solver,
             themes: self.puzzle.themes.clone(),
+            source: self.puzzle.source.clone(),
             found: self.found,
             state: self.state,
             board: self.board.view(&self.variant),

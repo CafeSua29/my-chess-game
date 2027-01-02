@@ -6,6 +6,7 @@ symbol = "N"
 glyph = "Cl"
 value = 400
 family = "legion"
+traits = ["fae", "assassin"]
 icon = "mask"
 copies = "victims"
 

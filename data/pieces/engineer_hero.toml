@@ -6,6 +6,7 @@ name_en = "Heroic Engineer"
 symbol = "K"
 value = 200
 family = "commander"
+traits = ["human", "guardian"]
 icon = "engineer_hero"
 tags = ["land", "engineer"]
 carries = 1

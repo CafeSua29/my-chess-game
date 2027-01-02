@@ -4,6 +4,7 @@ name = "Squirrel"
 symbol = "Q"
 value = 600
 family = "fairy"
+traits = ["beast", "assassin"]
 icon = "squirrel"
 
 [[moves]]

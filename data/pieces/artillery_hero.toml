@@ -8,6 +8,7 @@ name_en = "Heroic Artillery"
 symbol = "B"
 value = 400
 family = "commander"
+traits = ["construct", "ranger"]
 icon = "artillery_hero"
 tags = ["land", "heavy"]
 

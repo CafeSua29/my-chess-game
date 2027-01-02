@@ -5,6 +5,7 @@ name_en = "Hex Elephant"
 symbol = "E"
 value = 250
 family = "hex_fairy"
+traits = ["giant", "guardian"]
 icon = "elephant"
 
 [[moves]]

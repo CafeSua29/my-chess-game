@@ -2,7 +2,7 @@
 // both apps have to work out alike. An account is a key pair; a rated game is a contract both keys
 // signed before it began and a result signed after it; a rating is what follows from those games.
 // Signing and checking signatures is main's (src/main/ladder).
-import type { TimeControl } from './protocol';
+import type { TimeControl } from './protocol/index';
 
 /** A kind of chess people are paired for, with a rating of its own. */
 export interface Ladder {
@@ -262,19 +262,23 @@ export function cleanName(text: string): string {
 
 type Fields = Record<string, unknown>;
 
-export const isFields = (value: unknown): value is Fields => typeof value === 'object' && value !== null && !Array.isArray(value);
-const isWhole = (value: unknown, low: number, high: number): value is number => typeof value === 'number' && Number.isInteger(value) && value >= low && value <= high;
+export const isFields = (value: unknown): value is Fields =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+const isWhole = (value: unknown, low: number, high: number): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= low && value <= high;
 /** `bytes` bytes in base64url. */
 export const isBytes = (value: unknown, bytes: number): value is string =>
   typeof value === 'string' && value.length === Math.ceil((bytes * 4) / 3) && /^[A-Za-z0-9_-]+$/.test(value);
-export const isHex = (value: unknown, bytes: number): value is string => typeof value === 'string' && value.length === bytes * 2 && /^[0-9a-f]+$/.test(value);
+export const isHex = (value: unknown, bytes: number): value is string =>
+  typeof value === 'string' && value.length === bytes * 2 && /^[0-9a-f]+$/.test(value);
 
 export const KEY_BYTES = 32;
 export const SIGNATURE_BYTES = 64;
 const HASH_BYTES = 32;
 export const ID_BYTES = 16;
 
-const isName = (value: unknown): value is string => typeof value === 'string' && value !== '' && cleanName(value) === value;
+const isName = (value: unknown): value is string =>
+  typeof value === 'string' && value !== '' && cleanName(value) === value;
 const isTime = (value: unknown): value is number => isWhole(value, 0, 8.64e15);
 
 export function isStanding(value: unknown): value is Standing {
@@ -306,7 +310,8 @@ export function isContract(value: unknown): value is Contract {
   );
 }
 
-export const isResult = (value: unknown): value is LadderResult => value === 'white' || value === 'black' || value === 'draw';
+export const isResult = (value: unknown): value is LadderResult =>
+  value === 'white' || value === 'black' || value === 'draw';
 export const isReason = (value: unknown): value is string => typeof value === 'string' && /^[a-z_]{1,40}$/.test(value);
 const isSignature = (value: unknown): value is string => isBytes(value, SIGNATURE_BYTES);
 
@@ -473,7 +478,8 @@ export interface Invited {
   step: InviteStep;
 }
 
-export const isVariantId = (value: unknown): value is string => typeof value === 'string' && /^[a-z0-9-]{0,40}$/.test(value);
+export const isVariantId = (value: unknown): value is string =>
+  typeof value === 'string' && /^[a-z0-9-]{0,40}$/.test(value);
 
 /** What a player gives somebody to be put on their list of friends: the name and the key. */
 export function friendCode(friend: Pick<PlayerRef, 'player' | 'name'>): string {

@@ -33,7 +33,12 @@ function atLeast(version, minimum) {
 }
 
 function firstLine(text) {
-  return (text ?? '').split(/\r?\n/).find((line) => line.trim() !== '')?.trim() ?? '';
+  return (
+    (text ?? '')
+      .split(/\r?\n/)
+      .find((line) => line.trim() !== '')
+      ?.trim() ?? ''
+  );
 }
 
 /** Last lines of a failed command, indented, for the detail column. */
@@ -172,7 +177,13 @@ function checkWritable() {
 /** Fairy-Stockfish is optional: without it the fsf bot is not offered, so it is a warning at most. */
 function checkFsf() {
   if (hasFsf()) report(OK, 'Fairy-Stockfish', `${FSF_VERSION}: ${path.relative(repoRoot, fsfBinary)}`);
-  else report(WARN, 'Fairy-Stockfish', 'not downloaded: the fsf bot is not offered', 'npm run setup (or npm run check) downloads it.');
+  else
+    report(
+      WARN,
+      'Fairy-Stockfish',
+      'not downloaded: the fsf bot is not offered',
+      'npm run setup (or npm run check) downloads it.',
+    );
 }
 
 /** Pikafish is optional too, and only downloaded when asked for: its network is not for commercial use. */
@@ -183,7 +194,8 @@ function checkPikafish() {
 
 /** Stockfish is optional as well: some 100 MB that only its own bot needs. */
 function checkStockfish() {
-  if (hasStockfish()) report(OK, 'Stockfish', `${stockfishRelease.version}: ${path.relative(repoRoot, stockfishBinary)}`);
+  if (hasStockfish())
+    report(OK, 'Stockfish', `${stockfishRelease.version}: ${path.relative(repoRoot, stockfishBinary)}`);
   else report(OK, 'Stockfish', 'not downloaded (optional: npm run setup:stockfish)');
 }
 

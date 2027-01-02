@@ -79,7 +79,7 @@ fn targets(step: &LessonStep) -> Vec<Square> {
 
 impl Running {
     pub fn info(&self) -> VariantInfo {
-        self.variant.info()
+        crate::notation::info(&self.variant)
     }
 
     fn goal(&self) -> &LessonStep {

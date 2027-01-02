@@ -1,10 +1,11 @@
 //! `chess-cli puzzles`: plays quick games of the search against itself and keeps the positions with
-//! exactly one way to win in a few moves.
+//! exactly one way to win in a few moves. With `--games` the positions are those the players of the
+//! shipped games had on the board in their last moves (roadmap 61).
 
 use std::collections::HashSet;
 use std::fmt::Write;
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
 use chess_brain::mate::{MateSolver, attacks_rival, left_out};
@@ -13,6 +14,9 @@ use chess_brain::patterns::{PATTERNS, mate_patterns};
 use chess_brain::search::{Limits, MATE_BOUND, search};
 use chess_brain::{Brain, GreedyBrain};
 use chess_core::{GameState, Move, Rng, Variant, view_for};
+use chess_data::Catalog;
+use chess_host::Host;
+use chess_host::protocol::{LibraryHead, Request, Response};
 
 pub struct Wanted {
     pub count: usize,
@@ -29,6 +33,8 @@ struct Found {
     line: Vec<Move>,
     rating: u32,
     themes: Vec<&'static str>,
+    /// The game it comes from, where it comes from a shipped one.
+    source: Option<String>,
 }
 
 /// Positions the solver may look at for one candidate: first to see whether there is a win by checks
@@ -39,6 +45,11 @@ const SOLVER_NODES: u64 = 400_000;
 const SEARCH_NODES: u64 = 800;
 /// The score from which a position is worth a look, in centipawns.
 const AHEAD: i32 = 300;
+/// The moves at the end of a shipped game that are looked at: masters give up before the mate, so
+/// the wins stand on the board in the last moves.
+const TAIL: usize = 12;
+/// What a puzzle of a shipped game is about, besides its mate.
+const FROM_A_GAME: &str = "master";
 
 /// The file for data/puzzles/.
 pub fn make(variant: &Variant, wanted: &Wanted) -> String {
@@ -77,22 +88,7 @@ pub fn make(variant: &Variant, wanted: &Wanted) -> String {
          variant = \"{}\"\n",
         variant.id, wanted.count, wanted.moves, wanted.seed, variant.id
     );
-    let mut ids = HashSet::new();
-    for entry in &found {
-        let id = format!("{}-{:08x}", variant.id, hash(&entry.fen));
-        if !ids.insert(id.clone()) {
-            continue;
-        }
-        let moves: Vec<String> = entry.line.iter().map(ToString::to_string).collect();
-        let _ = write!(
-            text,
-            "\n[[puzzles]]\nid = \"{id}\"\nfen = \"{}\"\nmoves = \"{}\"\nrating = {}\nthemes = {:?}\n",
-            entry.fen,
-            moves.join(" "),
-            entry.rating,
-            entry.themes
-        );
-    }
+    write_puzzles(&mut text, &format!("{}-", variant.id), &found);
     let count = |mate: u32| found.iter().filter(|entry| entry.mate == mate).count();
     let counts: Vec<String> = (1..=wanted.moves)
         .map(|mate| format!("{} in {mate}", count(mate)))
@@ -106,6 +102,155 @@ pub fn make(variant: &Variant, wanted: &Wanted) -> String {
         start.elapsed()
     );
     text
+}
+
+/// The puzzles as tables of a file of data/puzzles, each position once.
+fn write_puzzles(text: &mut String, prefix: &str, found: &[Found]) {
+    let mut ids = HashSet::new();
+    for entry in found {
+        let id = format!("{prefix}{:08x}", hash(&entry.fen));
+        if !ids.insert(id.clone()) {
+            continue;
+        }
+        let moves: Vec<String> = entry.line.iter().map(ToString::to_string).collect();
+        let _ = write!(
+            text,
+            "\n[[puzzles]]\nid = \"{id}\"\nfen = \"{}\"\nmoves = \"{}\"\nrating = {}\nthemes = {:?}\n",
+            entry.fen,
+            moves.join(" "),
+            entry.rating,
+            entry.themes
+        );
+        if let Some(source) = &entry.source {
+            let _ = writeln!(
+                text,
+                "source = \"{}\"",
+                source.replace('\\', "\\\\").replace('"', "\\\"")
+            );
+        }
+    }
+}
+
+/// The file for data/puzzles/ with positions of the games shipped with the app (roadmap 61): wins the
+/// players had on the board in their last moves, as many of each length as of any other, taken from all
+/// the games alike.
+pub fn mine(catalog: Catalog, variant: &str, wanted: &Wanted) -> Result<String, String> {
+    let start = Instant::now();
+    let rules = catalog
+        .variant(variant)
+        .ok_or_else(|| format!("unknown variant '{variant}'"))?
+        .clone();
+    let mut host = Host::new(catalog);
+    let heads = match host.handle(Request::Library {
+        variant: variant.to_string(),
+    }) {
+        Response::Library { games } => games,
+        Response::Error { message } => return Err(message),
+        other => return Err(format!("unexpected reply from the host: {other:?}")),
+    };
+    let mut games: Vec<Vec<Move>> = Vec::with_capacity(heads.len());
+    for index in 0..heads.len() {
+        let index = u32::try_from(index).map_err(|_| "too many games".to_string())?;
+        match host.handle(Request::LibraryGame {
+            variant: variant.to_string(),
+            index,
+        }) {
+            Response::Records { records } => {
+                games.push(
+                    records
+                        .into_iter()
+                        .flat_map(|record| record.nodes)
+                        .map(|node| node.mv.mv)
+                        .collect(),
+                );
+            }
+            Response::Error { message } => return Err(message),
+            other => return Err(format!("unexpected reply from the host: {other:?}")),
+        }
+    }
+    let next = AtomicUsize::new(0);
+    let found: Mutex<Vec<Found>> = Mutex::new(Vec::new());
+    std::thread::scope(|scope| {
+        for _ in 0..wanted.threads.max(1) {
+            scope.spawn(|| {
+                while start.elapsed() < wanted.time {
+                    let index = next.fetch_add(1, Ordering::Relaxed);
+                    let Some(moves) = games.get(index) else { return };
+                    let puzzles = wins_at_the_end(&rules, moves, wanted.moves, &source_of(&heads[index]));
+                    let mut found = found.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+                    found.extend(puzzles);
+                }
+            });
+        }
+    });
+    let looked = next.load(Ordering::Relaxed).min(games.len());
+    let mut found = found.into_inner().unwrap_or_else(|poisoned| poisoned.into_inner());
+    // In no order of the games, and the same every time: the puzzles come from all the years.
+    found.sort_by(|a, b| (hash(&a.fen), &a.fen).cmp(&(hash(&b.fen), &b.fen)));
+    let share = wanted.count.div_ceil(usize::try_from(wanted.moves).unwrap_or(1).max(1));
+    let mut kept: Vec<Found> = Vec::new();
+    for entry in found {
+        let same = kept.iter().filter(|other| other.mate == entry.mate).count();
+        if same < share && !kept.iter().any(|other| other.fen == entry.fen) {
+            kept.push(entry);
+        }
+    }
+    kept.sort_by(|a, b| (a.rating, &a.fen).cmp(&(b.rating, &b.fen)));
+    let mut text = format!(
+        "# Made by `chess-cli puzzles --variant {variant} --games --count {} --moves {}`: positions of the games in\n\
+         # data/games/{variant} with one way to win in the fewest moves. Not written by hand.\n\
+         variant = \"{variant}\"\n",
+        wanted.count, wanted.moves
+    );
+    write_puzzles(&mut text, &format!("{variant}-game-"), &kept);
+    let counts: Vec<String> = (1..=wanted.moves)
+        .map(|mate| format!("{} in {mate}", kept.iter().filter(|entry| entry.mate == mate).count()))
+        .collect();
+    eprintln!(
+        "{variant}: {} from {looked} of {} games ({:.0?})",
+        counts.join(", "),
+        games.len(),
+        start.elapsed()
+    );
+    Ok(text)
+}
+
+/// Who played a shipped game and where, as a puzzle tells it.
+fn source_of(head: &LibraryHead) -> String {
+    let name = |name: &str| {
+        if name.is_empty() {
+            "?".to_string()
+        } else {
+            name.to_string()
+        }
+    };
+    let players = format!("{} – {}", name(&head.white), name(&head.black));
+    if head.event.is_empty() {
+        players
+    } else {
+        format!("{players}, {}", head.event)
+    }
+}
+
+/// The puzzles in the last moves of a game, one of each length at most.
+fn wins_at_the_end(variant: &Variant, moves: &[Move], most: u32, source: &str) -> Vec<Found> {
+    let mut state = GameState::lined_up(variant);
+    let mut out: Vec<Found> = Vec::new();
+    for ply in 0..=moves.len() {
+        if ply + TAIL >= moves.len()
+            && let Some(mut found) = puzzle(variant, &state, most, false)
+            && !out.iter().any(|other| other.mate == found.mate)
+        {
+            found.themes.insert(0, FROM_A_GAME);
+            found.source = Some(source.to_string());
+            out.push(found);
+        }
+        let Some(mv) = moves.get(ply) else { break };
+        if state.outcome.is_some() || state.apply(variant, mv).is_err() {
+            break;
+        }
+    }
+    out
 }
 
 /// The text of a file of data/puzzles with the names of its mates written again: for when
@@ -322,5 +467,6 @@ fn puzzle(variant: &Variant, state: &GameState, most: u32, sees: bool) -> Option
         line,
         rating: rating / 10 * 10,
         themes,
+        source: None,
     })
 }

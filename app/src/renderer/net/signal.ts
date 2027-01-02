@@ -41,7 +41,9 @@ export async function roomKeys(code: string): Promise<RoomKeys> {
 /** IV followed by the AES-GCM ciphertext of the JSON text of `message`. */
 export async function seal(key: CryptoKey, message: unknown): Promise<Uint8Array> {
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
-  const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(JSON.stringify(message))));
+  const data = new Uint8Array(
+    await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(JSON.stringify(message))),
+  );
   const out = new Uint8Array(IV_BYTES + data.length);
   out.set(iv);
   out.set(data, IV_BYTES);
@@ -52,7 +54,11 @@ export async function seal(key: CryptoKey, message: unknown): Promise<Uint8Array
 export async function unseal(key: CryptoKey, bytes: Uint8Array): Promise<unknown> {
   if (bytes.length <= IV_BYTES) return null;
   try {
-    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, IV_BYTES) }, key, bytes.slice(IV_BYTES));
+    const plain = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: bytes.slice(0, IV_BYTES) },
+      key,
+      bytes.slice(IV_BYTES),
+    );
     return JSON.parse(decoder.decode(plain)) as unknown;
   } catch {
     return null;
@@ -108,7 +114,9 @@ export class SignalLink {
     const results = await Promise.allSettled(urls.map((url) => link.connect(url)));
     if (link.clients.size === 0) {
       link.close();
-      const reasons = results.flatMap((result) => (result.status === 'rejected' ? [String(result.reason?.message ?? result.reason)] : []));
+      const reasons = results.flatMap((result) =>
+        result.status === 'rejected' ? [String(result.reason?.message ?? result.reason)] : [],
+      );
       throw new Error(`no signalling server answered (${reasons.join('; ')})`);
     }
     if (reconnect) link.scheduleRetry();
@@ -133,7 +141,8 @@ export class SignalLink {
     const full = this.full(topic);
     this.topics.set(full, handler);
     const results = await Promise.allSettled([...this.clients.values()].map((client) => client.subscribe(full)));
-    if (!results.some((result) => result.status === 'fulfilled')) throw new Error('no signalling server confirmed the subscription');
+    if (!results.some((result) => result.status === 'fulfilled'))
+      throw new Error('no signalling server confirmed the subscription');
   }
 
   /** From now on, lost brokers are tried again (a guest playing through the relay needs them). */

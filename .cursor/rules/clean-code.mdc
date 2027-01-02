@@ -1,0 +1,7 @@
+---
+description: "Quy tắc code sạch (bắt buộc)"
+globs: crates/**/*.rs,app/**/*.ts,app/**/*.tsx,app/**/*.mts,app/**/*.mjs,app/**/*.css,scripts/**/*.mjs
+alwaysApply: false
+---
+
+Trước khi sửa các file này, đọc `.claude/rules/clean-code.md` và làm theo: đó là quy tắc và bẫy của vùng code này.

@@ -5,6 +5,7 @@ symbol = "L"
 glyph = "Pl"
 value = 200
 family = "rogue"
+traits = ["undead", "soldier"]
 icon = "plague"
 infects = true
 

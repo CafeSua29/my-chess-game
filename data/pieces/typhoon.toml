@@ -6,7 +6,8 @@ symbol = "Y"
 glyph = "Ty"
 value = 800
 family = "legion"
-icon = "swirl"
+traits = ["spirit", "mage"]
+icon = "tornado"
 approaches = true
 withdraws = true
 

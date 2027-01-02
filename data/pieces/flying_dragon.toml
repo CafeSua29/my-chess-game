@@ -5,6 +5,7 @@ symbol = "D"
 glyph = "竜"
 value = 220
 family = "shogi"
+traits = ["dragon", "ranger"]
 
 [[moves]]
 kind = "slide"

@@ -3,6 +3,7 @@ name = "Knight"
 symbol = "N"
 value = 300
 family = "chess"
+traits = ["human", "rider"]
 
 [[moves]]
 kind = "leap"

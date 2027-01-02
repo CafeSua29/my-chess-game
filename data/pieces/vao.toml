@@ -4,6 +4,7 @@ name = "Vao"
 symbol = "V"
 value = 250
 family = "fairy"
+traits = ["construct", "ranger"]
 icon = "cannon"
 
 [[moves]]

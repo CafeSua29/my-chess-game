@@ -1,0 +1,89 @@
+id = "giant"
+axis = "race"
+order = 9
+name = "Khổng lồ"
+name_en = "Giants"
+description = "Những kẻ to xác, đi chậm mà nặng."
+description_en = "The big ones: slow and heavy."
+icon = "fist"
+
+[[tiers]]
+count = 2
+description = "Quân Khổng lồ phá đá trên đường và bước thẳng được một ô theo bốn hướng (không ăn)."
+description_en = "Giants break the rocks in their way and may step one square along files and ranks (without capturing)."
+
+[tiers.boon]
+tags = ["breaker"]
+value = 25
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 3
+description = "Bước thẳng đó cũng ăn được."
+description_en = "That step captures as well."
+
+[tiers.boon]
+value = 35
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+symmetry = "rotate4"
+mode = "capture"
+
+[[tiers]]
+count = 4
+description = "Quân Khổng lồ ăn được một quân thì từ đó đi thẳng được tới ba ô, ăn được."
+description_en = "Once a Giant has taken a piece, it may slide up to three squares along files and ranks, capturing as well."
+
+[tiers.boon]
+value = 15
+
+[tiers.boon.after_capture]
+value = 130
+
+[[tiers.boon.after_capture.moves]]
+kind = "slide"
+vectors = [[0, 1]]
+symmetry = "rotate4"
+max = 3
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Quân Khổng lồ phá đá trên đường và bước qua đầu quân khác: nhảy thẳng đúng hai ô (không ăn)."
+description_en = "Giants break the rocks in their way and step over others: they may jump exactly two cells in a straight line (without capturing)."
+
+[hexagon.boon]
+tags = ["breaker"]
+value = 25
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[2, 0], [-2, 0], [0, 2], [0, -2], [2, -2], [-2, 2]]
+mode = "move"
+
+[[hexagon]]
+count = 3
+description = "Quân Khổng lồ ăn được một quân thì từ đó cú nhảy hai ô cũng ăn được, và đi thêm được một ô mọi hướng."
+description_en = "Once a Giant has taken a piece, that jump captures as well, and it may step one cell in any direction."
+
+[hexagon.boon]
+value = 20
+
+[hexagon.boon.after_capture]
+value = 110
+
+[[hexagon.boon.after_capture.moves]]
+kind = "leap"
+vectors = [[2, 0], [-2, 0], [0, 2], [0, -2], [2, -2], [-2, 2]]
+mode = "capture"
+
+[[hexagon.boon.after_capture.moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]

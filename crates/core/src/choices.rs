@@ -115,6 +115,10 @@ pub struct Choices {
     /// of `chess-data` sees to it.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub legacy_round: bool,
+    /// A game with ambush is won by taking the king, whatever its mode says, as before roadmap 50, for
+    /// the games saved then.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub legacy_ambush: bool,
     /// How much of its map the game has (roadmap 36).
     #[serde(skip_serializing_if = "MapChoices::is_empty")]
     pub map: MapChoices,

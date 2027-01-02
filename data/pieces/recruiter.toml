@@ -6,6 +6,7 @@ symbol = "C"
 glyph = "Re"
 value = 300
 family = "rogue"
+traits = ["human", "leader"]
 icon = "flag"
 leaves = "marcher"
 becomes = "marcher"

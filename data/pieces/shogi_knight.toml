@@ -5,6 +5,7 @@ symbol = "N"
 glyph = "桂"
 value = 130
 family = "shogi"
+traits = ["eastern", "rider"]
 promotes_to = ["gold"]
 promotes_in = "promotion_zone"
 

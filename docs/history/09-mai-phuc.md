@@ -25,7 +25,13 @@ Luật đã cài: `docs/rules/ambush.md`. Quyết định của user, chỗ làm
 - **Bàn mỗi bên tin**: cách duy nhất để `legal_moves` và vùng sương không làm lộ quân ẩn. Biến thể không có `[ambush]` dùng thẳng bàn thật (`Cow::Borrowed`), không tốn thêm gì.
 - **Va chạm mất lượt**: nếu được đi lại thì người chơi dò quân ẩn miễn phí.
 - **`opponent_last_move` bị che theo `MoveEvent.secret`**: quân đang ẩn với mình trước hoặc sau nước đi, và mọi hành động mai phục.
-- **`[ambush]` không đi cùng `checkmate`**: luật chiếu với quân không nhìn thấy cần thiết kế riêng.
+- **`[ambush]` không đi cùng `checkmate`**: luật chiếu với quân không nhìn thấy cần thiết kế riêng (có từ [roadmap 50](../roadmap/50-viec-con-lai-7.md)).
 - **Hành động đứng cuối `legal_moves`** và giao diện lọc riêng: bấm ô nguồn hai lần không được thành mai phục.
 - **Vua không mai phục**: ván thắng bằng bắt vua, vua tàng hình làm hỏng trò chơi.
 - **Làm trước roadmap 03** theo yêu cầu của user: bot hiện tại chơi được nhưng không suy luận về quân ẩn.
+
+## Chuyển từ `docs/progress.md` (27/12/2026)
+
+### Cách hiểu của Claude (đổi được)
+
+- **Mai phục, ba cách hiểu của Claude** (đổi được, xem cuối `docs/roadmap/09-mai-phuc.md`): quân ẩn đi mà vẫn ẩn; mỗi bên 1 quân ẩn ở `ambush-fog`; Scout đi tối đa 2 ô, dò 2 ô, giá trị 250.

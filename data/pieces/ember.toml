@@ -5,6 +5,7 @@ symbol = "E"
 glyph = "Em"
 value = 300
 family = "rogue"
+traits = ["spirit", "warrior"]
 icon = "flame"
 respawns = true
 

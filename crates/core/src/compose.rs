@@ -30,15 +30,18 @@ use crate::choices::{
 };
 use crate::error::CoreError;
 use crate::game::{GameState, Setup};
+use crate::ground::Ground;
 use crate::lay::{self, Floor, Grid, Laid, Load, Standing};
 use crate::movegen;
 use crate::piece::{MoveKind, PieceDef};
 use crate::players::{self, Frame, Geometry};
 use crate::rng::Rng;
+use crate::synergy::TraitDef;
 use crate::tile::{PLAIN_TILE, TileDef};
 use crate::types::{COLORS, Color, MAX_BOARD_SIZE, MAX_SECTORS, Square, is_piece_id};
 use crate::variant::{
-    AmbushRules, DUCK_TILE, PointsCount, PortalCycleDef, VOID_TILE, Variant, VariantDef, WinCondition, is_variant_id,
+    AmbushRules, DUCK_TILE, LossDef, PointsCount, PortalCycleDef, VOID_TILE, Variant, VariantDef, WinCondition,
+    is_variant_id, lower, upper,
 };
 
 /// Families whose pieces may stand in for the classic ones in a mode with custom pieces. The
@@ -214,6 +217,10 @@ pub struct ModeDef {
     /// a side without a move wins then.
     #[serde(default)]
     pub duck: bool,
+    /// The races and classes of the armies give their pieces bonuses (roadmap 52): see
+    /// [`crate::synergy`].
+    #[serde(default)]
+    pub synergy: bool,
     /// The armies of a combined mode that mixes several (roadmap 24); empty with one army, whose
     /// `custom_pieces` and `families` then say it all. Never written in a file.
     #[serde(skip)]
@@ -515,6 +522,9 @@ impl ModeDef {
         if self.win == "checkmate" && self.benedict {
             return fail("benedict only works with win = \"capture_royal\"".to_string());
         }
+        if self.win == "checkmate" && self.synergy {
+            return fail("synergy only works with win = \"capture_royal\"".to_string());
+        }
         if self.win == "checkmate" && self.duck {
             return fail("duck only works with win = \"capture_royal\"".to_string());
         }
@@ -754,6 +764,36 @@ impl ModeDef {
                 "losing every piece to win needs every piece in sight, gone for good, and no other way to end the game",
             );
         }
+        if pair(&|mode| mode.synergy, &|mode| mode.win == "lose_all") {
+            return hard(
+                "một bên thưởng cho đội quân mạnh lên, bên kia thắng bằng cách mất hết quân",
+                "one rewards a strong army, the other is won by losing it",
+            );
+        }
+        if pair(&|mode| mode.synergy, &|mode| mode.drops) {
+            return hard(
+                "tộc hệ đếm bộ quân mỗi bên có lúc bắt đầu, còn bên kia để quân đổi phe",
+                "races and classes count the army each side starts with, while the other lets pieces change hands",
+            );
+        }
+        if pair(&|mode| mode.synergy, &turns) {
+            return hard(
+                "có mốc tộc hệ cho quân ăn xong đi thêm một nước, mà luật kia đã quy định số nước trong một lượt",
+                "some tiers let a piece move once more after a capture, while the other says how many moves a turn has",
+            );
+        }
+        if pair(&|mode| mode.synergy, &|mode| mode.extinction) {
+            return hard(
+                "có mốc tộc hệ biến quân thành loại khác, mà luật kia xử thua khi một loại quân không còn",
+                "some tiers turn a piece into another kind, while the other loses the game when a kind is gone",
+            );
+        }
+        if pair(&|mode| mode.synergy, &|mode| mode.benedict) {
+            return hard(
+                "nhiều mốc tộc hệ thưởng cho việc ăn quân, mà luật kia không có nước ăn nào",
+                "many tiers reward captures, and the other has none",
+            );
+        }
         if pair(&|mode| mode.circe, &|mode| mode.drops) {
             return hard(
                 "cả hai đều quy định quân bị ăn đi về đâu",
@@ -840,6 +880,7 @@ impl ModeDef {
             && self.benedict >= other.benedict
             && self.facedown >= other.facedown
             && self.duck >= other.duck
+            && self.synergy >= other.synergy
     }
 }
 
@@ -1021,6 +1062,7 @@ impl ModeDef {
             front: parts.iter().any(|part| part.front),
             facedown: parts.iter().any(|part| part.facedown),
             duck: parts.iter().any(|part| part.duck),
+            synergy: parts.iter().any(|part| part.synergy),
             mix: if mixed {
                 armies
                     .iter()
@@ -1064,6 +1106,7 @@ impl ModeDef {
             || self.front
             || self.facedown
             || self.duck
+            || self.synergy
     }
 
     /// Whether this rule changes anything in the game of the variant `base` (roadmap 34): a side
@@ -1082,6 +1125,7 @@ impl ModeDef {
             || self.river
             || self.ranks > 0
             || self.front
+            || self.synergy
     }
 
     /// How many ranks the army of a board of chess fills in this mode, or one listed cell by cell.
@@ -1395,6 +1439,9 @@ pub struct Sources<'a> {
     pub guests: Guests,
     /// Round boards take the pieces they took before roadmap 43 ([`Choices::legacy_round`]).
     pub old_rounds: bool,
+    /// The races and classes of [`crate::synergy`] (roadmap 52), races first; none: no game counts
+    /// them.
+    pub traits: &'a [TraitDef],
 }
 
 /// The pieces of other games that fight beside those of Cờ Tư Lệnh, on the board of that game
@@ -1462,6 +1509,13 @@ impl<'a> Sources<'a> {
         fights_with_combined_arms(base, self).then(|| base.pieces.iter().filter_map(|id| self.piece(id).ok()).collect())
     }
 
+    /// The ground of a game on `board`, for the races and classes that count there.
+    pub fn ground(&self, board: &BoardDef) -> Ground {
+        let base = self.base(board).ok().flatten();
+        let geometry = base.map_or_else(|| board.geometry(), |base| base.geometry);
+        Ground::of(geometry, self.fights_together(board).is_some())
+    }
+
     /// The variant `board` is based on, when it is the board of another game.
     pub fn base(&self, board: &BoardDef) -> Result<Option<&'a VariantDef>, String> {
         if board.base.is_empty() {
@@ -1513,7 +1567,8 @@ impl<'a> Sources<'a> {
     }
 }
 
-/// The variant of a game of `mode` on `board` drawn from `seed`, checked like every variant.
+/// The variant of a game of `mode` on `board` drawn from `seed`, checked like every variant. For a
+/// mode that counts races and classes use [`compose_game`], whose [`Sources`] have them.
 pub fn compose_variant(
     mode: &ModeDef,
     board: &BoardDef,
@@ -1527,6 +1582,7 @@ pub fn compose_variant(
         variants: &[],
         guests: Guests::All,
         old_rounds: false,
+        traits: &[],
     };
     compose_game(mode, board, &sources, seed, &Choices::default())
 }
@@ -1546,6 +1602,7 @@ pub fn compose(
         variants: &[],
         guests: Guests::All,
         old_rounds: false,
+        traits: &[],
     };
     compose_with(mode, board, &sources, seed, &Choices::default())
 }
@@ -1915,12 +1972,17 @@ fn letters_of(ids: &[String], base: Option<&VariantDef>, sources: &Sources) -> R
 }
 
 /// The letters handed to pieces whose own is taken, in this order: those of the alphabet, then
-/// accented, Greek and Cyrillic ones, all with a small letter of their own.
-fn spare_letters() -> impl Iterator<Item = char> {
+/// accented, Greek and Cyrillic ones, then (roadmap 52: two large armies with different bonuses)
+/// rarer accented and Armenian ones, all with a small letter of their own. More may only be added at
+/// the end: saved games are composed again.
+pub(crate) fn spare_letters() -> impl Iterator<Item = char> {
+    let paired = |c: &char| c.is_uppercase() && lower(*c) != *c && upper(lower(*c)) == *c;
     ('A'..='Z')
         .chain("ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞ".chars())
         .chain("ΓΔΘΛΞΠΦΨΩ".chars())
         .chain("БГДЖЗИЙЛПФЦЧШЩЪЫЬЭЮЯ".chars())
+        .chain(('\u{100}'..='\u{17F}').filter(paired))
+        .chain(('\u{531}'..='\u{556}').filter(paired))
 }
 
 /// The rank whose pieces are the front of an army: the pawns of chess, or the foremost rank of
@@ -3167,7 +3229,8 @@ fn fitted_base(
             }
         }
     }
-    if win != "checkmate" {
+    // Neither do they with something hidden: a player would learn of it.
+    if win != "checkmate" || hides {
         def.counting = None;
         def.bikjang = false;
         def.perpetual = None;
@@ -3224,6 +3287,16 @@ fn draw_game(
 ) -> Result<(VariantDef, Option<Variant>), CoreError> {
     mode.validate()?;
     board.validate()?;
+    let older;
+    let mode = if choices.legacy_ambush && mode.ambush > 0 && mode.win == "checkmate" {
+        older = ModeDef {
+            win: "capture_royal".to_string(),
+            ..mode.clone()
+        };
+        &older
+    } else {
+        mode
+    };
     let own;
     let mode = if choices.map.is_empty() {
         mode
@@ -3388,9 +3461,9 @@ fn starts_fairly(variant: &Variant, mode: &ModeDef, choices: &Choices, front: &[
                 .get(candidate.taken_on())
                 .is_some_and(|victim| variant.kind(victim.kind).royal);
             if drawn && !corps && royal && !variant.win.has_no_royal() && candidate.landing == candidate.to {
-                let id = &variant.kind(candidate.piece.kind).id;
-                if !slayers.contains(id) {
-                    slayers.push(id.clone());
+                let id = variant.kind(candidate.piece.kind).source_id();
+                if !slayers.iter().any(|other| other == id) {
+                    slayers.push(id.to_string());
                 }
                 continue;
             }
@@ -3398,9 +3471,9 @@ fn starts_fairly(variant: &Variant, mode: &ModeDef, choices: &Choices, front: &[
                 portal_strikes = true;
                 continue;
             }
-            let id = &variant.kind(candidate.piece.kind).id;
-            if (corps || stands_in_front(candidate.from)) && !strikers.contains(id) {
-                strikers.push(id.clone());
+            let id = variant.kind(candidate.piece.kind).source_id();
+            if (corps || stands_in_front(candidate.from)) && !strikers.iter().any(|other| other == id) {
+                strikers.push(id.to_string());
             }
         }
     }
@@ -3512,8 +3585,24 @@ fn lay_by_hand(
     Ok(())
 }
 
-/// One draw of a game for [`compose_with`].
+/// One draw of a game for [`compose_with`], with the bonuses of its armies when the mode has any.
 fn write_game(
+    mode: &ModeDef,
+    board: &BoardDef,
+    sources: &Sources,
+    seed: u64,
+    choices: &Choices,
+    care: &Care,
+) -> Result<VariantDef, CoreError> {
+    let mut def = write_plain_game(mode, board, sources, seed, choices, care)?;
+    if mode.synergy {
+        crate::synergy::add_synergy(&mut def, sources)?;
+    }
+    Ok(def)
+}
+
+/// One draw of a game: the armies, the map and the rules.
+fn write_plain_game(
     mode: &ModeDef,
     board: &BoardDef,
     sources: &Sources,
@@ -3995,24 +4084,7 @@ fn write_game(
     // only where both sides start with some of it, the armies and bans of the players being what
     // they are (roadmap 33).
     if !shared {
-        // A piece of another game counts for the arm it fights in (roadmap 37).
-        for group in &mut def.losses {
-            let arms: Vec<&str> = ARMS
-                .into_iter()
-                .filter(|arm| {
-                    let own = |id: &String| {
-                        sources
-                            .piece(id)
-                            .is_ok_and(|piece| piece.tags.iter().any(|tag| tag == arm))
-                    };
-                    group.pieces.iter().any(own)
-                })
-                .collect();
-            let of_this_arm = |guest: &&PieceDef| guest.tags.iter().any(|tag| arms.contains(&tag.as_str()));
-            group
-                .pieces
-                .extend(guests.iter().filter(of_this_arm).map(|guest| guest.id.clone()));
-        }
+        join_losses(&mut def.losses, &guests, sources);
         def.losses.retain_mut(|group| {
             group.pieces.retain(|id| ids.contains(id));
             [Color::White, Color::Black].iter().all(|&color| {
@@ -4046,6 +4118,27 @@ fn write_game(
         enlisted: guests.into_iter().map(|guest| guest.id).collect(),
         ..def
     })
+}
+
+/// Counts `guests`, enlisted pieces of other games, for the groups of the arm they fight in (roadmap 37).
+pub(crate) fn join_losses(losses: &mut [LossDef], guests: &[PieceDef], sources: &Sources) {
+    for group in losses {
+        let arms: Vec<&str> = ARMS
+            .into_iter()
+            .filter(|arm| {
+                let own = |id: &String| {
+                    sources
+                        .piece(id)
+                        .is_ok_and(|piece| piece.tags.iter().any(|tag| tag == arm))
+                };
+                group.pieces.iter().any(own)
+            })
+            .collect();
+        let of_this_arm = |guest: &&PieceDef| guest.tags.iter().any(|tag| arms.contains(&tag.as_str()));
+        group
+            .pieces
+            .extend(guests.iter().filter(of_this_arm).map(|guest| guest.id.clone()));
+    }
 }
 
 /// The map of a game while it is written.
@@ -4346,7 +4439,7 @@ fn name_or<'a>(text: &'a str, other: &'a str) -> &'a str {
 }
 
 /// Adds the piece ids `more` to `ids`, each once.
-fn name_all<'a>(ids: &mut Vec<String>, more: impl IntoIterator<Item = &'a str>) {
+pub(crate) fn name_all<'a>(ids: &mut Vec<String>, more: impl IntoIterator<Item = &'a str>) {
     for id in more {
         if !id.is_empty() && !ids.iter().any(|other| other == id) {
             ids.push(id.to_string());
@@ -4374,6 +4467,7 @@ fn name_dependents(ids: &mut Vec<String>, base: Option<&VariantDef>, sources: &S
                 piece.leaves.as_str(),
                 piece.grants.as_str(),
                 piece.hero.as_str(),
+                piece.revives_as.as_str(),
             ],
         );
         next += 1;
@@ -5067,4 +5161,74 @@ fn fits(piece: &PieceDef, value: u32, room: &Room) -> bool {
         && piece.value <= value * 3 / 2
         && stands_alone(piece, room.fog, room.checkmate, room.single_moves)
         && room.corps.is_none_or(|guests| guests.take(piece))
+}
+
+/// Adds `items` (roadmap 51) to the composed game `def`, with every piece and tile they need that
+/// the game does not have yet; a new piece whose letter is taken gets a free one. An item `def`
+/// lists already is left as it is. Whether the game may have items at all is for
+/// [`crate::Variant::build`] to say.
+pub fn add_items(def: &mut VariantDef, items: &[crate::ItemDef], sources: &Sources) -> Result<(), CoreError> {
+    let fail = |message: String| CoreError::InvalidData(format!("variant '{}': {message}", def.id));
+    let mut ids = def.pieces.clone();
+    let mut tiles = def.tiles.clone();
+    for item in items {
+        match &item.effect {
+            crate::ItemEffect::Summon { piece }
+            | crate::ItemEffect::Transform { piece, .. }
+            | crate::ItemEffect::Hex { piece, .. } => {
+                name_all(&mut ids, [piece.as_str()]);
+            }
+            crate::ItemEffect::Tile { tile } => name_all(&mut tiles, [tile.as_str()]),
+            crate::ItemEffect::Strike { .. }
+            | crate::ItemEffect::Charm { .. }
+            | crate::ItemEffect::Haste { .. }
+            | crate::ItemEffect::Blast { .. }
+            | crate::ItemEffect::Swap => {}
+        }
+    }
+    name_dependents(&mut ids, Some(def), sources).map_err(&fail)?;
+    // What a tile turns into has to be there as well.
+    let mut next = def.tiles.len();
+    while next < tiles.len() {
+        let tile = sources.tile(&tiles[next]).map_err(&fail)?;
+        let becomes = [&tile.flips_to, &tile.trodden_to, &tile.crumbles_to];
+        name_all(
+            &mut tiles,
+            becomes
+                .into_iter()
+                .map(String::as_str)
+                .filter(|id| *id != crate::tile::PLAIN_TILE),
+        );
+        name_all(&mut ids, [tile.transforms_to.as_str()]);
+        next += 1;
+    }
+    let mut taken: Vec<char> = Vec::with_capacity(ids.len());
+    for id in &def.pieces {
+        taken.push(own_letter(sources.piece(id).map_err(&fail)?, Some(def)));
+    }
+    let mut symbols = def.symbols.clone();
+    for id in &ids[def.pieces.len()..] {
+        let piece = sources.piece(id).map_err(&fail)?;
+        let own = piece.symbol_char();
+        let letter = if taken.contains(&own) {
+            spare_letters()
+                .find(|letter| !taken.contains(letter))
+                .ok_or_else(|| fail("too many kinds of pieces".to_string()))?
+        } else {
+            own
+        };
+        if letter != own {
+            symbols.insert(id.clone(), letter.to_string());
+        }
+        taken.push(letter);
+    }
+    def.pieces = ids;
+    def.symbols = symbols;
+    def.tiles = tiles;
+    for item in items {
+        if !def.items.iter().any(|other| other.id == item.id) {
+            def.items.push(item.clone());
+        }
+    }
+    Ok(())
 }

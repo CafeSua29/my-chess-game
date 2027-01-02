@@ -5,6 +5,7 @@ symbol = "T"
 glyph = "と"
 value = 280
 family = "shogi"
+traits = ["eastern", "guardian"]
 
 [[moves]]
 kind = "leap"

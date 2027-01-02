@@ -5,7 +5,8 @@ symbol = "C"
 glyph = "Ct"
 value = 500
 family = "arcane"
-icon = "star"
+traits = ["spirit", "ranger"]
+icon = "comet"
 
 [[moves]]
 kind = "slide"

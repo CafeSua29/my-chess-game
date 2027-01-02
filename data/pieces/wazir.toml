@@ -3,6 +3,7 @@ name = "Wazir"
 symbol = "W"
 value = 120
 family = "fairy"
+traits = ["human", "soldier"]
 icon = "turban"
 
 [[moves]]

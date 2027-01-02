@@ -5,6 +5,7 @@ name_en = "Hex Guard"
 symbol = "G"
 value = 300
 family = "hex_fairy"
+traits = ["human", "guardian"]
 icon = "shield"
 
 [[moves]]

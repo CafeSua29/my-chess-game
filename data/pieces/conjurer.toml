@@ -6,6 +6,7 @@ symbol = "J"
 glyph = "Cj"
 value = 600
 family = "rogue"
+traits = ["human", "mage"]
 icon = "wizard"
 
 [[moves]]

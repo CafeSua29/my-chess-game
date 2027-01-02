@@ -6,6 +6,7 @@ symbol = "E"
 glyph = "相"
 value = 200
 family = "xiangqi"
+traits = ["beast", "guardian"]
 
 [[moves]]
 kind = "leap"

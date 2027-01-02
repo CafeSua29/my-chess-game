@@ -145,6 +145,7 @@ fn composed_as_before(mode: &ModeDef, board: &BoardDef, seed: u64) -> Variant {
         variants: &[],
         guests: Guests::All,
         old_rounds: false,
+        traits: &[],
     };
     let choices = Choices {
         legacy_maps: true,

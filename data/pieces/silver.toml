@@ -4,6 +4,7 @@ symbol = "S"
 glyph = "銀"
 value = 250
 family = "shogi"
+traits = ["eastern", "guardian"]
 promotes_to = ["gold"]
 promotes_in = "promotion_zone"
 

@@ -30,13 +30,13 @@ Mỗi luật có test hành vi và ca bị từ chối. Mọi thứ đụng tớ
 
 Xong 21/12/2026, giao thức v19 (A–D) rồi v21 (E–K; v20 là roadmap 25 làm xen giữa).
 
-- **A, B, C, D**: như thiết kế. Loại cờ là ô đánh dấu; `cross-14-3`, `hex-13-5`; bước "Người chơi" có số bên, số người ở máy này, bot và mức riêng từng ghế; đồng hồ và phòng online cho mọi số người. Luật ở [game.md](../rules/game.md#nhiều-người-ở-một-máy-phòng-nhiều-khách).
+- **A, B, C, D**: như thiết kế. Loại cờ là ô đánh dấu; `cross-14-3`, `hex-13-5`; bước "Người chơi" có số bên, số người ở máy này, bot và mức riêng từng ghế; đồng hồ và phòng online cho mọi số người. Luật ở [game.md](../rules/players.md#nhiều-người-ở-một-máy-phòng-nhiều-khách).
 - **E**: mai phục cho 3 tới 6 người: mỗi người dò bằng quân của mình ([ambush.md](../rules/ambush.md)).
 - **F**: `repetition = n` và bảng `[perpetual]` (`chase`, `free`, `prized`). Chiếu mãi thua ở `xiangqi`, `janggi`, `shogi`, `shogi-lite`, `minishogi`; đuổi mãi thua ở `xiangqi`; shogi đếm 4 lần. Lý do thắng `perpetual_check`, `perpetual_chase`. Bot `fsf` tự tránh nước lặp sẽ thua, vì nó chỉ thấy thế hiện tại.
 - **G**: rule `again = "any" | "line"`, bảng `[trade]`, bảng `[promotions]` (`on_entry`, mỗi quân phong một lần); quân `lion`, `soaring_eagle`, `horned_falcon`, `crown_prince`; biến thể `chu-shogi` (12x12, 46 quân mỗi bên).
 - **H**: rule `shuns`, vùng `palace_lines`, `pass`, `bikjang`; năm quân `palace_*`; biến thể `janggi`. Perft trùng với `janggi` có sẵn của Fairy-Stockfish 14.
 - **I**: loại ô `trap`, `thin_ice`, `cracked_ice`, `soft_ground`, `sapling` nhờ `fatal`, `trodden_to`, `crumbles_to`; bảng `[portal_cycle]`; biến thể `glacier-10`, `ruins-fog`; cách chơi `traps`, `wander` ([map.md](../rules/map.md)).
-- **J**: ô nhập TURN trong Cài đặt, nút "Thử máy chủ"; ván đi thẳng, qua TURN, rồi mới tới relay ([protocol.md](../protocol.md#turn-của-người-chơi)). e2e có máy chủ TURN giả.
+- **J**: ô nhập TURN trong Cài đặt, nút "Thử máy chủ"; ván đi thẳng, qua TURN, rồi mới tới relay ([protocol.md](../protocol-online.md#turn-của-người-chơi)). e2e có máy chủ TURN giả.
 - **K**: lệnh `chess-cli elo` và số đo ở [bots.md](../rules/bots.md#elo-của-các-mức).
 
 ## Khác với thiết kế

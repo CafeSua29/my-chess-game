@@ -6,6 +6,7 @@ name_en = "Hex Pawn"
 symbol = "P"
 value = 100
 family = "hex"
+traits = ["human", "soldier"]
 promotes_to = ["hex_queen", "hex_rook", "hex_bishop", "hex_knight"]
 
 [[moves]]

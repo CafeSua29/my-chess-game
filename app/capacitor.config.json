@@ -1,0 +1,12 @@
+{
+  "appId": "com.fogchess.app",
+  "appName": "Fog Chess",
+  "webDir": "out/mobile",
+  "backgroundColor": "#302e2b",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

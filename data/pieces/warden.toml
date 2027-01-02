@@ -5,6 +5,7 @@ symbol = "W"
 glyph = "Wn"
 value = 350
 family = "arcane"
+traits = ["human", "guardian"]
 icon = "helmet"
 paralyzes = true
 

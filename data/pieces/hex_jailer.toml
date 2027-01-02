@@ -6,7 +6,8 @@ name_en = "Hex Jailer"
 symbol = "J"
 value = 650
 family = "hex_arcane"
-icon = "lantern"
+traits = ["construct", "guardian"]
+icon = "cage"
 pinches = true
 
 [[moves]]

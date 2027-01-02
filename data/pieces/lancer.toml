@@ -5,6 +5,7 @@ symbol = "L"
 glyph = "La"
 value = 330
 family = "arcane"
+traits = ["human", "rider"]
 icon = "spear"
 
 [[moves]]

@@ -5,7 +5,8 @@ symbol = "N"
 glyph = "Hb"
 value = 600
 family = "rogue"
-icon = "spear"
+traits = ["human", "warrior"]
+icon = "halberd"
 
 [[moves]]
 kind = "leap"

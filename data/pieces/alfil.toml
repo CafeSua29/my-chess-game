@@ -4,6 +4,7 @@ name = "Alfil"
 symbol = "L"
 value = 110
 family = "fairy"
+traits = ["beast", "soldier"]
 icon = "elephant"
 
 [[moves]]

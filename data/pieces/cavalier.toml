@@ -6,6 +6,7 @@ symbol = "C"
 glyph = "Cy"
 value = 450
 family = "original"
+traits = ["human", "rider"]
 icon = "horse"
 
 [[moves]]

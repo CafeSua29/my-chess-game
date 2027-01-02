@@ -13,11 +13,11 @@ User chơi thử rồi yêu cầu (22/12/2026), không cần chốt:
 
 | Việc | Cách làm | Luật |
 |---|---|---|
-| 1. Bản đồ ngẫu nhiên | Mỗi ô địa hình, vật thể, đầu cổng một chỗ riêng, bốc trên cả bàn, không có ảnh gương (`crates/core/src/lay.rs`). Áp dụng cho ván ghép trên mọi bàn (vuông, chữ thập, lục giác, Tam Quốc, bàn của cờ khác), biến thể `[scatter]`, và chỗ của sông | [game.md](../rules/game.md#cách-ghép), [map.md](../rules/map.md#cổng-của-ván-ghép) |
-| 2. Luật không đụng nhau | `ModeDef::clash` rà lại mọi cặp, mỗi cặp có lý do; hai phần triệt tiêu nhau thì ván mới bị từ chối và thẻ bị khóa; phần đã có sẵn trong phần khác thì tự đánh dấu; phần không có việc gì để làm thì bị khóa | [game.md](../rules/game.md#chế-độ-datamodesidtoml) |
+| 1. Bản đồ ngẫu nhiên | Mỗi ô địa hình, vật thể, đầu cổng một chỗ riêng, bốc trên cả bàn, không có ảnh gương (`crates/core/src/lay.rs`). Áp dụng cho ván ghép trên mọi bàn (vuông, chữ thập, lục giác, Tam Quốc, bàn của cờ khác), biến thể `[scatter]`, và chỗ của sông | [game.md](../rules/modes.md#cách-ghép), [map.md](../rules/map.md#cổng-của-ván-ghép) |
+| 2. Luật không đụng nhau | `ModeDef::clash` rà lại mọi cặp, mỗi cặp có lý do; hai phần triệt tiêu nhau thì ván mới bị từ chối và thẻ bị khóa; phần đã có sẵn trong phần khác thì tự đánh dấu; phần không có việc gì để làm thì bị khóa | [game.md](../rules/modes.md#chế-độ-datamodesidtoml) |
 | 3. Giải thích ô và vật thể | Rê chuột hay chạm giữ một ô: tên, tác dụng, cổng dẫn đi đâu. Khung "Trên bàn có gì" cạnh bàn. Chú giải đưa bản đồ lên đầu, kèm mẹo. Thẻ cách chơi kể từng loại ô nó đặt | [architecture.md](../architecture.md) |
-| 4. Số hàng quân | Cách chơi `ranks3` … `ranks7`, một thẻ có nút chọn số | [game.md](../rules/game.md#cách-ghép) |
-| 5. Hàng Tốt ngẫu nhiên | Cách chơi `front`: mỗi chỗ ở hàng đầu bốc một quân yếu | [game.md](../rules/game.md#cách-ghép) |
+| 4. Số hàng quân | Cách chơi `ranks3` … `ranks7`, một thẻ có nút chọn số | [game.md](../rules/modes.md#cách-ghép) |
+| 5. Hàng Tốt ngẫu nhiên | Cách chơi `front`: mỗi chỗ ở hàng đầu bốc một quân yếu | [game.md](../rules/modes.md#cách-ghép) |
 | Giao thức | v30: `ModeInfo` nói thêm `tiles`, `portals`, `ranks`, `front`, `arranges`, `includes`; `clashes` kèm lý do; ván lưu `version` 7; PGN có `Edition` | [protocol.md](../protocol.md) |
 
 ## Các chỗ đụng nhau tìm ra khi rà

@@ -6,6 +6,7 @@ symbol = "S"
 glyph = "Sd"
 value = 500
 family = "original"
+traits = ["undead", "assassin"]
 icon = "ghost"
 
 [[moves]]

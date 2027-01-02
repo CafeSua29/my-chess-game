@@ -53,4 +53,4 @@ Cách Claude hiểu câu 7b (đổi được bằng dữ liệu, không cần s�
 - Giao diện: hình vẽ quân riêng cho từng quân nhập (hiện dùng chữ Hán hoặc chữ cái trong token), hoạt cảnh khi quân qua cổng hay bị đẩy: roadmap 06.
 - Bot: `greedy` không biết tránh ô sắp thành đá và không biết dùng địa hình. Engine của roadmap 02 phải hiểu bản đồ và so khớp perft với các con số ở [../dev/testing.md](../dev/testing.md).
 - Fairy-Stockfish (roadmap 05): cổng, vùng tùy biến và địa hình động không biểu diễn được; biến thể có bản đồ thì ẩn brain `fsf`, kèm lý do.
-- Quân bị địa hình đẩy có thể làm lộ gián tiếp một ô có quân ẩn ([../rules/map.md](../rules/map.md), mục "Bản đồ và mai phục"). Muốn kín hoàn toàn thì phải đổi luật đẩy; chờ ý user nếu cần.
+- Quân bị địa hình đẩy có thể làm lộ gián tiếp một ô có quân ẩn ([../rules/map-boards.md](../rules/map-boards.md), mục "Bản đồ và mai phục"). Muốn kín hoàn toàn thì phải đổi luật đẩy; chờ ý user nếu cần.

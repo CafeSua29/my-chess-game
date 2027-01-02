@@ -6,6 +6,7 @@ name_en = "Hex Silver General"
 symbol = "S"
 value = 220
 family = "hex_eastern"
+traits = ["eastern", "guardian"]
 icon = "coronet"
 
 [[moves]]

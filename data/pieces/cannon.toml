@@ -6,6 +6,7 @@ symbol = "C"
 glyph = "砲"
 value = 450
 family = "xiangqi"
+traits = ["construct", "ranger"]
 
 [[moves]]
 kind = "slide"

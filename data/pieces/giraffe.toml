@@ -4,6 +4,7 @@ name = "Giraffe"
 symbol = "G"
 value = 180
 family = "fairy"
+traits = ["beast", "ranger"]
 icon = "giraffe"
 
 [[moves]]

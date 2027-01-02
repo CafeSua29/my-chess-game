@@ -17,7 +17,7 @@ Bảng điểm của tác giả: Bộ binh, Công binh, Cao xạ, Dân quân 10;
 
 ## Thiết kế
 
-Luật đầy đủ ở [rules/game.md](../rules/game.md#cờ-tư-lệnh).
+Luật đầy đủ ở [rules/game.md](../rules/commander.md#cờ-tư-lệnh).
 
 | Phần | Cách làm |
 |---|---|
@@ -40,7 +40,7 @@ Mỗi cách tách nhóm có test, kể cả khi quân ở lại không đứng �
 ### Đã làm
 
 - Core: `Unit::Pair` trong `corps.rs`, `PointsDef`, `PointRules`, `GameState.points`, `WinReason::Points`, `PlayerView.points`. Dữ liệu: `commander-total`, `commander-total-fog`.
-- Bot: `alphabeta` tính điểm khi tìm kiếm chạm giới hạn lượt; `greedy`, `random` chơi được cả hai biến thể. Số đo: [rules/bots.md](../rules/bots.md#cờ-tư-lệnh-roadmap-23).
+- Bot: `alphabeta` tính điểm khi tìm kiếm chạm giới hạn lượt; `greedy`, `random` chơi được cả hai biến thể. Số đo: [rules/bots.md](../rules/bots-measured.md#cờ-tư-lệnh-roadmap-23).
 - Giao diện: hộp "Quân nào đi?" có lựa chọn hai quân, huy hiệu điểm, số lượt còn lại, lời kết "thắng bằng điểm", mục trong Hướng dẫn (vi, en).
 
 ### Cách hiểu của Claude (đổi được)

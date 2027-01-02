@@ -5,6 +5,7 @@ symbol = "H"
 glyph = "Hr"
 value = 420
 family = "arcane"
+traits = ["avian", "assassin"]
 icon = "bird"
 withdraws = true
 

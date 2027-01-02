@@ -7,7 +7,8 @@ glyph = "Ow"
 value = 330
 cost = 430
 family = "arcane"
-icon = "bird"
+traits = ["avian", "ranger"]
+icon = "owl"
 sight = 3
 
 [[moves]]

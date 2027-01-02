@@ -1,0 +1,37 @@
+id = "fae"
+axis = "race"
+order = 8
+name = "Tiên tộc"
+name_en = "Fae"
+description = "Tiên, thầy bùa và kẻ giả dạng."
+description_en = "Fairies, charmers and shapeshifters."
+icon = "leaf"
+
+[[tiers]]
+count = 2
+description = "Quân Tiên tộc nhìn xa thêm một ô, dò mai phục xa thêm một ô, và nhảy được như Mã (không ăn)."
+description_en = "Fae see one square further, notice ambushes one square further, and may leap like a knight (without capturing)."
+
+[tiers.boon]
+sight = 1
+detect = 1
+value = 30
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "move"
+
+[[tiers]]
+count = 4
+description = "Quân Tiên tộc đi và ăn được một ô theo đường chéo."
+description_en = "Fae may step one square diagonally, capturing as well."
+
+[tiers.boon]
+value = 50
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"

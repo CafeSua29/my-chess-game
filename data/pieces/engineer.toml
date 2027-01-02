@@ -5,6 +5,7 @@ name_en = "Engineer"
 symbol = "E"
 value = 100
 family = "commander"
+traits = ["human", "guardian"]
 icon = "engineer"
 tags = ["land", "engineer"]
 carries = 1

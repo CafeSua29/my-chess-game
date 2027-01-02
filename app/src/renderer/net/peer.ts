@@ -139,7 +139,10 @@ export async function throughTurn(pc: RTCPeerConnection): Promise<boolean> {
   stats.forEach((entry: { type: string; selectedCandidatePairId?: string }) => {
     if (entry.type === 'transport') selected = entry.selectedCandidatePairId ?? selected;
   });
-  const pair = selected === undefined ? undefined : (stats.get(selected) as { localCandidateId?: string; remoteCandidateId?: string } | undefined);
+  const pair =
+    selected === undefined
+      ? undefined
+      : (stats.get(selected) as { localCandidateId?: string; remoteCandidateId?: string } | undefined);
   return [pair?.localCandidateId, pair?.remoteCandidateId].some(
     (id) => id !== undefined && (stats.get(id) as { candidateType?: string } | undefined)?.candidateType === 'relay',
   );
@@ -225,7 +228,9 @@ export function opened(channel: RTCDataChannel, timeoutMs: number, pc?: RTCPeerC
 }
 
 /** Guest side: a connection with its data channel and the offer to send. */
-export async function makeOffer(config: NetConfig): Promise<{ pc: RTCPeerConnection; channel: RTCDataChannel; sdp: string }> {
+export async function makeOffer(
+  config: NetConfig,
+): Promise<{ pc: RTCPeerConnection; channel: RTCDataChannel; sdp: string }> {
   const pc = new RTCPeerConnection(configuration(config));
   const channel = pc.createDataChannel('game', { ordered: true });
   await pc.setLocalDescription(await pc.createOffer());

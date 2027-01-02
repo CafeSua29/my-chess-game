@@ -63,7 +63,11 @@ export function encodeConnect(clientId: string, keepAliveSeconds: number): Uint8
 }
 
 export function encodeSubscribe(packetId: number, topic: string): Uint8Array {
-  return packet(SUBSCRIBE, 0x2, concat([Uint8Array.from([packetId >> 8, packetId & 0xff]), utf8(topic), Uint8Array.from([0])]));
+  return packet(
+    SUBSCRIBE,
+    0x2,
+    concat([Uint8Array.from([packetId >> 8, packetId & 0xff]), utf8(topic), Uint8Array.from([0])]),
+  );
 }
 
 export function encodeUnsubscribe(packetId: number, topic: string): Uint8Array {

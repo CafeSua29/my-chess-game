@@ -1,0 +1,113 @@
+# Perks (roadmap 60): bought once with the shards runs leave behind, and brought to every run after,
+# except those of the calendar. The interface keeps what a player bought; `cost` is in shards.
+# `effect.kind` is one of the effects of relics.
+
+[[perk]]
+id = "nest_egg"
+order = 1
+icon = "coin"
+name = "Của để dành"
+name_en = "Nest Egg"
+description = "Khởi đầu mỗi hành trình thêm 30 vàng."
+description_en = "30 more gold at the start of every run."
+cost = 40
+effect = { kind = "start_gold", amount = 30 }
+
+[[perk]]
+id = "deep_satchel"
+order = 2
+icon = "belt"
+name = "Túi sâu"
+name_en = "Deep Satchel"
+description = "Mang được thêm một lọ thuốc."
+description_en = "Room for one more potion."
+cost = 60
+effect = { kind = "potion_slots", slots = 1 }
+
+[[perk]]
+id = "haggler"
+order = 3
+icon = "seal"
+name = "Khéo mặc cả"
+name_en = "Haggler"
+description = "Mọi giá trong cửa hàng giảm 10%."
+description_en = "Every price in a shop is 10% lower."
+cost = 80
+effect = { kind = "discount", percent = 10 }
+
+[[perk]]
+id = "bounty_hunter"
+order = 4
+icon = "dagger"
+name = "Thợ săn tiền thưởng"
+name_en = "Bounty Hunter"
+description = "Mỗi quân địch bị ăn trong trận thắng: thêm 2 vàng."
+description_en = "2 gold for every enemy piece taken in a battle won."
+cost = 80
+effect = { kind = "bounty", amount = 2 }
+
+[[perk]]
+id = "second_thought"
+order = 5
+icon = "hourglass"
+name = "Nghĩ lại"
+name_en = "Second Thought"
+description = "Mỗi trận được đi lại một nước."
+description_en = "One move may be taken back in each battle."
+cost = 100
+effect = { kind = "takebacks", moves = 1 }
+
+[[perk]]
+id = "banker"
+order = 6
+icon = "chest"
+name = "Chủ ngân hàng"
+name_en = "Banker"
+description = "Sau mỗi trận thắng nhận lãi 10% số vàng đang có, tối đa 15."
+description_en = "After every battle won, 10% of the gold you hold is added, 15 at most."
+cost = 120
+effect = { kind = "interest", percent = 10, most = 15 }
+
+[[perk]]
+id = "field_medic"
+order = 7
+icon = "cross"
+name = "Quân y"
+name_en = "Field Medic"
+description = "Sau mỗi trận, một quân bị mất trở lại ngay."
+description_en = "After each battle one of the units lost is back at once."
+cost = 120
+effect = { kind = "medic", units = 1 }
+
+[[perk]]
+id = "keen_eye"
+order = 8
+icon = "eye"
+name = "Mắt tinh"
+name_en = "Keen Eye"
+description = "Mỗi phần thưởng thêm một món để chọn."
+description_en = "One more thing to choose from in every reward."
+cost = 150
+effect = { kind = "extra_choice" }
+
+[[perk]]
+id = "saboteur"
+order = 9
+icon = "trap"
+name = "Nội gián"
+name_en = "Saboteur"
+description = "Kẻ địch vào trận thiếu một quân hàng trước."
+description_en = "The enemy starts without one of its front pieces."
+cost = 180
+effect = { kind = "sabotage", pieces = 1 }
+
+[[perk]]
+id = "iron_will"
+order = 10
+icon = "heart"
+name = "Ý chí thép"
+name_en = "Iron Will"
+description = "Thêm một mạng."
+description_en = "One more life."
+cost = 200
+effect = { kind = "max_lives", lives = 1 }

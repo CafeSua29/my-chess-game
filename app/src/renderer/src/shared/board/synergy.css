@@ -1,0 +1,251 @@
+/* Races and classes (roadmap 52): the chips of an army, and the list of its tiers. */
+
+.trait-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.trait-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background-color: var(--panel-deep);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.trait-chip .quest-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.trait-chip.tier-1,
+.trait-row.tier-1 {
+  --trait: #c98b57;
+}
+
+.trait-chip.tier-2,
+.trait-row.tier-2 {
+  --trait: #b9c4cf;
+}
+
+.trait-chip.tier-3,
+.trait-row.tier-3,
+.trait-chip.top,
+.trait-row.top {
+  --trait: #f0c14b;
+}
+
+.trait-chip:not(.none) {
+  border-color: var(--trait);
+  color: var(--trait);
+}
+
+.trait-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: var(--panel-deep);
+}
+
+.trait-bar-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.trait-list,
+.trait-tiers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trait-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.trait-row {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--trait, var(--line));
+  border-radius: 6px;
+  background-color: var(--panel-deep);
+}
+
+.trait-row > .hint {
+  margin: 0;
+  padding: 0 10px 8px;
+  font-size: 12px;
+}
+
+.trait-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 9px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  text-align: left;
+}
+
+.trait-row.none .trait-head {
+  color: var(--muted);
+}
+
+.trait-head .quest-icon {
+  stroke: var(--trait, currentColor);
+}
+
+.trait-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.trait-name small {
+  color: var(--muted);
+}
+
+.trait-steps {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.trait-steps span {
+  min-width: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.trait-steps .reached {
+  border-color: var(--trait);
+  color: var(--trait);
+}
+
+.trait-tiers {
+  padding: 0 10px 8px 37px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.trait-tiers li {
+  opacity: 0.65;
+}
+
+.trait-tiers .reached {
+  color: inherit;
+  opacity: 1;
+}
+
+.trait-lifts {
+  color: #f0c14b;
+  font-size: 12px;
+}
+
+/* Where the races and classes are told: beside the board, in the library, in a run. */
+
+.inspector-synergy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+.trait-card {
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: var(--panel-deep);
+}
+
+.trait-card + .trait-card {
+  margin-top: 8px;
+}
+
+.trait-card details {
+  margin-top: 6px;
+}
+
+.trait-card summary {
+  cursor: pointer;
+}
+
+.trait-card p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin: 0 0 6px;
+}
+
+/* The items of the legend are a picture with a line beside it; these are blocks of their own. */
+.synergy-legend li {
+  display: block;
+}
+
+.synergy-legend .trait-tiers {
+  display: block;
+  padding: 0 10px 8px 37px;
+}
+
+.synergy-legend h3 {
+  margin: 10px 0 6px;
+  font-size: 14px;
+}
+
+.builder-traits summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.quest-enemy-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.quest-loot-traits,
+.quest-unit-traits {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* The star of a piece that has grown stronger by taking another. */
+.veteran-mark {
+  position: absolute;
+  top: 3%;
+  right: 3%;
+  width: 26%;
+  height: 26%;
+  pointer-events: none;
+}
+
+.veteran-mark path {
+  fill: #f0c14b;
+  stroke: #5b430b;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}

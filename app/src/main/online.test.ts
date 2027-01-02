@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { AppEvent, NetCommand } from '../shared/online';
-import type { Request, Response } from '../shared/protocol';
+import type { Request, Response } from '../shared/protocol/index';
 import type { HostClient } from './host';
 import { Online, isOnlineCommand, netConfig, parseGuestLine } from './online';
 
@@ -17,7 +17,12 @@ function setUp() {
   } as unknown as HostClient;
   const sent: NetCommand[] = [];
   const events: AppEvent[] = [];
-  const layer = new Online(host, { send: (command) => sent.push(command) }, (event) => events.push(event), () => ({ signal: ['ws://test'], ice: [] }));
+  const layer = new Online(
+    host,
+    { send: (command) => sent.push(command) },
+    (event) => events.push(event),
+    () => ({ signal: ['ws://test'], ice: [] }),
+  );
   return { layer, forwarded, requests, sent, events };
 }
 
@@ -75,7 +80,9 @@ describe('hosting', () => {
     expect(forwarded).toHaveLength(1);
     sent.length = 0;
     layer.onNetMessage({ type: 'peer-line', peer: 3, line: 'garbage' });
-    expect(sent).toEqual([{ type: 'send', peer: 3, line: '{"id":0,"res":{"type":"Error","message":"invalid request line"}}' }]);
+    expect(sent).toEqual([
+      { type: 'send', peer: 3, line: '{"id":0,"res":{"type":"Error","message":"invalid request line"}}' },
+    ]);
 
     // The host's lines for a peer go to that peer only.
     sent.length = 0;
@@ -116,7 +123,10 @@ describe('joining', () => {
   it('connects with the typed code, then carries requests, replies and events', async () => {
     const { layer, sent, events } = setUp();
     expect(await layer.command({ type: 'join', code: 'nope' })).toEqual({ ok: false, message: 'invalid room code' });
-    expect(await layer.remoteRequest({ type: 'GetView' })).toEqual({ type: 'Error', message: 'not connected to a room' });
+    expect(await layer.remoteRequest({ type: 'GetView' })).toEqual({
+      type: 'Error',
+      message: 'not connected to a room',
+    });
 
     const joining = layer.command({ type: 'join', code: 'k7p-2qx' });
     expect(sent.at(-1)).toEqual({ type: 'join', code: 'K7P2QX', config: { signal: ['ws://test'], ice: [] } });
@@ -163,7 +173,11 @@ describe('joining', () => {
 
 describe('a TURN server of the player', () => {
   const turn = { url: 'turn.example.com:3478', username: ' an ', credential: 'secret' };
-  const sentAs = { urls: ['turn:turn.example.com:3478?transport=udp', 'turn:turn.example.com:3478?transport=tcp'], username: 'an', credential: 'secret' };
+  const sentAs = {
+    urls: ['turn:turn.example.com:3478?transport=udp', 'turn:turn.example.com:3478?transport=tcp'],
+    username: 'an',
+    credential: 'secret',
+  };
 
   it('goes along with the room that is opened or joined, and never to the host process', async () => {
     const { layer, sent, requests } = setUp();
@@ -187,7 +201,11 @@ describe('a TURN server of the player', () => {
     // The brokers going away meanwhile is about the room, not about the server.
     layer.onNetMessage({ type: 'failed', message: 'no signalling server answers any more' });
     expect(events).toEqual([{ type: 'unreachable', message: 'no signalling server answers any more' }]);
-    layer.onNetMessage({ type: 'turn-checked', ok: false, message: 'the TURN server refused the name or the password' });
+    layer.onNetMessage({
+      type: 'turn-checked',
+      ok: false,
+      message: 'the TURN server refused the name or the password',
+    });
     expect(await checking).toEqual({ ok: false, message: 'the TURN server refused the name or the password' });
 
     const again = layer.command({ type: 'check-turn', turn });

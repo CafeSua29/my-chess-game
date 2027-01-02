@@ -53,8 +53,16 @@ function connect(keys: { host: RelayKeys; guest: RelayKeys }, wire: { copies: nu
       setTimeout(() => void to()?.receive(payload), Math.floor(random() * 15));
     }
   };
-  ends.host = new RelayChannel(keys.host, carry(() => ends.guest), FAST);
-  ends.guest = new RelayChannel(keys.guest, carry(() => ends.host), FAST);
+  ends.host = new RelayChannel(
+    keys.host,
+    carry(() => ends.guest),
+    FAST,
+  );
+  ends.guest = new RelayChannel(
+    keys.guest,
+    carry(() => ends.host),
+    FAST,
+  );
   channels.push(ends.host, ends.guest);
   return { host: ends.host, guest: ends.guest, state };
 }

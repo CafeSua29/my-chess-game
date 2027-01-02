@@ -5,7 +5,8 @@ symbol = "D"
 glyph = "Dj"
 value = 450
 family = "arcane"
-icon = "swirl"
+traits = ["spirit", "mage"]
+icon = "djinn"
 
 [[moves]]
 kind = "teleport"

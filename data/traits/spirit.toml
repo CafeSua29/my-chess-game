@@ -1,0 +1,87 @@
+id = "spirit"
+axis = "race"
+order = 7
+name = "Linh tộc"
+name_en = "Spirits"
+description = "Lửa, gió, khói và hồn của đồ vật."
+description_en = "Fire, wind, smoke and the souls of things."
+icon = "wisp"
+
+[[tiers]]
+count = 2
+description = "Quân Linh tộc đi xuyên đá, không bị dịch chuyển tới ăn, và bước chéo được một ô (không ăn)."
+description_en = "Spirits pass through rocks, cannot be taken by a teleport, and may step one square diagonally (without capturing)."
+
+[tiers.boon]
+tags = ["phasing"]
+warded = true
+value = 20
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 3
+description = "Quân Linh tộc hiện ra được ở ô cách đúng ba ô theo đường thẳng (không ăn)."
+description_en = "Spirits may appear exactly three squares away along files and ranks (without capturing)."
+
+[tiers.boon]
+value = 30
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 3]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 4
+description = "Quân Linh tộc giá tới 3 điểm chết thì nổ: mọi quân kề bên chết theo."
+description_en = "A Spirit worth up to 3 points blows up when it dies: every piece next to it dies as well."
+max_cost = 300
+
+[tiers.boon]
+explodes = 1
+value = 60
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Quân Linh tộc đi xuyên đá, không bị dịch chuyển tới ăn, và nhảy thẳng được đúng hai ô (không ăn)."
+description_en = "Spirits pass through rocks, cannot be taken by a teleport, and may jump exactly two cells in a straight line (without capturing)."
+
+[hexagon.boon]
+tags = ["phasing"]
+warded = true
+value = 20
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[2, 0], [-2, 0], [0, 2], [0, -2], [2, -2], [-2, 2]]
+mode = "move"
+
+[[hexagon]]
+count = 3
+description = "Quân Linh tộc hiện ra được ở ô cách đúng ba ô theo đường thẳng (không ăn)."
+description_en = "Spirits may appear exactly three cells away in a straight line (without capturing)."
+
+[hexagon.boon]
+value = 25
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[3, 0], [-3, 0], [0, 3], [0, -3], [3, -3], [-3, 3]]
+mode = "move"
+
+[[hexagon]]
+count = 4
+description = "Quân Linh tộc giá tới 4 điểm chết thì nổ: mọi quân ở ô kề chết theo."
+description_en = "A Spirit worth up to 4 points blows up when it dies: every piece on the cells next to it dies as well."
+max_cost = 400
+
+[hexagon.boon]
+explodes = 1
+value = 60

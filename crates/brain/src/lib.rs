@@ -1,6 +1,7 @@
 //! Bots. A [`Brain`] decides from a [`PlayerView`] only: it never receives the full game state,
 //! so it plays under the same fog as a human.
 
+mod alchemist;
 mod alphabeta;
 pub mod arena;
 pub mod belief;
@@ -10,6 +11,7 @@ pub mod eval;
 mod facedown;
 pub mod fog;
 mod greedy;
+pub mod lookout;
 pub mod mate;
 pub mod partner;
 pub mod patterns;
@@ -23,6 +25,7 @@ use std::time::Duration;
 
 use chess_core::{Move, PlayerView, Variant};
 
+pub use alchemist::{Alchemist, without_items};
 pub use alphabeta::{AlphaBetaBrain, PLAYER_TIME};
 pub use greedy::GreedyBrain;
 pub use partner::Call;
@@ -42,6 +45,12 @@ pub trait Brain: Send {
     /// Where two teams play (roadmap 48): what the partner asks for from now on, until told otherwise.
     /// Brains that do not listen ignore it.
     fn hear(&mut self, _call: &Call) {}
+
+    /// Whether the brain is to be shown the items of its side (roadmap 57). The others get the game
+    /// without them: see [`without_items`].
+    fn uses_items(&self) -> bool {
+        false
+    }
 }
 
 /// Difficulty levels offered to players: 1 (easiest) to `LEVELS`.

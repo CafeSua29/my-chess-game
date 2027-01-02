@@ -6,6 +6,7 @@ symbol = "F"
 glyph = "Fg"
 value = 500
 family = "original"
+traits = ["giant", "guardian"]
 icon = "snowflake"
 freezes = true
 

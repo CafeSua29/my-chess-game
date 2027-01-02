@@ -6,6 +6,7 @@ symbol = "E"
 glyph = "Ep"
 value = 0
 family = "original"
+traits = ["human", "leader"]
 icon = "crown"
 royal = true
 sight = 2

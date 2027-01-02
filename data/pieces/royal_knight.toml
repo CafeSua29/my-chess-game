@@ -6,6 +6,7 @@ symbol = "K"
 glyph = "Kn"
 value = 0
 family = "fairy"
+traits = ["human", "rider"]
 icon = "horse_moon"
 royal = true
 castling = true

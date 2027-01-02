@@ -5,6 +5,7 @@ symbol = "B"
 glyph = "Bh"
 value = 80
 family = "fairy"
+traits = ["beast", "soldier"]
 icon = "grasshopper"
 
 [[moves]]

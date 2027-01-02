@@ -1,0 +1,430 @@
+# Events (roadmap 51): a text and the answers to it. An answer may cost gold; one of them is
+# always free. `effects[].kind`: `gold`, `life`, `hurt`, `wound`, `lose`, `heal`, `upgrade`, `loot`,
+# and `recruit` (roadmap 63). `loot` is `unit`, `relic`, `potion`, `gear` or `mark`.
+
+[[event]]
+id = "shrine"
+icon = "shrine"
+name = "Miếu cổ"
+name_en = "The Old Shrine"
+text = "Bên đường có một ngôi miếu phủ rêu. Hương vẫn còn ấm, như thể ai đó vừa rời đi."
+text_en = "A mossy shrine stands by the road. The incense is still warm, as if somebody had just left."
+
+[[event.options]]
+label = "Cúng 30 vàng: hồi một mạng"
+label_en = "Offer 30 gold: a life comes back"
+gold = 30
+effects = [{ kind = "life", amount = 1 }]
+
+[[event.options]]
+label = "Cầu nguyện: quân bị thương khỏe lại"
+label_en = "Pray: the wounded are fit again"
+effects = [{ kind = "heal" }]
+
+[[event]]
+id = "deserters"
+icon = "pawn"
+name = "Toán lính đào ngũ"
+name_en = "Deserters"
+text = "Vài người lính rách rưới xin đi theo. Họ bảo đã chán chủ cũ, và sẵn sàng đánh cho ai trả tiền."
+text_en = "A few ragged soldiers ask to come along. They are tired of their old master and fight for whoever pays."
+
+[[event.options]]
+label = "Trả 25 vàng: chọn một trong ba quân"
+label_en = "Pay 25 gold: choose one unit out of three"
+gold = 25
+effects = [{ kind = "loot", loot = "unit", choices = 3 }]
+
+[[event.options]]
+label = "Nhận người đầu tiên bước ra"
+label_en = "Take the first one who steps forward"
+effects = [{ kind = "loot", loot = "unit", choices = 1 }]
+
+[[event.options]]
+label = "Đuổi họ đi"
+label_en = "Send them away"
+
+[[event]]
+id = "alchemist"
+icon = "flask"
+name = "Nhà giả kim"
+name_en = "The Alchemist"
+text = "Một ông già đẩy xe chất đầy lọ thủy tinh sủi bọt. \"Hàng mới pha,\" ông nói, \"chưa kịp thử.\""
+text_en = "An old man pushes a cart of bubbling flasks. \"Freshly brewed,\" he says, \"and not tested yet.\""
+
+[[event.options]]
+label = "Mua một lọ (20 vàng): chọn một trong ba"
+label_en = "Buy a flask (20 gold): choose one out of three"
+gold = 20
+effects = [{ kind = "loot", loot = "potion", choices = 3 }]
+
+[[event.options]]
+label = "Thử thuốc hộ ông: mất một mạng, chọn một trong hai lọ quý"
+label_en = "Test his brew: lose a life, choose one of two rare flasks"
+effects = [{ kind = "hurt", lives = 1 }, { kind = "loot", loot = "potion", choices = 2, rarity = "rare" }]
+
+[[event.options]]
+label = "Đi tiếp"
+label_en = "Walk on"
+
+[[event]]
+id = "smith"
+icon = "anvil"
+name = "Thợ rèn lang thang"
+name_en = "The Wandering Smith"
+text = "Tiếng búa vang lên giữa đồng. Người thợ rèn ngẩng lên: \"Quân của ngài cần thứ gì tốt hơn giẻ rách.\""
+text_en = "A hammer rings in the open. The smith looks up: \"Your troops need better than rags.\""
+
+[[event.options]]
+label = "Đặt hàng (45 vàng): chọn một trong ba trang bị"
+label_en = "Order (45 gold): choose one piece of gear out of three"
+gold = 45
+effects = [{ kind = "loot", loot = "gear", choices = 3 }]
+
+[[event.options]]
+label = "Xin món đồ thừa"
+label_en = "Ask for a spare"
+effects = [{ kind = "loot", loot = "gear", choices = 1 }]
+
+[[event]]
+id = "toll"
+icon = "ambush"
+name = "Trạm mãi lộ"
+name_en = "The Toll"
+text = "Một thân cây chắn ngang đường. Từ bụi rậm có tiếng gọi: \"Muốn qua thì để lại tiền!\""
+text_en = "A tree lies across the road. A voice calls from the bushes: \"Pay if you want to pass!\""
+
+[[event.options]]
+label = "Trả 30 vàng"
+label_en = "Pay 30 gold"
+gold = 30
+
+[[event.options]]
+label = "Xông qua: hai quân bị thương, nhặt được 40 vàng"
+label_en = "Break through: two units are wounded, 40 gold found"
+effects = [{ kind = "wound", units = 2 }, { kind = "gold", amount = 40 }]
+
+[[event]]
+id = "training_ground"
+icon = "sword"
+name = "Bãi tập bỏ hoang"
+name_en = "The Old Training Ground"
+text = "Một bãi tập cũ với hình nộm và giá vũ khí. Vẫn còn dùng được."
+text_en = "An old training ground with dummies and weapon racks. It will still do."
+
+[[event.options]]
+label = "Luyện tập: một quân mạnh lên"
+label_en = "Train: one unit grows stronger"
+effects = [{ kind = "upgrade" }]
+
+[[event.options]]
+label = "Luyện tới kiệt sức: hai quân mạnh lên, hai quân bị thương"
+label_en = "Train to exhaustion: two units grow stronger, two are wounded"
+effects = [{ kind = "upgrade" }, { kind = "upgrade" }, { kind = "wound", units = 2 }]
+
+[[event]]
+id = "plague"
+icon = "skull"
+name = "Ngôi làng có dịch"
+name_en = "The Plague Village"
+text = "Ngôi làng im ắng lạ thường. Đi vòng thì mất công, đi xuyên qua thì ai biết được."
+text_en = "The village is strangely quiet. Going round costs time; going through, who knows."
+
+[[event.options]]
+label = "Thuê người dẫn đường vòng (25 vàng)"
+label_en = "Hire a guide around it (25 gold)"
+gold = 25
+
+[[event.options]]
+label = "Đi xuyên qua: một quân bị thương"
+label_en = "Go through: one unit is wounded"
+effects = [{ kind = "wound", units = 1 }]
+
+[[event]]
+id = "map_seller"
+icon = "scroll"
+name = "Người bán bản đồ"
+name_en = "The Map Seller"
+text = "\"Bản đồ kho báu thật trăm phần trăm,\" gã nháy mắt. Tấm da dê trông cũ một cách đáng ngờ."
+text_en = "\"A real treasure map, I swear,\" he winks. The parchment looks suspiciously old."
+
+[[event.options]]
+label = "Mua (50 vàng): chọn một trong hai di vật"
+label_en = "Buy (50 gold): choose one relic out of two"
+gold = 50
+effects = [{ kind = "loot", loot = "relic", choices = 2 }]
+
+[[event.options]]
+label = "Từ chối"
+label_en = "Refuse"
+
+[[event]]
+id = "feast"
+icon = "bread"
+name = "Yến tiệc"
+name_en = "The Feast"
+text = "Dân làng mở tiệc mừng mùa gặt và mời cả đội quân ngồi xuống."
+text_en = "The villagers feast the harvest and ask the whole army to sit down."
+
+[[event.options]]
+label = "Góp 20 vàng: hồi một mạng, quân bị thương khỏe lại"
+label_en = "Give 20 gold: a life comes back and the wounded are fit again"
+gold = 20
+effects = [{ kind = "life", amount = 1 }, { kind = "heal" }]
+
+[[event.options]]
+label = "Ăn nhờ rồi đi: nhận 10 vàng tiền mừng"
+label_en = "Eat and leave: 10 gold as a gift"
+effects = [{ kind = "gold", amount = 10 }]
+
+[[event]]
+id = "stranger"
+icon = "cloak"
+name = "Kẻ lạ áo đen"
+name_en = "The Stranger in Black"
+text = "\"Ta có thứ ngài cần,\" kẻ lạ thì thầm, \"và ngài có thứ ta muốn: một chút sinh lực.\""
+text_en = "\"I have what you need,\" the stranger whispers, \"and you have what I want: a little of your life.\""
+
+[[event.options]]
+label = "Chấp nhận: mất một mạng, chọn một trong ba di vật quý"
+label_en = "Accept: lose a life, choose one of three rare relics"
+effects = [{ kind = "hurt", lives = 1 }, { kind = "loot", loot = "relic", choices = 3, rarity = "rare" }]
+
+[[event.options]]
+label = "Bỏ đi"
+label_en = "Walk away"
+
+[[event]]
+id = "mercenaries"
+icon = "banner"
+name = "Trại lính đánh thuê"
+name_en = "The Mercenary Camp"
+text = "Cờ hiệu đủ màu phấp phới trên một trại lính. Ở đây thứ gì cũng có giá."
+text_en = "Banners of every colour fly over a camp. Everything here has its price."
+
+[[event.options]]
+label = "Thuê tinh binh (60 vàng): chọn một trong ba quân mạnh"
+label_en = "Hire veterans (60 gold): choose one of three strong units"
+gold = 60
+effects = [{ kind = "loot", loot = "unit", choices = 3, rarity = "rare" }]
+
+[[event.options]]
+label = "Chỉ ghé xem"
+label_en = "Just looking"
+
+[[event]]
+id = "altar"
+icon = "totem"
+name = "Bàn tế"
+name_en = "The Altar"
+text = "Một bàn tế bằng đá đen. Dòng chữ khắc đã mờ, nhưng ý thì rõ: muốn nhận phải cho đi."
+text_en = "An altar of black stone. The writing has faded, but its meaning is plain: to receive, one must give."
+
+[[event.options]]
+label = "Hiến quân rẻ nhất: chọn một trong hai di vật"
+label_en = "Give up your cheapest unit: choose one relic out of two"
+effects = [{ kind = "lose" }, { kind = "loot", loot = "relic", choices = 2 }]
+
+[[event.options]]
+label = "Không động tới"
+label_en = "Leave it alone"
+
+[[event]]
+id = "lost_purse"
+icon = "coin"
+name = "Túi tiền đánh rơi"
+name_en = "The Lost Purse"
+text = "Một túi tiền nằm giữa đường, dây buộc còn nguyên. Xa xa có bóng người đang cuống cuồng tìm kiếm."
+text_en = "A purse lies in the road, its strings still tied. Far off, somebody is searching in a hurry."
+
+[[event.options]]
+label = "Nhặt lấy: nhận 35 vàng"
+label_en = "Pick it up: 35 gold"
+effects = [{ kind = "gold", amount = 35 }]
+
+[[event.options]]
+label = "Trả lại: người ấy tặng một lọ thuốc"
+label_en = "Give it back: the owner hands you a potion"
+effects = [{ kind = "loot", loot = "potion", choices = 1 }]
+
+[[event]]
+id = "veteran"
+icon = "king"
+name = "Lão tướng về hưu"
+name_en = "The Retired General"
+text = "Một ông lão ngồi câu cá, nhìn đội quân của bạn đi qua mà lắc đầu. \"Đội hình thế kia thì thua chắc. Lại đây ta chỉ cho.\""
+text_en = "An old man sits fishing and shakes his head as your army goes by. \"With a line like that you will lose. Come here and learn.\""
+
+[[event.options]]
+label = "Nghe ông dạy (40 vàng): hai quân mạnh lên"
+label_en = "Take his lessons (40 gold): two units grow stronger"
+gold = 40
+effects = [{ kind = "upgrade" }, { kind = "upgrade" }]
+
+[[event.options]]
+label = "Cảm ơn rồi đi"
+label_en = "Thank him and go"
+
+# --- roadmap 63: `recruit` (a unit joins at once, the army must have room) and marks as loot ---
+
+[[event]]
+id = "engraver"
+icon = "anvil"
+name = "Thợ khắc lang thang"
+name_en = "The Wandering Engraver"
+text = "Một người thợ già bày đục và búa bên vệ đường. \"Khắc một lần, theo cả đời,\" ông nói, mắt không rời quân của bạn."
+text_en = "An old craftsman lays out chisels and a hammer by the road. \"Engraved once, borne for life,\" he says, his eyes on your units."
+
+[[event.options]]
+label = "Trả 45 vàng: chọn một trong ba dấu ấn"
+label_en = "Pay 45 gold: choose one mark out of three"
+gold = 45
+effects = [{ kind = "loot", loot = "mark", choices = 3 }]
+
+[[event.options]]
+label = "Xem ông khắc thử một cái"
+label_en = "Watch him engrave a sample"
+effects = [{ kind = "loot", loot = "mark", choices = 1 }]
+
+[[event.options]]
+label = "Đi tiếp"
+label_en = "Walk on"
+
+[[event]]
+id = "lost_patrol"
+icon = "flag"
+name = "Toán tuần tra lạc đường"
+name_en = "The Lost Patrol"
+text = "Một người lính lạc đơn vị đứng chờ ở ngã ba. Anh ta chào theo kiểu của một đạo quân bạn chưa từng nghe tên."
+text_en = "A soldier who has lost his unit waits at the fork. He salutes in the manner of an army you never heard of."
+
+[[event.options]]
+label = "Cho anh ta nhập đội (đội phải còn chỗ)"
+label_en = "Let him join (the army must have room)"
+effects = [{ kind = "recruit" }]
+
+[[event.options]]
+label = "Trả 40 vàng: anh ta dẫn tới một chiến binh giỏi hơn"
+label_en = "Pay 40 gold: he leads you to a better fighter"
+gold = 40
+effects = [{ kind = "recruit", lift = 2 }]
+
+[[event.options]]
+label = "Chỉ đường cho anh ta: nhận 15 vàng"
+label_en = "Show him the way: 15 gold"
+effects = [{ kind = "gold", amount = 15 }]
+
+[[event]]
+id = "rune_stone"
+icon = "totem"
+name = "Đá khắc cổ"
+name_en = "The Rune Stone"
+text = "Giữa bãi cỏ có một phiến đá phủ đầy ký hiệu. Chạm tay vào, bạn thấy nó ấm như da người."
+text_en = "A slab covered in signs stands in the meadow. To the touch it is as warm as skin."
+
+[[event.options]]
+label = "Đặt tay lên: mất một mạng, chọn một trong ba dấu ấn"
+label_en = "Lay a hand on it: a life is lost, choose one mark out of three"
+effects = [{ kind = "hurt", lives = 1 }, { kind = "loot", loot = "mark", choices = 3 }]
+
+[[event.options]]
+label = "Chép lại các ký hiệu: nhận 20 vàng"
+label_en = "Copy the signs: 20 gold"
+effects = [{ kind = "gold", amount = 20 }]
+
+# --- roadmap 67: `ally`, `double_gold`, `coupon`, `pledge`, `engrave`, `decorate`, `clone`, `broke`,
+# and medals as loot ---
+
+[[event]]
+id = "spectre"
+icon = "wisp"
+name = "Bóng ma trong sương"
+name_en = "A Spectre in the Mist"
+text = "Một bóng người trong suốt chìa ra ba món báu vật. \"Chọn một,\" nó thì thào, \"và để lại mọi đồng vàng ngươi có.\""
+text_en = "A figure you can see through holds out three treasures. \"Choose one,\" it whispers, \"and leave every coin you have.\""
+
+[[event.options]]
+label = "Nhận lời: mất hết vàng, chọn một trong ba di vật quý"
+label_en = "Agree: all your gold is gone, one of three fine relics to choose"
+effects = [{ kind = "broke" }, { kind = "loot", loot = "relic", choices = 3, rarity = "rare" }]
+
+[[event.options]]
+label = "Lùi lại"
+label_en = "Back away"
+
+[[event]]
+id = "medal_foundry"
+icon = "trophy"
+name = "Lò đúc huân chương"
+name_en = "The Medal Foundry"
+text = "Người thợ đúc đang mài một tấm huân chương còn ấm. \"Quân của ngài xứng đáng có một cái. Đúc theo ý ngài thì phải trả công.\""
+text_en = "The founder polishes a medal still warm. \"Your troops have earned one. Cast to your wish, it costs my labour.\""
+
+[[event.options]]
+label = "Trả 45 vàng: chọn một trong ba huân chương"
+label_en = "Pay 45 gold: one of three medals to choose"
+gold = 45
+effects = [{ kind = "loot", loot = "medal", choices = 3 }]
+
+[[event.options]]
+label = "Xin tấm ông vừa đúc xong"
+label_en = "Ask for the one just cast"
+effects = [{ kind = "loot", loot = "medal", choices = 1 }]
+
+[[event.options]]
+label = "Đi tiếp"
+label_en = "Walk on"
+
+[[event]]
+id = "star_reader"
+icon = "eye"
+name = "Nhà chiêm tinh"
+name_en = "The Star Reader"
+text = "Bà lão nhìn sao rồi nhìn thủ lĩnh của bạn. \"Ngài hợp với đám quân đông nhất của mình hơn ngài tưởng. Ta làm lễ kết minh cho, nếu ngài có lòng.\""
+text_en = "The old woman reads the stars, then your leader. \"You are closer to the most of your troops than you think. I can bind you to them, for a gift.\""
+
+[[event.options]]
+label = "Trả 35 vàng: thủ lĩnh kết minh với tộc hay hệ đông nhất của đội"
+label_en = "Pay 35 gold: the leader allies with the race or class the army has most of"
+gold = 35
+effects = [{ kind = "ally" }]
+
+[[event.options]]
+label = "Cảm ơn rồi đi"
+label_en = "Thank her and leave"
+
+[[event]]
+id = "twin_mirror"
+icon = "mirror"
+name = "Tấm gương song sinh"
+name_en = "The Twin Mirror"
+text = "Giữa phế tích có một tấm gương cao quá đầu người. Quân mạnh nhất của bạn soi vào, và hình trong gương nhìn lại rất lâu."
+text_en = "In the ruins stands a mirror taller than a man. Your best piece looks into it, and what looks back takes its time."
+
+[[event.options]]
+label = "Đập gương, nhặt khung bạc: nhận 25 vàng"
+label_en = "Break it for its silver frame: 25 gold"
+effects = [{ kind = "gold", amount = 25 }]
+
+[[event.options]]
+label = "Gọi hình trong gương bước ra: mất một mạng, quân đắt nhất có thêm một bản sao"
+label_en = "Call it out: a life is lost, and a copy of your dearest unit joins the army"
+effects = [{ kind = "hurt", lives = 1 }, { kind = "clone" }]
+
+[[event]]
+id = "patron"
+icon = "crown"
+name = "Nhà bảo trợ"
+name_en = "The Patron"
+text = "Một quý tộc dừng xe ngựa. \"Ta thích kẻ dám đánh trùm. Cầm ít tiền lẻ bây giờ, hay nhận món lớn khi ngươi mang đầu hắn về?\""
+text_en = "A noble stops his carriage. \"I like those who dare a boss. A little coin now, or a purse when you bring me his head?\""
+
+[[event.options]]
+label = "Nhận 25 vàng ngay"
+label_en = "25 gold now"
+effects = [{ kind = "gold", amount = 25 }]
+
+[[event.options]]
+label = "Hẹn ngày mang đầu trùm về: nhận 80 vàng sau khi hạ trùm kế tiếp"
+label_en = "Promise the head: 80 gold once the next boss is beaten"
+effects = [{ kind = "pledge", amount = 80 }]

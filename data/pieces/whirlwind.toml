@@ -6,7 +6,8 @@ symbol = "W"
 glyph = "Ww"
 value = 600
 family = "rogue"
-icon = "swirl"
+traits = ["spirit", "warrior"]
+icon = "tornado"
 moves_again = true
 
 [[moves]]

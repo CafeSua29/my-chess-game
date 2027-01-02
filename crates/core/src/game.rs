@@ -10,6 +10,7 @@ use crate::error::CoreError;
 use crate::facedown::Buried;
 use crate::movegen::{self, Candidate, EnPassant, How, Promotion, Unseen};
 use crate::piece::Again;
+use crate::quick;
 use crate::repetition::{self, Passed, Ruling, Turn};
 use crate::terrain::{self, Push};
 use crate::types::{COLORS, Color, Move, Square};
@@ -79,6 +80,9 @@ pub struct Pending {
     pub again: Option<Square>,
     /// The moves of the turn are made: the side puts the duck somewhere else (`duck`, roadmap 45).
     pub duck: bool,
+    /// Some moves of the turn are those an item gave (roadmap 63): no royal piece the side sees is
+    /// taken in it.
+    pub spares_royals: bool,
 }
 
 impl Default for Pending {
@@ -94,6 +98,7 @@ impl Default for Pending {
             spent: [None; MAX_CARGO + 1],
             again: None,
             duck: false,
+            spares_royals: false,
         }
     }
 }
@@ -357,6 +362,9 @@ pub struct GameState {
     passed: bool,
     /// Under `facedown`: the pieces that left the board face down, with who saw what they were.
     pub(crate) buried: Vec<Buried>,
+    /// The items White and Black carry (roadmap 51): indices in `Variant::items`, in the order
+    /// they got them. A side knows its own only.
+    pub(crate) satchels: [Vec<u8>; 2],
     /// How many players the variant has. With more than two, a player whose last royal piece
     /// is taken, who cannot move, resigns or runs out of time is out: their pieces leave the
     /// board and the turn skips them; the last one left wins (roadmap 15).
@@ -567,6 +575,7 @@ impl GameState {
             faced: false,
             passed: setup.passed && variant.pass,
             buried: Vec::new(),
+            satchels: [Vec::new(), Vec::new()],
             players: u8::try_from(variant.players().len()).unwrap_or(2),
         };
         if variant.has_copiers() {
@@ -620,14 +629,22 @@ impl GameState {
         let believed = ambush::believed_board(variant, &self.board, self.to_move);
         let unseen = self.unseen(variant, &believed);
         let mut candidates = self.turn_candidates(variant, &believed, unseen.as_ref(), self.pending);
+        // The side to move seems to be mated, by an attack something hidden stands in the way of.
+        let mut freed = false;
         if checked {
-            candidates.retain(|candidate| self.is_legal(variant, candidate));
+            let legal = |candidate: &Candidate| self.is_legal(variant, candidate);
+            freed = variant.ambush.is_some()
+                && !candidates.iter().any(legal)
+                && self.only_seems_lost(variant, &believed, &candidates);
+            if !freed {
+                candidates.retain(legal);
+            }
         }
         let forced = self.keep_captures(variant, &believed, &mut candidates);
         if variant.max_capture && forced {
             self.keep_longest_chains(variant, &mut candidates);
         }
-        let mut moves = Vec::new();
+        let mut moves = Vec::with_capacity(candidates.len().max(movegen::USUAL_MOVES));
         // Under rifle a capture never promotes, and under `[promotions]` with on_entry a capture in
         // the zone does: only the captures the mover can see count.
         let fog = ((variant.rifle || variant.promotes_on_entry) && variant.fog)
@@ -642,16 +659,20 @@ impl GameState {
             }
         }
         if !forced && self.pending.is_none_or(|pending| pending.any_piece) {
-            self.visit_drops(variant, &believed, &mut |kind, square| {
+            self.visit_drops(variant, &believed, freed, &mut |kind, square| {
                 moves.push(Move::drop(square, &variant.kind(kind).id));
                 false
             });
+            self.item_uses(variant, &believed, &mut moves);
         }
         match self.pending {
             Some(pending) if pending.may_stop => moves.push(Move::action(pending.square, STOP_ACTION)),
             Some(_) => {}
             None if forced => {}
-            None => moves.extend(self.ambush_actions(variant)),
+            None if freed || !checked || self.may_wait(variant, &believed) => {
+                moves.extend(self.ambush_actions(variant))
+            }
+            None => {}
         }
         moves.extend(
             self.covered_squares(variant)
@@ -665,8 +686,14 @@ impl GameState {
     /// Calls `visit` with every piece in the hand of the side to move and every square it may
     /// drop it on, until `visit` returns true; returns whether it did. `believed` is the board
     /// that side believes in: under fog a piece is only dropped in sight, so the list says nothing
-    /// about the rest.
-    fn visit_drops(&self, variant: &Variant, believed: &Board, visit: &mut dyn FnMut(KindId, Square) -> bool) -> bool {
+    /// about the rest. `freed`: no rule of check holds it back (see [`GameState::only_seems_lost`]).
+    fn visit_drops(
+        &self,
+        variant: &Variant,
+        believed: &Board,
+        freed: bool,
+        visit: &mut dyn FnMut(KindId, Square) -> bool,
+    ) -> bool {
         let Some(hand) = self.hands.get(self.to_move.index()) else {
             return false;
         };
@@ -679,7 +706,7 @@ impl GameState {
         // Whatever is dropped on a square shuts the same lines: one answer per square will do,
         // unless pieces protect or stop each other from a distance.
         let mut safe: Vec<Option<bool>> = vec![None; self.board.area()];
-        let always_safe = self.drops_are_safe(variant);
+        let always_safe = freed || self.drops_are_safe(variant, believed);
         for (index, &count) in (0u16..).zip(hand) {
             if count == 0 {
                 continue;
@@ -696,7 +723,7 @@ impl GameState {
                 let fine = always_safe
                     || match safe[at] {
                         Some(known) if !variant.has_auras() => known,
-                        _ => *safe[at].insert(self.drop_is_safe(variant, kind, square)),
+                        _ => *safe[at].insert(self.drop_is_safe(variant, believed, kind, square)),
                     };
                 if fine && !self.drop_mates_unfairly(variant, kind, square) && visit(kind, square) {
                     return true;
@@ -766,23 +793,23 @@ impl GameState {
         None
     }
 
-    /// True when no drop of the side to move can leave its royal piece attacked: it is not now,
-    /// and a piece put on the board opens no line.
-    fn drops_are_safe(&self, variant: &Variant) -> bool {
+    /// True when no drop of the side to move can leave its royal piece attacked on `board`: it is not
+    /// now, and a piece put on the board opens no line.
+    fn drops_are_safe(&self, variant: &Variant, board: &Board) -> bool {
         variant.win != WinCondition::Checkmate
             || !(variant.has_screens()
                 || variant.has_copiers()
                 || variant.map_may_change()
-                || royal_attacked(variant, &self.board, self.to_move))
+                || royal_attacked(variant, board, self.to_move))
     }
 
-    /// Under `checkmate`: dropping `kind` on `square` leaves no royal piece of the side to move
-    /// attacked, after the map has changed.
-    fn drop_is_safe(&self, variant: &Variant, kind: KindId, square: Square) -> bool {
+    /// Under `checkmate`: dropping `kind` on `square` of `board` leaves no royal piece of the side to
+    /// move attacked, after the map has changed.
+    fn drop_is_safe(&self, variant: &Variant, board: &Board, kind: KindId, square: Square) -> bool {
         if variant.win != WinCondition::Checkmate {
             return true;
         }
-        let mut next = self.board.clone();
+        let mut next = board.clone();
         next.set(square, Some(self.dropped(variant, kind, square)));
         terrain::advance(variant, &mut next, self.ply.saturating_add(1), self.to_move);
         !royal_attacked(variant, &next, self.to_move)
@@ -834,7 +861,7 @@ impl GameState {
             return false;
         }
         let believed = ambush::believed_board(variant, &self.board, self.to_move);
-        self.visit_drops(variant, &believed, &mut |_, _| true)
+        self.visit_drops(variant, &believed, false, &mut |_, _| true)
     }
 
     /// `victim`, taken by `taker`, goes to its hand (to that of its partner, in teams): as what it was
@@ -842,7 +869,7 @@ impl GameState {
     fn put_in_hand(&mut self, variant: &Variant, taker: Color, victim: Piece) {
         let kind = victim.origin.unwrap_or(victim.kind);
         let info = variant.kind(kind);
-        if info.royal || info.respawns || variant.kind(victim.kind).royal {
+        if info.royal || info.comes_back() || variant.kind(victim.kind).royal {
             return;
         }
         if let Some(count) = self
@@ -884,7 +911,23 @@ impl GameState {
             let fog = self.fog_of_mover(variant, believed);
             candidates.retain(|candidate| !takes_in_sight(believed, fog.as_ref(), candidate));
         }
+        if pending.is_some_and(|pending| pending.spares_royals) {
+            let fog = self.fog_of_mover(variant, believed);
+            candidates.retain(|candidate| !takes_royal_in_sight(variant, believed, fog.as_ref(), candidate));
+        }
         candidates
+    }
+
+    /// True when an item made the turn longer and `candidate` takes a royal piece the mover sees:
+    /// such a turn takes none.
+    pub(crate) fn turn_spares(&self, variant: &Variant, believed: &Board, candidate: &Candidate) -> bool {
+        self.pending.is_some_and(|pending| pending.spares_royals)
+            && takes_royal_in_sight(
+                variant,
+                believed,
+                self.fog_of_mover(variant, believed).as_ref(),
+                candidate,
+            )
     }
 
     /// Under fog, what the side to move cannot see on `believed`, to tell the captures it knows of
@@ -1060,9 +1103,8 @@ impl GameState {
         if variant.win != WinCondition::Checkmate || self.faced {
             return true;
         }
-        let mut next = self.board.clone();
-        terrain::advance(variant, &mut next, self.ply.saturating_add(1), self.to_move);
-        !royal_attacked(variant, &next, self.to_move) && !royal_attacked(variant, &self.board, self.to_move)
+        let believed = ambush::believed_board(variant, &self.board, self.to_move);
+        self.may_wait(variant, &believed) && !royal_attacked(variant, &believed, self.to_move)
     }
 
     /// Under `pass`: the player before the side to move gave its turn away, so that passing now ends
@@ -1109,10 +1151,93 @@ impl GameState {
             .collect()
     }
 
-    /// True when the side to move has a royal piece under attack. Always false under
-    /// `capture_royal`, which has no notion of check.
+    /// True when the side to move has a royal piece under attack, as far as it can see: a piece in
+    /// ambush attacks without a warning, and one that stands in the way of an attack does not show.
+    /// Always false under `capture_royal`, which has no notion of check.
     pub fn in_check(&self, variant: &Variant) -> bool {
-        variant.win == WinCondition::Checkmate && royal_attacked(variant, &self.board, self.to_move)
+        self.check_seen_by(variant, self.to_move)
+    }
+
+    /// [`GameState::in_check`] on the board `viewer` believes in.
+    pub fn check_seen_by(&self, variant: &Variant, viewer: Color) -> bool {
+        variant.win == WinCondition::Checkmate
+            && royal_attacked(
+                variant,
+                &ambush::believed_board(variant, &self.board, viewer),
+                self.to_move,
+            )
+    }
+
+    /// Whether the side to move may leave its pieces where they are, as when it hides one: under
+    /// `checkmate` not while its royal piece is attacked on `believed`, the board it believes in.
+    fn may_wait(&self, variant: &Variant, believed: &Board) -> bool {
+        if variant.win != WinCondition::Checkmate {
+            return true;
+        }
+        let mut next = believed.clone();
+        terrain::advance(variant, &mut next, self.ply.saturating_add(1), self.to_move);
+        !royal_attacked(variant, &next, self.to_move)
+    }
+
+    /// Under `checkmate` with `[ambush]`: whether the side to move, which none of its moves
+    /// (`candidates`) and nothing else saves on the board it believes in, is safe after one of them in
+    /// truth. A piece in ambush then stands in the way of what seems to attack its king. The game is
+    /// not over, and the rules of check hold none of its moves back this once: which one is safe is
+    /// for the player to guess.
+    fn only_seems_lost(&self, variant: &Variant, believed: &Board, candidates: &[Candidate]) -> bool {
+        if variant.win != WinCondition::Checkmate || variant.ambush.is_none() || self.pending.is_some() {
+            return false;
+        }
+        let me = self.to_move;
+        // Nothing is hidden from this player, or something else than a move of a piece saves it.
+        if *believed == self.board
+            || (self.may_wait(variant, believed) && !self.ambush_actions(variant).is_empty())
+            || self.has_drop(variant)
+        {
+            return false;
+        }
+        let safe = |mut next: Board| {
+            terrain::advance(variant, &mut next, self.ply.saturating_add(1), me);
+            !royal_attacked(variant, &next, me)
+        };
+        let moved = |candidate: &Candidate| {
+            let mut next = self.board.clone();
+            match ambush::collision(variant, &self.board, believed, candidate) {
+                Reality::AsPlanned => {
+                    movegen::execute(variant, &mut next, candidate, None);
+                }
+                Reality::Diverted(actual) => {
+                    movegen::execute(variant, &mut next, &actual, None);
+                }
+                Reality::Blocked(Blocked { landed, .. }) => {
+                    if landed != candidate.from {
+                        next.set(candidate.from, None);
+                        next.set(landed, Some(candidate.piece));
+                    }
+                }
+            }
+            next
+        };
+        if candidates.iter().any(|candidate| safe(moved(candidate))) {
+            return true;
+        }
+        // Hiding a piece changes nothing on the board; a piece dropped may close a line.
+        (!self.ambush_actions(variant).is_empty() && safe(self.board.clone()))
+            || self.visit_drops(variant, believed, true, &mut |kind, square| {
+                self.board.get(square).is_none() && self.drop_is_safe(variant, &self.board, kind, square)
+            })
+    }
+
+    /// [`GameState::only_seems_lost`], worked out from the position alone.
+    fn is_freed(&self, variant: &Variant) -> bool {
+        if variant.win != WinCondition::Checkmate || variant.ambush.is_none() {
+            return false;
+        }
+        let believed = ambush::believed_board(variant, &self.board, self.to_move);
+        let unseen = self.unseen(variant, &believed);
+        let candidates = self.turn_candidates(variant, &believed, unseen.as_ref(), self.pending);
+        !candidates.iter().any(|candidate| self.is_legal(variant, candidate))
+            && self.only_seems_lost(variant, &believed, &candidates)
     }
 
     /// Plays `mv` for the side to move. The state is unchanged when an error is returned.
@@ -1128,6 +1253,9 @@ impl GameState {
         }
         if mv.is_drop() {
             return self.apply_drop(variant, mv);
+        }
+        if mv.is_use() {
+            return self.apply_use(variant, mv);
         }
         // The only action on pieces of the other side.
         if mv.action.as_deref() == Some(LIFT_ACTION) {
@@ -1185,6 +1313,9 @@ impl GameState {
             if variant.benedict && takes_in_sight(&believed, self.fog_of_mover(variant, &believed).as_ref(), &candidate)
             {
                 return Err(illegal("nothing is captured in this variant"));
+            }
+            if self.turn_spares(variant, &believed, &candidate) {
+                return Err(illegal("no royal piece is taken in a turn an item made longer"));
             }
             if variant.forced_capture
                 && !takes_in_sight(
@@ -1292,7 +1423,7 @@ impl GameState {
                     .ok_or_else(|| illegal("that promotion is not available"))?,
             ),
         };
-        if !self.is_legal(variant, &candidate) {
+        if !self.is_legal(variant, &candidate) && !self.is_freed(variant) {
             return Err(illegal(match candidate.how {
                 _ if !self.trade_allows(variant, &candidate) => {
                     "that would trade the lions, which the rules of this variant do not allow"
@@ -1557,7 +1688,7 @@ impl GameState {
         let Some(kind) = held else {
             return Err(illegal(&format!("you have no {name} in hand")));
         };
-        {
+        let safe = {
             let believed = ambush::believed_board(variant, &self.board, color);
             let unseen = self.unseen(variant, &believed);
             if self.capture_forced(variant, &believed, unseen.as_ref()) {
@@ -1571,8 +1702,9 @@ impl GameState {
             if let Some(why) = self.drop_barred(variant, &believed, visible.as_deref(), kind, square) {
                 return Err(illegal(why));
             }
-        }
-        if !self.drop_is_safe(variant, kind, square) {
+            self.drop_is_safe(variant, &believed, kind, square)
+        };
+        if !safe && !self.is_freed(variant) {
             return Err(illegal("your king would be left in check"));
         }
         if self.drop_mates_unfairly(variant, kind, square) {
@@ -1807,6 +1939,7 @@ impl GameState {
             faced: false,
             passed: false,
             buried: Vec::new(),
+            satchels: [Vec::new(), Vec::new()],
             players: 2,
         }
     }
@@ -1907,7 +2040,7 @@ impl GameState {
             && landed != from
             && on != from
             && !victim_kind.royal
-            && !victim_kind.respawns
+            && !victim_kind.comes_back()
             && !victim_kind.kills_captor
             && victim_kind.explodes == 0
             && self.board.get(from).is_none()
@@ -2126,7 +2259,7 @@ impl GameState {
                         fallen.push_back((at, other));
                     }
                 }
-                if kind.respawns || (variant.circe && !kind.royal) {
+                if kind.comes_back() || (variant.circe && !kind.royal) {
                     comebacks.push_back((square, piece));
                 }
                 continue;
@@ -2134,7 +2267,7 @@ impl GameState {
             let Some((died_on, piece)) = comebacks.pop_front() else {
                 break;
             };
-            let back = if variant.kind(piece.kind).respawns {
+            let back = if variant.kind(piece.kind).comes_back() {
                 self.respawn(variant, piece)
             } else {
                 self.rebirth(variant, piece, died_on, mover_at)
@@ -2163,11 +2296,12 @@ impl GameState {
     /// to be taken: White scans from a1 along the first rank and up, Black from the far corner
     /// along the last rank and down. Squares it cannot stand on, bombs and portal ends are
     /// skipped. Under fog or ambush an enemy piece the side cannot see does not keep it away:
-    /// that piece is crushed. Returns the square, with the crushed piece; `None` when no square is
-    /// left.
+    /// that piece is crushed. A kind with `revives_as` comes back as that kind. Returns the square,
+    /// with the crushed piece; `None` when no square is left.
     fn respawn(&mut self, variant: &Variant, piece: Piece) -> Option<(Square, Option<(Square, Piece)>)> {
         let color = piece.color;
-        let kind = variant.kind(piece.kind);
+        let kind_id = variant.kind(piece.kind).revives_as.unwrap_or(piece.kind);
+        let kind = variant.kind(kind_id);
         let believed = ambush::believed_board(variant, &self.board, color);
         let visible = crate::view::visible_with(variant, &believed, None, color);
         let (width, height) = (self.board.width(), self.board.height());
@@ -2196,7 +2330,7 @@ impl GameState {
                     .is_some_and(|other| other.color == color || visible[believed.index(square)])
         })?;
         let crushed = self.board.get(spot).map(|other| (spot, other));
-        let mut back = Piece::new(color, piece.kind);
+        let mut back = Piece::new(color, kind_id);
         back.moved = true;
         self.board.set(spot, Some(back));
         Some((spot, crushed))
@@ -2329,22 +2463,22 @@ impl GameState {
         }
     }
 
-    /// Under `moves_per_turn`, `moves_by_side` or `progressive`, the next move of the turn once a
-    /// move of it ended on `landed`: any piece may make it. How many moves the turn has is
-    /// [`Variant::moves_in_turn`].
-    fn next_turn_move(&self, variant: &Variant, landed: Square) -> Option<Pending> {
-        if !variant.has_long_turns() {
-            return None;
-        }
+    /// Under `moves_per_turn`, `moves_by_side` or `progressive`, or in a turn an item made longer,
+    /// the next move of the turn once a move of it ended on `landed`: any piece may make it. How
+    /// many moves a turn has by the rules is [`Variant::moves_in_turn`].
+    pub(crate) fn next_turn_move(&self, variant: &Variant, landed: Square) -> Option<Pending> {
         let left = match self.pending {
+            // Also the moves an item gave, in a game whose turns are one move long.
             Some(pending) if pending.any_piece => pending.moves_left.saturating_sub(1),
             Some(_) => return None,
-            None => variant.moves_in_turn(self.to_move, self.ply).saturating_sub(1),
+            None if variant.has_long_turns() => variant.moves_in_turn(self.to_move, self.ply).saturating_sub(1),
+            None => return None,
         };
         (left > 0).then_some(Pending {
             square: landed,
             moves_left: left,
             any_piece: true,
+            spares_royals: self.pending.is_some_and(|pending| pending.spares_royals),
             ..Pending::default()
         })
     }
@@ -2477,6 +2611,10 @@ impl GameState {
             return Err(illegal(&format!(
                 "you already have {hidden} piece(s) in ambush, the most this variant allows"
             )));
+        }
+        let waits = self.may_wait(variant, &ambush::believed_board(variant, &self.board, self.to_move));
+        if !waits && !self.is_freed(variant) {
+            return Err(illegal("your king would be left in check"));
         }
 
         self.set_hidden(mv.from, true);
@@ -2761,7 +2899,7 @@ impl GameState {
         // Whatever is dropped on a square stands in the same way.
         let mut tried = vec![false; self.board.area()];
         let mut after = self.board.clone();
-        let saved = self.visit_drops(variant, &self.board, &mut |kind, square| {
+        let saved = self.visit_drops(variant, &self.board, false, &mut |kind, square| {
             if std::mem::replace(&mut tried[self.board.index(square)], true) {
                 return false;
             }
@@ -3132,6 +3270,10 @@ impl GameState {
 
     /// Under `checkmate` a move may not leave a royal piece of the mover attacked, and castling
     /// may not start from or cross an attacked square. Under `capture_royal` everything goes.
+    ///
+    /// With `[ambush]` that goes by the board the mover believes in, or the list of its moves would
+    /// tell where something is hidden. So a king may be attacked and its owner not know; it is then
+    /// there to be taken, and taking it wins, whatever else is attacked.
     pub(crate) fn is_legal(&self, variant: &Variant, candidate: &Candidate) -> bool {
         if !self.trade_allows(variant, candidate) {
             return false;
@@ -3139,7 +3281,19 @@ impl GameState {
         if variant.win != WinCondition::Checkmate {
             return true;
         }
+        if let Some(safe) = quick::leaves_royals_safe(variant, &self.board, candidate) {
+            return safe;
+        }
         let mover = candidate.piece.color;
+        let believed = ambush::believed_board(variant, &self.board, mover);
+        if variant.ambush.is_some()
+            && candidate.takes(&believed)
+            && believed
+                .get(candidate.taken_on())
+                .is_some_and(|taken| taken.color != mover && variant.holds_royal(taken))
+        {
+            return true;
+        }
         if matches!(candidate.how, How::Castle { .. }) {
             // The square the king leaves and those it crosses; where it lands is judged below.
             let (from, to) = (candidate.from, candidate.landing);
@@ -3148,12 +3302,12 @@ impl GameState {
                 .map(|file| Square::new(file, from.rank))
                 .filter(|&square| square == from || square != to);
             for square in crossed {
-                if movegen::is_attacked(variant, &self.board, square, enemy) {
+                if movegen::is_attacked(variant, &believed, square, enemy) {
                     return false;
                 }
             }
         }
-        let mut next = self.board.clone();
+        let mut next = believed.into_owned();
         let captured = movegen::execute(variant, &mut next, candidate, None);
         // Under andernach the piece that took one has gone over to the other side.
         if variant.andernach
@@ -3275,6 +3429,15 @@ impl GameState {
                     || self.covered_squares(variant).next().is_some()
                     || !self.ambush_actions(variant).is_empty()
             }
+            WinCondition::Checkmate if variant.ambush.is_some() => {
+                let believed = ambush::believed_board(variant, &self.board, self.to_move);
+                let unseen = self.unseen(variant, &believed);
+                let candidates = self.turn_candidates(variant, &believed, unseen.as_ref(), None);
+                candidates.iter().any(|candidate| self.is_legal(variant, candidate))
+                    || (self.may_wait(variant, &believed) && !self.ambush_actions(variant).is_empty())
+                    || self.has_drop(variant)
+                    || self.only_seems_lost(variant, &believed, &candidates)
+            }
             WinCondition::Checkmate => {
                 movegen::any_candidate_for(
                     variant,
@@ -3300,7 +3463,8 @@ impl GameState {
                 winner: self.to_move,
                 reason: WinReason::GaveAway,
             }
-        } else if self.in_check(variant) {
+        } else if variant.win == WinCondition::Checkmate && royal_attacked(variant, &self.board, self.to_move) {
+            // In truth, whoever sees what attacks.
             Outcome::Win {
                 winner: self.to_move.opposite(),
                 reason: WinReason::Checkmate,
@@ -3427,8 +3591,9 @@ impl GameState {
                     });
                 }
                 // A piece turned up may open a line to the royal piece of its own side (a cannon that
-                // was no screen as long as it lay face down): then that one is there to be taken.
-                if variant.facedown
+                // was no screen as long as it lay face down): then that one is there to be taken. So is one
+                // attacked out of an ambush.
+                if (variant.facedown || variant.ambush.is_some())
                     && variant.win == WinCondition::Checkmate
                     && let Some(loser) = [mover.opposite(), mover]
                         .into_iter()
@@ -3594,8 +3759,8 @@ impl GameState {
     /// `capture_all`.
     fn has_royal(&self, variant: &Variant, color: Color) -> bool {
         self.board
-            .pieces()
-            .any(|(_, piece)| piece.color == color && variant.holds_vital(piece))
+            .standing_of(color)
+            .any(|(_, piece)| variant.holds_vital(*piece))
     }
 
     /// Remembers the current position for the repetition rule, and the turn `event` that led to it.
@@ -3643,8 +3808,8 @@ impl GameState {
             other => mix(0x9E37_79B9_7F4A_7C15_u64.wrapping_add(other.index() as u64)),
         };
         for (square, piece) in self.board.pieces() {
-            let unmoved = !piece.moved
-                && (variant.kind(piece.kind).has_first_move_rule || self.may_still_castle(variant, square, piece));
+            let unmoved =
+                !piece.moved && (variant.quick(piece.kind).first_move || self.may_still_castle(variant, square, piece));
             let key = u64::from(piece.is_down()) << 41
                 | u64::from(piece.origin.is_some()) << 40
                 | (self.board.index(square) as u64) << 24
@@ -3697,17 +3862,20 @@ impl GameState {
     /// True when the unmoved `piece` on `square` still has an unmoved castling counterpart of
     /// its colour on the same rank. Pieces in between do not matter: the right is what counts.
     fn may_still_castle(&self, variant: &Variant, square: Square, piece: Piece) -> bool {
-        let kind = variant.kind(piece.kind);
-        if !kind.castling && !kind.castle_partner {
+        if !variant.quick(piece.kind).castles {
             return false;
         }
-        self.board.pieces().any(|(other_square, other)| {
+        let kind = variant.kind(piece.kind);
+        self.board.standing_of(piece.color).any(|(other_square, other)| {
+            if other_square.rank != square.rank
+                || other_square == square
+                || other.moved
+                || !variant.quick(other.kind).castles
+            {
+                return false;
+            }
             let other_kind = variant.kind(other.kind);
-            other_square != square
-                && other_square.rank == square.rank
-                && other.color == piece.color
-                && !other.moved
-                && ((kind.castling && other_kind.castle_partner) || (kind.castle_partner && other_kind.castling))
+            (kind.castling && other_kind.castle_partner) || (kind.castle_partner && other_kind.castling)
         })
     }
 }
@@ -3715,6 +3883,14 @@ impl GameState {
 /// True when `candidate` takes an enemy piece on `believed` outside the squares `fog` hides.
 pub(crate) fn takes_in_sight(believed: &Board, fog: Option<&Unseen>, candidate: &Candidate) -> bool {
     candidate.takes(believed) && !fog.is_some_and(|fog| fog.contains(candidate.taken_on()))
+}
+
+/// True when `candidate` takes a royal piece the mover sees (see [`takes_in_sight`]).
+fn takes_royal_in_sight(variant: &Variant, believed: &Board, fog: Option<&Unseen>, candidate: &Candidate) -> bool {
+    takes_in_sight(believed, fog, candidate)
+        && believed
+            .get(candidate.taken_on())
+            .is_some_and(|piece| variant.holds_royal(piece))
 }
 
 /// The squares a jump goes over between its start and its landing, in order.
@@ -3790,10 +3966,8 @@ pub(crate) fn mix(mut z: u64) -> u64 {
 
 /// True when any royal piece of `color` could be captured by the other side.
 pub(crate) fn royal_attacked(variant: &Variant, board: &Board, color: Color) -> bool {
-    board.pieces().any(|(square, piece)| {
-        piece.color == color
-            && variant.holds_royal(piece)
-            && movegen::is_attacked(variant, board, square, color.opposite())
+    board.standing_of(color).any(|(square, piece)| {
+        variant.holds_royal(*piece) && movegen::is_attacked(variant, board, square, color.opposite())
     })
 }
 

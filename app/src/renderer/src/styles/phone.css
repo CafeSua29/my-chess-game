@@ -1,0 +1,354 @@
+/* The screen of a phone or a tablet (roadmap 59). Imported last: it changes what the other files lay out
+ * for a window. What only one feature needs stands in the file of that feature, with the same @media.
+ * Upright, the rail is a bar at the bottom and what stands beside the board on a computer comes below
+ * it; lying down, a phone keeps the layout of a computer with less room around it. */
+
+:root {
+  /* What the system draws over the edges of the screen: the time, the camera, the bar to go home.
+   * window.css counts the upper edge as the title bar. All are 0 in a window. */
+  --edge-bottom: env(safe-area-inset-bottom, 0px);
+  --edge-left: env(safe-area-inset-left, 0px);
+  --edge-right: env(safe-area-inset-right, 0px);
+  /* What is always at the bottom of an upright screen. */
+  --foot: calc(54px + var(--edge-bottom));
+
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  padding-inline: var(--edge-left) var(--edge-right);
+}
+
+/* A finger leaves no pointer behind: what it last touched must not stay lit. */
+@media (hover: none) {
+  .nav-item:hover:not(:disabled, .active) {
+    background-color: transparent;
+  }
+
+  /* It only tells what a mouse would do here. */
+  .piece-inspector.empty:has(> .hint:only-child) {
+    display: none;
+  }
+}
+
+/* (In the rail of a narrow window they stand one below the other.) */
+.settings .lang-switch {
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 600px), (max-width: 900px) and (orientation: portrait) {
+  .app,
+  .app.wide {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden auto;
+    /* What is brought into sight does not end under the bar. */
+    scroll-padding-bottom: var(--foot);
+  }
+
+  /* ---------- the rail as a bar at the bottom ---------- */
+
+  .rail {
+    position: sticky;
+    bottom: 0;
+    z-index: 40;
+    order: 1;
+    flex: none;
+    flex-direction: row;
+    gap: 0;
+    margin-top: auto;
+    padding: 0 4px var(--edge-bottom);
+    overflow: auto hidden;
+    border-top: 1px solid var(--line);
+  }
+
+  /* (The page of a group leads to its pages.) */
+  .logo,
+  .nav-sub,
+  .rail-bottom {
+    display: none;
+  }
+
+  .nav-item {
+    position: relative;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    width: auto;
+    min-width: 0;
+    height: 53px;
+    margin: 0;
+    padding: 4px 1px;
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .nav-item span:not(.rail-count, .searching-dot) {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .nav-item .rail-count,
+  .nav-item .searching-dot {
+    position: absolute;
+    top: 4px;
+    left: calc(50% + 6px);
+    margin: 0;
+  }
+
+  /* ---------- the game: the board, and below it the panel; both scroll together ---------- */
+
+  .stage {
+    flex: none;
+    padding: 0;
+    container-type: inline-size;
+  }
+
+  .board-column {
+    --bar: 46px;
+    width: min(100cqw, calc((100vh - var(--window-bar) - var(--foot) - 2 * var(--bar)) * var(--ratio, 1)));
+  }
+
+  .board,
+  .board-placeholder {
+    border-radius: 0;
+  }
+
+  .player-bar {
+    padding-inline: 10px;
+  }
+
+  .player-row .player-bar {
+    padding-inline: 5px;
+  }
+
+  .player-row.tables .avatar {
+    display: none;
+  }
+
+  /* The pieces of a full hand do not all fit beside the name and the clock. */
+  .hand {
+    flex: 0 1 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .clock {
+    min-width: 92px;
+    padding: 4px 10px;
+    font-size: 20px;
+  }
+
+  /* No room beside the board: the bar takes a strip of it. */
+  .board-frame:has(> .eval-bar) {
+    padding-left: 12px;
+  }
+
+  .eval-bar {
+    left: 0;
+    width: 10px;
+    border-radius: 0;
+  }
+
+  .panel {
+    flex: 1 0 auto;
+    padding: 12px 12px 18px;
+    overflow: visible;
+  }
+
+  .app .panel > .error {
+    bottom: calc(var(--foot) + 8px);
+  }
+
+  .tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .move-list {
+    max-height: 30vh;
+  }
+
+  /* ---------- pages ---------- */
+
+  .page {
+    flex: 1;
+    padding: 16px 12px 28px;
+  }
+
+  .main-menu {
+    gap: 16px;
+  }
+
+  .menu-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .menu-head h1 {
+    font-size: 26px;
+  }
+
+  .menu-grid {
+    gap: 9px;
+  }
+
+  .menu-card,
+  .home-cards .menu-card:not(.lead) {
+    padding: 11px 12px;
+  }
+
+  .home-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-cards .menu-card:not(.lead) {
+    grid-template-columns: 52px 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    row-gap: 2px;
+    padding-block: 16px;
+  }
+
+  .home-cards .menu-card:not(.lead) svg {
+    grid-row: span 2;
+    width: 42px;
+    height: 42px;
+  }
+
+  .library-search {
+    width: 100%;
+  }
+
+  .guide-maps-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-list {
+    position: static;
+    max-height: 38vh;
+  }
+
+  .piece-modal-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .move-diagram,
+  .diagram-placeholder {
+    margin-inline: auto;
+  }
+
+  .piece-hero,
+  .piece-diagram-box,
+  .piece-section,
+  .guide-card,
+  .map-page {
+    padding: 14px 12px;
+  }
+}
+
+/* A phone lying down: the board gets all the height there is. */
+@media (max-height: 500px) and (min-width: 601px) {
+  .app {
+    grid-template-columns: 52px minmax(0, 1fr) minmax(250px, 320px);
+  }
+
+  .app.wide {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .rail {
+    padding: 4px 4px var(--edge-bottom);
+  }
+
+  .logo,
+  .nav-sub {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding-block: 7px;
+  }
+
+  .stage {
+    padding: 2px 22px max(2px, var(--edge-bottom));
+  }
+
+  .board-column {
+    --bar: 38px;
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .avatar.persona svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .clock {
+    padding: 3px 10px;
+    font-size: 18px;
+  }
+
+  .hand-piece,
+  .hand-piece .piece {
+    width: 28px;
+    height: 28px;
+  }
+
+  .panel {
+    padding: 10px 12px calc(10px + var(--edge-bottom));
+  }
+
+  .page {
+    padding: 12px 16px calc(16px + var(--edge-bottom));
+  }
+}
+
+/* ---------- what lies over the page ---------- */
+
+@media (max-width: 600px), (max-width: 900px) and (orientation: portrait), (max-height: 500px) {
+  /* What went wrong is told where the player looks, and not below a page longer than the screen. */
+  .page > .error,
+  .panel > .error {
+    position: sticky;
+    bottom: 8px;
+    z-index: 30;
+    margin-top: 12px;
+    background-color: var(--panel-deep);
+  }
+
+  .modal-backdrop {
+    inset: 0;
+    padding: calc(var(--window-bar) + 10px) calc(var(--edge-right) + 10px) calc(var(--edge-bottom) + 10px)
+      calc(var(--edge-left) + 10px);
+  }
+
+  .modal {
+    max-height: calc(100vh - var(--window-bar) - var(--edge-bottom) - 20px);
+    padding: 14px;
+  }
+
+  .curtain {
+    inset: 0;
+  }
+
+  .end-dialog {
+    max-height: 100%;
+    width: min(340px, 94%);
+    padding: 14px 12px 12px;
+    overflow-y: auto;
+  }
+}

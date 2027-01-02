@@ -1,0 +1,1375 @@
+/* The pages beside the game (roadmap 28): puzzles, practice, statistics, and the review of a
+ * game. */
+
+.page-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.club-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.club-page .hint {
+  margin: 0;
+}
+
+.club-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--panel);
+}
+
+.club-section h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.club-section h3 {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.club-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.club-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+}
+
+.chip.good {
+  background-color: rgba(129, 182, 76, 0.2);
+  color: #cfe6b5;
+}
+
+/* ---------- a board beside a column: puzzles ---------- */
+
+.page:has(> .trial-page) {
+  padding-block: 14px;
+}
+
+.trial-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  height: 100%;
+  min-height: 0;
+}
+
+.trial-stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+}
+
+.trial-board {
+  --hands: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(100cqw, calc((100cqh - var(--hands)) * var(--ratio, 1)));
+}
+
+.trial-board:has(.trial-hand) {
+  --hands: 116px;
+}
+
+.trial-hand {
+  display: flex;
+  align-items: center;
+  height: 52px;
+}
+
+.trial-hand.tables {
+  gap: calc(100% / 9);
+}
+
+.trial-hand.tables > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.trial-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background-color: var(--panel);
+}
+
+.trial-side .hint {
+  margin: 0;
+}
+
+.puzzle-task {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--muted);
+  border-radius: 6px;
+  background-color: var(--panel-deep);
+}
+
+.puzzle-task.good {
+  border-left-color: var(--green);
+}
+
+.puzzle-task.bad {
+  border-left-color: var(--danger);
+}
+
+.puzzle-story {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.facts > div {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: var(--panel-deep);
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.rush {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rush-score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rush-score strong {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.rush-strikes {
+  display: flex;
+  gap: 6px;
+  color: var(--line);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.rush-strikes .used {
+  color: var(--danger);
+}
+
+.rush-clock {
+  margin-left: auto;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rush-modes {
+  display: grid;
+  gap: 8px;
+}
+
+/* ---------- the puzzle of the day: hearts and the month (roadmap 65) ---------- */
+
+.daily {
+  display: grid;
+  gap: 6px;
+}
+
+.daily-hearts {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 4px;
+  color: var(--danger);
+}
+
+.daily-hearts .gone {
+  opacity: 0.25;
+}
+
+.daily-month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.daily-weekday {
+  color: var(--muted);
+}
+
+.daily-day {
+  padding: 4px 0;
+  border-radius: 4px;
+  background-color: var(--panel-deep);
+}
+
+.daily-day.today {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+.daily-day[data-day-state='solved'] {
+  background-color: #3d5a2a;
+  font-weight: 700;
+}
+
+.daily-day[data-day-state='lost'] {
+  background-color: #5a2a2a;
+}
+
+/* ---------- the statistics of roadmap 65 ---------- */
+
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.crowns-table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.crowns-table th,
+.crowns-table td {
+  padding: 4px 10px;
+  text-align: center;
+}
+
+.crowns-table th[scope='row'] {
+  text-align: left;
+}
+
+.crowns-table td {
+  color: var(--warning);
+  letter-spacing: 1px;
+}
+
+.crowns-table td[data-crowns='0'],
+.crowns-missing {
+  color: var(--muted);
+  opacity: 0.4;
+}
+
+/* ---------- the puzzle report (roadmap 65) ---------- */
+
+.puzzle-report {
+  display: grid;
+  gap: 8px;
+}
+
+.report-themes {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.report-themes th,
+.report-themes td {
+  padding: 3px 4px;
+  text-align: left;
+}
+
+.report-themes td {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-themes th button {
+  padding: 2px 4px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.report-bar {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: 0;
+  border-radius: 3px;
+  background-color: var(--green);
+  opacity: 0.3;
+}
+
+@media (max-width: 900px) and (min-height: 501px) {
+  .trial-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(320px, 1fr) auto;
+  }
+}
+
+/* A phone lying down. */
+@media (max-height: 500px) {
+  .trial-page {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+    gap: 12px;
+  }
+
+  .trial-board:has(.trial-hand) {
+    --hands: 88px;
+  }
+
+  .trial-hand {
+    height: 38px;
+  }
+}
+
+/* Upright on a phone the whole page scrolls, and the board is as wide as the page. */
+@media (max-width: 600px), (max-width: 900px) and (orientation: portrait) {
+  .trial-page,
+  .club-page.with-board {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+  }
+
+  .trial-stage {
+    container-type: inline-size;
+  }
+
+  .trial-board {
+    width: min(100cqw, calc((100vh - var(--window-bar) - var(--foot) - var(--hands) - 40px) * var(--ratio, 1)));
+  }
+
+  .trial-side,
+  .club-section {
+    padding: 12px;
+    overflow: visible;
+  }
+}
+
+/* ---------- practice ---------- */
+
+.drill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.drill-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto 1fr;
+  gap: 2px 12px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--panel-deep);
+  box-shadow: none;
+  text-align: left;
+}
+
+.drill-card.done {
+  border-color: var(--green-shadow);
+}
+
+.drill-art {
+  --files: 1;
+  display: grid;
+  grid-row: 1 / 3;
+  grid-auto-flow: column;
+  place-items: center;
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background-color: var(--sq-light);
+  container-type: inline-size;
+}
+
+/* Several pieces share the square, one over the other. */
+.drill-art > .piece {
+  grid-area: 1 / 1;
+}
+
+.drill-art:has(> .piece:nth-child(2)) > .piece {
+  width: 62%;
+  height: 62%;
+}
+
+.drill-art > .piece:nth-child(1):not(:only-child) {
+  transform: translate(-28%, -22%);
+}
+
+.drill-art > .piece:nth-child(2) {
+  transform: translate(28%, -22%);
+}
+
+.drill-art > .piece:nth-child(3) {
+  transform: translate(0, 28%);
+}
+
+.drill-name {
+  font-size: 15px;
+}
+
+.drill-note {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.drill-foot {
+  display: flex;
+  grid-column: 1 / -1;
+  align-self: end;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.drill-foot .chip {
+  margin: 0;
+}
+
+.trainer {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.trainer-board {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+}
+
+.trainer-square {
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.trainer-square:disabled {
+  opacity: 1;
+}
+
+.trainer-square.light,
+.trainer-square.light:hover:not(:disabled) {
+  background-color: var(--sq-light);
+}
+
+.trainer-square.dark,
+.trainer-square.dark:hover:not(:disabled) {
+  background-color: var(--sq-dark);
+}
+
+.trainer-square.right,
+.trainer-square.right:hover:not(:disabled) {
+  background-color: #f5f682;
+}
+
+.trainer-square.wrong,
+.trainer-square.wrong:hover:not(:disabled) {
+  background-color: #d9553f;
+}
+
+.trainer-side {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.trainer-target {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+/* ---------- statistics ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.tile {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background-color: var(--panel);
+}
+
+.tile dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tile dd {
+  margin: 2px 0 0;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.chart {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.chart-value {
+  font-size: 34px;
+}
+
+.chart-plot,
+.advantage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.chart-plot svg {
+  display: block;
+  width: 100%;
+  height: 170px;
+}
+
+.chart-grid,
+.advantage-middle {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-cross {
+  stroke: var(--muted);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  background-color: var(--green);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.chart-tip {
+  position: absolute;
+  top: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background-color: #1b1a18;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tallies,
+.history,
+.achievements {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tallies li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+
+.tally-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tally-numbers {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tally-bar {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 2px;
+  height: 8px;
+}
+
+.tally-bar span {
+  flex-basis: 0;
+  border-radius: 2px;
+}
+
+.tally-bar .win,
+.result.win {
+  background-color: #5c9438;
+}
+
+.tally-bar .draw,
+.result.draw {
+  background-color: #77746f;
+}
+
+.tally-bar .loss,
+.result.loss {
+  background-color: #c9473d;
+}
+
+.achievements {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.achievements li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.achievements li:not(.earned) .achievement-icon {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.achievements li:not(.earned) {
+  color: var(--muted);
+}
+
+.achievements .earned {
+  border-color: var(--green-shadow);
+  background-color: #2f3a25;
+}
+
+.achievement-icon {
+  flex: none;
+  width: 34px;
+  font-size: 26px;
+  line-height: 1;
+  text-align: center;
+}
+
+.achievement-text,
+.history-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.achievement-text span,
+.history-text span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.history li {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.result {
+  padding: 3px 0;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stats-clear {
+  align-self: flex-start;
+}
+
+/* ---------- the review of a game ---------- */
+
+.review-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.advantage svg {
+  display: block;
+  width: 100%;
+  height: 90px;
+  border-radius: 4px;
+  background-color: #403d39;
+  cursor: pointer;
+}
+
+.advantage-area {
+  fill: #e8e6e1;
+}
+
+.advantage-middle {
+  stroke: #8b8884;
+}
+
+.advantage-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.advantage-line.black {
+  stroke: #0b0a09;
+}
+
+.advantage-line.red {
+  stroke: #e2695f;
+}
+
+.advantage-line.blue {
+  stroke: #6d9be6;
+}
+
+.advantage-line.green {
+  stroke: #5fc274;
+}
+
+.advantage-line.yellow {
+  stroke: #e2b72e;
+}
+
+.advantage-now {
+  stroke: var(--green);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.review-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.review-table th,
+.review-table td {
+  padding: 4px 6px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-table th[scope='row'] {
+  color: var(--text-soft);
+  font-weight: 500;
+  text-align: left;
+}
+
+.review-table thead th {
+  font-weight: 700;
+}
+
+.review-table .color-chip {
+  display: inline-block;
+  vertical-align: -2px;
+}
+
+.review-accuracy td {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.review-mark {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background-color: var(--muted);
+}
+
+.review-book .review-mark {
+  background-color: #b58863;
+}
+
+.review-brilliant .review-mark {
+  background-color: #35d0ba;
+}
+
+.review-great .review-mark {
+  background-color: #6aa8ff;
+}
+
+.review-miss .review-mark {
+  background-color: #ff8a8a;
+}
+
+.review-phase th {
+  padding-left: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.review-keys {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.review-keys button {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.review-best .review-mark {
+  background-color: var(--green);
+}
+
+.review-good .review-mark {
+  background-color: #95b776;
+}
+
+.review-inaccuracy .review-mark {
+  background-color: var(--warning);
+}
+
+.review-mistake .review-mark {
+  background-color: #ff9143;
+}
+
+.review-blunder .review-mark {
+  background-color: var(--danger);
+}
+
+.eval-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 12px;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: #403d39;
+}
+
+.eval-bar.flipped {
+  justify-content: flex-start;
+}
+
+.eval-white {
+  display: block;
+  background-color: #e8e6e1;
+  transition: height 0.25s;
+}
+
+.opening-name {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* ---------- the characters of the bots ---------- */
+
+.level-face {
+  --files: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background-color: var(--sq-light);
+  container-type: inline-size;
+}
+
+.level-cards:has(.level-face) .level-card {
+  grid-template-columns: 1fr;
+  grid-template-areas: 'number' 'name' 'title' 'elo';
+  justify-items: center;
+  align-content: start;
+  row-gap: 1px;
+  text-align: center;
+}
+
+.level-card .level-face {
+  grid-area: number;
+  width: 44px;
+}
+
+.level-persona {
+  grid-area: name;
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+
+.level-cards:has(.level-face) .level-title {
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.avatar.persona {
+  padding: 2px;
+}
+
+.avatar.persona svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: revert-layer;
+}
+
+.player-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.player-title small {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* In the narrow bars of several opponents both lines end in an ellipsis: only a block can do that. */
+.player-row .player-title,
+.player-row .player-title small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clock-custom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ---------- blindfold ---------- */
+
+.app[data-blindfold='all'] .stage .board .square :is(.piece, .cargo) {
+  visibility: hidden;
+}
+
+/* The easier levels (roadmap 49): a counter for every piece, in the colour of its side or, harder, all
+   in one. */
+.app:is([data-blindfold='kinds'], [data-blindfold='sides']) .stage .board .square .piece {
+  --counter: #b9b2a6;
+  width: 70%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid rgb(0 0 0 / 0.6);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--counter), #fff 45%), var(--counter));
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.3);
+  clip-path: none;
+  color: transparent;
+  filter: none;
+}
+
+.app:is([data-blindfold='kinds'], [data-blindfold='sides']) .stage .board .square :is(.piece > *, .cargo),
+.app:is([data-blindfold='kinds'], [data-blindfold='sides']) .stage .board .square .piece::before {
+  visibility: hidden;
+}
+
+.app[data-blindfold='kinds'] .stage .board .square .piece.white {
+  --counter: #e4e1da;
+}
+
+.app[data-blindfold='kinds'] .stage .board .square .piece.black {
+  --counter: #35312e;
+}
+
+.app[data-blindfold='kinds'] .stage .board .square .piece.red,
+.app[data-blindfold='kinds'][data-naming='red'] .stage .board .square .piece.white {
+  --counter: #c9473d;
+}
+
+.app[data-blindfold='kinds'] .stage .board .square .piece.blue {
+  --counter: #3a6fc4;
+}
+
+.app[data-blindfold='kinds'] .stage .board .square .piece.green {
+  --counter: #3f9a52;
+}
+
+.app[data-blindfold='kinds'] .stage .board .square .piece.yellow {
+  --counter: #e2b72e;
+}
+
+/* ---------- the look of the pieces and of the hints (roadmap 49) ---------- */
+
+.board .square .piece {
+  scale: var(--piece-scale, 1);
+}
+
+[data-letters='light'] .piece.token {
+  font-weight: 400;
+}
+
+/* The brush letters have one weight only: a heavier one is drawn with an edge. */
+[data-letters='heavy'] .piece.token {
+  font-weight: 900;
+  -webkit-text-stroke: 0.045em currentColor;
+}
+
+.app {
+  --hint-colour: #9b4fe0;
+}
+
+.app[data-hint-colour='green'],
+.hint-colour[data-colour='green'] {
+  --hint-colour: #15781b;
+}
+
+.app[data-hint-colour='red'],
+.hint-colour[data-colour='red'] {
+  --hint-colour: #c22a2a;
+}
+
+.app[data-hint-colour='blue'],
+.hint-colour[data-colour='blue'] {
+  --hint-colour: #1f4fb0;
+}
+
+.app[data-hint-colour='orange'],
+.hint-colour[data-colour='orange'] {
+  --hint-colour: #e68f00;
+}
+
+.hint-colour[data-colour='purple'] {
+  --hint-colour: #9b4fe0;
+}
+
+.segmented .hint-colour::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background-color: var(--hint-colour);
+}
+
+/* ---------- more colours for the board ---------- */
+
+[data-board-theme='walnut'],
+.theme-choice[data-theme='walnut'] {
+  --sq-light: #e4c79a;
+  --sq-dark: #8a5a35;
+}
+
+[data-board-theme='sea'],
+.theme-choice[data-theme='sea'] {
+  --sq-light: #e3f0ee;
+  --sq-dark: #4f97a3;
+}
+
+[data-board-theme='coral'],
+.theme-choice[data-theme='coral'] {
+  --sq-light: #f9e3d3;
+  --sq-dark: #cf7a63;
+}
+
+[data-board-theme='night'],
+.theme-choice[data-theme='night'] {
+  --sq-light: #a9b1c4;
+  --sq-dark: #56607d;
+}
+
+[data-board-theme='paper'],
+.theme-choice[data-theme='paper'] {
+  --sq-light: #f7f5ee;
+  --sq-dark: #c9c4b4;
+}
+
+/* ---------- news ---------- */
+
+.end-news {
+  margin: 0;
+  color: #cfe6b5;
+  font-weight: 600;
+}
+
+.toast {
+  position: fixed;
+  z-index: 60;
+  bottom: 22px;
+  left: 50%;
+  margin: 0;
+  padding: 12px 18px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background-color: #2f3a25;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+  font-weight: 700;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* ---------- the boards the games come from ---------- */
+
+.point-lines {
+  display: none;
+}
+
+.app[data-native] .board.points,
+.app[data-native] .board.wood {
+  background-color: #e6c48a;
+  background-image: radial-gradient(circle at 50% 45%, #efd7a6, #dcb273 85%);
+}
+
+.app[data-native] .board.points .point-lines {
+  display: block;
+}
+
+/* The river of xiangqi is bare wood with its name written on it, as on a real board: no water. */
+.point-lines .river {
+  fill: rgba(91, 59, 24, 0.05);
+  stroke: none;
+}
+
+.point-lines .river-name {
+  fill: rgba(91, 59, 24, 0.62);
+  font-family: 'KaiTi', 'STKaiti', 'Noto Serif CJK SC', serif;
+  font-size: 5.2px;
+  letter-spacing: 1.6px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Tiles of a map keep their own look; the rest of the squares let the wood through. */
+.app[data-native] .board:is(.points, .wood) .square:not(.has-tile) {
+  background-color: transparent;
+}
+
+.app[data-native] .board.points .square:not(.has-tile) {
+  border-radius: 50%;
+}
+
+/* What is laid over a point is round as the point is. */
+.app[data-native] .board.points .square:not(.has-tile) :is(.capture-tint, .highlight) {
+  border-radius: 50%;
+}
+
+.app[data-native] .board.points .square.zone-palace:not(.goal-mine, .goal-theirs, :hover) {
+  box-shadow: none;
+}
+
+.app[data-native] .board.points :is(.river-line, .palace-lines) {
+  display: none;
+}
+
+.app[data-native] .board.wood .square:not(.goal-mine, .goal-theirs) {
+  box-shadow: inset 0 0 0 0.6px rgba(74, 48, 18, 0.75);
+}
+
+.app[data-native] .board:is(.points, .wood) .square:not(.fog, .has-tile) .coord {
+  color: rgba(74, 48, 18, 0.7);
+}
+
+/* ---------- talking in a room ---------- */
+
+.room-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.room-chat-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.room-chat-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.chat-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 170px;
+  min-height: 60px;
+  margin: 0;
+  padding: 8px 10px;
+  overflow-y: auto;
+  border-radius: 6px;
+  background-color: var(--panel-deep);
+  list-style: none;
+  font-size: 14px;
+}
+
+.chat-lines li {
+  overflow-wrap: anywhere;
+}
+
+.chat-name {
+  color: var(--text-soft);
+}
+
+.mine .chat-name {
+  color: var(--green-hover);
+}
+
+.chat-phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip-button {
+  padding: 4px 10px;
+  border-radius: 14px;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chat-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.speech {
+  position: relative;
+  max-width: 45%;
+  padding: 5px 11px;
+  overflow: hidden;
+  border-radius: 12px 12px 12px 3px;
+  background-color: #f4f3ef;
+  color: #26241f;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Those who watch a room (roadmap 39). */
+.room-watchers-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.watch-sides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.watch-from {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.watch-from.active {
+  outline: 2px solid var(--green);
+}
+
+.show-watchers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.chat-name.watcher {
+  color: var(--muted);
+}
+
+/* The player's rating elsewhere, to measure the bots by (roadmap 41). */
+.human-rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.human-rating label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.human-rating input {
+  width: 96px;
+}
+
+.human-copy {
+  align-self: flex-start;
+}
+
+.human-levels {
+  margin-bottom: 10px;
+}

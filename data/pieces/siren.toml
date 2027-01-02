@@ -5,7 +5,8 @@ symbol = "S"
 glyph = "Si"
 value = 480
 family = "arcane"
-icon = "shell"
+traits = ["fae", "mage"]
+icon = "mermaid"
 converts = true
 
 [[moves]]

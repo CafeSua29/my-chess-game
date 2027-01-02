@@ -1,0 +1,136 @@
+id = "mage"
+axis = "class"
+order = 5
+name = "Pháp sư"
+name_en = "Mages"
+description = "Giáo sĩ, phù thủy và kẻ biến hình."
+description_en = "Clerics, wizards and shapers."
+icon = "staff"
+
+[[tiers]]
+count = 2
+description = "Pháp sư không bị dịch chuyển tới ăn và bước thẳng được một ô theo bốn hướng (không ăn)."
+description_en = "Mages cannot be taken by a teleport and may step one square along files and ranks (without capturing)."
+
+[tiers.boon]
+warded = true
+value = 20
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 4
+description = "Pháp sư hiện ra được ở ô cách đúng hai ô theo đường chéo (không ăn)."
+description_en = "Mages may appear exactly two squares away along a diagonal (without capturing)."
+
+[tiers.boon]
+value = 30
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 6
+description = "Pháp sư giá tới 5 điểm đã ăn một quân thì quân nào nó ăn sau đó sang phe mình, đứng ở ô Pháp sư vừa rời."
+description_en = "Once a Mage worth up to 5 points has taken a piece, every piece it takes after that joins your side, on the square the Mage left."
+max_cost = 500
+
+[tiers.boon]
+value = 10
+
+[tiers.boon.after_capture]
+converts = true
+value = 150
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Pháp sư không bị dịch chuyển tới ăn và nhảy thẳng được đúng hai ô (không ăn)."
+description_en = "Mages cannot be taken by a teleport and may jump exactly two cells in a straight line (without capturing)."
+
+[hexagon.boon]
+warded = true
+value = 20
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[2, 0], [-2, 0], [0, 2], [0, -2], [2, -2], [-2, 2]]
+mode = "move"
+
+[[hexagon]]
+count = 4
+description = "Pháp sư hiện ra được ở ô cách đúng hai ô theo đường chéo qua góc (không ăn)."
+description_en = "Mages may appear exactly two steps away across the corners (without capturing)."
+
+[hexagon.boon]
+value = 25
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[2, 2], [-2, -2], [4, -2], [-4, 2], [2, -4], [-2, 4]]
+mode = "move"
+
+[[hexagon]]
+count = 6
+description = "Pháp sư giá tới 5 điểm đã ăn một quân thì quân nào nó ăn sau đó sang phe mình, đứng ở ô Pháp sư vừa rời."
+description_en = "Once a Mage worth up to 5 points has taken a piece, every piece it takes after that joins its side, on the cell the Mage left."
+max_cost = 500
+
+[hexagon.boon]
+value = 10
+
+[hexagon.boon.after_capture]
+converts = true
+value = 150
+
+# On the board of Cờ Tư Lệnh, whose troops take new ways to move and shoot, and no skills.
+[[commander]]
+count = 2
+description = "Pháp sư không bị dịch chuyển tới ăn và bước thẳng được một ô theo bốn hướng (không ăn)."
+description_en = "Mages cannot be taken by a teleport and may step one square along files and ranks (without capturing)."
+
+[commander.boon]
+warded = true
+value = 20
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[commander]]
+count = 4
+description = "Pháp sư hiện ra được ở ô cách đúng hai ô theo đường chéo (không ăn)."
+description_en = "Mages may appear exactly two squares away along a diagonal (without capturing)."
+
+[commander.boon]
+value = 30
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "rotate4"
+mode = "move"
+
+[[commander]]
+count = 6
+description = "Pháp sư giá tới 5 điểm ăn được quân cách đúng hai ô theo đường chéo, kể cả có quân chắn giữa."
+description_en = "Mages worth up to 5 points may take a piece exactly two squares away diagonally, over anything in between."
+max_cost = 500
+
+[commander.boon]
+value = 60
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[2, 2]]
+symmetry = "rotate4"
+mode = "capture"

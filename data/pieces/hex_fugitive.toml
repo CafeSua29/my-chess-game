@@ -5,6 +5,7 @@ name_en = "Hex Fugitive"
 symbol = "F"
 value = 300
 family = "hex_arcane"
+traits = ["beast", "assassin"]
 icon = "squirrel"
 withdraws = true
 

@@ -5,7 +5,8 @@ symbol = "U"
 value = 550
 cost = 690
 family = "fairy"
-icon = "horse"
+traits = ["fae", "rider"]
+icon = "centaur"
 
 [[moves]]
 kind = "leap"

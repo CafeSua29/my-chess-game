@@ -3,17 +3,19 @@
 //! was ever hidden and it is played on this computer (see `Match::analysis_open`).
 //! Roadmap 40: Fairy-Stockfish judges the variants it plays, which it does better than our search.
 //! Roadmap 47: Pikafish judges xiangqi where it is installed. Stockfish judges chess likewise.
+//! Roadmap 65: the turns that stand out (a sacrifice that works, the only move, a chance let go), and
+//! the part of the game each turn belongs to.
 
 use chess_brain::eval::{evaluate_for, standing};
 use chess_brain::search::{Limits, MATE_BOUND, weigh};
-use chess_core::{Color, GameState, Move, Outcome, PlayerView, Variant, revealed_view, view_for};
-use chess_fsf::{FSF_ID, Score, Session};
+use chess_core::{Color, GameState, KindId, Move, MoveEvent, Outcome, PlayerView, Variant, revealed_view, view_for};
+use chess_fsf::{FSF_ID, Line, Score, Session};
 use chess_pikafish::PIKAFISH_ID;
 use chess_stockfish::STOCKFISH_ID;
 
 use crate::engines::Engines;
 use crate::notation::describe;
-use crate::protocol::{SandboxView, Verdict, WrittenMove};
+use crate::protocol::{Phase, SandboxView, TurnMark, Verdict, WrittenMove};
 
 /// Positions the search visits for each judged position. A node limit, not a time limit: the same
 /// game always gets the same verdicts.
@@ -30,6 +32,21 @@ pub const STOCKFISH_NODES: u64 = 150_000;
 
 /// Scores are kept within ±this; a forced win scores it.
 pub const DECISIVE: i32 = 10_000;
+
+/// With this chance to win, in percent, a game is won whatever is played: no move there is brilliant.
+const WON: f64 = 90.0;
+/// A move that stands out leaves its player at least this chance.
+const HOLDS: f64 = 45.0;
+/// The only move: the next best one gives this much of the chance away.
+const ONLY_MOVE: f64 = 15.0;
+/// A chance let go: this much of what the other side's mistake offered.
+const MISSED: f64 = 10.0;
+/// What giving a piece up must cost, in centipawns, to be a sacrifice: more than a pawn.
+const SACRIFICE: i32 = 200;
+/// The endgame: what is left on the board is worth at most this much of the start, in percent.
+const ENDGAME_PERCENT: u32 = 40;
+/// The opening lasts this many turns of each player at most.
+const OPENING_ROUNDS: u32 = 10;
 
 /// Who judges the positions of one game.
 #[derive(Default)]
@@ -99,6 +116,42 @@ impl Analyst {
             Analyst::Stockfish(_) => STOCKFISH_ID,
             Analyst::Unsettled | Analyst::Search => "alphabeta",
         }
+    }
+
+    /// `uci`, a move of the engine, among the moves of `view`.
+    pub fn find_move(&self, variant: &Variant, view: &PlayerView, uci: &str) -> Option<Move> {
+        match self {
+            Analyst::Engine(session) => chess_fsf::find_move(session.variant(), variant, view, uci),
+            Analyst::Pikafish(_) => chess_pikafish::find_move(view, uci),
+            Analyst::Stockfish(_) => chess_stockfish::find_move(view, uci),
+            Analyst::Unsettled | Analyst::Search => None,
+        }
+    }
+
+    /// What the best move at `state` other than `best` is worth to the side to move, on the scale of
+    /// [`judge`]. `None` when there is no other move, or the engine does not tell.
+    pub fn runner_up(&mut self, variant: &Variant, state: &GameState, best: &Move) -> Option<i32> {
+        let mut others = state.legal_moves(variant);
+        others.retain(|mv| mv != best);
+        if others.is_empty() {
+            return None;
+        }
+        let view = everything(variant, state);
+        let lines: Result<Vec<Line>, String> = match self {
+            Analyst::Engine(session) => session.lines(variant, &view, FSF_NODES, 2),
+            Analyst::Pikafish(session) => session.judge(&view, PIKAFISH_NODES, 2),
+            Analyst::Stockfish(session) => session.judge(&view, STOCKFISH_NODES, 2),
+            Analyst::Unsettled | Analyst::Search => {
+                let state = &state.at_its_table(variant);
+                let result = weigh(variant, state, &others, Limits::nodes(ANALYSIS_NODES));
+                return Some(told(variant, state, result.score));
+            }
+        };
+        let lines = lines.map_err(|error| eprintln!("analysis: {error}")).ok()?;
+        lines
+            .iter()
+            .find(|line| self.find_move(variant, &view, &line.moves[0]).as_ref() != Some(best))
+            .map(|line| centipawns(line.score))
     }
 
     /// [`judge`], by the engine when it is the one. `Err` when it failed: our search does the rest, and
@@ -234,6 +287,111 @@ pub fn verdict(before: i32, after: i32, best_played: bool) -> Verdict {
     }
 }
 
+/// The chance to win that a score stands for, in percent.
+pub fn chance(score: i32) -> f64 {
+    100.0 / (1.0 + (-0.004 * f64::from(score)).exp())
+}
+
+/// What stands out about `best`, the best move at `state`, in a game of two. `before` and `after` are
+/// the scores around it for who played it; an `obvious` move is none to find (it takes the piece that
+/// has just moved).
+pub fn mark_of_best(
+    analyst: &mut Analyst,
+    (variant, state): (&Variant, &GameState),
+    best: &Move,
+    (before, after): (i32, i32),
+    obvious: bool,
+) -> Option<TurnMark> {
+    if chance(after) < HOLDS {
+        return None;
+    }
+    let sacrifice = sacrifices(variant, state, best);
+    if obvious && !sacrifice {
+        return None;
+    }
+    let others = chance(analyst.runner_up(variant, state, best)?);
+    if sacrifice && others < WON {
+        return Some(TurnMark::Brilliant);
+    }
+    (chance(before) - others >= ONLY_MOVE).then_some(TurnMark::Great)
+}
+
+/// Whether a turn that took its player from `before` to `after` let a chance go: the other side had
+/// just gone wrong, and the player stood at `earlier` before that. Ending below it is an error of
+/// the player's own.
+pub fn lets_go(earlier: i32, before: i32, after: i32) -> bool {
+    chance(before) - chance(after) >= MISSED && after >= earlier
+}
+
+/// Whether `mv` at `state` gives up the piece that moves: it can be taken where it lands, and that
+/// costs more than a pawn once what it took itself and what takes it back are counted.
+pub fn sacrifices(variant: &Variant, state: &GameState, mv: &Move) -> bool {
+    let mut after = state.clone();
+    let Ok(event) = after.apply(variant, mv) else {
+        return false;
+    };
+    let Some(given) = after.board.get(event.landed).filter(|piece| piece.color == event.color) else {
+        return false;
+    };
+    if after.outcome.is_some() || variant.kind(given.kind).royal {
+        return false;
+    }
+    let lost = worth(variant, given.kind) - event.captured.map_or(0, |piece| worth(variant, piece.kind));
+    lost >= SACRIFICE
+        && captures(variant, &after).any(|(taker, then)| {
+            if taker.captured_on != Some(event.landed) {
+                return false;
+            }
+            let mut back = 0;
+            for (answer, _) in captures(variant, &then) {
+                // Taking it costs the other side the game: nothing was offered.
+                if answer.captured.is_some_and(|piece| variant.kind(piece.kind).royal) {
+                    return false;
+                }
+                if answer.captured_on == Some(event.landed) {
+                    back = worth(variant, taker.piece);
+                }
+            }
+            lost - back >= SACRIFICE
+        })
+}
+
+/// Every move of the side to move at `state` that takes a piece, with the position after it.
+fn captures<'a>(variant: &'a Variant, state: &'a GameState) -> impl Iterator<Item = (MoveEvent, GameState)> + 'a {
+    state.legal_moves(variant).into_iter().filter_map(move |mv| {
+        let mut after = state.clone();
+        let event = after.apply(variant, &mv).ok()?;
+        event.captured.is_some().then_some((event, after))
+    })
+}
+
+fn worth(variant: &Variant, kind: KindId) -> i32 {
+    i32::try_from(variant.kind(kind).value).unwrap_or(i32::MAX)
+}
+
+/// What the pieces on the board are worth together, the royal ones left out.
+pub fn material(variant: &Variant, state: &GameState) -> u32 {
+    state
+        .board
+        .pieces()
+        .map(|(_, piece)| variant.kind(piece.kind))
+        .filter(|kind| !kind.royal)
+        .map(|kind| kind.value)
+        .sum()
+}
+
+/// The part of the game of a turn of round `round` (1 for the first turn of each player), played with
+/// `material` on the board out of what stood there `at_start`.
+pub fn phase(round: u32, material: u32, at_start: u32) -> Phase {
+    if u64::from(material) * 100 <= u64::from(at_start) * u64::from(ENDGAME_PERCENT) {
+        Phase::Endgame
+    } else if round <= OPENING_ROUNDS {
+        Phase::Opening
+    } else {
+        Phase::Middlegame
+    }
+}
+
 /// `mv` at `state` as the move list writes it (as it really happened). `None` for what is not written
 /// down.
 pub fn written(variant: &Variant, state: &GameState, mv: &Move) -> Option<WrittenMove> {
@@ -353,5 +511,57 @@ mod tests {
         assert_eq!(verdict(100, -150, false), Verdict::Mistake);
         assert_eq!(verdict(100, -400, false), Verdict::Blunder);
         assert_eq!(score_for(30, Color::White, Color::Black), -30);
+    }
+
+    fn sacrificed(variant: &str, fen: &str, mv: &str) -> bool {
+        let catalog = chess_data::Catalog::load_default(None).unwrap();
+        let variant = catalog.variant(variant).unwrap();
+        let state = GameState::from_fen(variant, fen).unwrap();
+        sacrifices(variant, &state, &Move::parse(mv).unwrap())
+    }
+
+    #[test]
+    fn a_sacrifice_costs_more_than_a_pawn() {
+        // The queen goes where the rook takes it, and the knight only takes a rook back.
+        assert!(sacrificed(
+            "standard",
+            "r4r1k/p5pp/7N/8/2Q5/8/1q4PP/7K w - - 0 1",
+            "c4g8"
+        ));
+        // A bishop for a pawn, taken by the king.
+        assert!(sacrificed("standard", "5rk1/5ppp/8/8/8/3B4/8/6K1 w - - 0 1", "d3h7"));
+        // A knight for a pawn, though a pawn takes back.
+        assert!(sacrificed("standard", "6k1/8/4p3/8/4P3/2N5/8/6K1 w - - 0 1", "c3d5"));
+        // Nothing takes it there.
+        assert!(!sacrificed("standard", "6k1/8/4p3/8/4P3/2N5/8/6K1 w - - 0 1", "c3b5"));
+        // A knight for a knight is a trade, and so is a rook that takes a defended rook.
+        assert!(!sacrificed("standard", "6k1/8/2n5/8/8/5N2/4N3/6K1 w - - 0 1", "f3d4"));
+        assert!(!sacrificed("standard", "3r2k1/3r4/8/8/8/8/3R4/3R2K1 w - - 0 1", "d2d7"));
+        // A pawn is not enough.
+        assert!(!sacrificed("standard", "6k1/8/3p4/8/4P3/8/8/6K1 w - - 0 1", "e4e5"));
+    }
+
+    #[test]
+    fn a_piece_that_costs_the_king_to_take_is_not_given_up() {
+        // Where the king may be taken, the pawn may take the knight: without the rook behind it.
+        assert!(sacrificed("open", "4k3/4p3/8/8/4N3/8/8/5K2 w - - 0 1", "e4d6"));
+        assert!(!sacrificed("open", "4k3/4p3/8/8/4N3/8/8/4RK2 w - - 0 1", "e4d6"));
+    }
+
+    #[test]
+    fn a_chance_let_go_is_not_an_error_of_ones_own() {
+        assert!(lets_go(20, 600, 80), "the gift was given back, no more");
+        assert!(!lets_go(20, 600, -300), "worse off than before the gift: an error");
+        assert!(!lets_go(20, 600, 560), "most of it was kept");
+    }
+
+    #[test]
+    fn the_phase_goes_by_the_turn_and_by_what_is_left() {
+        assert_eq!(phase(1, 7_800, 7_800), Phase::Opening);
+        assert_eq!(phase(10, 7_000, 7_800), Phase::Opening);
+        assert_eq!(phase(11, 7_000, 7_800), Phase::Middlegame);
+        assert_eq!(phase(40, 3_200, 7_800), Phase::Middlegame);
+        assert_eq!(phase(40, 3_120, 7_800), Phase::Endgame);
+        assert_eq!(phase(6, 2_000, 7_800), Phase::Endgame, "an early one, after a massacre");
     }
 }

@@ -5,6 +5,7 @@ symbol = "L"
 glyph = "Pi"
 value = 350
 family = "rogue"
+traits = ["human", "guardian"]
 icon = "pilgrim"
 
 [[moves]]

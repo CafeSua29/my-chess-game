@@ -124,7 +124,8 @@ export class Friends {
   /** The room is closed or full: nobody has to answer any more. */
   uninvite(): void {
     if (this.sent.size === 0) return;
-    for (const [m, { to, invited }] of this.sent) if (invited.step === 'sent' || invited.step === 'shown') this.hooks.send(to, { t: 'uninvite', m });
+    for (const [m, { to, invited }] of this.sent)
+      if (invited.step === 'sent' || invited.step === 'shown') this.hooks.send(to, { t: 'uninvite', m });
     this.sent.clear();
     this.keepTime();
     this.hooks.changed();
@@ -215,7 +216,10 @@ export class Friends {
       return;
     }
     for (const [id, held] of this.received) if (held.invite.from.player === sender.player) this.received.delete(id);
-    this.received.set(m, { from, invite: { id: m, from: sender, code, variant: note.variant, until: this.now() + INVITE_MS } });
+    this.received.set(m, {
+      from,
+      invite: { id: m, from: sender, code, variant: note.variant, until: this.now() + INVITE_MS },
+    });
     answer('heard');
     this.keepTime();
     this.hooks.changed();
@@ -237,7 +241,8 @@ export class Friends {
       if (invited.step !== 'sent') return;
       sent.until = this.now() + INVITE_MS;
       this.step(sent, 'shown');
-    } else if (invited.step === 'sent' || invited.step === 'shown') this.step(sent, how === 'silent' ? 'away' : (how as InviteStep));
+    } else if (invited.step === 'sent' || invited.step === 'shown')
+      this.step(sent, how === 'silent' ? 'away' : (how as InviteStep));
   }
 
   // ---------- inside ----------

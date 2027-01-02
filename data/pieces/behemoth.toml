@@ -6,6 +6,7 @@ symbol = "B"
 glyph = "Be"
 value = 550
 family = "legion"
+traits = ["giant", "warrior"]
 icon = "bull"
 pushes = true
 

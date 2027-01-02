@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { app } from 'electron';
-import type { HostPaths } from './host';
+import type { HostPaths } from './host-process';
 
 const EXE_SUFFIX = process.platform === 'win32' ? '.exe' : '';
 const HOST_NAME = `chess-host${EXE_SUFFIX}`;
@@ -60,7 +60,9 @@ export function cleanDevHostCopies(): void {
  */
 function copyForDev(source: string): string {
   if (!fs.existsSync(source)) {
-    throw new Error(`chess-host was not found at ${source}. Build it with "npm run build:engine" (or start with "npm run dev").`);
+    throw new Error(
+      `chess-host was not found at ${source}. Build it with "npm run build:engine" (or start with "npm run dev").`,
+    );
   }
   const dir = devCopyDir();
   fs.mkdirSync(dir, { recursive: true });
@@ -73,13 +75,17 @@ function copyForDev(source: string): string {
 
 /** Saved games live in the profile folder; tests point them elsewhere. */
 function savesDir(): string {
-  return process.env.FOG_CHESS_SAVES_DIR ? path.resolve(process.env.FOG_CHESS_SAVES_DIR) : path.join(app.getPath('userData'), 'saves');
+  return process.env.FOG_CHESS_SAVES_DIR
+    ? path.resolve(process.env.FOG_CHESS_SAVES_DIR)
+    : path.join(app.getPath('userData'), 'saves');
 }
 
 /** The folder the app puts Pikafish in when the player downloads it (roadmap 47); tests point it
  * elsewhere. */
 export function pikafishFolder(): string {
-  return process.env.FOG_CHESS_PIKAFISH_DIR ? path.resolve(process.env.FOG_CHESS_PIKAFISH_DIR) : path.join(app.getPath('userData'), 'engines', 'pikafish');
+  return process.env.FOG_CHESS_PIKAFISH_DIR
+    ? path.resolve(process.env.FOG_CHESS_PIKAFISH_DIR)
+    : path.join(app.getPath('userData'), 'engines', 'pikafish');
 }
 
 /** Where the engine `folder` is when it came with the app: in the package, or in dev in the
@@ -105,7 +111,9 @@ export function otherPikafish(): string[] {
 
 /** The folder the app puts Stockfish in when the player downloads it; tests point it elsewhere. */
 export function stockfishFolder(): string {
-  return process.env.FOG_CHESS_STOCKFISH_DIR ? path.resolve(process.env.FOG_CHESS_STOCKFISH_DIR) : path.join(app.getPath('userData'), 'engines', 'stockfish');
+  return process.env.FOG_CHESS_STOCKFISH_DIR
+    ? path.resolve(process.env.FOG_CHESS_STOCKFISH_DIR)
+    : path.join(app.getPath('userData'), 'engines', 'stockfish');
 }
 
 /** The copy of Stockfish that came in the package (since 27/12/2026 the package has one). */

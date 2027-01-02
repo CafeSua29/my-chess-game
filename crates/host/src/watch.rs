@@ -130,7 +130,7 @@ impl Host {
         Ok(Response::Joined {
             token: watcher.token.clone(),
             room: Box::new(room.view_of_watcher(watcher)),
-            info: room.variant.info(),
+            info: crate::notation::info(&room.variant),
             game: room.watched(watcher, now).ok(),
         })
     }

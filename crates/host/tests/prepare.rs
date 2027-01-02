@@ -511,7 +511,7 @@ fn a_saved_army_is_the_one_that_was_played() {
     };
     let text = std::fs::read_to_string(dir.join(&save.file)).unwrap();
     assert!(
-        text.contains("\"prepared\"") && text.contains("\"version\": 14"),
+        text.contains("\"prepared\"") && text.contains("\"version\": 15"),
         "{text}"
     );
     let mut other = Host::new(catalog()).with_saves(dir);

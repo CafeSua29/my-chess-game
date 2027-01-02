@@ -4,6 +4,7 @@ name = "Hawk"
 symbol = "H"
 value = 600
 family = "fairy"
+traits = ["avian", "ranger"]
 icon = "bird"
 
 [[moves]]

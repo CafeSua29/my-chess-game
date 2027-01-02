@@ -6,6 +6,7 @@ symbol = "K"
 glyph = "Pk"
 value = 200
 family = "legion"
+traits = ["human", "soldier"]
 icon = "spear"
 approaches = true
 

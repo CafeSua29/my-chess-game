@@ -6,6 +6,7 @@ symbol = "V"
 glyph = "Vg"
 value = 650
 family = "legion"
+traits = ["human", "warrior"]
 icon = "helmet_plume"
 approaches = true
 withdraws = true

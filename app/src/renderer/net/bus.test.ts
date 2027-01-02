@@ -21,8 +21,10 @@ function line() {
   const messages: NetMessage[] = [];
   const bus = new Bus((message) => messages.push(message));
   open.bus.push(bus);
-  const texts = (): string[] => messages.flatMap((message) => (message.type === 'bus-message' ? [`${message.topic} ${message.text}`] : []));
-  const brokers = (): number => messages.reduce((last, message) => (message.type === 'bus-state' ? message.brokers : last), 0);
+  const texts = (): string[] =>
+    messages.flatMap((message) => (message.type === 'bus-message' ? [`${message.topic} ${message.text}`] : []));
+  const brokers = (): number =>
+    messages.reduce((last, message) => (message.type === 'bus-state' ? message.brokers : last), 0);
   return { bus, texts, brokers };
 }
 

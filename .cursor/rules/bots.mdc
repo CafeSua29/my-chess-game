@@ -1,0 +1,7 @@
+---
+description: "Quy tắc khi sửa và đo bot"
+globs: crates/brain/**,crates/cli/**,docs/rules/bots*.md
+alwaysApply: false
+---
+
+Trước khi sửa các file này, đọc `.claude/rules/bots.md` và làm theo: đó là quy tắc và bẫy của vùng code này.

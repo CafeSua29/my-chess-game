@@ -23,20 +23,36 @@ async function twoAtTheBoard(): Promise<{ world: World; ann: App; bob: App }> {
 }
 
 /** What `app` was asked for, as its page shows it. */
-const asked = (app: App): string[] => app.service.state().offers.map((offer) => `${offer.from.name} ${offer.ladder} ${offer.tempo}`);
+const asked = (app: App): string[] =>
+  app.service.state().offers.map((offer) => `${offer.from.name} ${offer.ladder} ${offer.tempo}`);
 
 describe('a challenge', () => {
   it('that is accepted becomes a rated game like any other', async () => {
     const { world, ann, bob } = await twoAtTheBoard();
     await ann.challenge(bob, 'fog', '5+3');
-    expect(ann.service.state().duel).toMatchObject({ mine: true, step: 'sent', with: { name: 'Bình' }, ladder: 'fog', tempo: '5+3' });
+    expect(ann.service.state().duel).toMatchObject({
+      mine: true,
+      step: 'sent',
+      with: { name: 'Bình' },
+      ladder: 'fog',
+      tempo: '5+3',
+    });
     await until(() => ann.service.state().duel?.step === 'shown');
-    expect(bob.service.state().offers).toMatchObject([{ from: { player: ann.key, name: 'An' }, rating: 1200, rd: 350, ladder: 'fog', tempo: '5+3' }]);
+    expect(bob.service.state().offers).toMatchObject([
+      { from: { player: ann.key, name: 'An' }, rating: 1200, rd: 350, ladder: 'fog', tempo: '5+3' },
+    ]);
     await bob.answer(true);
     expect(asked(bob)).toEqual([]);
     await until(() => ann.playing && bob.playing);
     // Who accepted opens the room.
-    expect(bob.match).toMatchObject({ role: 'host', ladder: 'fog', variant: 'fog', tempo: '5+3', opponent: { name: 'An' }, hidden: true });
+    expect(bob.match).toMatchObject({
+      role: 'host',
+      ladder: 'fog',
+      variant: 'fog',
+      tempo: '5+3',
+      opponent: { name: 'An' },
+      hidden: true,
+    });
     expect(ann.match).toMatchObject({ role: 'guest', id: bob.match!.id, opponent: { name: 'Bình' } });
     expect(ann.match!.side).not.toBe(bob.match!.side);
     expect(ann.hidden).toBe(true);
@@ -49,14 +65,15 @@ describe('a challenge', () => {
 
     // Nobody else could read who asked whom for what, nor the way into the room.
     const code = [...world.rooms.keys()][0];
-    for (const { topic, text } of world.traffic) {
-      if (topic.includes('/card/')) continue;
-      for (const secret of [code, 'An', 'Bình', '5+3']) expect(text.includes(`"${secret}`)).toBe(false);
-    }
+    expect(world.overheard([code, 'An', 'Bình', '5+3'])).toEqual([]);
   });
 
   it('connects directly only when both do not mind', async () => {
-    for (const [mine, theirs, hidden] of [[true, true, false], [true, false, true], [false, true, true]]) {
+    for (const [mine, theirs, hidden] of [
+      [true, true, false],
+      [true, false, true],
+      [false, true, true],
+    ]) {
       const { ann, bob } = await twoAtTheBoard();
       await ann.challenge(bob, 'standard', '10+5', mine);
       await bob.answer(true, theirs);
@@ -154,7 +171,8 @@ describe('a challenge', () => {
     expect([ann.ends, bob.ends]).toEqual([['failed'], ['failed']]);
     // The window of either is told to leave the room, and nobody goes on searching.
     expect([ann.unmatched, bob.unmatched]).toEqual([1, 1]);
-    for (const app of [ann, bob]) expect(app.service.state()).toMatchObject({ duel: null, search: null, playing: false });
+    for (const app of [ann, bob])
+      expect(app.service.state()).toMatchObject({ duel: null, search: null, playing: false });
     expect([ann.rating(), bob.rating()]).toEqual([1200, 1200]);
   });
 
@@ -222,7 +240,16 @@ describe('who can be challenged', () => {
     await bob.service.command({ type: 'reach', reach: 'off' });
     await pass(30 * SECOND);
     expect(canBob()).toBe(false);
-    expect(await ann.service.command({ type: 'challenge', player: bob.key, name: 'Bình', ladder: 'fog', tempo: '5+3', direct: false })).toEqual({
+    expect(
+      await ann.service.command({
+        type: 'challenge',
+        player: bob.key,
+        name: 'Bình',
+        ladder: 'fog',
+        tempo: '5+3',
+        direct: false,
+      }),
+    ).toEqual({
       ok: false,
       message: 'the player is not there',
     });
@@ -243,7 +270,16 @@ describe('who can be challenged', () => {
     expect(cat.ends).toEqual(['busy']);
     await pass(30 * SECOND);
     expect(cat.service.state().here).toEqual([]);
-    expect(await bob.service.command({ type: 'challenge', player: cat.key, name: 'Chi', ladder: 'fog', tempo: '5+3', direct: false })).toEqual({
+    expect(
+      await bob.service.command({
+        type: 'challenge',
+        player: cat.key,
+        name: 'Chi',
+        ladder: 'fog',
+        tempo: '5+3',
+        direct: false,
+      }),
+    ).toEqual({
       ok: false,
       message: 'a rated game is going on',
     });
@@ -288,13 +324,22 @@ describe('strangers', () => {
   it('can neither pretend that somebody is there nor bring them back', async () => {
     const { world, ann, bob } = await twoAtTheBoard();
     await until(() => ann.service.state().here.includes(bob.key));
-    const said = world.traffic.filter(({ topic, text }) => topic === HERE && text.includes(bob.key)).map(({ text }) => text);
+    const said = world.traffic
+      .filter(({ topic, text }) => topic === HERE && text.includes(bob.key))
+      .map(({ text }) => text);
     await bob.watch(null);
     await pass(SECOND);
     expect(ann.service.state().here).toEqual([]);
     // What Bob said before, once more; the same with another date; and nonsense.
     const last = JSON.parse(said.at(-1)!) as Record<string, unknown>;
-    for (const text of [...said, JSON.stringify({ ...last, at: Date.now() + 1000 }), '{"t":"here"}', 'x', '[]', `{"t":"here","player":"${bob.key}"}`]) {
+    for (const text of [
+      ...said,
+      JSON.stringify({ ...last, at: Date.now() + 1000 }),
+      '{"t":"here"}',
+      'x',
+      '[]',
+      `{"t":"here","player":"${bob.key}"}`,
+    ]) {
       world.publish(HERE, text, false);
     }
     await pass(3 * SECOND);
@@ -305,11 +350,23 @@ describe('strangers', () => {
     const { world, ann, bob } = await twoAtTheBoard();
     const eve = await new App(world, 'Eve').create();
     await until(() => ann.service.state().here.includes(bob.key));
-    const door = (JSON.parse(world.traffic.findLast(({ topic, text }) => topic === HERE && text.includes(bob.key))!.text) as { k: string }).k;
+    const door = (
+      JSON.parse(world.traffic.findLast(({ topic, text }) => topic === HERE && text.includes(bob.key))!.text) as {
+        k: string;
+      }
+    ).k;
     const [annBook, eveBook] = [ann.service.book, eve.service.book];
     const knock = (change: (dare: Record<string, unknown>, k: string) => void): void => {
       const meeting = newMeeting();
-      const seek = { t: 'seek', k: meeting.publicKey, player: eve.key, protocol: 34, wants: ['standard:10+5'], ratings: { standard: 1200 }, direct: false };
+      const seek = {
+        t: 'seek',
+        k: meeting.publicKey,
+        player: eve.key,
+        protocol: 34,
+        wants: ['standard:10+5'],
+        ratings: { standard: 1200 },
+        direct: false,
+      };
       const dare: Record<string, unknown> = {
         t: 'dare',
         m: 'ab'.repeat(16),
@@ -319,7 +376,11 @@ describe('strangers', () => {
         card: eveBook.card('standard'),
       };
       change(dare, meeting.publicKey);
-      world.publish(`fogchess/ladder/v1/to/${door}`, JSON.stringify({ f: meeting.publicKey, b: sealFor(meeting, door, dare) }), false);
+      world.publish(
+        `fogchess/ladder/v1/to/${door}`,
+        JSON.stringify({ f: meeting.publicKey, b: sealFor(meeting, door, dare) }),
+        false,
+      );
     };
     const resigned = (seek: object): { seek: object; sig: string } => ({ seek, sig: sign(eveBook.me!, 'seek', seek) });
     knock((dare) => Object.assign(dare, { card: annBook.card('standard') }));
@@ -331,7 +392,8 @@ describe('strangers', () => {
     knock((dare) => Object.assign(dare, { want: 'fog:10+5' }));
     knock((dare) => Object.assign(dare, { want: 'nothing', m: 'x' }));
     knock((dare) => Object.assign(dare, { sig: 5 }));
-    for (const text of ['x', '{}', '{"f":1,"b":2}', JSON.stringify({ f: door, b: 'AAAA' })]) world.publish(`fogchess/ladder/v1/to/${door}`, text, false);
+    for (const text of ['x', '{}', '{"f":1,"b":2}', JSON.stringify({ f: door, b: 'AAAA' })])
+      world.publish(`fogchess/ladder/v1/to/${door}`, text, false);
     await pass(2 * SECOND);
     expect(asked(bob)).toEqual([]);
     // The same without a change is one.
@@ -339,7 +401,8 @@ describe('strangers', () => {
     await pass(2 * SECOND);
     expect(asked(bob)).toEqual(['Eve standard 10+5']);
     // Checking takes time: a flood is cut off, and those who are honest come through later.
-    for (let index = 0; index < 200; index += 1) knock((dare) => Object.assign(dare, { m: index.toString(16).padStart(32, '0'), card: annBook.card('standard') }));
+    for (let index = 0; index < 200; index += 1)
+      knock((dare) => Object.assign(dare, { m: index.toString(16).padStart(32, '0'), card: annBook.card('standard') }));
     await pass(2 * SECOND);
     await pass(10 * SECOND);
     await ann.challenge(bob);

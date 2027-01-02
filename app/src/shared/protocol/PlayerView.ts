@@ -114,6 +114,11 @@ checks: Array<number>,
  */
 hand: Array<HandPiece>, 
 /**
+ * The ids of the items you carry (roadmap 51), in the order you got them; `Variant::items` says
+ * what each does. Nobody is told what the opponent carries, not even once the game is over.
+ */
+items?: Array<string>, 
+/**
  * Under `[drops]`: the pieces the opponent may drop. Absent while something may be hidden
  * from you (fog, ambush, cover): what they dropped out of your sight would show in it.
  */

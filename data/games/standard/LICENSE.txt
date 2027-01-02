@@ -1,0 +1,15 @@
+The games in this folder (NN.pgn) are records of chess games between players rated 2500 or more,
+played in tournaments from 2019 to 2026.
+
+They were made by scripts/games-library.mjs from the broadcast database of Lichess
+(https://database.lichess.org/#broadcasts), the games of the tournaments that lichess.org has broadcast.
+Lichess releases that database under the Creative Commons CC0 1.0 Universal dedication
+(https://creativecommons.org/publicdomain/zero/1.0/): it is in the public domain and may be copied,
+changed and given on without asking, and without naming the source. The source is named here and in
+the app all the same.
+
+What was changed: only games whose two players are both rated 2500 to 2999 were taken; games of
+engines, of online accounts without a name, bullet games, games of fewer than 20 moves and games found
+twice were left out; each player is written in one spelling; comments, clock times and side lines were
+taken away; moves that only tell the result on an electronic board (the kings set in the middle) were
+cut from the end.

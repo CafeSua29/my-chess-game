@@ -6,6 +6,7 @@ symbol = "I"
 glyph = "Mi"
 value = 300
 family = "rogue"
+traits = ["fae", "assassin"]
 icon = "mask"
 copies = "last_enemy_mover"
 

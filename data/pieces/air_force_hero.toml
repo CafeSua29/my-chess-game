@@ -6,6 +6,7 @@ name_en = "Heroic Air Force"
 symbol = "P"
 value = 500
 family = "commander"
+traits = ["construct", "rider"]
 icon = "air_force_hero"
 # "flying": over the rocks and the water of other games' maps too (roadmap 30).
 tags = ["aircraft", "flying"]

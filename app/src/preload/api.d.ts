@@ -2,7 +2,8 @@ import type { EngineCommand, EngineStatus } from '../shared/engine';
 import type { PageRect } from '../shared/ipc';
 import type { LadderCommand, LadderReply } from '../shared/ladder';
 import type { AppEvent, NetCommand, NetMessage, OnlineCommand, OnlineReply } from '../shared/online';
-import type { Request, Response } from '../shared/protocol';
+import type { Request, Response } from '../shared/protocol/index';
+import type { WindowCommand, WindowState } from '../shared/window';
 
 /** What the preload script exposes to the game window as `window.chess`. */
 export interface ChessApi {
@@ -18,6 +19,10 @@ export interface ChessApi {
   engine(command: EngineCommand): Promise<EngineStatus>;
   /** A picture of a part of the window as PNG bytes; null when it did not work. */
   takeImage(rect: PageRect): Promise<Uint8Array | null>;
+  /** Its own window: the mode, the zoom, closing it (roadmap 53); null when main refused. */
+  window(command: WindowCommand): Promise<WindowState | null>;
+  /** Hands a file to the system, where the page itself cannot save one (on phones). */
+  saveFile?(name: string, file: Blob): Promise<void>;
   /** Listens to events from main; returns the function that stops listening. */
   onEvent(listener: (event: AppEvent) => void): () => void;
 }

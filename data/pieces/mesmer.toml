@@ -6,6 +6,7 @@ symbol = "M"
 glyph = "Me"
 value = 500
 family = "arcane"
+traits = ["fae", "mage"]
 icon = "blink"
 stealth = true
 paralyzes = true

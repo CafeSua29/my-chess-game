@@ -5,6 +5,7 @@ symbol = "P"
 glyph = "Bq"
 value = 90
 family = "historic"
+traits = ["human", "soldier"]
 icon = "helmet"
 promotes_to = ["ferz"]
 

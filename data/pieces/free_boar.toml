@@ -5,6 +5,7 @@ symbol = "F"
 glyph = "猪"
 value = 600
 family = "shogi"
+traits = ["beast", "warrior"]
 
 [[moves]]
 kind = "slide"

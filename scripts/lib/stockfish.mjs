@@ -11,7 +11,9 @@ import { fetchVerified, intact } from './download.mjs';
 import { isWindows, repoRoot, toolEnv } from './proc.mjs';
 
 /** The release, shared with the app. */
-export const release = JSON.parse(fs.readFileSync(path.join(repoRoot, 'app', 'src', 'shared', 'stockfish.json'), 'utf8'));
+export const release = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, 'app', 'src', 'shared', 'stockfish.json'), 'utf8'),
+);
 
 /** The archive of the release for this computer; undefined where there is no official build we know. */
 export const build = release.builds[`${process.platform}-${process.arch}`];
@@ -31,22 +33,35 @@ export function hasStockfish() {
 
 /** Runs chess-host to take the engine of `target` out of `archive` into `into`. */
 function unpackFor(flag, archive, into, target) {
-  const args = ['run', '--release', '--quiet', '-p', 'chess-host', '--', flag, archive, '--into', into, '--for', target];
+  const args = [
+    'run',
+    '--release',
+    '--quiet',
+    '-p',
+    'chess-host',
+    '--',
+    flag,
+    archive,
+    '--into',
+    into,
+    '--for',
+    target,
+  ];
   const res = spawnSync('cargo', args, { cwd: repoRoot, env: toolEnv(), stdio: 'inherit', windowsHide: true });
   if (res.error) throw new Error(`could not run cargo: ${res.error.message}`);
   if (res.status !== 0) throw new Error(`${archive} could not be unpacked`);
 }
 
-/** The files of Stockfish in a package of `target` ("win32" or "linux"). */
+/** The files of Stockfish in a package of `target` ("win32", "linux", "darwin" or "android"). */
 export function stockfishFiles(target) {
   return [`stockfish${target === 'win32' ? '.exe' : ''}`, 'Copying.txt', 'AUTHORS', 'SOURCE.txt'];
 }
 
-/** Puts Stockfish for a package of `target` into the empty folder `into`: program and licence. The
- * archive of that system is downloaded once into target/downloads/ and checked each time. */
-export async function stageStockfish(target, into) {
-  const wanted = release.builds[`${target}-x64`];
-  if (!wanted) throw new Error(`there is no official build of ${release.name} for ${target} that the app knows`);
+/** Puts Stockfish for a package of `target` on `arch` into the empty folder `into`: program and licence.
+ * The archive of that system is downloaded once into target/downloads/ and checked each time. */
+export async function stageStockfish(target, arch, into) {
+  const wanted = release.builds[`${target}-${arch}`];
+  if (!wanted) throw new Error(`there is no official build of ${release.name} for ${target}-${arch} the app knows`);
   const archive = path.join(repoRoot, 'target', 'downloads', path.basename(new URL(wanted.url).pathname));
   if (!intact(archive, wanted.sha256)) {
     console.log(`> download ${release.name} for ${target} (${Math.round(wanted.size / 1e6)} MB)`);
@@ -66,7 +81,10 @@ function sha256(bytes) {
 
 /** Puts Stockfish in place, from `archive` when it was downloaded before. Throws when that fails. */
 export async function installStockfish(archive) {
-  if (!build) throw new Error(`there is no official build of ${release.name} for ${process.platform}/${process.arch} that the app knows`);
+  if (!build)
+    throw new Error(
+      `there is no official build of ${release.name} for ${process.platform}/${process.arch} that the app knows`,
+    );
   fs.mkdirSync(stockfishDir, { recursive: true });
   let file = archive;
   if (!file) {
@@ -79,7 +97,18 @@ export async function installStockfish(archive) {
   try {
     const actual = sha256(fs.readFileSync(file));
     if (actual !== build.sha256) throw new Error(`${file} does not have the expected SHA-256 (got ${actual})`);
-    const args = ['run', '--release', '--quiet', '-p', 'chess-host', '--', '--install-stockfish', file, '--into', stockfishDir];
+    const args = [
+      'run',
+      '--release',
+      '--quiet',
+      '-p',
+      'chess-host',
+      '--',
+      '--install-stockfish',
+      file,
+      '--into',
+      stockfishDir,
+    ];
     const res = spawnSync('cargo', args, { cwd: repoRoot, env: toolEnv(), stdio: 'inherit', windowsHide: true });
     if (res.error) throw new Error(`could not run cargo: ${res.error.message}`);
     if (res.status !== 0) throw new Error('the archive could not be unpacked');

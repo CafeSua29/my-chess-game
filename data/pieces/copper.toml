@@ -4,6 +4,7 @@ symbol = "C"
 glyph = "銅"
 value = 200
 family = "shogi"
+traits = ["eastern", "guardian"]
 
 [[moves]]
 kind = "leap"

@@ -5,6 +5,7 @@ name_en = "Militia"
 symbol = "M"
 value = 100
 family = "commander"
+traits = ["human", "soldier"]
 icon = "militia"
 tags = ["land", "foot"]
 hero = "militia_hero"

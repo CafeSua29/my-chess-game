@@ -27,8 +27,9 @@ pub const FORMAT: &str = "fog-chess-save";
 /// first move. Version 11 (roadmap 40): pieces with ways of their own are drawn for the board of Cờ
 /// Tư Lệnh too. Version 12 (roadmap 43): every piece is drawn for round boards. Version 13 (roadmap
 /// 45): pieces given away, games between bots, clocks with a delay, byoyomi or odds. Version 14 (roadmap
-/// 46): what the people of a room give each other.
-pub const VERSION: u32 = 14;
+/// 46): what the people of a room give each other. Version 15 (roadmap 50): the mode with ambush is won
+/// by checkmate.
+pub const VERSION: u32 = 15;
 /// The file the host keeps the unfinished game on this computer in, by itself (roadmap 45).
 pub const AUTOSAVE: &str = "autosave.json";
 /// Longest name of a save, in characters.
@@ -162,6 +163,7 @@ impl SaveFile {
         choices.legacy_guests |= self.version < 11 && self.mode.is_some();
         // Byzantine chess is a ready-made variant.
         choices.legacy_round |= self.version < 12;
+        choices.legacy_ambush |= self.version < 15 && self.mode.is_some();
         choices
     }
 

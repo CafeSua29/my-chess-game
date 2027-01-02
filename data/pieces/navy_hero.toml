@@ -6,6 +6,7 @@ name_en = "Heroic Navy"
 symbol = "V"
 value = 900
 family = "commander"
+traits = ["construct", "ranger"]
 icon = "navy_hero"
 tags = ["ship"]
 carries = 2

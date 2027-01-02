@@ -1,948 +1,4203 @@
-# Made by `chess-cli puzzles --variant standard --count 150 --moves 3 --seed 1000`: positions with one
+# Made by `chess-cli puzzles --variant standard --count 600 --moves 3 --seed 1000`: positions with one
 # way to win in the fewest moves. Not written by hand.
 variant = "standard"
 
 [[puzzles]]
-id = "standard-7fa19506"
-fen = "r3kbnr/1p1n1p1p/8/p4b2/3P4/5P1N/P1Pq2PP/4R1KR b kq - 0 22"
-moves = "d2e1"
-rating = 430
-themes = []
-
-[[puzzles]]
-id = "standard-ffee7d10"
-fen = "3r4/8/1p2p3/2p5/6p1/2k5/8/2K2Rr1 b - - 5 44"
-moves = "g1f1"
+id = "standard-ef7c51f2"
+fen = "8/8/1p6/1p1k3p/8/2p5/1r6/2K1N2r b - - 2 54"
+moves = "h1e1"
 rating = 500
 themes = []
 
 [[puzzles]]
-id = "standard-6b6a73cc"
-fen = "8/8/8/1P3k1p/p2r3P/4p2K/5q2/8 b - - 0 64"
-moves = "d4h4"
+id = "standard-2b9c9e71"
+fen = "r1bqkbnr/p1ppp1p1/np4pp/8/2P5/8/PPQPPPPP/RNB1KB1R w KQq - 2 7"
+moves = "c2g6"
+rating = 500
+themes = []
+
+[[puzzles]]
+id = "standard-c43fefbd"
+fen = "r1b5/pp1k3p/4np2/3K1p2/P1PN4/3r2P1/7P/1R6 b - - 10 34"
+moves = "d3d4"
+rating = 510
+themes = []
+
+[[puzzles]]
+id = "standard-5a0f7a3b"
+fen = "R7/2p1k3/5p2/3p2p1/3P4/1P2P3/2qB1r2/4K3 b - - 1 42"
+moves = "c2d2"
+rating = 520
+themes = []
+
+[[puzzles]]
+id = "standard-0ae6d835"
+fen = "r1k4r/B4p2/2p1b1pn/7p/Qb1RP2P/5P2/Pq2BKP1/6NR w - - 2 25"
+moves = "a4c6"
+rating = 520
+themes = []
+
+[[puzzles]]
+id = "standard-ccb6795d"
+fen = "2rk4/p1p2p2/2qn1P1p/2bQ4/5PP1/8/PP1r3P/R6K b - - 2 28"
+moves = "c6d5"
+rating = 530
+themes = []
+
+[[puzzles]]
+id = "standard-c457d1b7"
+fen = "rnb1kb1r/pp1ppppp/1qp5/8/P5n1/N1P2N2/1P1PPPPP/R1BQKBR1 b Qkq - 2 5"
+moves = "b6f2"
+rating = 530
+themes = []
+
+[[puzzles]]
+id = "standard-b196fe11"
+fen = "1kr5/1p3p1p/3p4/5pB1/1R2n2P/4PK2/3r1PP1/7R b - - 4 33"
+moves = "d2f2"
 rating = 540
 themes = []
 
 [[puzzles]]
-id = "standard-091779cc"
-fen = "r6b/5k2/1p5p/5K2/Pn1p1PRP/5N1q/5n2/R7 b - - 5 33"
-moves = "h3g4"
+id = "standard-3e0bfbe4"
+fen = "2Q5/rpp5/4p3/p1k2p2/P4p2/2P2N2/4P1PP/3RKB1R w K - 3 22"
+moves = "c8c7"
+rating = 540
+themes = []
+
+[[puzzles]]
+id = "standard-c197fe56"
+fen = "8/4pnpp/3pk3/4p3/2R1Pq2/3K1N1P/6r1/8 b - - 1 40"
+moves = "f4f3"
+rating = 540
+themes = []
+
+[[puzzles]]
+id = "standard-6bb00d8b"
+fen = "r3k2r/1bpp3p/p2n1p1B/1p2pP2/1P6/2NPKNP1/1q2BP1P/6RR b kq - 0 21"
+moves = "d6f5"
+rating = 540
+themes = []
+
+[[puzzles]]
+id = "standard-c66dacd2"
+fen = "r5nr/1pp2k2/p2p1ppb/3P3p/2Pp3P/PP3R2/3N3q/3KR3 b - - 0 28"
+moves = "h2d2"
+rating = 540
+themes = []
+
+[[puzzles]]
+id = "standard-1892d895"
+fen = "1Q1qk1r1/3R4/2p1P1p1/1p6/6p1/4Nb2/5P1P/6K1 w - - 6 32"
+moves = "b8d8"
 rating = 550
 themes = []
 
 [[puzzles]]
-id = "standard-8c33622b"
-fen = "8/8/8/p1p1p3/P7/r5kp/8/6K1 b - - 9 57"
-moves = "a3a1"
+id = "standard-04699cea"
+fen = "1nbqkbn1/1pppp3/4rpp1/7Q/p3PP1P/2N3P1/PPPP4/R1B1K1NR w KQ - 0 9"
+moves = "h5g6"
+rating = 550
+themes = []
+
+[[puzzles]]
+id = "standard-bb17b3ff"
+fen = "8/1p3p2/2P3pp/8/3pPk2/6q1/8/r3RK2 b - - 4 42"
+moves = "a1e1"
+rating = 550
+themes = []
+
+[[puzzles]]
+id = "standard-502597db"
+fen = "8/8/4p3/P2p4/3P1Q2/6pk/3BK2P/5R2 w - - 2 42"
+moves = "f4g3"
+rating = 550
+themes = []
+
+[[puzzles]]
+id = "standard-f1ff6b63"
+fen = "r3k2r/ppp2pp1/2npb2p/P4p2/2PP3b/4PP2/1P1BK2P/3R1BNR b kq - 2 16"
+moves = "e6c4"
+rating = 550
+themes = []
+
+[[puzzles]]
+id = "standard-1053f6f0"
+fen = "rnbqkbn1/p1pppr2/6Bp/4N3/1p5P/8/PPPP1PP1/RNBQK2R w KQq - 1 9"
+moves = "g6f7"
+rating = 550
+themes = []
+
+[[puzzles]]
+id = "standard-6952c8ba"
+fen = "1Rn1k3/R5p1/8/3p2B1/3P4/2P3P1/P3K3/8 w - - 9 44"
+moves = "b8c8"
 rating = 560
 themes = []
 
 [[puzzles]]
-id = "standard-527fd879"
-fen = "8/p4k1p/N4p2/1pRn4/5P2/5b1K/5q2/2N5 b - - 0 41"
-moves = "d5f4"
+id = "standard-10fb6365"
+fen = "1n2n3/1p4k1/3pP3/p1pP2q1/P1N1KQ1r/2PB4/1P6/3b2N1 b - - 4 38"
+moves = "g5f4"
 rating = 560
 themes = []
 
 [[puzzles]]
-id = "standard-07068d75"
-fen = "7r/1p2p2p/2q3kb/2P2b2/2p1Q1n1/3p1KP1/P2P3P/RN5R b - - 2 28"
-moves = "c6e4"
+id = "standard-46c896cc"
+fen = "8/7R/2p2kP1/p4P2/1nP1K2P/8/8/8 w - - 0 56"
+moves = "h7f7"
+rating = 560
+themes = []
+
+[[puzzles]]
+id = "standard-da35ef46"
+fen = "8/8/1p5p/1P1p4/2k1p3/2PpK1B1/3P1r2/8 b - - 0 57"
+moves = "f2f3"
+rating = 560
+themes = []
+
+[[puzzles]]
+id = "standard-fbafa68b"
+fen = "r3k2r/pp2p3/6p1/3PKp2/P7/4R1P1/4q2n/2R5 b kq - 0 32"
+moves = "e2e3"
+rating = 560
+themes = []
+
+[[puzzles]]
+id = "standard-a35639d0"
+fen = "r4q1r/ppp3k1/3p2p1/2P1p3/4QN2/n5P1/PBPPbK1P/7R w - - 0 22"
+moves = "e4g6"
+rating = 560
+themes = []
+
+[[puzzles]]
+id = "standard-f8237a91"
+fen = "rnbqkbnr/ppppp3/6pp/5p1Q/3P4/2N1P3/PPP2PPP/R1B1KBNR w KQkq - 0 5"
+moves = "h5g6"
+rating = 560
+themes = []
+
+[[puzzles]]
+id = "standard-d3712f90"
+fen = "1Qb1k3/2B3R1/5p2/3p3p/3P4/2P1KP2/6PP/6R1 w - - 1 42"
+moves = "b8c8"
 rating = 570
 themes = []
 
 [[puzzles]]
-id = "standard-2bdbbaec"
-fen = "3Q4/8/1p6/1Pp5/2P5/4k1q1/4B3/5K2 b - - 0 78"
-moves = "g3f2"
+id = "standard-73196313"
+fen = "rnb1k2r/1p2pp1p/1q3P2/1p1p4/1P1P3P/6P1/P3QK2/RNB4R w kq - 1 15"
+moves = "e2e7"
+rating = 570
+themes = []
+
+[[puzzles]]
+id = "standard-5e8427b7"
+fen = "2Qqk1r1/pp1R4/4p3/4N1pp/3Pp2P/2N1P3/P5P1/R5K1 w - - 14 30"
+moves = "c8d8"
 rating = 580
 themes = []
 
 [[puzzles]]
-id = "standard-2f647a53"
-fen = "r4b1R/1p3k2/2p1NP2/p1P5/P1P1qp2/1PN3r1/5KP1/4R3 b - - 1 34"
-moves = "e4g2"
+id = "standard-cb3f2743"
+fen = "2b5/2p5/p3Bp2/2k5/1pPpPbK1/7r/3q4/8 b - - 5 56"
+moves = "c8e6"
 rating = 580
 themes = []
 
 [[puzzles]]
-id = "standard-9e0531b9"
-fen = "r3kbnr/ppp2p2/8/5bBp/3P4/P4pPP/1PP1qP2/RNK4R b kq - 3 14"
-moves = "e2c2"
+id = "standard-20a62021"
+fen = "8/6p1/npp1k3/p2pP1B1/P2P2n1/1PPb4/5r2/R3K1Nr b - - 4 32"
+moves = "h1g1"
+rating = 580
+themes = []
+
+[[puzzles]]
+id = "standard-af3ba4c3"
+fen = "8/8/k1p5/2Pp4/3P4/1Q2P3/K5P1/8 w - - 3 72"
+moves = "b3b6"
+rating = 580
+themes = []
+
+[[puzzles]]
+id = "standard-2844e7d1"
+fen = "r1b1kb2/1p1r4/4p1p1/7p/p2PNPnP/2NqBK2/PP4P1/R6R b q - 2 26"
+moves = "d3e3"
+rating = 580
+themes = []
+
+[[puzzles]]
+id = "standard-01665b2c"
+fen = "4k3/5p2/3pPP2/2pP4/4P3/r1B2Kp1/p7/7R w - - 1 39"
+moves = "h1h8"
 rating = 590
 themes = []
 
 [[puzzles]]
-id = "standard-b8e56a3b"
-fen = "7r/4Q3/4pp1p/3r1k2/p7/4Q2P/2P1K1R1/8 w - - 5 39"
-moves = "e7e6"
+id = "standard-8bc4af5d"
+fen = "8/1p2k1p1/2p5/p7/P3p1p1/K1Nq4/7r/8 b - - 1 41"
+moves = "d3c3"
+rating = 590
+themes = []
+
+[[puzzles]]
+id = "standard-0d619c64"
+fen = "8/5Q2/2N2p1k/3Bp2p/1P4P1/3P2P1/2K3P1/7R w - - 1 45"
+moves = "h1h5"
+rating = 590
+themes = []
+
+[[puzzles]]
+id = "standard-173cbe89"
+fen = "r3r3/7k/p4Q2/6p1/2BPP1P1/5NK1/7P/7R w - - 3 37"
+moves = "f3g5"
+rating = 590
+themes = []
+
+[[puzzles]]
+id = "standard-6604742e"
+fen = "r6r/1p1kn1pp/5p2/1pQpR2P/3N1P2/P2P1KP1/8/2R5 w - - 1 29"
+moves = "c5e7"
+rating = 590
+themes = []
+
+[[puzzles]]
+id = "standard-46977e84"
+fen = "2R5/p7/4p1p1/P2kP2p/1P3B1P/3K2P1/8/8 w - - 0 44"
+moves = "c8c5"
 rating = 600
 themes = []
 
 [[puzzles]]
-id = "standard-418c25f3"
-fen = "8/4kppp/8/2p5/p3p3/8/3q4/1r3B1K b - - 3 44"
-moves = "b1f1"
+id = "standard-7768337f"
+fen = "2r3nr/p2k2p1/1p1b4/3pp3/1PqP1BpP/K7/P4P1R/RN6 b - b3 0 24"
+moves = "c4b4"
 rating = 600
 themes = []
 
 [[puzzles]]
-id = "standard-11528fb2"
-fen = "8/8/5k2/5p2/4pP2/1r4p1/5r2/3K4 b - - 1 52"
-moves = "b3b1"
+id = "standard-9ae64390"
+fen = "5r2/2q5/2p4k/1p1pN3/3PB2b/pQP1K2R/8/6R1 w - - 1 40"
+moves = "h3h4"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "standard-af5245d4"
+fen = "7r/p6R/P7/1P3pk1/8/3n4/1r4PK/4q3 b - - 3 53"
+moves = "h8h7"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "standard-671d44b2"
+fen = "r1b1k3/1p1pbp2/5Q1p/p4Pr1/4R3/2P1P3/PP1NKN2/R7 w - - 6 29"
+moves = "f6e7"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "standard-0285fa0f"
+fen = "r5br/2p1p3/p2k1p1p/5K1P/P2p2P1/1P1N1PR1/2P1n3/R7 b - - 3 32"
+moves = "g8h7"
+rating = 600
+themes = []
+
+[[puzzles]]
+id = "standard-b7016c70"
+fen = "1k5B/3R3p/1NK2p2/p3N3/1q4P1/4P3/8/8 w - - 0 48"
+moves = "d7b7"
 rating = 610
 themes = []
 
 [[puzzles]]
-id = "standard-f65c4966"
-fen = "8/R7/b7/4Q1p1/k2pP1B1/3P2K1/8/1R6 w - - 5 53"
-moves = "a7a6"
+id = "standard-d33a2f5b"
+fen = "7Q/3p4/5p2/1p3Pk1/4P1rp/2P3P1/3N3P/4K2R w K - 3 36"
+moves = "d2f3"
 rating = 610
 themes = []
 
 [[puzzles]]
-id = "standard-a7a5f2b2"
-fen = "8/p4kp1/5p2/1p5p/1bn4P/6P1/q7/3r1R1K b - - 2 41"
-moves = "d1f1"
+id = "standard-48b42e9f"
+fen = "7r/4Bppp/8/1P6/2Pn3N/4kP2/1P2P1P1/R3KB2 w Q - 1 28"
+moves = "e7g5"
 rating = 610
 themes = []
 
 [[puzzles]]
-id = "standard-aa104ddf"
-fen = "R7/3k1ppp/pp1b4/P2R4/5Q2/1P3N1K/2P2P1P/8 w - - 0 39"
-moves = "f4d6"
+id = "standard-8d4ece8b"
+fen = "8/1k6/1p5p/p3N3/K1P5/2r5/1r6/8 b - - 1 50"
+moves = "b2b4"
 rating = 610
 themes = []
 
 [[puzzles]]
-id = "standard-25f34e15"
-fen = "1n5r/1bp2ppp/5k2/4pP2/rqp5/6Q1/6PP/2B2KNR w - - 4 22"
-moves = "g3g5"
+id = "standard-04c33a45"
+fen = "k7/1pQ5/8/3p4/7p/2PBP3/P2K2P1/1R6 w - - 1 42"
+moves = "c7b7"
+rating = 610
+themes = []
+
+[[puzzles]]
+id = "standard-833c4e7a"
+fen = "r1bqkbnr/ppppp2p/5p2/6p1/3P4/1P6/P1PPBPPP/RNBQK1NR w KQkq g6 0 5"
+moves = "e2h5"
+rating = 610
+themes = []
+
+[[puzzles]]
+id = "standard-ae9ffe46"
+fen = "1k6/5Q2/1pK5/1P6/P7/4P1P1/8/8 w - - 7 49"
+moves = "f7b7"
 rating = 620
 themes = []
 
 [[puzzles]]
-id = "standard-507809f4"
-fen = "1r1k4/2R2pnp/4p1p1/3b4/P4QP1/3P4/1R6/4K1N1 w - - 5 38"
-moves = "b2b8"
+id = "standard-b4d67cba"
+fen = "3r4/1B5p/5R2/4P3/p5p1/1b2K1P1/1P2N2k/8 w - - 0 39"
+moves = "f6h6"
 rating = 620
 themes = []
 
 [[puzzles]]
-id = "standard-a6698dac"
-fen = "8/2p4p/K1k2p2/8/2r5/4n2b/8/8 b - - 10 49"
-moves = "c4a4"
+id = "standard-ce62bb9c"
+fen = "7k/3R3P/8/4N3/PP2P3/4K3/5PP1/8 w - - 1 60"
+moves = "e5g6"
 rating = 620
 themes = []
 
 [[puzzles]]
-id = "standard-303f546e"
-fen = "3r1kn1/bp6/p1n3p1/4qr2/PP2Q2p/2Pp2P1/2pP3P/R1B1K2R b - - 0 28"
-moves = "e5e4"
+id = "standard-46e9147d"
+fen = "8/1K6/R7/1k6/2p1R3/p1P5/P5P1/8 w - - 0 54"
+moves = "e4e5"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "standard-1df8202c"
+fen = "8/3k4/8/1p1p4/1r1p4/3P4/3K4/7q b - - 1 62"
+moves = "b4b2"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "standard-f16be62c"
+fen = "8/6r1/1p1p1p2/1P6/K1b4p/2k5/8/8 b - - 3 75"
+moves = "g7a7"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "standard-3b02ee6b"
+fen = "8/8/8/4B3/1P2P3/2R1K1N1/7P/4k3 w - - 7 52"
+moves = "c3c1"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "standard-8ac47198"
+fen = "8/8/R7/8/3PN2k/2K2P2/PP2P3/8 w - - 1 52"
+moves = "a6h6"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "standard-6c72c148"
+fen = "8/R7/5k2/1pQ2p2/2pN4/5P1r/1P1N1K1P/7R w - - 3 30"
+moves = "c5f5"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "standard-02a695d2"
+fen = "rnbqkbnr/p1pp1ppp/8/1p2p3/5PP1/2N5/PPPPP2P/R1BQKBNR b KQkq f3 0 3"
+moves = "d8h4"
+rating = 620
+themes = []
+
+[[puzzles]]
+id = "standard-2eed8fc9"
+fen = "1rbqk2r/1ppp1ppp/4pP1n/p3K3/1bP1P3/3P1Q1P/PPn3P1/1NB2BNR b k - 5 12"
+moves = "b4d6"
 rating = 630
 themes = []
 
 [[puzzles]]
-id = "standard-10d8027b"
-fen = "r6r/pRp3p1/5p2/k6p/5nPP/4N3/3K1P2/7R w - - 0 28"
-moves = "h1a1"
+id = "standard-d42162d3"
+fen = "3r4/4k1p1/2p1p2p/p4p1P/P3prn1/8/1R4P1/6K1 b - - 1 46"
+moves = "d8d1"
 rating = 630
 themes = []
 
 [[puzzles]]
-id = "standard-928f68f8"
-fen = "8/p4k2/3p2p1/2p4p/2Pp3P/3P1KP1/4r3/3q4 b - - 3 35"
-moves = "d1f1"
+id = "standard-be9989de"
+fen = "5k2/4R2p/3R1P2/7p/P3N3/8/5PK1/1r6 w - - 3 45"
+moves = "d6d8"
+rating = 630
+themes = []
+
+[[puzzles]]
+id = "standard-f55c6155"
+fen = "8/3R4/2Q2bk1/2P5/1P2p3/2N1B1P1/4BP2/4K1N1 w - - 4 29"
+moves = "c6e4"
+rating = 630
+themes = []
+
+[[puzzles]]
+id = "standard-f0ab800b"
+fen = "8/8/4k1p1/1pp4p/1P3bnK/P7/5r2/3R4 b - - 4 45"
+moves = "f2h2"
+rating = 630
+themes = []
+
+[[puzzles]]
+id = "standard-ad8061c5"
+fen = "8/p2k2pp/8/P1p5/4pp2/5n2/r7/7K b - - 7 45"
+moves = "a2h2"
+rating = 630
+themes = []
+
+[[puzzles]]
+id = "standard-bc8e11ce"
+fen = "1Q6/8/k7/5p2/4pP2/2R1P3/1P4K1/8 w - - 3 57"
+moves = "c3a3"
 rating = 640
 themes = []
 
 [[puzzles]]
-id = "standard-50626b09"
-fen = "8/pR6/P1p3N1/2k1P3/8/R2KP1P1/1P1B4/8 w - - 8 43"
-moves = "a3a5"
+id = "standard-505bcd95"
+fen = "3R4/5k1p/4pq2/6r1/7K/4P3/1P6/2B4R b - - 3 35"
+moves = "f6h6"
 rating = 640
 themes = []
 
 [[puzzles]]
-id = "standard-e57e8c85"
-fen = "4k3/5p2/1pp2b2/p4P2/6r1/8/K1b5/8 b - - 4 56"
-moves = "g4a4"
+id = "standard-7d0d7bf9"
+fen = "4R3/k6p/2P4P/1P1N4/4p3/2B1P3/1P3KP1/8 w - - 3 51"
+moves = "c3d4"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-296ac247"
+fen = "4kb2/4ppp1/1p6/3P1q1n/Ppp4K/7b/8/RN6 b - a3 0 32"
+moves = "f5g4"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-e908b224"
+fen = "5r2/2R5/pk6/1p3p2/1P2B3/P4N2/7P/5K2 w - - 0 49"
+moves = "c7b7"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-c126f234"
+fen = "6k1/2Q5/3R4/4p3/2NbK3/1P6/8/8 w - - 5 76"
+moves = "d6d8"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-95e5c149"
+fen = "6k1/pR6/1p2K3/6P1/P4P2/3R4/6P1/8 w - - 3 45"
+moves = "d3d8"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-4df76545"
+fen = "6r1/pppk4/5P2/3PP3/1p3r2/2p4P/P6K/R6R b - - 2 30"
+moves = "f4f2"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-9d523700"
+fen = "7Q/pp4R1/4p3/3pPk2/2pbnPp1/P3R1P1/1PP5/2K5 w - - 4 34"
+moves = "h8h7"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-1c3075d9"
+fen = "8/1p4R1/2k5/3p4/4p3/5r2/r7/3K4 b - - 9 53"
+moves = "f3f1"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-eec48c24"
+fen = "8/5b2/2p2k2/p4pp1/4r1p1/3p2K1/3r4/8 b - - 1 51"
+moves = "e4e3"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-deead247"
+fen = "8/6rp/7k/P4Q2/b1P5/2K5/5R2/3r4 w - - 1 57"
+moves = "f2h2"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-a5d58953"
+fen = "8/p1p2k2/4p3/4Pr2/7K/5q2/8/8 b - - 7 50"
+moves = "f5h5"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-7b4e7668"
+fen = "8/p3k3/5pp1/3Pn2r/5K2/3r4/4N3/8 b - - 4 46"
+moves = "h5h4"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-a22bf131"
+fen = "r1b1kbn1/pp1p1p1r/2n3q1/2p1pP1p/2P1K1p1/P2PP3/1P4PP/RNB1QBNR b q - 0 10"
+moves = "g8f6"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-b77648f5"
+fen = "r2B3r/pp6/7k/nBpPQ3/4P2p/1PP5/P3KP1P/R5R1 w - - 1 30"
+moves = "e5h8"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-10201d3d"
+fen = "r4b1r/1Q2pp1p/2Pk3p/p2PN1n1/3P1q2/8/P4PPP/RN2K2R w KQ - 1 17"
+moves = "b7d7"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-fb161684"
+fen = "rn1qkbnr/p1ppp1p1/b6p/1p6/2PP1p2/P5P1/1PQ1PP1P/RNB1KBNR w KQkq - 0 6"
+moves = "c2g6"
+rating = 640
+themes = []
+
+[[puzzles]]
+id = "standard-4a887f6a"
+fen = "1Q1n4/3P4/kp6/p2p2pp/P7/5p1P/2PK2P1/R6R w - - 0 30"
+moves = "b8a8"
 rating = 650
 themes = []
 
 [[puzzles]]
-id = "standard-b4869433"
-fen = "4k3/6R1/7P/2R5/3P4/1p5P/1P2K3/8 w - - 1 39"
-moves = "c5c8"
+id = "standard-70e480d8"
+fen = "1r3r2/p2k3p/R5P1/4p3/3nP3/3PK3/3P3P/6R1 b - - 2 29"
+moves = "f8f3"
 rating = 650
 themes = []
 
 [[puzzles]]
-id = "standard-874442f2"
-fen = "rn2kb1r/1p2pppp/3p1n2/5Q2/7P/3Pp1P1/P1P2P2/q1BK1BNR w kq - 0 13"
-moves = "f5c8"
+id = "standard-c1089c66"
+fen = "1r6/3k1b2/8/2K3B1/6rP/P4N2/8/7R b - - 12 45"
+moves = "g4c4"
 rating = 650
 themes = []
 
 [[puzzles]]
-id = "standard-d7cd06b5"
-fen = "2R5/8/k2N4/3N4/1P6/3K2PP/P7/8 w - - 5 48"
+id = "standard-50d60f19"
+fen = "2Q5/k3N3/8/1p5p/1B5P/P2p1K2/8/8 w - - 2 65"
+moves = "b4c5"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-633300c0"
+fen = "2k5/5R1p/R7/5p2/p3pB1P/P7/4KP2/8 w - - 1 39"
+moves = "a6a8"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-2be877c6"
+fen = "3R4/6kp/8/2p1N1P1/2P4P/1K2PR2/8/8 w - - 1 47"
+moves = "f3f7"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-06def6cf"
+fen = "6r1/4b3/1B1p4/1P2p3/4kp1p/1Q5R/4KP2/8 w - - 2 48"
+moves = "b3d3"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-168673c6"
+fen = "7r/8/2Q5/1P3Pk1/2pNR3/2P5/6K1/8 w - - 7 49"
+moves = "c6g6"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-2f965668"
+fen = "8/1p2k3/1P6/p3q2r/6K1/5P1P/8/8 b - - 2 39"
+moves = "e5g5"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-0fe1e948"
+fen = "8/1ppk4/4r3/p4pr1/2p1n3/7K/8/8 b - - 1 58"
+moves = "e6h6"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-35b68ba8"
+fen = "8/7r/1R6/3N1P2/8/5P2/k1NK3P/8 w - - 15 68"
+moves = "d5c3"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-62ce1822"
+fen = "8/p3P3/P4Q2/8/2r1k3/K3b3/8/1q6 b - - 4 67"
+moves = "e3c5"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-e6d7a239"
+fen = "r1bqk2r/ppp2pbp/4p2n/2P3BQ/P3p3/2N5/1Pn1KPPP/R4BNR b kq - 2 10"
+moves = "d8d3"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-14879499"
+fen = "rn2k3/p5p1/1bpK1p2/3P1q1r/3P3p/1BP5/P7/R1B5 b q - 1 33"
+moves = "f5d7"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-d154a39e"
+fen = "rn3k2/p2B1p2/5B2/3b4/2p5/1p6/5K2/1n2R3 w - - 6 33"
+moves = "e1e8"
+rating = 650
+themes = []
+
+[[puzzles]]
+id = "standard-11c6ba0c"
+fen = "2Q5/8/1p6/k6p/2p4p/4K1P1/5P2/1R6 w - - 6 44"
 moves = "c8a8"
 rating = 660
 themes = []
 
 [[puzzles]]
-id = "standard-0bbf18bd"
-fen = "3k1b2/3p3p/5P2/4P3/2K3P1/4r3/2n5/3r4 b - - 0 46"
-moves = "c2a3"
+id = "standard-79ab09db"
+fen = "2k3nr/pn6/1pp3pP/4P3/2p5/5Q2/PPK3P1/R2rqB1R b - - 1 25"
+moves = "e1d2"
 rating = 660
 themes = []
 
 [[puzzles]]
-id = "standard-b6906459"
-fen = "3rkbQ1/p3np1p/1p4p1/4K3/6q1/2P2pP1/PP5R/RN4N1 b - - 3 27"
-moves = "g4f5"
+id = "standard-cf57a5fa"
+fen = "2k5/3R2p1/4Q3/8/P1P1pP1r/1P6/7P/4K3 w - - 7 52"
+moves = "e6e8"
 rating = 660
 themes = []
 
 [[puzzles]]
-id = "standard-8fe533e2"
-fen = "4r3/p5pp/6k1/2n5/6K1/3r4/8/8 b - - 7 50"
-moves = "e8e4"
+id = "standard-92f38f5b"
+fen = "2r2k2/4b1p1/7R/1p1B1P2/3P2Kp/8/1Bp2P1P/7R w - - 1 34"
+moves = "h6h8"
 rating = 660
 themes = []
 
 [[puzzles]]
-id = "standard-e3ffa5b1"
-fen = "6k1/3R4/8/2P4P/1P2R3/5P2/P2K2P1/8 w - - 5 52"
-moves = "e4e8"
+id = "standard-b1315863"
+fen = "2r4r/2P2N1p/5np1/1p6/PK3p2/3R4/1P2R3/7k w - - 2 38"
+moves = "d3d1"
 rating = 660
 themes = []
 
 [[puzzles]]
-id = "standard-eb7a0d18"
-fen = "6k1/4R3/8/1P5p/1K1PpQ1P/2P5/6P1/8 w - - 0 56"
-moves = "f4b8"
+id = "standard-c6a4f2b2"
+fen = "3Q4/7R/k1p3N1/3p4/1K1P4/8/8/8 w - - 3 56"
+moves = "d8a5"
 rating = 660
 themes = []
 
 [[puzzles]]
-id = "standard-537024bf"
-fen = "8/2p1kpp1/6P1/p3p3/2P1n3/5b2/7r/4K3 b - - 0 41"
-moves = "h2h1"
+id = "standard-903b2d8a"
+fen = "4N3/p2p3p/1k3p2/R2Q4/4p3/4P3/4KPPP/7r w - - 2 29"
+moves = "d5b5"
 rating = 660
 themes = []
 
 [[puzzles]]
-id = "standard-f67bcd12"
-fen = "8/6p1/4k3/p3n3/P3K1p1/3r4/1r6/4R3 b - - 3 47"
-moves = "b2b4"
+id = "standard-60ae78df"
+fen = "4Q3/2R5/1k6/p6p/P2K1P1P/8/8/8 w - - 3 56"
+moves = "e8c6"
 rating = 660
 themes = []
 
 [[puzzles]]
-id = "standard-7cde473b"
-fen = "8/8/6Q1/2K1N3/3P1p1k/8/1P6/3n4 w - - 13 56"
-moves = "g6g4"
+id = "standard-6815cb4e"
+fen = "5br1/5p2/3p1p2/3P3p/1R2P2P/2kN1P2/4K1P1/R7 w - - 3 39"
+moves = "a1c1"
 rating = 660
 themes = []
 
 [[puzzles]]
-id = "standard-c8c1c2ed"
-fen = "4k1r1/1pp2p1p/2n1p3/1p4PR/2qPp1Q1/4P3/3KNPP1/5r2 b - - 1 25"
-moves = "c4d3"
+id = "standard-2be7f155"
+fen = "5k1r/5p1p/8/4P3/1n5P/2q5/8/1K3b2 b - - 7 50"
+moves = "f1d3"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-99af93e1"
+fen = "6Q1/6p1/1R6/p1kp4/Bp5p/4PP1P/3BK1P1/q7 w - - 3 38"
+moves = "b6c6"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-eb674a0b"
+fen = "6k1/R7/7P/2R5/8/4K3/P2P2P1/8 w - - 3 56"
+moves = "c5c8"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-9cba9731"
+fen = "8/1p6/8/3p1k2/2bP4/3r4/4q3/1K6 b - - 3 56"
+moves = "d3d1"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-101847be"
+fen = "8/2k5/4P3/2p5/2P5/2q4P/K7/3r4 b - - 1 71"
+moves = "d1a1"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-26741de8"
+fen = "8/2p5/B1Q5/7k/4P1R1/5K2/6P1/8 w - - 0 44"
+moves = "c6g6"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-0c2daa8a"
+fen = "8/4R3/6p1/1P5k/4K2p/1P2B2P/2P2RP1/8 w - - 3 39"
+moves = "e7h7"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-b42c3de8"
+fen = "8/4p3/2p1Bnk1/8/5rp1/6K1/4q3/8 b - - 9 52"
+moves = "e2f2"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-bce82c08"
+fen = "8/5k2/8/1p1pq1p1/4p3/5b2/4r3/6K1 b - - 5 67"
+moves = "e5a1"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-3cd76f30"
+fen = "8/8/1pQ5/pB6/Pk4p1/1P2Kn1P/2P2P2/R7 w - - 2 37"
+moves = "c6c4"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-99901da2"
+fen = "8/rpbn2p1/2b1pkPp/3p1p2/1BpP1N1P/1p2PQ2/1P3P2/3K1BR1 w - - 2 30"
+moves = "f4h5"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-c2787bac"
+fen = "r3k2r/pp4p1/8/B5pp/2np2n1/5pK1/PP6/2R4q b kq - 3 34"
+moves = "h1g2"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-ec721845"
+fen = "r7/2p2k2/1p5p/3Pp3/2P3P1/p4q2/P7/1K6 b - - 3 39"
+moves = "f3d1"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-ba4ac2cb"
+fen = "rn2kbnN/pp2p1p1/2p5/5b1p/5P2/P3P3/1P1Pq1PP/RNB3KR b q - 1 14"
+moves = "e2e1"
+rating = 660
+themes = []
+
+[[puzzles]]
+id = "standard-0001bfe9"
+fen = "1k6/5R2/3Rp3/p3P1B1/Pp5P/3N4/2K5/8 w - - 16 49"
+moves = "d6d8"
 rating = 670
 themes = []
 
 [[puzzles]]
-id = "standard-5f38f615"
-fen = "6k1/p2pQ3/1nr2p2/5Np1/4P1P1/3K4/P4P1P/1R6 w - - 6 41"
-moves = "e7g7"
+id = "standard-2a0041f7"
+fen = "1n4B1/4r3/p1pQ3b/3p1k2/1P1PpPRp/R7/4K2P/8 w - - 8 32"
+moves = "d6g6"
 rating = 670
 themes = []
 
 [[puzzles]]
-id = "standard-cf53d6fa"
-fen = "8/4nk2/8/7p/3Rp3/2r5/K7/2q5 b - - 2 69"
-moves = "c3a3"
+id = "standard-74adb83c"
+fen = "2Q5/2n4p/4R1pP/2pk2P1/P7/3PP3/3K4/1R6 w - - 1 61"
+moves = "c8d7"
 rating = 670
 themes = []
 
 [[puzzles]]
-id = "standard-7b308170"
-fen = "r2k1bnr/ppp4p/n3Ppq1/1Q1p2p1/3P2P1/1PP2N1P/P3PK2/RNB2B1R w - - 1 15"
-moves = "b5d7"
+id = "standard-4965aa8e"
+fen = "2r5/5pp1/1p1Pk3/1P2P2p/1b2p1PP/8/r7/6K1 b - - 0 38"
+moves = "c8c1"
 rating = 670
 themes = []
 
 [[puzzles]]
-id = "standard-bf5b2949"
-fen = "1N5k/4Q3/5P2/8/8/2B2N1P/3P1K2/8 w - - 1 50"
-moves = "e7g7"
-rating = 680
+id = "standard-d6f6d784"
+fen = "3k4/7R/1R6/1p6/1P1B4/P7/4K3/8 w - - 7 59"
+moves = "b6b8"
+rating = 670
 themes = []
 
 [[puzzles]]
-id = "standard-0cd943e0"
-fen = "5r2/3k4/8/pp6/1Pb4p/K1P3p1/4r1P1/8 b - - 4 44"
-moves = "e2a2"
-rating = 680
+id = "standard-5650260b"
+fen = "5k2/4R3/R7/2B4p/2P3p1/6nP/P1P1P3/2K5 w - - 10 42"
+moves = "a6a8"
+rating = 670
 themes = []
 
 [[puzzles]]
-id = "standard-5cb760a1"
-fen = "r1b3n1/1p1n1k2/2p1p3/p2NPppr/P4P1N/RPBB1KPP/2Pq4/6b1 b - - 1 24"
-moves = "d2f2"
-rating = 680
+id = "standard-8d181bc1"
+fen = "5rk1/3Q3p/6p1/1P1b1r2/3B3P/N1P3P1/P3K3/R7 w - - 3 40"
+moves = "d7g7"
+rating = 670
 themes = []
 
 [[puzzles]]
-id = "standard-55de345b"
-fen = "1R6/4k3/3pN3/5KP1/7p/2N5/6P1/R7 w - - 4 55"
-moves = "a1a7"
-rating = 700
+id = "standard-41e6b8a9"
+fen = "8/1k1p4/4p3/4PP1p/p6b/4P1q1/4K3/3r4 b - - 1 49"
+moves = "g3g4"
+rating = 670
 themes = []
 
 [[puzzles]]
-id = "standard-e267516a"
-fen = "8/1p5r/2pK2k1/p7/3b4/5r2/8/8 b - - 3 49"
-moves = "f3f6"
-rating = 700
+id = "standard-2e5752a6"
+fen = "8/1p2p3/2p5/1kP3p1/4n1n1/pb4P1/3r2P1/1K6 b - - 1 50"
+moves = "d2d1"
+rating = 670
 themes = []
 
 [[puzzles]]
-id = "standard-19068a43"
-fen = "k7/4B3/P1R1P3/8/3Q1p2/5K2/8/8 w - - 1 62"
+id = "standard-87d67d87"
+fen = "8/8/P7/3BP3/1p4R1/1P1K1P2/7R/4k3 w - - 1 52"
+moves = "g4g1"
+rating = 670
+themes = []
+
+[[puzzles]]
+id = "standard-0541d8a4"
+fen = "8/p5p1/1p3k2/2p2n2/5P1P/4r3/3r4/6K1 b - - 15 50"
+moves = "e3e1"
+rating = 670
+themes = []
+
+[[puzzles]]
+id = "standard-56ab8ce2"
+fen = "8/qN3Q2/7k/3B4/6PP/p3R3/1PPP1K2/2B5 w - - 2 45"
+moves = "g4g5"
+rating = 670
+themes = []
+
+[[puzzles]]
+id = "standard-c584bd69"
+fen = "r5r1/p1R4p/4kp2/P7/1b1P1B2/4NK2/P6P/3R4 w - - 5 38"
+moves = "d4d5"
+rating = 670
+themes = []
+
+[[puzzles]]
+id = "standard-fb73f747"
+fen = "r7/5Q2/6pp/p1P1p2k/4N3/1n4PP/5P2/R3K2R w KQ - 1 36"
+moves = "f7f3"
+rating = 670
+themes = []
+
+[[puzzles]]
+id = "standard-eccc81ac"
+fen = "r7/p7/np6/5pP1/2p4q/2k2K2/2Pr3P/8 b - - 9 47"
+moves = "h4f2"
+rating = 670
+themes = []
+
+[[puzzles]]
+id = "standard-da845040"
+fen = "rn2kr2/p5p1/1pp4p/4p3/P3n1b1/b3B2P/B1P3P1/RK5R b q - 5 21"
+moves = "e4c3"
+rating = 670
+themes = []
+
+[[puzzles]]
+id = "standard-ab65a48b"
+fen = "1k6/3Q4/2R5/7p/1p5P/1P1K2N1/P7/8 w - - 7 57"
 moves = "c6c8"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-350b3baa"
+fen = "2bk4/R6p/8/2p5/3q4/1K6/7r/8 b - - 6 61"
+moves = "d4b4"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-89186cb8"
+fen = "6B1/8/8/1Q6/7R/1p4k1/1P4P1/4K3 w - - 3 54"
+moves = "b5g5"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-27d2fc6b"
+fen = "6k1/5R2/5K2/6pp/7P/3B4/P4PP1/4R3 w - - 0 45"
+moves = "e1e8"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-cc17b4b4"
+fen = "6r1/1ppk4/1n1P4/pP3n1K/8/r7/3R4/8 b - - 4 48"
+moves = "a3h3"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-74a29189"
+fen = "7k/p3N3/2pp2Q1/B3p3/2b3p1/8/3K1PPP/6R1 w - - 7 43"
+moves = "g6h6"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-3e30d4a8"
+fen = "8/1R5p/3k4/6p1/2r3P1/r7/4K3/2q5 b - - 5 81"
+moves = "c4c2"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-df59d0ff"
+fen = "8/2k4b/r7/1PK1p3/q7/8/4p1p1/8 b - - 4 69"
+moves = "a4d4"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-71cf442b"
+fen = "8/3k1p2/8/1P1b4/1P6/2P4q/6r1/1K6 b - - 4 47"
+moves = "h3h1"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-1961b45f"
+fen = "8/3n2kp/2r5/8/8/3p2pP/KR4P1/3q4 b - - 1 46"
+moves = "c6a6"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-d665b157"
+fen = "Q5nr/2k3p1/1p3p2/4p3/1b1PpB2/6Pb/P1P1q2P/R5KR b - - 7 23"
+moves = "e2g2"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-9b1f5ef8"
+fen = "r1n3r1/2p4p/p1b1kp2/1pB1p3/1K2P3/1P1P1N2/8/2q5 b - - 3 42"
+moves = "a6a5"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-e71555c6"
+fen = "r2b4/8/2p1Q3/p1k3p1/8/2K3PB/P3P2P/1R6 w - - 2 40"
+moves = "e6e5"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-4e694ba9"
+fen = "r5k1/3RQ3/1p2p1p1/p1p4r/P3P1pP/8/1P2NKP1/2R5 w - - 5 30"
+moves = "e7g7"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-02ea9b1f"
+fen = "r6r/pp5p/k1bQp3/1R1n4/3P1P2/2PB3P/5PP1/1N2K2R w K - 7 32"
+moves = "d6a3"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-685a86e7"
+fen = "r7/1p2k2p/2p1b3/p2pK1n1/3P3P/8/5P2/2q3NR b - h3 0 28"
+moves = "g5f7"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-dda18bf5"
+fen = "rn3k1r/8/p2q1nQ1/2p1N2p/3p2pP/pB1P4/P1P2KP1/1R5R w - - 2 29"
+moves = "g6f7"
+rating = 680
+themes = []
+
+[[puzzles]]
+id = "standard-d2f033b0"
+fen = "1Q6/4k1p1/3R4/2p2p1p/p4P1P/2p2P2/P1K1P3/1R6 w - - 4 40"
+moves = "b1b7"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-f304749c"
+fen = "1k1r3r/2p1npbp/B1Qp4/8/Pp1P1B2/5NP1/bPP4P/4K2R w K - 1 20"
+moves = "c6b7"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-e6d33eae"
+fen = "1r6/3k4/4p3/1p2P3/3qBB2/1K6/7r/8 b - - 3 46"
+moves = "d4b2"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-d29beb53"
+fen = "1r6/5b1R/8/5k2/K1Pp2p1/3P4/2r4P/2b2n2 b - - 8 42"
+moves = "c2a2"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-5d03dbe2"
+fen = "2rk4/6Qp/4R1p1/p7/P4Pp1/2P1P1P1/3N1K2/R7 w - - 5 38"
+moves = "g7e7"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-d0869f83"
+fen = "3Q4/1p6/8/5k2/7P/p1N3K1/PP4P1/4R3 w - - 2 55"
+moves = "d8g5"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-739627bf"
+fen = "4Q1Q1/8/4b3/3nk3/R3N2P/8/P2K4/8 w - - 1 52"
+moves = "g8g5"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-56b9d741"
+fen = "5Q2/8/2n1N1k1/p2p1p1p/3P2nP/1PPK1R2/P5P1/4R3 w - - 1 37"
+moves = "f8g7"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-c5341ebd"
+fen = "8/1pp2p2/3p4/p3k3/1P1n4/P6r/2r5/3K4 b - - 0 38"
+moves = "h3h1"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-834e4978"
+fen = "8/2p2p1p/2q2kPb/p3r3/7R/KP6/P4P2/6NR b - - 0 38"
+moves = "h6c1"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-679211f3"
+fen = "8/7k/1p2BQ2/8/4N3/3p4/1R3PP1/5K2 w - - 7 59"
+moves = "e4g5"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-2fe348a3"
+fen = "r3kb2/pp2pp2/2n1r3/2P5/5P2/4n1K1/PP2qP1P/RN5R b q - 5 20"
+moves = "e2g4"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-2c4466ac"
+fen = "r4r2/3kb2p/3p2p1/P7/5BK1/6R1/6qP/8 b - - 4 42"
+moves = "h7h5"
+rating = 690
+themes = []
+
+[[puzzles]]
+id = "standard-caa76c06"
+fen = "1k6/8/2Q5/3B1p2/5P2/2P5/5K1P/4R3 w - - 3 60"
+moves = "c6b7"
 rating = 700
 themes = []
 
 [[puzzles]]
-id = "standard-98159ea5"
-fen = "2r3k1/3RBpb1/8/1p3r2/2p4P/1nP3q1/8/7K b - - 5 45"
-moves = "f5f1"
+id = "standard-2f46e5ec"
+fen = "1n2k2r/r7/1p6/1Ppq4/p5pP/4Kp2/P1P5/R6R b k - 1 34"
+moves = "d5d4"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-5eef6b3f"
+fen = "2k5/8/8/3N4/Q2P2p1/B5P1/P1PK3P/1R6 w - - 3 44"
+moves = "a4e8"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-257c0082"
+fen = "3r2r1/1p3kpp/8/p1P5/4K3/Pb1PB3/5q1P/8 b - - 7 32"
+moves = "g8e8"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-ee409678"
+fen = "3rk2r/p3np1p/1pn5/2p1P1p1/P3KP2/5B2/3qN2P/1R5R b k - 9 25"
+moves = "d2d3"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-54b2f14c"
+fen = "4Q3/8/8/6R1/1pR4p/1K1k3P/6P1/8 w - - 3 57"
+moves = "g5d5"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-df06414d"
+fen = "5r2/p1k4p/3p4/2p4p/8/4P3/6q1/3K4 b - - 7 47"
+moves = "f8f1"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-3326b745"
+fen = "8/1pk5/5qp1/3n3p/6r1/8/7K/8 b - - 4 60"
+moves = "f6h4"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-74e60b20"
+fen = "8/1r1p4/b7/p4p2/3bpN1P/1q3k2/8/2K4R b - - 1 38"
+moves = "d4e3"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-08dd187b"
+fen = "8/p4p1N/1p2b2R/1P6/2B2Q2/P5P1/6k1/3RK3 w - - 3 33"
+moves = "f4f2"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-104bd57f"
+fen = "r1k5/4Rppp/2pQ4/p7/3P1NPP/5PK1/r1b5/3n1B1R w - - 4 32"
+moves = "d6c7"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-6ae4c60f"
+fen = "rn1Q4/pp6/k1p2p2/4Bb1p/P2PN1q1/K3R3/6PP/6R1 w - - 3 32"
+moves = "e4c5"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-5fe1b4a8"
+fen = "rn3b2/p1r2k2/5n1p/3p4/5p2/PK2pP2/3q3P/8 b - - 2 30"
+moves = "d2c2"
+rating = 700
+themes = []
+
+[[puzzles]]
+id = "standard-2da23296"
+fen = "1r6/3k4/3p4/3n2K1/4bp2/8/8/7q b - - 3 64"
+moves = "b8g8"
 rating = 710
 themes = []
 
 [[puzzles]]
-id = "standard-7b4cd18e"
-fen = "r3k2r/pPp2p1p/2npb3/4p3/4n2P/3K4/1PP1Nq2/RN6 b kq - 2 21"
-moves = "f2f3"
+id = "standard-e027c576"
+fen = "1r6/5Q2/p1n2n1r/4pk2/4N1p1/3PKP2/PP2N2P/R6R w - - 0 27"
+moves = "e2g3"
 rating = 710
 themes = []
 
 [[puzzles]]
-id = "standard-a8100e2e"
-fen = "6k1/7p/5Q1p/2NNP3/1p1P4/8/1P2BPPP/4K2R w K - 1 30"
-moves = "d5e7"
+id = "standard-411a166b"
+fen = "5Q2/2k3p1/2p1P2r/1pP3Np/p6P/8/1K2B1P1/3R4 w - - 1 39"
+moves = "d1d7"
+rating = 710
+themes = []
+
+[[puzzles]]
+id = "standard-6be8ffe1"
+fen = "6q1/K1k4p/1p1b4/p4p2/2bpn3/8/8/8 b - - 5 64"
+moves = "g8b8"
+rating = 710
+themes = []
+
+[[puzzles]]
+id = "standard-4956dbc0"
+fen = "8/3Qn3/k5p1/1p1PPp2/3BP3/PP3N2/4K1PP/R6R w - - 2 35"
+moves = "d7a7"
+rating = 710
+themes = []
+
+[[puzzles]]
+id = "standard-7c1cd833"
+fen = "Q7/4k3/2P5/3BBP2/8/8/5P1P/2R1K3 w - - 1 60"
+moves = "f5f6"
+rating = 710
+themes = []
+
+[[puzzles]]
+id = "standard-790c44b2"
+fen = "r7/2p4R/p1nr1k2/4ppp1/2Q2b2/2B2n2/P1P1K3/1R6 w - - 2 37"
+moves = "c4f7"
+rating = 710
+themes = []
+
+[[puzzles]]
+id = "standard-650e05e7"
+fen = "r7/2p4p/5p1P/2b1n3/pP2k3/P1K2n2/6r1/R7 b - - 1 38"
+moves = "c5d4"
+rating = 710
+themes = []
+
+[[puzzles]]
+id = "standard-2dfdddf3"
+fen = "1n5r/2pk1ppp/8/8/3b4/3Nn3/q7/4K3 b - - 9 45"
+moves = "d4c3"
 rating = 720
 themes = []
 
 [[puzzles]]
-id = "standard-51411734"
-fen = "5k2/2p5/4pppn/1b1q4/1b6/8/r7/2K5 b - - 5 41"
-moves = "d5h1"
-rating = 760
+id = "standard-6e7d3a06"
+fen = "1r4r1/p2ppk1p/b1n5/2p1p3/2P1PP2/q7/P2P1P1P/K2R3R b - - 3 20"
+moves = "a3b2"
+rating = 720
 themes = []
 
 [[puzzles]]
-id = "standard-6ba2d770"
-fen = "3r4/r6p/4k1pP/2p1P3/6P1/1q6/4K3/q7 b - - 0 46"
-moves = "a7a2"
-rating = 770
+id = "standard-46a83069"
+fen = "4Q3/8/k7/3B4/PR6/1P6/2N2K1P/8 w - - 3 67"
+moves = "e8a8"
+rating = 720
 themes = []
 
 [[puzzles]]
-id = "standard-62aec273"
-fen = "8/7p/4Qpkp/2NNP3/1p1P4/8/1P3PPP/4KB1R w K - 0 28"
-moves = "e6f6 g6h5 f1e2"
+id = "standard-c772d2b7"
+fen = "4r3/1p1k2pp/1b3q2/p2p4/8/8/PPPN1n1P/R1K5 b - - 5 24"
+moves = "e8e1"
+rating = 720
+themes = []
+
+[[puzzles]]
+id = "standard-0e9cce12"
+fen = "r4k1r/1RB3R1/2n2p1p/2q1p2Q/p7/2NP4/1P1KNP1P/8 w - - 2 29"
+moves = "h5f7"
+rating = 720
+themes = []
+
+[[puzzles]]
+id = "standard-b4c8b7ee"
+fen = "r6r/RbQ5/4B1k1/1P4Bp/7P/1P6/5K2/8 w - - 1 33"
+moves = "c7f7"
+rating = 720
+themes = []
+
+[[puzzles]]
+id = "standard-d67eebda"
+fen = "4k3/6Q1/1p1p3R/p7/3p1K2/4P1N1/1P1B1P2/R7 w - - 2 33"
+moves = "h6h8"
+rating = 730
+themes = []
+
+[[puzzles]]
+id = "standard-71232777"
+fen = "4k3/7R/5B2/1P1B4/4P1P1/8/1P3K2/2R5 w - - 9 45"
+moves = "c1c8"
+rating = 730
+themes = []
+
+[[puzzles]]
+id = "standard-3d113e21"
+fen = "4r3/pbp1k1p1/3bp3/6P1/3P1n1p/3q4/1P5P/R1B1K2R b - - 3 26"
+moves = "d3e2"
+rating = 730
+themes = []
+
+[[puzzles]]
+id = "standard-9b2008f2"
+fen = "8/p7/2Q2N2/1p1p2R1/kP1R4/6P1/P4PB1/2K3N1 w - - 1 37"
+moves = "c6a6"
+rating = 730
+themes = []
+
+[[puzzles]]
+id = "standard-60184601"
+fen = "8/3k3p/2p5/3n1n2/3b4/8/4q3/7K b - - 7 69"
+moves = "f5g3"
+rating = 740
+themes = []
+
+[[puzzles]]
+id = "standard-7601d6c4"
+fen = "r1bBk3/1p1p4/2p2R2/6Rp/p1PNB3/6P1/PP1K3P/8 w - - 1 27"
+moves = "g5g8"
+rating = 740
+themes = []
+
+[[puzzles]]
+id = "standard-9b59393e"
+fen = "1nbqkbn1/1pppp1p1/4rp2/7r/p3PP1P/2N3P1/PPPP4/R1BQK1NR w KQ - 0 8"
+moves = "d1h5 g7g6 h5g6"
+rating = 1050
+themes = []
+
+[[puzzles]]
+id = "standard-6eafd7b1"
+fen = "2k5/P1r1p3/6p1/1P2p2p/3p4/2b5/K1R5/1r6 b - - 6 60"
+moves = "c7a7 a2b1 a7a1"
+rating = 1070
+themes = []
+
+[[puzzles]]
+id = "standard-eee6f557"
+fen = "2r1k3/4n3/7p/3p1p2/1p1PnP2/1P2P3/1r1NK3/8 b - - 3 32"
+moves = "b2d2 e2e1 c8c1"
+rating = 1070
+themes = []
+
+[[puzzles]]
+id = "standard-43f66f07"
+fen = "rn2k3/p5p1/1bp1Kp2/3P1R1r/3P3p/1BP4q/P7/R1B5 b q - 1 32"
+moves = "h3f5 e6d6 f5d7"
+rating = 1070
+themes = []
+
+[[puzzles]]
+id = "standard-0f729f22"
+fen = "R2r2k1/7p/8/2p1N1P1/2P4P/1K2PR2/8/8 w - - 3 46"
+moves = "a8d8 g8g7 f3f7"
+rating = 1080
+themes = []
+
+[[puzzles]]
+id = "standard-bfedf962"
+fen = "7R/5k1p/1pP2p2/3P1NpR/4p1P1/5P2/1K4P1/8 w - - 0 46"
+moves = "h5h7 f7g6 f5e7"
+rating = 1090
+themes = []
+
+[[puzzles]]
+id = "standard-b76c4637"
+fen = "8/6rp/6k1/P4n2/b1P1Q3/2K5/5R2/3r4 w - - 3 56"
+moves = "e4f5 g6h6 f2h2"
+rating = 1090
+themes = []
+
+[[puzzles]]
+id = "standard-91a6b7cb"
+fen = "rnbqkbn1/p1ppp2r/6pp/4N2B/1p5P/8/PPPP1PP1/RNBQK2R w KQq - 0 8"
+moves = "h5g6 h7f7 g6f7"
+rating = 1090
+themes = []
+
+[[puzzles]]
+id = "standard-e45d0e70"
+fen = "3r4/1p1knQ2/3p2p1/p1p3B1/P1P3p1/4K3/1P1NP1B1/8 w - - 2 28"
+moves = "f7e7 d7c8 e7b7"
+rating = 1100
+themes = []
+
+[[puzzles]]
+id = "standard-60c3900a"
+fen = "r3kb2/pp2ppp1/2n1q2p/4N3/1nP3b1/1Q6/PP1P1PPP/R1B1KB1R b KQq - 8 14"
+moves = "e6e5 f1e2 e5e2"
+rating = 1100
+themes = []
+
+[[puzzles]]
+id = "standard-79c23b59"
+fen = "4k1n1/p4p2/2p5/P4p2/5K2/1N3P2/1PP1q3/3q4 b - - 5 39"
+moves = "e2f3 f4g5 d1d8"
+rating = 1110
+themes = []
+
+[[puzzles]]
+id = "standard-e77d5e76"
+fen = "4k1nr/2Q2p2/p2p2p1/4p1Pp/1PN1P3/P5P1/3BK3/R7 w - - 2 29"
+moves = "c4d6 e8f8 c7f7"
+rating = 1110
+themes = []
+
+[[puzzles]]
+id = "standard-003805bb"
+fen = "4k3/5rQR/1qn5/3B1p2/P3pP2/4P3/1P3KP1/R1B5 w - - 1 31"
+moves = "g7f7 e8d8 f7f8"
+rating = 1110
+themes = []
+
+[[puzzles]]
+id = "standard-505885db"
+fen = "r3kbnr/1pp4p/p2p2p1/3Np1P1/3nPp2/P1KP4/1PP2q1P/R1B3NR b kq - 1 15"
+moves = "f2c2 c3b4 d4c6"
+rating = 1110
+themes = []
+
+[[puzzles]]
+id = "standard-47e52525"
+fen = "r4b1r/1pk1pp1p/2P4p/p2PN1n1/3P1q2/1Q6/P4PPP/RN2K2R w KQ - 1 16"
+moves = "b3b7 c7d6 b7d7"
+rating = 1110
+themes = []
+
+[[puzzles]]
+id = "standard-61a3cb05"
+fen = "1n2k2r/r7/1p1q4/1PpP4/p5pP/3K1p2/P1P5/R6R b k - 0 33"
+moves = "d6d5 d3e3 d5d4"
+rating = 1120
+themes = []
+
+[[puzzles]]
+id = "standard-fd53b981"
+fen = "2Q5/2n4p/2k1rRpP/2p3P1/P7/3PP3/3K4/1R6 w - - 11 60"
+moves = "f6e6 c6d5 c8d7"
+rating = 1120
+themes = []
+
+[[puzzles]]
+id = "standard-1e6774a7"
+fen = "8/1k1p4/4p3/4PP1p/p5qb/4P1N1/5K2/3r4 b - - 5 48"
+moves = "g4g3 f2e2 g3g4"
+rating = 1120
+themes = []
+
+[[puzzles]]
+id = "standard-776c3b49"
+fen = "8/3n2kp/2r5/8/8/3p2pP/1R4P1/1K1R1q2 b - - 3 45"
+moves = "f1d1 b1a2 c6a6"
+rating = 1120
+themes = []
+
+[[puzzles]]
+id = "standard-0737fbbf"
+fen = "2kr3r/2p1npbp/p1Qp4/8/Pp1P1B2/5NP1/bPP4P/4KB1R w K - 1 19"
+moves = "f1a6 c8b8 c6b7"
 rating = 1130
 themes = []
 
 [[puzzles]]
-id = "standard-a4c75789"
-fen = "r3k2r/p1p1bpp1/2p1p3/3p4/5P2/3BqNPp/7P/5K2 b kq - 0 42"
-moves = "e3f3 f1g1 f3g2"
+id = "standard-2ca89a3c"
+fen = "2r2bnr/p2k2p1/1p1N4/3pp3/2qP1BpP/K7/PP3P1R/RN6 b - - 1 23"
+moves = "f8d6 b2b4 c4b4"
 rating = 1130
 themes = []
 
 [[puzzles]]
-id = "standard-09391097"
-fen = "r6b/5k2/1p5p/8/Pn1pnPKP/5N2/2q3P1/R6R b - - 0 30"
-moves = "c2g2 g4h5 g2g6"
+id = "standard-d690a843"
+fen = "r6r/1p2n1pp/3k1p2/1pppR2P/1Q1N1P2/P2P1KP1/8/2R5 w - - 0 28"
+moves = "b4c5 d6d7 c5e7"
+rating = 1130
+themes = []
+
+[[puzzles]]
+id = "standard-58414f62"
+fen = "8/4p1kp/n6b/N4Q2/3P1p2/Q4P2/4NKP1/R1B5 w - - 1 33"
+moves = "a3e7 g7g8 f5h7"
+rating = 1150
+themes = []
+
+[[puzzles]]
+id = "standard-356134eb"
+fen = "6r1/p1k1p3/7r/P1p1Pb2/2p2PpR/P1P1Bq2/7K/2Q5 b - - 2 35"
+moves = "h6h4 h2g1 h4h1"
+rating = 1160
+themes = []
+
+[[puzzles]]
+id = "standard-55dfb5e9"
+fen = "8/8/1p6/1p1k3p/7r/2pN4/1r6/2K5 b - - 0 53"
+moves = "h4h1 d3e1 h1e1"
+rating = 1160
+themes = []
+
+[[puzzles]]
+id = "standard-f69bd48d"
+fen = "r1b5/pp1k3p/4np2/3K1p2/P1P5/r4NP1/7P/1R6 b - - 8 33"
+moves = "a3d3 f3d4 d3d4"
+rating = 1160
+themes = []
+
+[[puzzles]]
+id = "standard-b8c4395b"
+fen = "r3k2r/pp3p1p/2n5/5n1Q/1Pb1q1p1/8/PB2N1PP/RN3K1R b kq - 5 17"
+moves = "e4e2 f1g1 e2e1"
+rating = 1160
+themes = []
+
+[[puzzles]]
+id = "standard-19b181f2"
+fen = "1rbqk2r/1ppp1ppp/4pP1n/p7/1bPKP3/3P1Q1P/PP4P1/nNB2BNR b k - 3 11"
+moves = "a1c2 d4e5 b4d6"
 rating = 1170
 themes = []
 
 [[puzzles]]
-id = "standard-6e89e346"
-fen = "8/7p/8/4k2P/pn6/Rb6/7r/2K5 b - - 4 56"
-moves = "b4d3 c1b1 h2h1"
+id = "standard-dadfabcc"
+fen = "2Q5/3p4/5p1k/1p3P2/4P1rp/2P3P1/3N3P/4K2R w K - 1 35"
+moves = "c8h8 h6g5 d2f3"
+rating = 1170
+themes = []
+
+[[puzzles]]
+id = "standard-9a5201fd"
+fen = "4k3/3R3p/3R1P2/7p/P3N3/8/5PK1/1r6 w - - 1 44"
+moves = "d7e7 e8f8 d6d8"
+rating = 1170
+themes = []
+
+[[puzzles]]
+id = "standard-97de2b1f"
+fen = "5r2/2q1b3/2p4k/1p1pN3/3PB3/pQP1K2b/7R/6R1 w - - 3 39"
+moves = "h2h3 e7h4 h3h4"
+rating = 1170
+themes = []
+
+[[puzzles]]
+id = "standard-945888be"
+fen = "5r2/5kP1/2n1N3/p2p1p1p/3P2nP/1PPK1R2/P5P1/4R3 w - - 1 36"
+moves = "g7f8=queen f7g6 f8g7"
+rating = 1170
+themes = ["promotion"]
+
+[[puzzles]]
+id = "standard-9c535fb9"
+fen = "5r2/pppk4/5P2/3PP3/1p3r2/2p4P/P5K1/R6R b - - 0 29"
+moves = "f8g8 g2h2 f4f2"
+rating = 1170
+themes = []
+
+[[puzzles]]
+id = "standard-4f2d3245"
+fen = "7k/R7/1R6/3rP3/1P4p1/8/4K2P/8 w - - 3 55"
+moves = "b6b8 d5d8 b8d8"
+rating = 1170
+themes = []
+
+[[puzzles]]
+id = "standard-04c303f4"
+fen = "N1bk3B/p2p1p1p/1p2n2p/8/1Q2P3/1P6/PKPP1b1P/RN3q2 w - - 2 22"
+moves = "h8f6 d8e8 b4e7"
+rating = 1170
+themes = []
+
+[[puzzles]]
+id = "standard-52735128"
+fen = "1r4n1/2Nn4/3P4/3pk3/P7/2KP4/r7/8 b - - 2 43"
+moves = "d5d4 c3c4 a2c2"
 rating = 1180
 themes = []
 
 [[puzzles]]
-id = "standard-f06c9cb8"
-fen = "3r4/p6R/1p2p3/2p1k3/r5p1/8/P3KPP1/8 b - - 1 37"
-moves = "a4e4 e2f1 d8d1"
+id = "standard-56be5aa6"
+fen = "3R4/5k1p/4pq2/7r/8/4P1K1/1P6/2B4R b - - 1 34"
+moves = "h5g5 g3h3 f6h6"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "standard-3049723c"
+fen = "6k1/3R4/7P/4N3/PP2P3/4K3/5PP1/8 w - - 1 59"
+moves = "h6h7 g8h8 e5g6"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "standard-89d62a69"
+fen = "8/1Q6/4p3/2b3k1/2rNK3/P4P1p/1P6/7R w - - 0 50"
+moves = "b7g7 g5h5 h1h3"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "standard-73d5d59a"
+fen = "8/8/4k1p1/1pp4p/1P4n1/P3b1K1/5r2/3R4 b - - 2 44"
+moves = "e3f4 g3h3 f2h2"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "standard-a2109e7b"
+fen = "8/p3p3/P2n3p/5k1P/1K2pP2/1p1r4/1P6/3q4 b - - 3 43"
+moves = "d3d4 b4c5 d4c4"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "standard-a5e3a6f5"
+fen = "Q7/2k5/R7/2p5/2Kp1P2/8/4r3/1n6 w - - 3 47"
+moves = "a6a7 c7d6 a8d5"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "standard-861741f3"
+fen = "r1bqk2r/ppp2pbp/4p2n/2P3BQ/P2np3/2N5/1P3PPP/R3KBNR b KQkq - 0 9"
+moves = "d4c2 e1e2 d8d3"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "standard-118a60c6"
+fen = "rn6/1p2p1b1/2p1b1p1/p1P1n1N1/P1k1P2p/R3B3/1P2K1PP/7R w - - 1 32"
+moves = "h1c1 c4b4 e3d2"
+rating = 1180
+themes = []
+
+[[puzzles]]
+id = "standard-09b00cf4"
+fen = "1kr5/1p3p1p/3p4/3r1pB1/1R2n2P/4P3/4KPP1/7R b - - 2 32"
+moves = "d5d2 e2e1 c8c1"
 rating = 1190
 themes = []
 
 [[puzzles]]
-id = "standard-87505b55"
-fen = "8/6p1/4k3/p3n3/P2K2p1/2r5/1r6/4R3 b - - 1 46"
-moves = "c3d3 d4e4 b2b4"
+id = "standard-97355799"
+fen = "2k2q1B/3R1p1p/8/p3N3/2N5/4P1P1/P7/2K5 w - - 7 41"
+moves = "c4b6 c8b8 e5c6"
 rating = 1190
 themes = []
 
 [[puzzles]]
-id = "standard-dbfa9b43"
-fen = "4r3/p4k2/3p2p1/2p4p/2Pp3P/3P2P1/5K2/3q4 b - - 1 34"
-moves = "e8e2 f2f3 d1f1"
+id = "standard-6cc89deb"
+fen = "3Q4/5k2/3R4/4p3/2NbK3/1P6/8/8 w - - 3 75"
+moves = "d8c7 f7f8 d6d8"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-c5255669"
+fen = "4kb2/4ppp1/1Q1p2r1/5b1p/5K2/2P5/r4P1P/5BR1 w - - 11 31"
+moves = "f1b5 f5d7 b6b8"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-e2536ca5"
+fen = "7Q/pp5R/4p1k1/3pP3/2pbnPp1/P3R1P1/1PP5/2K5 w - - 2 33"
+moves = "h7g7 g6f5 h8h7"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-1128b55f"
+fen = "8/5b2/2p2kp1/p4p2/4r1pK/3p4/3r4/8 b - - 1 50"
+moves = "g6g5 h4g3 e4e3"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-7e016247"
+fen = "8/R7/6Q1/1ppk4/2n2K2/2P3P1/P1P1p3/8 w - - 2 45"
+moves = "a7d7 c4d6 g6e4"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-8a4fb235"
+fen = "8/p2nk3/5pp1/3P3r/6K1/3r4/4N3/8 b - - 2 45"
+moves = "d7e5 g4f4 h5h4"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-b6dc9fb9"
+fen = "8/p3kp1R/8/P1p3p1/4nbP1/1P2n3/4r3/R5K1 b - - 0 40"
+moves = "e2g2 g1h1 e4f2"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-1f12e778"
+fen = "R7/5k1p/3Rr3/7p/2Q5/5P2/1P3KPP/1N6 w - - 3 33"
+moves = "c4e6 f7g7 d6d7"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-aa0dc984"
+fen = "r1bB4/1p1p1k2/2p2r2/6Rp/p1PNB3/6P1/PP1K3P/5R2 w - - 3 26"
+moves = "f1f6 f7e8 g5g8"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-323e0365"
+fen = "r3k2r/ppp2pp1/2npbb1p/P4p2/2PP4/4PP2/1P1B3P/3RKBNR b Kkq - 0 15"
+moves = "f6h4 e1e2 e6c4"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-6124cb9c"
+fen = "rnbqkbnr/ppppp1p1/7p/5p2/3P4/2N1P3/PPP2PPP/R1BQKBNR w KQkq - 0 4"
+moves = "d1h5 g7g6 h5g6"
+rating = 1190
+themes = []
+
+[[puzzles]]
+id = "standard-5b1032e5"
+fen = "1r3r2/p2k3p/R1n3P1/4p3/4P3/3P4/3PK2P/6R1 b - - 0 28"
+moves = "c6d4 e2e3 f8f3"
 rating = 1200
 themes = []
 
 [[puzzles]]
-id = "standard-af42dd51"
-fen = "N6r/pb1p1ppp/4k3/3p4/1QP2Pn1/5N2/3PK2P/B7 w - - 2 28"
-moves = "f3d4 e6f6 b4d6"
+id = "standard-5eda6085"
+fen = "1r6/p6p/3p1kpb/3Bpp2/2P5/2K3P1/r3PP1P/6NR b - - 9 27"
+moves = "h6d2 c3d3 b8b3"
 rating = 1200
 themes = []
 
 [[puzzles]]
-id = "standard-044b2d4c"
-fen = "7r/1pq1p2p/6kb/2P2b2/2pQ2n1/3p1KP1/P2P3P/RN5R b - - 0 27"
-moves = "c7c6 d4e4 c6e4"
+id = "standard-cb5c9bd8"
+fen = "3r4/1B5p/5R2/4P3/p2N2p1/1b2K1P1/1P5P/6k1 w - - 0 38"
+moves = "d4e2 g1h2 f6h6"
+rating = 1200
+themes = []
+
+[[puzzles]]
+id = "standard-e4245ce7"
+fen = "4N1Q1/p2p3p/2k2p2/R7/4p3/4P3/4KPPP/7r w - - 0 28"
+moves = "g8d5 c6b6 d5b5"
+rating = 1200
+themes = []
+
+[[puzzles]]
+id = "standard-63849bf1"
+fen = "6Q1/8/1k6/5p2/4pP2/2R1P3/1P4K1/8 w - - 1 56"
+moves = "g8b8 b6a6 c3a3"
+rating = 1200
+themes = []
+
+[[puzzles]]
+id = "standard-5db25b42"
+fen = "8/3b2k1/3P4/4P3/5q2/p7/P7/6K1 b - - 1 79"
+moves = "f4g3 g1h1 d7c6"
+rating = 1200
+themes = []
+
+[[puzzles]]
+id = "standard-9869765b"
+fen = "8/4R3/6p1/1PB3k1/4K2p/1P5P/2P2RP1/8 w - - 1 38"
+moves = "c5e3 g5h5 e7h7"
+rating = 1200
+themes = []
+
+[[puzzles]]
+id = "standard-370c3c30"
+fen = "8/7p/5Qb1/1kP1p1p1/4P3/P4P2/4K1P1/2R5 w - - 3 39"
+moves = "f6b6 b5a4 b6b4"
+rating = 1200
+themes = []
+
+[[puzzles]]
+id = "standard-f0954a57"
+fen = "8/7r/1R6/3N1P2/3N4/5P2/3K3P/k7 w - - 13 67"
+moves = "d4c2 a1a2 d5c3"
+rating = 1200
+themes = []
+
+[[puzzles]]
+id = "standard-65c2b447"
+fen = "8/p1r1P3/P4Q2/8/K3k3/4b3/8/1q6 b - - 2 66"
+moves = "c7c4 a4a5 b1b4"
+rating = 1200
+themes = []
+
+[[puzzles]]
+id = "standard-3e85d434"
+fen = "r6r/2p2ppp/1pn2n2/1Q1pk3/1P6/pPN1K1PB/2P1P2P/B2R3R w - - 0 25"
+moves = "c3e4 c6d4 a1d4"
+rating = 1200
+themes = []
+
+[[puzzles]]
+id = "standard-428d9d2a"
+fen = "1n2n3/1p4k1/3pP3/p1pP2qr/P1N1K3/2PB4/1P6/3b1QN1 b - - 2 37"
+moves = "h5h4 f1f4 g5f4"
 rating = 1210
 themes = []
 
 [[puzzles]]
-id = "standard-3780917d"
-fen = "8/3k4/ppp5/3q4/P3RP2/4PK2/1P6/6r1 b - - 2 44"
-moves = "d5d1 f3f2 d1f1"
+id = "standard-ad98abf3"
+fen = "2Q5/8/1p6/1k5p/2p4p/4K1P1/5P2/3R4 w - - 4 43"
+moves = "d1b1 b5a5 c8a8"
 rating = 1210
 themes = []
 
 [[puzzles]]
-id = "standard-ffdd2b24"
-fen = "8/p2p1k2/1n1Q1p2/5Np1/2r1P1P1/3K4/P4P1P/7R w - - 2 39"
-moves = "d6e7 f7g6 e7g7"
+id = "standard-7209e5ad"
+fen = "2k2b1r/ppp1pppp/8/1PP1n3/2n1P3/1PP2P2/3r3P/R1K3NR b - - 0 18"
+moves = "e5d3 c1b1 d2b2"
 rating = 1210
 themes = []
 
 [[puzzles]]
-id = "standard-aa7369e0"
-fen = "8/p4R2/Pkp3N1/4P3/8/R2KP1P1/1P1B4/8 w - - 6 42"
-moves = "f7b7 b6c5 a3a5"
+id = "standard-f8898e78"
+fen = "2r5/6k1/6p1/4n2p/1p1pP3/1R1nb3/8/3K4 b - - 1 56"
+moves = "c8c1 d1e2 c1e1"
 rating = 1210
 themes = []
 
 [[puzzles]]
-id = "standard-fddc62b9"
-fen = "r3k2r/1p2p3/1Pp5/p1PpPq2/P2P4/4P1K1/3Q4/8 b kq - 1 37"
-moves = "h8g8 g3h4 f5g4"
+id = "standard-e12a8023"
+fen = "3rb1n1/1NQ4p/p1p2n2/P2k4/1P4pP/2Pp2P1/1K6/5RNR w - - 3 36"
+moves = "f1f5 d5e4 f5e5"
 rating = 1210
 themes = []
 
 [[puzzles]]
-id = "standard-ecc925a2"
-fen = "4k3/6RP/3p2n1/3P4/8/3K4/5Q2/8 w - - 5 58"
-moves = "f2f7 e8d8 f7d7"
+id = "standard-199f48c8"
+fen = "6n1/1RQ2pp1/4k3/p2p4/Bp5p/4PP1P/3BK1P1/1q6 w - - 3 35"
+moves = "b7b6 e6f5 c7f4"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-c03fd89b"
+fen = "7r/4R3/2Q5/1P3P2/2pN1k2/2P5/6K1/8 w - - 5 48"
+moves = "e7e4 f4g5 c6g6"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-28521b09"
+fen = "8/1p2k3/1P2q3/p6r/5K2/5P1P/8/8 b - - 0 38"
+moves = "e6e5 f4g4 e5g5"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-82ad47c6"
+fen = "8/4Q3/r2p2k1/8/2P5/4P2N/P2PK3/R7 w - - 0 38"
+moves = "a1g1 g6h6 e7h4"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-1d9fc7c3"
+fen = "8/4p3/2p1Bnk1/8/5rp1/8/6K1/4q3 b - - 7 51"
+moves = "e1e2 g2g3 e2f2"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-beb3372a"
+fen = "r1b3r1/1p1nQ2p/p1p3k1/2B2pp1/1P2p3/2N1N2q/PP1KBP1P/R5R1 w - - 8 25"
+moves = "e7g5 g6f7 g5e7"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-c7a3c24d"
+fen = "r1n3r1/2p4p/p1b1kp1q/1pB1p3/4P3/1PKP1N2/8/8 b - - 1 41"
+moves = "h6c1 c3b4 a6a5"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-e37e5220"
+fen = "r5r1/p1R4p/5p2/P2k4/1bNP1B2/5K2/P6P/3R4 w - - 3 37"
+moves = "c4e3 d5e6 d4d5"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-dd86f788"
+fen = "r6r/pp5p/1kbQp3/2Rn4/3P1P2/2PB3P/5PP1/1N2K2R w K - 5 31"
+moves = "c5b5 b6a6 d6a3"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-4e0f9c32"
+fen = "r7/1p3p2/2P3pp/8/3pPk2/6q1/4R3/5K2 b - - 2 41"
+moves = "a8a1 e2e1 a1e1"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-5379d05d"
+fen = "r7/p6R/np1rq3/5pPK/1kp5/8/2P4P/8 b - - 1 41"
+moves = "e6e2 h5h4 e2h2"
+rating = 1210
+themes = []
+
+[[puzzles]]
+id = "standard-06eace52"
+fen = "1k6/8/8/3N4/Q2P2p1/B5P1/P1PK3P/7R w - - 1 43"
+moves = "h1b1 b8c8 a4e8"
 rating = 1220
 themes = []
 
 [[puzzles]]
-id = "standard-8cc493b8"
-fen = "rn1k4/p4Q2/2p3p1/6N1/7P/N1b5/P3K3/R6b w - - 0 25"
-moves = "g5e6 d8c8 f7c7"
+id = "standard-ff7d6e1a"
+fen = "1n4B1/4r3/p1p2k1b/2Qp4/1P1PpPRp/R7/4K2P/8 w - - 6 31"
+moves = "c5d6 f6f5 d6g6"
 rating = 1220
 themes = []
 
 [[puzzles]]
-id = "standard-5c1bbc4b"
-fen = "5r2/3k4/8/pp6/1P5p/1KPb2p1/4r1P1/8 b - - 2 43"
-moves = "d3c4 b3a3 e2a2"
+id = "standard-6ebb9461"
+fen = "2Q2r2/5k1p/6p1/1P1b1r2/3B3P/N1P3P1/P3K3/R7 w - - 1 39"
+moves = "c8d7 f7g8 d7g7"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-fa2f3d65"
+fen = "2bk4/R6p/7r/2p5/3q4/8/2K5/8 b - - 4 60"
+moves = "h6h2 c2c1 d4g1"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-48e48fdf"
+fen = "2r1k3/B6Q/2b5/3p1P2/8/1P5N/PRP2KPP/7R w - - 1 24"
+moves = "h1e1 e8f8 a7c5"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-0ba80024"
+fen = "2r4r/2P2N1p/5np1/1p6/PK3p2/3R4/1P5k/4R3 w - - 0 37"
+moves = "e1e2 h2h1 d3d1"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-581e65c0"
+fen = "3n3r/2N2ppp/pQ3n2/1p2k3/P6N/8/1PP1PPP1/R1B1KB2 w Q - 4 19"
+moves = "f2f4 e5e4 b6e3"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-6a0be43c"
+fen = "4k1r1/3R4/2p1P1p1/1p2Q3/6pq/4Nb2/5P1P/6K1 w - - 4 31"
+moves = "e5b8 h4d8 b8d8"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-e8ec957c"
+fen = "5R2/1k6/3Rp3/p3P1B1/Pp5P/3N4/2K5/8 w - - 14 48"
+moves = "f8f7 b7b8 d6d8"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-52b06624"
+fen = "5r2/k7/pR6/1p3p2/1P2B3/P1R2N2/7P/5K2 w - - 2 48"
+moves = "c3c7 a7b6 c7b7"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-2d23ff0d"
+fen = "6B1/8/8/1Q6/5k2/1p6/1P4P1/4K2R w - - 1 53"
+moves = "h1h4 f4g3 b5g5"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-efc3ceac"
+fen = "6r1/4b3/1B1p4/1P1kp3/5p1p/7R/2Q1KP2/8 w - - 0 47"
+moves = "c2b3 d5e4 b3d3"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-98cdc287"
+fen = "7R/4k3/1R6/1p6/1P1B4/P7/4K3/8 w - - 5 58"
+moves = "h8h7 e7e8 b6b8"
+rating = 1220
+themes = []
+
+[[puzzles]]
+id = "standard-29196669"
+fen = "1r3k1r/3R1ppp/7q/5P2/4b3/5P1P/Ppn1K3/5B2 b - - 0 32"
+moves = "h6e3 e2d1 b2b1=queen"
 rating = 1230
 themes = []
 
 [[puzzles]]
-id = "standard-7901a39a"
-fen = "8/3n1k2/5n2/2p5/2Pq4/r7/6R1/5K2 b - - 8 51"
-moves = "d4d1 f1f2 a3f3"
+id = "standard-7fa6c050"
+fen = "1r6/5b1p/7R/5k2/2Pp2p1/3P4/3br2P/3K1n2 b - - 5 36"
+moves = "e2e1 d1c2 e1c1"
 rating = 1230
 themes = []
 
 [[puzzles]]
-id = "standard-261b3d0a"
-fen = "r1k5/pp3p2/3QP1p1/7p/2p5/4K2P/1R1P1PP1/2B1R3 w - - 1 32"
-moves = "d6d7 c8b8 b2b7"
+id = "standard-c9b52a48"
+fen = "2k2br1/p3pN1p/1p4p1/2nR4/8/N1B5/P3PPB1/R4K2 w - - 1 25"
+moves = "d5d8 c8c7 a3b5"
 rating = 1230
 themes = []
 
 [[puzzles]]
-id = "standard-9a9152fb"
-fen = "r4b2/p4kp1/5p2/1p5p/1Pn3bP/6P1/q7/4R2K b - - 1 36"
-moves = "g4f3 h1g1 a2g2"
+id = "standard-f5546c68"
+fen = "2k3nr/1p5p/p1n5/2q3p1/3rpP2/4K3/P1N1P3/1R4R1 b - f3 0 27"
+moves = "d4d3 e3e4 c5d5"
 rating = 1230
 themes = []
 
 [[puzzles]]
-id = "standard-6cfb315b"
-fen = "4k1r1/1pp2p1p/2n1p3/1p4PR/2qPpNQ1/4P3/3K1PP1/r4R2 b - - 3 24"
-moves = "c4a2 d2c3 b5b4"
+id = "standard-16eadc1d"
+fen = "3r3r/6pp/p2pQn2/N1p1p2k/8/N2PB1P1/PP3P2/R3K1R1 w Q - 0 23"
+moves = "e6f5 g7g5 g1h1"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-24d5150c"
+fen = "6nr/1Q2p3/B2r1p1b/p1k5/5P1P/P4K2/1PP4P/R6R w - - 5 24"
+moves = "b7b5 c5d4 a1d1"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-5938d71d"
+fen = "6r1/1ppk4/1n1P4/pP6/3n3K/r7/3R4/8 b - - 2 47"
+moves = "d4f5 h4h5 a3h3"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-1c5e9527"
+fen = "7r/1R6/3k1p2/1p1p4/3qp3/1P6/2P4r/1K6 b - - 2 44"
+moves = "h2h1 b1a2 h1a1"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-de83c03d"
+fen = "8/1p2kn1n/2p1r3/p1q5/P4p2/1P1K4/2P5/R4B2 b - - 1 35"
+moves = "c5e3 d3c4 e6e4"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-ecae727f"
+fen = "8/2Q5/k1p5/1p2P3/6B1/NP1K4/2P3PP/5q1R w - - 0 35"
+moves = "h1f1 b5b4 g4c8"
+rating = 1230
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-178bc0dc"
+fen = "8/2p2p1p/5kPb/p3r3/K6R/pP6/P4Pq1/6NR b - - 0 37"
+moves = "g2c6 a4a3 h6c1"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-1ce8770c"
+fen = "8/3k1p2/8/1P1b4/1P4r1/2P4q/2K5/8 b - - 2 46"
+moves = "g4g2 c2c1 h3h1"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-f330f442"
+fen = "r3r2k/5Q2/p7/6p1/2BPP1P1/5NK1/7P/7R w - - 1 36"
+moves = "f7f6 h8h7 f3g5"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-4b162c2b"
+fen = "rn2kr2/p5p1/1pp4p/4p3/Pb2n1b1/4B2P/B1P3P1/R1K4R b q - 3 20"
+moves = "b4a3 c1b1 e4c3"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-dbac0f84"
+fen = "rn5r/6k1/p2q1n2/2p1NQ1p/3p2pP/pB1P4/P1P2KP1/1R5R w - - 0 28"
+moves = "f5g6 g7f8 g6f7"
+rating = 1230
+themes = []
+
+[[puzzles]]
+id = "standard-63ada1c5"
+fen = "2Q5/5p2/6k1/2P3P1/RP1PpP2/2P1P2R/2qNN3/2B1K3 w - - 5 38"
+moves = "h3h6 g6g7 c8h8"
 rating = 1240
 themes = []
 
 [[puzzles]]
-id = "standard-1de509ac"
-fen = "4kbn1/1b1p1ppR/8/2p1pr2/6q1/N2P2N1/1BPr1P2/6K1 b - - 1 28"
-moves = "d2d1 g1h2 f5f2"
+id = "standard-6c5c9869"
+fen = "4k3/5R2/R7/2B4p/2P3p1/6nP/P1P1P3/2K5 w - - 8 41"
+moves = "f7e7 e8f8 a6a8"
 rating = 1240
 themes = []
 
 [[puzzles]]
-id = "standard-d17872bf"
-fen = "8/1pK5/2p3k1/p7/3b3r/5r2/8/8 b - - 1 48"
-moves = "h4h7 c7c8 f3f8"
+id = "standard-8fa95f2e"
+fen = "4n3/2k5/R4p1p/1P4p1/2K1B1P1/7P/3R4/8 w - - 7 66"
+moves = "b5b6 c7c8 a6a8"
 rating = 1240
 themes = []
 
 [[puzzles]]
-id = "standard-2b99c2a7"
-fen = "8/4nk2/8/7p/3Rp3/2r5/1K6/5q2 b - - 0 68"
-moves = "f1c1 b2a2 c3a3"
+id = "standard-52cacc8c"
+fen = "7r/6p1/npp1k3/p2pP1B1/P2P2n1/1PPb1N2/5r2/R3K3 b - - 2 31"
+moves = "h8h1 f3g1 h1g1"
 rating = 1240
 themes = []
 
 [[puzzles]]
-id = "standard-0f68ffff"
-fen = "8/p4k1p/N4p2/1pRn4/5Pbp/4q3/6K1/2N5 b - - 7 38"
-moves = "e3g3 g2f1 d5e3"
+id = "standard-02e4c3dd"
+fen = "8/1R5p/3k4/6p1/2r3P1/r7/3K4/q7 b - - 3 80"
+moves = "a1c1 d2e2 c4c2"
 rating = 1240
 themes = []
 
 [[puzzles]]
-id = "standard-f2f9a27b"
-fen = "2k2b1r/1b2p1p1/1pn1P1Q1/3p3p/3PnB1P/1PP4N/4B1P1/R1K5 w - - 10 36"
-moves = "g6e8 c6d8 e8d7"
+id = "standard-b36b0566"
+fen = "8/1p1Q4/3p2r1/p1P1k3/7P/2N2Kn1/PP4P1/3R3R w - - 8 44"
+moves = "d7e7 e5f5 d1d5"
+rating = 1240
+themes = []
+
+[[puzzles]]
+id = "standard-c8296912"
+fen = "8/2R5/2Q5/4bk2/1P5P/P3pP2/4K1P1/7R w - - 5 43"
+moves = "c7f7 e5f6 c6f6"
+rating = 1240
+themes = []
+
+[[puzzles]]
+id = "standard-a58fbaa4"
+fen = "8/8/1k2B3/3Q2p1/4R3/7p/2PK1PPP/8 w - - 3 62"
+moves = "e4b4 b6a6 d5a8"
+rating = 1240
+themes = []
+
+[[puzzles]]
+id = "standard-fe55f18e"
+fen = "8/pQ6/4pbk1/8/N4p1R/1N2q3/PP2B3/3K4 w - - 5 40"
+moves = "b7h7 g6g5 h4h5"
+rating = 1240
+themes = []
+
+[[puzzles]]
+id = "standard-2f7713f6"
+fen = "r1b1kb2/1p1r4/4p1p1/7p/p1qPNPnP/2N2K2/PP1B2P1/R6R b q - 0 25"
+moves = "c4d3 d2e3 d3e3"
+rating = 1240
+themes = []
+
+[[puzzles]]
+id = "standard-32c81e53"
+fen = "r3kb2/pp2pp2/2n1r3/2P5/5Pn1/8/PP2qPKP/RN5R b q - 3 19"
+moves = "g4e3 g2g3 e2g4"
+rating = 1240
+themes = []
+
+[[puzzles]]
+id = "standard-e5258719"
+fen = "r4r2/3kb2p/3p2p1/P7/5BK1/4R3/q6P/8 b - - 2 41"
+moves = "a2g2 e3g3 h7h5"
+rating = 1240
+themes = []
+
+[[puzzles]]
+id = "standard-af030afe"
+fen = "rn5Q/pp6/1kp2p2/4Bb1p/P2PN1q1/K3R3/6PP/6R1 w - - 1 31"
+moves = "h8d8 b6a6 e4c5"
+rating = 1240
+themes = []
+
+[[puzzles]]
+id = "standard-1c3b4bc5"
+fen = "2b1B3/6k1/5N2/2Q2p2/1P2p2P/1P2P3/K4PP1/7R w - - 7 43"
+moves = "c5e7 g7h6 f6g8"
 rating = 1250
 themes = []
 
 [[puzzles]]
-id = "standard-cb93d4b2"
-fen = "2r3k1/R3Bpb1/1p6/5q1r/2p4P/1nP5/1P3P2/3K4 b - - 0 34"
-moves = "f5d3 d1e1 h5e5"
+id = "standard-43d36db3"
+fen = "3k3r/pB3p2/3b4/5np1/P3K3/8/1PPP4/RNB2q2 b - - 4 25"
+moves = "h8h4 e4d5 f1h1"
 rating = 1250
 themes = []
 
 [[puzzles]]
-id = "standard-3c3b6fb2"
-fen = "r3kbnr/ppp2p2/8/4qbBp/3P4/P4pPP/1PP2P2/RN1K3R b kq - 1 13"
-moves = "e5e2 d1c1 e2c2"
+id = "standard-a59f204b"
+fen = "3rk2r/p1p2ppp/1p6/8/PbK1P3/5P1P/1P1q2P1/7R b k - 0 27"
+moves = "d2d3 c4b4 a7a5"
 rating = 1250
 themes = []
 
 [[puzzles]]
-id = "standard-9c7061f5"
-fen = "2r5/p3pk2/1r4p1/3bB1P1/1P1P1p2/p7/3K4/q7 b - - 0 47"
-moves = "a1b2 d2d3 b2c2"
+id = "standard-6c606361"
+fen = "6k1/4Q3/6p1/1PPN1p1p/5P2/P2B4/5KPP/5RR1 w - - 2 38"
+moves = "d5f6 g8h8 e7h7"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-cfb0823b"
+fen = "8/1pk5/5qp1/3n3p/2r5/8/6K1/8 b - - 2 59"
+moves = "c4g4 g2h2 f6h4"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-38d37f05"
+fen = "8/qN5k/5Q2/3B4/6PP/p3R3/1PPP1K2/2B5 w - - 0 44"
+moves = "f6f7 h7h6 g4g5"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-3224f348"
+fen = "N6r/1p1k2pp/8/p1bp2q1/8/5N2/PPP4P/R3K2n b Q - 1 20"
+moves = "g5e3 e1f1 e3f2"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-3a9c28a6"
+fen = "Q7/2k5/8/3B1p2/5P2/2P5/5K1P/4R3 w - - 1 59"
+moves = "a8c6 c7b8 c6b7"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-b39930eb"
+fen = "r3k2r/pp2pp2/3p2pb/3P4/P2KPPn1/R2n2P1/2qNN2P/2B4R b kq - 2 24"
+moves = "c2c5 d4d3 g4f2"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-09ac45c1"
+fen = "r6r/Rbp2p1k/8/1P2Q1Bp/2B4P/1P6/5K2/8 w - - 1 29"
+moves = "e5f5 h7g7 f5f7"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-477de201"
+fen = "r7/3p1k2/8/1pP1P1Kp/3P4/3qB1P1/1R6/2r5 b - - 0 53"
+moves = "d3g6 g5f4 g6g4"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-08e5389c"
+fen = "r7/8/1p1kb2p/p3n3/2P4P/1P2RPK1/2q5/8 b - h3 0 43"
+moves = "a8g8 g3f4 c2f5"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-009fee90"
+fen = "rn3b1r/ppq1pN1p/2k2Ppn/2pp4/6Q1/1P6/P1PP1PPP/RNB1KB1R w KQ - 1 12"
+moves = "g4a4 c6b6 a4b5"
+rating = 1250
+themes = []
+
+[[puzzles]]
+id = "standard-32f057fb"
+fen = "3r4/p2b2k1/R1P5/3Q1pNp/7P/2P3P1/1P3K2/1N4R1 w - - 1 27"
+moves = "d5f7 g7h6 c6d7"
 rating = 1260
 themes = []
 
 [[puzzles]]
-id = "standard-5694e291"
-fen = "r3k2r/pPp2p1p/2npb3/4p3/4n2P/4K3/1PP1N3/RN3q2 b kq - 0 20"
-moves = "f1f2 e3e4 f2e2"
+id = "standard-b7d57336"
+fen = "8/2k4b/r7/1P2p3/1K6/8/4p1p1/3q4 b - - 2 68"
+moves = "a6a4 b4c5 d1d4"
 rating = 1260
 themes = []
 
 [[puzzles]]
-id = "standard-6b17ecbd"
-fen = "1r6/4kpnp/4p1p1/3b4/P4QP1/2RP4/1R6/4K1N1 w - - 3 37"
-moves = "c3c7 e7e8 b2b8"
+id = "standard-87aa4b52"
+fen = "8/3Qn3/1k4p1/1p1PPp2/4P3/PPB2N2/4K1PP/R6R w - f6 0 34"
+moves = "c3d4 b6a6 d7a7"
+rating = 1260
+themes = []
+
+[[puzzles]]
+id = "standard-67105012"
+fen = "r1bb3r/8/2p3kp/p2p1Np1/2P1P1N1/6PB/PQK1P2P/1R5R w - - 2 30"
+moves = "b2g7 g6h5 g7f7"
+rating = 1260
+themes = []
+
+[[puzzles]]
+id = "standard-9a4c205f"
+fen = "r7/2p1k3/p1nr4/4ppp1/2Q2b2/2B2n2/P1P1K3/1R5R w - - 0 36"
+moves = "h1h7 e7e8 c4g8"
+rating = 1260
+themes = []
+
+[[puzzles]]
+id = "standard-d9213735"
+fen = "1R4n1/N3k3/r5Bp/p2pB3/3P4/2P4b/P1PK1PP1/1R6 w - - 2 32"
+moves = "b8e8 e7d7 b1b7"
 rating = 1270
 themes = []
 
 [[puzzles]]
-id = "standard-ee939273"
-fen = "r1b1k1n1/2p5/4ppp1/1Pb5/1p3P2/6q1/2KNr3/2R5 b q - 1 26"
-moves = "g3c3 c2b1 a8a1"
+id = "standard-2c070e8b"
+fen = "1k6/6R1/1b2B3/1P5R/8/B4P2/3PNP2/4K3 w - - 11 44"
+moves = "h5h8 b6d8 h8d8"
 rating = 1270
 themes = []
 
 [[puzzles]]
-id = "standard-5ac0c431"
-fen = "2R2bkr/6p1/1p2R3/pB3pN1/5P2/1P3KPP/P2P4/8 w - - 1 38"
-moves = "c8f8 g8f8 e6e8"
-rating = 1320
+id = "standard-2504533d"
+fen = "8/p5Q1/1b3p2/2pBnk1P/8/2P4R/PP2P3/3R1K2 w - - 8 36"
+moves = "e2e4 f5f4 g7g3"
+rating = 1270
+themes = []
+
+[[puzzles]]
+id = "standard-61122e57"
+fen = "r1b1kb2/1p1p1p2/5Q1p/p4Pr1/7R/2P1P3/PP1NKN2/R7 w - - 4 28"
+moves = "h4e4 f8e7 f6e7"
+rating = 1270
+themes = []
+
+[[puzzles]]
+id = "standard-ebcebd38"
+fen = "r3k2r/1RB3R1/2n2p1p/2q1p3/p7/2NP1Q2/1P1KNP1P/8 w kq - 0 28"
+moves = "f3h5 e8f8 h5f7"
+rating = 1270
+themes = []
+
+[[puzzles]]
+id = "standard-4077da0e"
+fen = "r4k1r/pp6/3b2Q1/nBpPp1B1/4P2p/1PP5/P3KP1P/R5R1 w - - 1 26"
+moves = "g6f5 f8g8 g5h6"
+rating = 1270
+themes = []
+
+[[puzzles]]
+id = "standard-11b741b2"
+fen = "2kr2nr/pn6/1pp3pP/4P3/2p5/5Q2/PP4P1/RK1NqB1R b - - 4 24"
+moves = "d8d1 f3d1 e1d1"
+rating = 1280
 themes = ["sacrifice"]
 
 [[puzzles]]
-id = "standard-2d535d69"
-fen = "8/8/8/7p/p4k1P/4p3/1P3pK1/3rB3 b - - 1 59"
-moves = "f2e1=queen b2b3 e1h1"
+id = "standard-9dfab281"
+fen = "8/2kP3n/5p2/6p1/P2Q1p2/N2K4/1P3NPB/7R w - - 2 42"
+moves = "d7d8=queen c7c6 d4d5"
+rating = 1290
+themes = ["promotion"]
+
+[[puzzles]]
+id = "standard-43d45213"
+fen = "r1n1k3/p7/1pb2B2/3Q1p2/2pN4/5P1r/1P1N1K1P/R6R w q - 1 25"
+moves = "d5g8 e8d7 g8d8"
+rating = 1290
+themes = []
+
+[[puzzles]]
+id = "standard-4a1561b7"
+fen = "2r5/p5p1/4p3/P2kP2p/1P3B1P/3K2P1/8/2R5 w - - 3 43"
+moves = "c1c8 a7a6 c8c5"
+rating = 1300
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-8e199751"
+fen = "8/8/1p1B3p/1P1p4/2k1p3/2PpK1p1/3P2r1/8 b - - 1 56"
+moves = "g2f2 d6g3 f2f3"
+rating = 1340
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-ca11d6e8"
+fen = "r6r/2p1p2p/p2kbp2/7P/P2pK1P1/1P1N1P2/2P1n3/R6R b - - 2 29"
+moves = "f6f5 g4f5 e6d5"
+rating = 1360
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-7cd72d50"
+fen = "3k4/6p1/4Q3/8/P1P1pP1r/1P6/6RP/4K3 w - - 3 50"
+moves = "g2g7 h4h2 e6g8"
 rating = 1370
-themes = ["quiet", "promotion"]
+themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-6fae202b"
-fen = "4k1nr/1p4pp/2p1p3/4Pp2/5P1P/4P1K1/r3N1PR/3q4 b k - 1 31"
-moves = "d1e2 h2h3 e2g2"
+id = "standard-e26a0e02"
+fen = "4kbnr/p3p1p1/n3Pp2/3Q3p/8/P2r1P2/1BPP2PP/RN2KBNR w KQk - 1 14"
+moves = "f1d3 h5h4 d3g6"
+rating = 1370
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-69025414"
+fen = "8/1pp2p2/3p4/p3k3/3n4/PP2r2R/2r5/3K4 b - - 3 37"
+moves = "e3h3 d1e1 h3h1"
+rating = 1370
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-50045336"
+fen = "8/7R/p1p2kP1/5P2/1nP1K3/7P/8/8 w - - 1 55"
+moves = "h3h4 b4c2 h7f7"
 rating = 1380
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-c516fc4a"
-fen = "8/8/8/p1p1p3/P7/r6p/5k2/7K b - - 7 56"
-moves = "f2g3 h1g1 a3a1"
-rating = 1380
+id = "standard-f7adbf6f"
+fen = "5k2/3R4/2P1p3/4P1p1/7p/4K3/8/8 w - - 0 71"
+moves = "c6c7 h4h3 c7c8=queen"
+rating = 1390
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-0e94d454"
-fen = "8/3P4/1p6/1Pp5/2P5/6q1/3kB3/5K2 b - - 0 77"
-moves = "d2e3 e2f3 g3f2"
+id = "standard-b02b8559"
+fen = "8/k5PR/2p3N1/3p4/1K1P4/8/8/8 w - - 1 54"
+moves = "b4a5 c6c5 g7g8=queen"
+rating = 1400
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-4a0af0bb"
+fen = "2r5/3b2p1/1R6/2kp3p/3NpPp1/2P1P3/3N1K1P/1R6 w - - 8 38"
+moves = "d4e6 d7e6 b1b5"
+rating = 1410
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-71b13b72"
+fen = "6n1/p7/P6p/4k3/2p5/2P3p1/3P1pK1/7r b - - 3 41"
+moves = "e5f4 g2h1 f2f1=queen"
 rating = 1410
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-7b4913da"
-fen = "8/2pk3p/5p2/K7/2r5/4n2b/8/8 b - - 8 48"
-moves = "d7c6 a5a6 c4a4"
+id = "standard-37f88759"
+fen = "7r/p2pkprp/4p3/1p2P1P1/1P1P4/2q2b2/8/2B1bK2 b - - 1 29"
+moves = "c3c1 f1g1 e1g3"
+rating = 1410
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-cf99c3b4"
+fen = "8/1Q6/2p5/k1Pp4/3P4/4P3/K5P1/8 w - - 1 71"
+moves = "b7b3 a5a6 b3b6"
+rating = 1410
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-21f56f56"
+fen = "8/5P2/8/3QP2k/R7/2P1K3/1P1P2p1/1N6 w - - 0 49"
+moves = "d5g2 h5h6 a4h4"
+rating = 1410
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-8e5a8381"
+fen = "8/kpb5/3Q4/3p4/7p/2PBP3/P2K2P1/1R6 w - - 3 41"
+moves = "d6c7 h4h3 c7b7"
+rating = 1420
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-0240c984"
+fen = "5Q2/1k2N3/8/1p5p/1B5P/P2p1K2/8/8 w - - 0 64"
+moves = "b4c5 d3d2 f8c8"
+rating = 1430
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-d9ddf9b8"
+fen = "8/1K6/R7/1kp5/8/p1P1R3/P5P1/8 w - - 0 53"
+moves = "e3e4 c5c4 e4e5"
+rating = 1430
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-e7b14c0a"
+fen = "8/4pk2/p1pp4/P2n1p2/1PKP1P2/8/7r/8 b - - 8 45"
+moves = "h2h3 b4b5 h3c3"
+rating = 1430
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-4273af9b"
+fen = "8/6p1/5p2/2p2b1p/2P3qP/2k1K3/8/8 b - - 3 54"
+moves = "g4g2 e3f4 g2f2"
+rating = 1430
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-d2ade3bd"
+fen = "8/8/R7/7k/3PN3/2K5/PP2PP2/8 w - - 1 51"
+moves = "f2f3 h5h4 a6h6"
+rating = 1430
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-1958285f"
+fen = "8/pk6/1p5p/8/K1P3N1/2r5/1r6/8 b - - 5 49"
+moves = "a7a5 g4h6 b2b4"
+rating = 1430
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-64052136"
+fen = "8/pp2rk2/5p2/1b1K2p1/6Pp/8/8/2n5 b - - 0 49"
+moves = "c1b3 d5d6 e7d7"
+rating = 1430
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-e317e4b7"
+fen = "8/2n2R2/3k4/8/P1K1R2P/1NP3P1/8/8 w - - 3 58"
+moves = "b3d4 c7d5 e4e6"
+rating = 1440
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-a07840bb"
+fen = "8/6r1/1p1p1p2/1P6/2bk3p/K7/8/8 b - - 1 74"
+moves = "d4c3 a3a4 g7a7"
+rating = 1440
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-7c30b960"
+fen = "8/8/8/4B3/1P2P3/2R3N1/5K1P/3k4 w - - 5 51"
+moves = "f2e3 d1e1 c3c1"
+rating = 1440
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-36ffc98f"
+fen = "k7/5Q2/1p1K4/1P6/P7/4P1P1/8/8 w - - 1 46"
+moves = "d6c6 a8b8 f7b7"
+rating = 1440
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-489b7a2a"
+fen = "3rk3/5Rp1/2p4r/1pP1P1Np/p6P/5Q2/1K2B1P1/7R w - - 5 34"
+moves = "f7e7 e8e7 f3f7"
+rating = 1450
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-eac35b0a"
+fen = "6K1/6p1/4kp2/8/6r1/3P3r/2n4P/8 b - - 21 57"
+moves = "c2d4 g8f8 h3h8"
 rating = 1450
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-b92c5950"
-fen = "6Q1/8/5k2/2K1N3/3P1p2/8/1P6/3n4 w - - 9 54"
-moves = "c5d6 d1b2 g8g6"
+id = "standard-c84f6234"
+fen = "7r/5Rp1/1p2knP1/pN1p3p/P1pPpP1P/2B1P3/1P2K3/6R1 w - - 3 39"
+moves = "g1g5 f6g4 f4f5"
+rating = 1450
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-bc4065be"
+fen = "8/1p6/3k1b2/5P2/1p6/1B5p/3p3P/4r1RK b - - 9 45"
+moves = "f6d4 g1e1 d2e1=queen"
+rating = 1450
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-ef8678b9"
+fen = "8/5k1p/8/p4p2/PP1bp2p/6p1/1r6/3K4 b - - 0 47"
+moves = "g3g2 b4a5 g2g1=queen"
+rating = 1450
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-73f78330"
+fen = "2RQ4/8/k7/7p/1p5P/1P1K2N1/P7/8 w - - 1 54"
+moves = "c8b8 a6a7 d8b6"
 rating = 1460
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-c1900d75"
-fen = "8/3k4/8/1p6/3ppbp1/1p5p/2r5/1K6 b - - 1 62"
-moves = "h3h2 b1a1 h2h1=queen"
-rating = 1460
-themes = ["quiet"]
-
-[[puzzles]]
-id = "standard-7d9ab268"
-fen = "8/4p3/p6p/5kpP/K7/8/1p5r/8 b - - 0 43"
-moves = "b2b1=queen a4a5 b1b5"
-rating = 1460
-themes = ["quiet", "promotion"]
-
-[[puzzles]]
-id = "standard-46e291e8"
-fen = "8/k7/3N4/3N4/1PR5/3K2PP/P7/8 w - - 3 47"
-moves = "c4c8 a7a6 c8a8"
-rating = 1460
-themes = ["quiet"]
-
-[[puzzles]]
-id = "standard-4aaa9c7a"
-fen = "4k3/5p2/1pp2b2/p4P2/6r1/K2b4/8/8 b - - 2 55"
-moves = "d3c2 a3a2 g4a4"
+id = "standard-8ee12929"
+fen = "3k3r/2p2p2/2n2N2/4p2p/1b5P/3b4/6B1/r1BK4 b - - 5 32"
+moves = "c6d4 f6h5 d3e2"
 rating = 1470
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-e04b86ba"
-fen = "5k2/8/3R4/2P4P/1P2R3/5P2/P2K2P1/8 w - - 3 51"
-moves = "d6d7 f8g8 e4e8"
+id = "standard-2f797c5d"
+fen = "6Br/1bp5/p4p2/2k5/1pPpPb2/5K2/3q4/8 b - - 1 54"
+moves = "f6f5 g8f7 b7e4"
 rating = 1470
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-bd309ffb"
-fen = "8/7p/5k2/2n2p2/7P/p2qP1P1/b4P1R/2KB4 b - - 0 44"
-moves = "c5e4 d1e2 d3d2"
+id = "standard-2a15f609"
+fen = "8/1pp5/p2k4/P7/1PK3n1/2P5/4r3/3r4 b - - 4 42"
+moves = "e2b2 b4b5 g4e3"
 rating = 1470
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-704f8e46"
-fen = "4r3/p5pp/6k1/2n5/5K2/8/3r4/8 b - - 5 49"
-moves = "d2d3 f4g4 e8e4"
+id = "standard-0a2d5bd0"
+fen = "8/p4k2/8/6p1/3pb3/1p6/7r/3K4 b - - 1 49"
+moves = "b3b2 d1e1 b2b1=queen"
+rating = 1470
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-0f6a9525"
+fen = "r2k4/1p5p/2p1b3/p2pK1n1/3P4/8/5P1P/2q3NR b - - 3 27"
+moves = "d8e7 g1h3 g5f7"
+rating = 1470
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-6f3b3c87"
+fen = "6k1/1r1bQ2p/4p2R/1p1p1pP1/p2R4/P1PP4/P3P1PB/4KB2 w - - 8 30"
+moves = "h2d6 b5b4 e7h7"
 rating = 1480
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-d2a1f949"
-fen = "2k5/4p3/7R/P4p2/3Q1P2/5K2/3B4/8 w - - 1 56"
-moves = "d4a7 e7e6 h6h8"
+id = "standard-4ef32392"
+fen = "7r/p3k3/1p4p1/5p1p/4P1q1/3n4/8/5K2 b - - 0 51"
+moves = "h8c8 e4f5 c8c1"
+rating = 1480
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-2916d061"
+fen = "Q7/6k1/5p2/1K1N1B2/3P1P2/8/6P1/8 w - - 1 58"
+moves = "a8e8 g7h6 e8h8"
+rating = 1480
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-3ae08dac"
+fen = "3k4/2R5/1P4N1/3PB3/8/8/P3KPP1/8 w - - 1 55"
+moves = "b6b7 d8e8 b7b8=queen"
 rating = 1490
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-bc103a59"
-fen = "6k1/1R6/P7/4PB2/2N5/6P1/4K2P/8 w - - 1 59"
-moves = "a6a7 g8h8 a7a8=queen"
-rating = 1490
+id = "standard-cf62d044"
+fen = "7Q/8/1p2B3/5p2/4pk2/3p4/2RN1PP1/5K2 w - - 0 51"
+moves = "h8g7 d3c2 g2g3"
+rating = 1500
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-c68baaa0"
-fen = "1R6/5k2/3pN3/6P1/5K1p/2N5/6P1/R7 w - - 2 54"
-moves = "f4f5 h4h3 a1a7"
+id = "standard-1f01d277"
+fen = "3k4/6R1/8/2PBBP2/P7/8/4KP1P/8 w - - 3 52"
+moves = "d5c6 d8c8 g7g8"
 rating = 1510
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-d6c7f656"
-fen = "1r6/4kppp/8/2p5/p3p3/8/3q4/5BK1 b - - 1 43"
-moves = "b8b1 g1h1 b1f1"
-rating = 1520
+id = "standard-1078ba65"
+fen = "8/1p1k3p/p2Pp3/8/1p2K3/PP6/3p4/5rb1 b - - 0 44"
+moves = "d2d1=queen a3b4 d1d4"
+rating = 1510
+themes = ["quiet", "promotion"]
+
+[[puzzles]]
+id = "standard-3a97351c"
+fen = "1Q6/8/4nkp1/3Q3p/P2P3P/5P2/1P1KP3/6R1 w - - 1 33"
+moves = "b8g8 e6d4 d5g5"
+rating = 1550
 themes = ["quiet"]
 
 [[puzzles]]
-id = "standard-db719400"
-fen = "r3kbnr/1p1n1p1p/8/p4b2/3P4/4pP1N/P1Pq2PP/R4K1R b kq - 3 20"
-moves = "f5h3 g2h3 d2f2"
-rating = 1580
+id = "standard-8e000f13"
+fen = "4r3/pp3k1p/2n3p1/8/3q4/8/2p5/5K2 b - - 1 50"
+moves = "d4d2 f1g1 c2c1=queen"
+rating = 1560
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-4c830a7e"
+fen = "8/4P3/8/6R1/1k2B3/3R3p/P3KP1P/8 w - - 1 48"
+moves = "e7e8=queen b4c4 e8b5"
+rating = 1570
+themes = ["quiet", "promotion"]
+
+[[puzzles]]
+id = "standard-1b4a47be"
+fen = "1B6/8/1p2r1b1/8/1p6/5k2/2pK4/8 b - - 1 72"
+moves = "e6e1 d2e1 c2c1=queen"
+rating = 1590
 themes = ["sacrifice", "quiet"]
 
 [[puzzles]]
-id = "standard-de16e4c5"
-fen = "7r/2p1kppp/8/p3p3/4B1PK/5P2/7P/4n2q b - - 1 31"
-moves = "h1h2 h4g5 h2h6 g5f5 h6f6"
+id = "standard-e3a3978b"
+fen = "8/R7/4pp2/1kP3p1/3P1P1p/1b1K2nP/8/1R6 w - - 2 51"
+moves = "b1b3 b5c6 b3b6 c6d5 b6d6"
 rating = 1620
 themes = []
 
 [[puzzles]]
-id = "standard-ea11d71c"
-fen = "8/6p1/4k3/p1K1n3/P5p1/2P2r2/1r6/4R3 b - - 6 45"
-moves = "f3c3 c5d4 c3d3 d4e4 b2b4"
+id = "standard-e35e9316"
+fen = "8/1p6/4pkp1/P1P2p2/8/5q2/rR1K4/8 b - - 5 52"
+moves = "a2b2 d2c1 f3c3 c1d1 c3d2"
 rating = 1630
 themes = []
 
 [[puzzles]]
-id = "standard-56b366c3"
-fen = "4r3/p4k2/3p2p1/2p4p/2Pp3P/3P2P1/4q3/3R2K1 b - - 1 33"
-moves = "e2d1 g1g2 e8e2 g2h3 d1f1"
+id = "standard-df912dc8"
+fen = "8/R7/2p2k2/3n3K/2r2P2/1r6/8/8 b - - 10 49"
+moves = "d5f4 h5h4 f4g2 h4h5 b3h3"
+rating = 1630
+themes = []
+
+[[puzzles]]
+id = "standard-01456c7b"
+fen = "7r/7p/2R5/p4kP1/3rp3/8/3qP1K1/8 b - - 1 39"
+moves = "d2e2 g2g3 d4d3 g3h4 e2h2"
+rating = 1640
+themes = []
+
+[[puzzles]]
+id = "standard-ab13ce83"
+fen = "8/2K5/2Q5/Rb3k2/4p3/4P3/5P2/8 w - - 7 73"
+moves = "a5b5 f5g4 c6e4 g4h3 b5h5"
+rating = 1640
+themes = []
+
+[[puzzles]]
+id = "standard-63d3d6f2"
+fen = "8/4R3/5kp1/1PB5/4K2p/1P5P/2P2rP1/5R2 w - - 4 37"
+moves = "f1f2 f6g5 c5e3 g5h5 e7h7"
+rating = 1640
+themes = []
+
+[[puzzles]]
+id = "standard-f5272caf"
+fen = "8/8/4Qp2/1p1P2k1/3p4/4b2P/2K5/5R2 w - - 7 57"
+moves = "e6f6 g5h5 f1f5 e3g5 f6g5"
+rating = 1640
+themes = []
+
+[[puzzles]]
+id = "standard-072dc61f"
+fen = "8/p5R1/4p3/3pP2k/2q2P1P/4p3/4N1K1/1r6 b - - 5 40"
+moves = "c4e2 g2g3 e2f2 g3h3 b1h1"
+rating = 1640
+themes = []
+
+[[puzzles]]
+id = "standard-b13f90ce"
+fen = "5Q2/p3r2p/1p6/1Pk5/P2N2r1/2P3P1/3K4/R7 w - - 1 45"
+moves = "f8e7 c5d5 e7d7 d5e5 d7e6"
+rating = 1650
+themes = []
+
+[[puzzles]]
+id = "standard-72baefe1"
+fen = "r4b1N/p2k2pp/1p2p3/5p2/3P1P2/2q1P1K1/P5PP/R7 b - - 0 27"
+moves = "c3e3 g3h4 e3f4 g2g4 f4g4"
 rating = 1660
 themes = []
 
 [[puzzles]]
-id = "standard-107b3063"
-fen = "8/1r6/3q4/3R3p/5pk1/3K4/4p3/8 b - - 1 49"
-moves = "d6d5 d3e2 b7b2 e2e1 d5h1"
-rating = 1660
+id = "standard-42e1db84"
+fen = "8/5k2/8/2bpqp2/p7/P3B2r/5KR1/8 b - - 5 43"
+moves = "e5e3 f2f1 h3h1 g2g1 h1g1"
+rating = 1670
 themes = []
 
 [[puzzles]]
-id = "standard-cb2e5b16"
-fen = "4k1nr/1p4pp/2p1p3/4Pp2/r3PP1P/4q3/6PK/7R b k - 4 34"
-moves = "e3f4 g2g3 a4a2 h2h3 f4g4"
+id = "standard-89055790"
+fen = "r3r3/5pk1/p7/5Qp1/2BPP1P1/5NK1/7P/7R w - - 3 35"
+moves = "f5f7 g7h6 f7f6 h6h7 f3g5"
+rating = 1670
+themes = []
+
+[[puzzles]]
+id = "standard-31404b10"
+fen = "r3k2r/pp4p1/1n6/B5pp/3pp3/4nPq1/PP2K3/2R4R b kq - 1 29"
+moves = "g3f3 e2e1 e3g2 e1d2 f3d3"
 rating = 1680
 themes = []
 
 [[puzzles]]
-id = "standard-cd9d07ed"
-fen = "r1b1k1nr/2p5/4ppp1/pPb5/2qPpPB1/1nN1K1P1/1P3N1P/2B4R b kq d3 0 18"
-moves = "c5d4 e3e4 c8b7 c3d5 b7d5"
-rating = 1680
+id = "standard-b42963a1"
+fen = "1B6/8/1p4b1/8/1p6/5k2/2p1r3/2K5 b - - 3 73"
+moves = "e2e1 c1b2 e1b1 b2a2 c2c1=knight"
+rating = 1700
 themes = []
 
 [[puzzles]]
-id = "standard-3703c8da"
-fen = "r3kb1r/p3pppp/8/1pp5/2pP2b1/1PK5/PB3qP1/2R2B2 b kq - 4 24"
-moves = "f2d4 c3c2 g4f5 f1d3 d4d3"
-rating = 1680
+id = "standard-072cda81"
+fen = "1n6/R2b4/5b2/3p1P2/3P2P1/2nKP3/1k5P/3R4 b - - 0 38"
+moves = "d7b5 d3d2 c3e4 d2e1 f6h4"
+rating = 1700
 themes = []
 
 [[puzzles]]
-id = "standard-7c4efad6"
-fen = "2r3kr/6p1/1p1bR3/pB3pN1/5P2/1P3KPP/P2P4/2R5 w - - 2 37"
-moves = "c1c8 d6f8 c8f8 g8f8 e6e8"
-rating = 1690
+id = "standard-feca172e"
+fen = "2Q1R2r/8/1k5p/3p4/p4Pp1/4K1P1/3r4/8 w - - 2 48"
+moves = "e8e6 b6b5 c8b7 b5c5 e6c6"
+rating = 1700
 themes = []
 
 [[puzzles]]
-id = "standard-90ae6ed0"
-fen = "1rb1N3/pp1p3p/6p1/5k2/3K3P/8/Pn4P1/4R1NR w - - 1 27"
-moves = "e1e5 f5f4 g1e2 f4g4 e5g5"
+id = "standard-39870ba4"
+fen = "2k2r2/5Qp1/2p1P2r/1pP3Np/p6P/8/1K2B1P1/3R4 w - - 0 38"
+moves = "f7f8 c8b7 d1d7 b7a6 f8a8"
+rating = 1700
+themes = []
+
+[[puzzles]]
+id = "standard-54c65a6b"
+fen = "3k1b1r/6p1/2B1p1P1/p2p3P/P7/1p4n1/3Kp3/2n5 b - - 1 42"
+moves = "g3e4 d2c1 f8a3 c1b1 e2e1=queen"
+rating = 1700
+themes = []
+
+[[puzzles]]
+id = "standard-dabd8781"
+fen = "4k3/8/1B2P1p1/3n4/b7/2P3P1/r7/2K2R2 b - - 5 41"
+moves = "a2c2 c1d1 d5c3 d1e1 c2e2"
+rating = 1700
+themes = []
+
+[[puzzles]]
+id = "standard-4b6ed3c4"
+fen = "r1bn4/pp1k3p/5p2/5p2/P1PK4/r4NP1/7P/1R6 b - - 6 32"
+moves = "d8e6 d4d5 a3d3 f3d4 d3d4"
+rating = 1700
+themes = []
+
+[[puzzles]]
+id = "standard-b9b29a8a"
+fen = "4k3/1R1n2p1/1p2p3/3p1pN1/3P1Pr1/1PQ4K/8/8 w - - 4 34"
+moves = "c3c8 e8e7 c8d7 e7f6 d7f7"
 rating = 1710
 themes = []
 
 [[puzzles]]
-id = "standard-787f111a"
-fen = "7Q/1R2p3/4k2p/1P6/1K1Ppn1P/2P5/6P1/8 w - - 5 53"
-moves = "h8e5 e6f7 e5e7 f7g6 e7f7"
+id = "standard-3d7da01d"
+fen = "6r1/1k5p/8/p1Q1P3/6P1/PP3NP1/5K2/R6R w - - 1 44"
+moves = "h1h7 b7b8 c5c7 b8a8 c7b7"
+rating = 1710
+themes = []
+
+[[puzzles]]
+id = "standard-ac738d15"
+fen = "7r/7p/3kp3/1P3p2/3P4/K2P4/1Bb5/1q6 b - - 0 40"
+moves = "h8a8 a3b4 b1e1 b2c3 a8a4"
+rating = 1710
+themes = []
+
+[[puzzles]]
+id = "standard-d8eb9a22"
+fen = "8/pR6/5p2/2kP4/4K3/1P5P/P6r/R7 w - - 0 42"
+moves = "a1c1 h2c2 c1c2 c5d6 c2c6"
+rating = 1710
+themes = []
+
+[[puzzles]]
+id = "standard-b206ea1a"
+fen = "r3k2r/pp2pp2/6p1/3Pb3/P3K3/R5P1/3qN2n/2R5 b kq - 1 30"
+moves = "d2e2 a3e3 f7f5 e4e5 e2e3"
+rating = 1710
+themes = []
+
+[[puzzles]]
+id = "standard-03d009b8"
+fen = "r5kr/pp6/3b1Qp1/nBpPp1B1/4P2p/1PP5/P3KP1P/R5R1 w - - 1 25"
+moves = "f6g6 g8f8 g6f5 f8g8 g5h6"
+rating = 1710
+themes = []
+
+[[puzzles]]
+id = "standard-10d8a125"
+fen = "r6r/Rbp2pR1/5k2/1P2b2p/2BQ3P/1P6/5K2/2B5 w - - 3 27"
+moves = "g7f7 f6g6 d4d3 b7e4 d3e4"
+rating = 1710
+themes = []
+
+[[puzzles]]
+id = "standard-850d7dbb"
+fen = "2Q5/p7/5k2/1p3p2/2pN4/5P1r/1P1N1K1P/R6R w - - 0 28"
+moves = "c8f5 f6e7 a1a7 e7e8 f5c8"
 rating = 1720
 themes = []
 
 [[puzzles]]
-id = "standard-6738270a"
-fen = "8/5k2/1p4p1/p1p5/P2p1K2/1P2r3/1B1r4/7n b - - 0 36"
-moves = "d2f2 f4g4 e3g3 g4h4 f2h2"
+id = "standard-cd0bb843"
+fen = "2k5/P1r1p3/6p1/1P2p2p/3p4/1Kb5/2R5/6r1 b - - 4 59"
+moves = "g1b1 c2b2 b1b2 b3a3 c7a7"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-66058beb"
+fen = "3R4/1p6/pr6/4k3/4pp2/8/2r3P1/6K1 b - - 1 40"
+moves = "c2c1 g1f2 b6b2 d8d2 b2d2"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-5978d36e"
+fen = "3R4/1r6/1p1n4/3k2pK/2pNq2p/5p1P/8/8 b - - 1 63"
+moves = "b7h7 h5g5 e4e5 d4f5 e5f5"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-c1434bf0"
+fen = "5Q2/1p2B1p1/2r5/p7/4k2p/4P2P/1PP1K3/8 w - - 1 40"
+moves = "f8f4 e4d5 f4f5 d5c4 f5d3"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-27136c6e"
+fen = "8/2R4B/5pp1/4pk2/PP6/3r4/6K1/1r6 b - a3 0 53"
+moves = "b1b2 c7c2 b2c2 g2g1 d3d1"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-6d34b9aa"
+fen = "8/2k5/4P3/2p5/1qP5/7P/8/2KB2r1 b - - 7 69"
+moves = "b4c3 c1b1 g1d1 b1a2 d1a1"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-203d50c0"
+fen = "8/2p1k3/8/3p4/2Q5/4KN2/P5PP/1R5R w - - 0 41"
+moves = "c4c7 e7e6 b1b6 e6f5 c7d7"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-21c8f066"
+fen = "8/5P1R/3k4/2p5/1bP1P3/3P3p/1PK3bP/8 w - - 0 53"
+moves = "f7f8=queen d6e5 h7e7 e5d4 f8f2"
+rating = 1720
+themes = ["promotion"]
+
+[[puzzles]]
+id = "standard-2f2b2502"
+fen = "8/p2nk3/5pp1/3P2r1/7K/3r4/4N3/8 b - - 0 44"
+moves = "g5h5 h4g4 d7e5 g4f4 h5h4"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-f9e6f08c"
+fen = "k7/3P4/5N2/q2P1Pp1/3r4/4K1P1/7P/8 b - - 2 59"
+moves = "a5c3 e3e2 d4d2 e2e1 c3c1"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-aed752ec"
+fen = "r3kr2/4n1pp/4b3/p1R1p3/4q3/2P2R2/6K1/8 b - - 2 47"
+moves = "e4f3 g2h2 f3h3 h2g1 f8f1"
+rating = 1720
+themes = []
+
+[[puzzles]]
+id = "standard-88b01759"
+fen = "1rbqk2r/1ppp1ppp/4pP1n/p1b5/2P1P3/2KP1Q1P/PP4P1/nNB2BNR b k - 1 10"
+moves = "c5b4 c3d4 a1c2 d4e5 b4d6"
 rating = 1730
 themes = []
 
 [[puzzles]]
-id = "standard-6e58cb4f"
-fen = "r1b1kbnr/1pp4p/2n1p1p1/3q1p2/1pNP4/1RP1B3/P1Q1K1BP/6q1 b kq - 1 19"
-moves = "d5g2 e2d3 g1f1 c2e2 f1e2"
+id = "standard-50b7d8da"
+fen = "2R5/1p5Q/1k1p2p1/p2p4/7P/1PK1P3/P1P5/RN6 w - - 2 37"
+moves = "h7c7 b6a6 c8a8 a6b5 b1a3"
 rating = 1730
 themes = []
 
 [[puzzles]]
-id = "standard-d8e3e594"
-fen = "1k6/6p1/2R3Q1/1P2p1Pp/1b1pP2P/5PK1/8/7R w - - 1 55"
-moves = "g6e8 b8b7 e8c8 b7a7 b5b6"
+id = "standard-d8cc0b74"
+fen = "5q1B/2k2p1p/8/p3N3/2N5/4P1P1/P7/2KR4 w - - 5 40"
+moves = "d1d7 c7c8 c4b6 c8b8 e5c6"
+rating = 1730
+themes = []
+
+[[puzzles]]
+id = "standard-98e9b74c"
+fen = "6r1/2Q1b3/1B1p4/1P1Pp3/4kp1p/7R/4KP2/8 w - - 0 46"
+moves = "c7c2 e4d5 c2b3 d5e4 b3d3"
+rating = 1730
+themes = []
+
+[[puzzles]]
+id = "standard-08d2e669"
+fen = "8/2P5/r2p2k1/3n4/3r2p1/8/2K5/6R1 b - - 2 62"
+moves = "a6c6 c2b2 d4b4 b2a2 c6a6"
+rating = 1730
+themes = []
+
+[[puzzles]]
+id = "standard-f0524c42"
+fen = "8/4R2P/2p5/2N1R3/1p1P2k1/3K4/1P5r/8 w - - 9 50"
+moves = "e7g7 g4f4 c5e6 f4f3 e5f5"
+rating = 1730
+themes = []
+
+[[puzzles]]
+id = "standard-699a0369"
+fen = "8/8/2pN4/2nn1Bk1/8/4r3/2K5/8 b - - 4 58"
+moves = "e3e2 c2c1 c5b3 c1d1 d5c3"
+rating = 1730
+themes = []
+
+[[puzzles]]
+id = "standard-a670dfe0"
+fen = "N2N1br1/p3p1pp/1p1k1p2/1B1p1b1n/3p1P2/4P3/PP1P2PP/R1B1K2R w KQ - 6 21"
+moves = "d8b7 d6e6 a8c7 e6f7 b5e8"
+rating = 1730
+themes = []
+
+[[puzzles]]
+id = "standard-e422a1f4"
+fen = "1Q4R1/5p2/1N2pk2/1p1p3q/p2PnP2/P3P3/8/R1K2bN1 w - d6 0 34"
+moves = "b6d7 f6e7 b8d8 e7d6 d7b8"
 rating = 1740
 themes = []
 
 [[puzzles]]
-id = "standard-a2d4855d"
-fen = "rn2k3/p6Q/2p3p1/6N1/1b2b3/N1P4P/P7/R3K2R w KQ - 1 22"
-moves = "h7f7 e8d8 g5e6 d8c8 f7c7"
+id = "standard-f05a9ef5"
+fen = "1n1qn3/1p4k1/3pP3/p1pP3r/P1N2K2/2PB4/1P6/3b1QN1 b - - 0 36"
+moves = "d8g5 f4e4 h5h4 f1f4 g5f4"
 rating = 1740
 themes = []
 
 [[puzzles]]
-id = "standard-28161f40"
-fen = "3k1bnr/7p/rp1p1P2/3N4/3KP3/4B3/P1q4P/4R2R b - - 1 28"
-moves = "a6a4 d5b4 a4b4 d4d5 c2c4"
+id = "standard-dd2001bf"
+fen = "2r1k2r/5pp1/2p1qn2/2K1b2p/5B2/1PN3P1/P6P/R3R3 b k - 3 28"
+moves = "f6d7 c5b4 e6d6 b4c4 d6d4"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-f9fe13b0"
+fen = "2r5/p6R/3k4/3b1pP1/8/2p2r2/2P1K3/8 b - - 3 44"
+moves = "c8e8 h7e7 e8e7 e2d1 f3f1"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-47ae1ef0"
+fen = "3k1r2/1R6/8/7R/3K3P/6P1/1P1n4/5q2 b - - 0 61"
+moves = "f1c4 d4e5 d2f3 e5d6 f8f6"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-8d0530de"
+fen = "4k3/p4p1r/1p6/3n4/6p1/3P2P1/PPPKB1P1/R5q1 b - - 1 27"
+moves = "g1e3 d2d1 h7h1 e2f1 h1f1"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-53b3f553"
+fen = "4kb1r/4p1pp/5P2/2np4/6KP/6R1/6q1/8 b k - 0 29"
+moves = "h7h5 g4g5 g2g3 g5f5 e7e6"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-4317d926"
+fen = "5Q2/1k6/R7/2p5/2Kp1P2/8/4r3/1n6 w - - 1 46"
+moves = "f8a8 b7c7 a6a7 c7d6 a8d5"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-574c5627"
+fen = "8/3k4/1R6/5PNp/1p2p2P/1P6/3K1n2/2R5 w - - 2 51"
+moves = "b6b7 d7d6 g5f7 d6d5 b7d7"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-b4f80264"
+fen = "8/8/4rp2/3Qb1p1/1k6/4B3/PpK2PP1/8 w - - 7 45"
+moves = "e3d2 e5c3 d2c3 b4a4 d5a5"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-7aede037"
+fen = "8/p2p2p1/6B1/3p1n2/5kpp/2b1r3/2K5/8 b - - 1 46"
+moves = "f5d4 c2b1 e3e1 b1a2 e1a1"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-c0c975db"
+fen = "8/pk6/1p5p/4N3/1KP5/6r1/3r4/8 b - - 1 47"
+moves = "a7a5 b4b5 d2b2 b5a4 b2b4"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-865f8170"
+fen = "Q7/3p4/p1p1n3/1pP5/1P4k1/P1N1KN2/6B1/8 w - - 2 42"
+moves = "a8g8 g4f5 g8h7 f5f6 c3e4"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-da7b9e6b"
+fen = "r2b2n1/pb1p4/8/1pp1P2k/3PN3/2P3R1/PPK3P1/2R5 w - - 4 32"
+moves = "c1h1 d8h4 g3g5 h5h6 h1h4"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-c82bea70"
+fen = "r3r3/3kpp2/p4n1b/3p3p/1Q1N4/2P2P1b/1P1P1K1P/RNB4R w - - 12 22"
+moves = "b4b7 d7d6 b7c6 d6e5 c6c7"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-dcc42036"
+fen = "rn2kb2/p1p4p/1p3K2/4p3/5P2/PPN5/2q5/R1BR4 b q - 0 29"
+moves = "c2g6 f6e5 f8g7 e5d5 g6c6"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-e019175c"
+fen = "rnbqkbn1/p1ppp1pr/7p/4N3/1p5P/8/PPPPBPP1/RNBQK2R w KQq - 0 7"
+moves = "e2h5 g7g6 h5g6 h7f7 g6f7"
+rating = 1740
+themes = []
+
+[[puzzles]]
+id = "standard-4186a409"
+fen = "2Q5/4k3/6p1/4p3/4P2b/2P4p/1P1NK2P/R1B5 w - - 0 43"
+moves = "a1a7 e7f6 c8d8 f6e6 d8b6"
 rating = 1750
 themes = []
 
 [[puzzles]]
-id = "standard-4af34f4c"
-fen = "8/7p/5k2/2n2p2/2b5/p2qP1PP/P4P1R/2KB4 b - - 7 43"
-moves = "d3c3 d1c2 c5d3 c1d1 c3e1"
+id = "standard-76b2ee41"
+fen = "6k1/R6p/3r4/2p1N1P1/2P4P/1K2PR2/8/8 w - - 1 45"
+moves = "a7a8 d6d8 a8d8 g8g7 f3f7"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "standard-e443fe2e"
+fen = "7Q/pp3k2/4p3/3pP3/2pbnPp1/P3R1P1/1PP5/2K4R w - - 0 32"
+moves = "h1h7 f7g6 h7g7 g6f5 h8h7"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "standard-6ed192d0"
+fen = "8/2p1rp1p/5kpb/p6P/K6R/pP6/P4Pq1/6NR b - - 6 36"
+moves = "g2c6 a4a5 h6d2 b3b4 e7e5"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "standard-c408512c"
+fen = "8/5Q2/4p3/P2p2k1/3P2p1/7r/1B2K2P/5R2 w - - 9 38"
+moves = "b2c1 h3e3 c1e3 g5h4 f7h7"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "standard-224e5cf9"
+fen = "8/7R/2R2K2/5P2/1k1N2P1/3p4/1pp5/8 w - - 8 79"
+moves = "h7b7 b4a5 d4b3 a5a4 c6a6"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "standard-ff5ac3bc"
+fen = "8/p7/k1p1QN2/1p1p2R1/3R4/6P1/PP3PB1/2K3N1 w - - 6 35"
+moves = "e6c6 a6a5 b2b4 a5a4 c6a6"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "standard-33995443"
+fen = "r6r/2p1p2p/p2kbp2/7P/P2p1KP1/1PnN1P2/2P5/R6R b - - 0 28"
+moves = "c3e2 f4e4 f6f5 g4f5 e6d5"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "standard-3aeabcab"
+fen = "r7/N6R/8/P3Bk2/3P1N2/n7/4KP2/8 w - - 2 50"
+moves = "h7h5 f5g4 f2f3 g4g3 h5h3"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "standard-7a68783d"
+fen = "r7/pp4k1/2p2Rp1/1q1pP3/1B1P2p1/P3K1P1/R1P4r/8 b - - 1 33"
+moves = "b5e2 e3f4 e2e4 f4g5 h2h5"
+rating = 1750
+themes = []
+
+[[puzzles]]
+id = "standard-5ab0b530"
+fen = "1r6/p6p/3p1kpb/3Bpp2/2P5/r5P1/2K1PP1P/6NR b - - 7 26"
+moves = "a3a2 c2c3 h6d2 c3d3 b8b3"
 rating = 1760
 themes = []
 
 [[puzzles]]
-id = "standard-72d847de"
-fen = "r1b1k2r/5p2/p1p2p1p/5q2/2P4N/1n1PK1P1/4PPBP/7R b kq - 1 22"
-moves = "f5c5 d3d4 c5d4 e3f3 b3d2"
+id = "standard-8fecd72e"
+fen = "2b2knr/1p1p1p2/pN4p1/7p/1b6/3P1BP1/P3q2P/R5K1 b - - 0 23"
+moves = "b4c5 d3d4 c5d4 g1h1 e2f3"
 rating = 1760
 themes = []
 
 [[puzzles]]
-id = "standard-666003b4"
-fen = "8/3R2b1/1kb1Q3/4p1p1/3pP1B1/3P2K1/7p/7R w - - 1 45"
-moves = "h1b1 b6a6 e6c6 a6a5 c6a8"
+id = "standard-750de63b"
+fen = "2kr2nr/pn6/1pp3pP/4P3/2p5/2N2Q2/PP1q2P1/RK3B1R b - - 2 23"
+moves = "d2e1 c3d1 d8d1 f3d1 e1d1"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-6c69737c"
+fen = "2r2bnr/p2kpNp1/1p6/3p4/2qP1BpP/K7/PP3P1R/RN6 b - - 0 22"
+moves = "e7e5 f7d6 f8d6 b2b4 c4b4"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-6abb25ff"
+fen = "2r3nR/5k2/3Qp1p1/p4r2/8/8/1B3P2/1K6 w - - 9 55"
+moves = "h8h7 f7e8 d6e6 e8f8 b2g7"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-1e4ac86a"
+fen = "3r4/1p3p1p/1P6/3p1k2/6pP/P7/3pq3/6RK b - - 2 50"
+moves = "e2f3 g1g2 d2d1=queen h1h2 f3h3"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-0dd9b697"
+fen = "3r4/2k4p/R1p1p3/6p1/1r2n1P1/4P3/6BP/5K2 b - - 0 32"
+moves = "d8d1 f1e2 d1d2 e2e1 b4b1"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-e17ee43f"
+fen = "4kbnr/p3p1p1/n3Pp2/3q3p/2Q5/Pr3P2/1BPP2PP/RN2KBNR w KQk - 1 13"
+moves = "c4c8 d5d8 c8c6 d8d7 c6d7"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-eb996c0f"
+fen = "4r3/p4r2/1p4R1/1p1k1p1p/1P1p1P1P/1P1P4/R2N2K1/4q3 b - - 4 36"
+moves = "e8e2 g2h3 e1h1 h3g3 h1g2"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-610e483b"
+fen = "5b1r/4n1pp/p1nR1p2/1N2k3/5p2/8/PP3KPP/2R5 w - - 0 28"
+moves = "c1c5 e7d5 c5d5 e5e4 b5c3"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-c3fb7c68"
+fen = "6k1/p6R/2R5/5N2/3r1P2/3p1KP1/8/8 w - - 1 46"
+moves = "h7g7 g8f8 c6c8 d4d8 c8d8"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-b83215f3"
+fen = "8/1p1k2pp/2n5/1Nb1ppP1/5n1P/4PKR1/1P1B1P2/5r2 b - - 0 28"
+moves = "e5e4 f3f4 f1f2 g3f3 f2f3"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-57ed79fc"
+fen = "8/2p5/3k4/5Bpp/2Rb4/r4b2/8/5K2 b - - 1 61"
+moves = "a3a1 f5b1 a1b1 c4c1 b1c1"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-3679164c"
+fen = "8/3k3p/2ppp3/r2p4/3P3P/2PBQ3/8/3K1R2 w - - 0 26"
+moves = "f1f7 d7d8 e3g5 d8e8 g5g8"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-d4dc03a9"
+fen = "N2n3r/5ppp/pQ3n2/1p1k4/P6N/8/1PP1PPP1/R1B1KB2 w Q - 2 18"
+moves = "a8c7 d5e5 f2f4 e5e4 b6e3"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-1cfb5da1"
+fen = "r1b5/1p5Q/p1n5/P3p2p/3pP2k/6p1/3NK3/R4R2 w - - 0 37"
+moves = "f1h1 h4g4 h7g7 g4f4 a1f1"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-6275f101"
+fen = "r1k2r2/1p5n/1P6/p1PQ1p1K/P6P/6P1/6P1/R3R3 w - - 1 45"
+moves = "d5e6 c8b8 e6e8 f8e8 e1e8"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-02b7222f"
+fen = "r3k1nr/3n3p/2q2p2/Pp2p3/3p1pP1/3K4/3B1P1P/RN3BNR b kq - 2 22"
+moves = "c6c4 d3e4 d4d3 e4f5 g8h6"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-fbe35b52"
+fen = "rn2k2r/pp3ppp/2p2q1n/2bpp3/4P3/3B2KN/PPPP1PPP/RNB4R b kq - 5 10"
+moves = "f6g6 h3g5 g6g5 g3h3 g5g4"
+rating = 1760
+themes = []
+
+[[puzzles]]
+id = "standard-6832f969"
+fen = "1r6/6pk/2R4p/1p1K4/2n1Pp1P/q7/8/8 b - - 8 48"
+moves = "b8d8 d5e6 a3h3 e6e7 h3d7"
 rating = 1770
 themes = []
 
 [[puzzles]]
-id = "standard-5ac9f860"
-fen = "8/3k4/ppp5/5q2/P1R2P2/4PK2/1P6/6r1 b - - 0 43"
-moves = "f5h5 f3f2 h5h2 f2f3 h2g2"
+id = "standard-7beb9897"
+fen = "2n5/pQ5p/4b1p1/2r1k1P1/4P2P/5P2/P2KN3/1R6 w - - 1 37"
+moves = "b7b8 c5c7 b8c7 c8d6 c7g7"
 rating = 1770
 themes = []
 
 [[puzzles]]
-id = "standard-9ba5e2d3"
-fen = "1n2k2r/r1p1b1pp/4N3/1P2pp2/3p1P1P/pP1bq3/P5R1/3K4 b k - 1 27"
-moves = "e3f3 d1e1 f3f1 e1d2 e7b4"
+id = "standard-16cc7e8a"
+fen = "3k4/p5rp/P3Q2R/8/1rp5/8/2P2P1K/R7 w - - 1 46"
+moves = "a1d1 d8c7 e6d6 c7c8 d6d8"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-94749d2e"
+fen = "5Q2/8/1pk5/7p/2p4p/4K1P1/5P2/3R4 w - - 2 42"
+moves = "f8c8 c6b5 d1b1 b5a5 c8a8"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-53dda4a6"
+fen = "5Q2/pppb1p1N/4k3/1P2p3/7R/P2p2P1/8/1R2KB2 w - - 0 25"
+moves = "f1h3 f7f5 h3f5 e6d5 h7f6"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-1d6c550c"
+fen = "5r2/8/4k3/3p4/6P1/4q2P/7K/1R6 b - - 1 62"
+moves = "f8f2 h2h1 e3f3 h1g1 f3g2"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-5d3ef053"
+fen = "6k1/p7/2pp1QN1/B3p3/2b3p1/8/3K1PPP/6R1 w - - 3 41"
+moves = "g6e7 g8h7 f6g6 h7h8 g6h6"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-621b2a67"
+fen = "7r/p4R2/6R1/1Pb1k3/2B5/8/1PK2n2/2Nr4 w - - 1 39"
+moves = "g6e6 e5d4 f7f4 f2e4 f4e4"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-011ccd53"
+fen = "8/2p5/B1p2k2/2Q4P/4P2R/5K2/6P1/8 w - - 1 42"
+moves = "h4f4 f6g7 c5f8 g7h7 f4f7"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-6db264fe"
+fen = "8/3k4/1Q6/p1P2bN1/P6P/8/1P3K2/R7 w - - 4 34"
+moves = "a1d1 f5d3 d1d3 d7e7 b6d8"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-22b17d5b"
+fen = "8/3k4/8/2B1p2p/2B5/P1P2Q1K/2q4P/6r1 w - - 6 48"
+moves = "f3b7 d7d8 c5b6 d8e8 b7f7"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-d6147e46"
+fen = "8/3k4/R7/2B4p/2P2Rp1/6nP/P1P1P3/2K5 w - - 6 40"
+moves = "f4f7 d7e8 f7e7 e8f8 a6a8"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-d434cff4"
+fen = "8/p5p1/1p3k2/2p2n2/5P1P/4r3/5K2/3r4 b - - 13 49"
+moves = "d1d2 f2f1 f5g3 f1g1 e3e1"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-3afc5c78"
+fen = "8/pp2k3/4p1R1/P7/1n6/RPr3n1/4r3/3K4 b - - 26 56"
+moves = "c3d3 d1c1 e2c2 c1b1 d3d1"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-30452438"
+fen = "B4knr/2Q4p/p4p2/4p1p1/8/2P1BP1P/P1P2PP1/4K2R w K - 0 26"
+moves = "e3c5 g8e7 c7e7 f8g8 e7f8"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-36d8b629"
+fen = "r1bkqb1r/pp3ppp/2P5/2Q1B3/1P6/8/P3PPPP/RN2KBNR w KQ - 1 17"
+moves = "c6c7 d8d7 c5d5 d7e7 d5d6"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-bc970b26"
+fen = "r3k1n1/1pp2p2/p1P4r/6pp/4K3/4BPP1/Pq2N2P/5B1R b q - 0 19"
+moves = "b2c2 e4e5 h6e6 e5d5 a8d8"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-b0e0c10a"
+fen = "rn2kb1r/6p1/1pp5/p3q2P/P3Pp2/3R2pb/2P1N3/6K1 b kq - 3 29"
+moves = "e5a1 e2c1 a1c1 d3d1 c1d1"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-47942f4c"
+fen = "rn2kbr1/pp6/2p2Qp1/qN2p1N1/3Pp3/1PP2b1B/P4P1P/R1B2RK1 w - - 5 21"
+moves = "f6e6 f8e7 b5d6 e8f8 e6f7"
+rating = 1770
+themes = []
+
+[[puzzles]]
+id = "standard-4bf8cb59"
+fen = "1R3rr1/2k3p1/2p2n1p/p7/P2QpPP1/8/P3K1RP/8 w - - 6 36"
+moves = "d4e5 c7d7 b8b7 d7d8 e5b8"
 rating = 1780
 themes = []
 
 [[puzzles]]
-id = "standard-509ace17"
-fen = "7r/4Q3/4pp1p/2Qr1k2/p7/7P/2P1K1R1/8 w - - 1 37"
-moves = "c5f2 f5e5 f2f6 e5e4 g2g4"
+id = "standard-7facda5d"
+fen = "1k3r2/8/p2R4/1p3p2/1P2B3/P1R2N2/7P/5K2 w - - 0 47"
+moves = "d6b6 b8a7 c3c7 a7b6 c7b7"
 rating = 1780
 themes = []
 
 [[puzzles]]
-id = "standard-31c33a13"
-fen = "8/4k3/pK2p3/4npp1/2Pp4/1P3b2/P2q4/5R2 b - - 5 43"
-moves = "d2b4 b6a6 f3b7 a6a7 e5c6"
+id = "standard-a7f55e09"
+fen = "1nbqkbnr/1pppp1p1/4rp2/7p/p3PP1P/2N3P1/PPPPB3/R1BQK1NR w KQk h6 0 7"
+moves = "e2h5 h8h5 d1h5 g7g6 h5g6"
+rating = 1780
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-5cbfbd43"
+fen = "1rr5/p2pkppp/3p1n2/Q3p3/1P1P4/2P3P1/3KBP1P/1q4R1 b - - 3 20"
+moves = "f6e4 d2e3 c8c3 e2d3 b1d3"
 rating = 1780
 themes = []
 
 [[puzzles]]
-id = "standard-aaa21ff8"
-fen = "8/6r1/1k2p1p1/2ppP1Bp/Q6P/P7/4KPP1/7R w - - 5 36"
-moves = "h1b1 b6c7 a4a7 c7c6 b1b6"
+id = "standard-33a053e7"
+fen = "2r5/p3kp1p/3R1p2/8/3NpB2/P7/4KP1P/6R1 w - - 3 31"
+moves = "d4f5 e7f8 f4h6 f8e8 g1g8"
 rating = 1780
 themes = []
 
 [[puzzles]]
-id = "standard-652cd204"
-fen = "r3k1r1/1pp2p1p/2n1p3/1p4PR/2qPpNQ1/4P3/5PP1/4KR2 b q - 1 23"
-moves = "c4c3 e1e2 a8a2 e2d1 c3d2"
+id = "standard-dc949c97"
+fen = "3R4/5k1p/4p3/1r2q2P/8/4PK2/1P4r1/2B4R b - - 1 31"
+moves = "e5g3 f3e4 g3g4 e4d3 b5b3"
 rating = 1780
 themes = []
 
 [[puzzles]]
-id = "standard-3c5743b4"
-fen = "r7/3k1p1p/1p2p1pn/3bQ3/PR6/2RP2P1/8/4K1N1 w - - 0 32"
-moves = "c3c7 d7d8 e5d6 d8e8 d6e7"
+id = "standard-ba54c97c"
+fen = "3k4/1pp5/p7/7r/4R3/1P2B3/P1K2P2/6R1 w - - 1 31"
+moves = "g1d1 h5d5 d1d5 d8c8 e4e8"
 rating = 1780
 themes = []
 
 [[puzzles]]
-id = "standard-5ac66fdf"
-fen = "1r6/p2k2p1/P7/4P3/2p5/b3nK2/2P3Pr/3n4 b - - 0 36"
-moves = "b8f8 f3g3 h2g2 g3h3 f8h8"
+id = "standard-4d543272"
+fen = "4k2r/2p2pb1/r2p4/3b1p1p/1P3B1R/P3PqP1/2K2P2/5R2 b k - 3 26"
+moves = "f3e2 c2c1 a6c6 c1b1 e2c2"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-f310fa21"
+fen = "4k2r/p6p/2R3p1/Pp3b2/1b3PnP/1p4P1/1P4K1/4r2R b k - 2 26"
+moves = "f5e4 g2h3 g4f2 h3h2 e1h1"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-7f2e3a99"
+fen = "4kr1R/3R4/2P1p3/4P1p1/7p/4K3/8/8 w - - 1 70"
+moves = "h8f8 e8f8 c6c7 h4h3 c7c8=queen"
+rating = 1780
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-59732099"
+fen = "5Q2/pbp5/1pk1p3/4n3/6P1/2N4P/PP3P2/3RKR2 w - - 0 28"
+moves = "f8e8 e5d7 e8d7 c6c5 d7b5"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-7b7c6143"
+fen = "5knr/p1p2pp1/4p2p/P6P/3qN3/5P2/1r6/R3K2R b - - 3 30"
+moves = "d4e3 e1f1 e3f3 f1g1 b2g2"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-b2563d8d"
+fen = "7R/6p1/1p1PBpn1/4p1k1/3pP3/8/r1pNKPP1/2R5 w - - 1 43"
+moves = "d2f3 g5f4 g2g3 f4e4 f3d2"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-78603378"
+fen = "7r/7p/4kn2/p1PN3Q/8/P2B3P/2P5/RN1K3R w - - 1 29"
+moves = "h5f5 e6f7 f5f6 f7e8 d3b5"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-41619552"
+fen = "8/1Q1b1p1p/3kr1r1/p2p1nBN/P2P3P/2P2P2/3K2B1/4R3 w - - 5 29"
+moves = "b7b6 d7c6 b6b8 d6d7 b8d8"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-1be23d0a"
+fen = "8/1k1R2r1/8/4P3/7p/7P/3p3K/5q2 b - - 1 70"
+moves = "g7d7 e5e6 f1f2 h2h1 d2d1=queen"
+rating = 1780
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-7aa657b7"
+fen = "8/1p1Q4/1kp5/4p3/3P2B1/NP1K4/2P2pPP/7R w - - 1 32"
+moves = "a3c4 b6a6 h1a1 a6b5 d7b7"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-d09b7ae4"
+fen = "8/4k3/1p5p/8/2bpnbpP/8/2n3KN/8 b - - 1 52"
+moves = "c2e1 g2g1 f4e3 g1h1 e4g3"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-0586e7fc"
+fen = "8/p2k3p/p3pp2/2b2n2/5R2/P2b1P2/4r2P/7K b - - 1 31"
+moves = "e2e1 h1g2 e1g1 g2h3 d3f1"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-05cf3288"
+fen = "8/p4k2/4pb2/8/N4p1R/1N2q3/PP2B1Q1/3K4 w - - 3 39"
+moves = "h4h7 f6g7 g2g7 f7e8 g7g8"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-308a6885"
+fen = "r6r/pp1b3p/1k2p3/2RnQ3/3P1P2/2PB3P/5PP1/1N2K2R w K - 3 30"
+moves = "e5d6 d7c6 c5b5 b6a6 d6a3"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-6c185203"
+fen = "r7/1Q6/3N1kpp/p1P1p3/8/1n5P/5PP1/R3K2R w KQ - 2 33"
+moves = "b7f7 f6g5 h3h4 g5h5 f7f3"
+rating = 1780
+themes = []
+
+[[puzzles]]
+id = "standard-052338dc"
+fen = "3r3r/6k1/2p1Bn2/1p6/p4Kp1/P6q/1P4R1/4R3 b - - 4 42"
+moves = "h3f3 f4e5 h8h5 e6f5 f3f5"
 rating = 1790
 themes = []
 
 [[puzzles]]
-id = "standard-1f0b4701"
-fen = "8/3n1k2/5n2/2p1q3/2P5/r7/6R1/6K1 b - - 6 50"
-moves = "e5e1 g1h2 e1h4 h2g1 a3a1"
+id = "standard-795fe56f"
+fen = "4r2r/p6p/5k2/7q/2Pn4/P7/5PRP/R4K2 b - - 0 35"
+moves = "h5e2 f1g1 e2e1 a1e1 e8e1"
 rating = 1790
 themes = []
 
 [[puzzles]]
-id = "standard-d6b4b57a"
-fen = "q4b1r/1ppk4/2n1p1p1/1B1NB2p/1P1P3P/4nQP1/2PK4/7R w - - 0 21"
-moves = "f3f7 d7d8 e5c7 d8c8 d5b6"
+id = "standard-c79cf48a"
+fen = "7B/3bk3/6Q1/1pP5/4P3/PP4P1/3K1PB1/R7 w - - 3 43"
+moves = "h8f6 e7f8 g6g7 f8e8 g7g8"
+rating = 1790
+themes = []
+
+[[puzzles]]
+id = "standard-5a26c892"
+fen = "8/5k2/6p1/1PPNQp1p/5P2/P2B4/5KPP/5RR1 w - - 0 37"
+moves = "e5e7 f7g8 d5f6 g8h8 e7h7"
+rating = 1790
+themes = []
+
+[[puzzles]]
+id = "standard-346a07f8"
+fen = "r7/5k2/1p1Rp1p1/p1p3Qr/P3P1pP/8/1P2NKP1/2R5 w - - 1 28"
+moves = "d6d7 f7f8 g5f6 f8g8 f6g7"
+rating = 1790
+themes = []
+
+[[puzzles]]
+id = "standard-50ee7652"
+fen = "r7/pp3k1p/2n3p1/8/2p4P/2q5/4K3/6R1 b - - 1 40"
+moves = "c6d4 e2f2 c3f3 f2e1 f3e2"
+rating = 1790
+themes = []
+
+[[puzzles]]
+id = "standard-01a694b9"
+fen = "rn2kb2/p5r1/4Bn1p/3p4/3p1p2/4PP2/P5qP/3RK2R b q - 2 24"
+moves = "f8b4 d1d2 g2d2 e1f1 d2g2"
+rating = 1790
+themes = []
+
+[[puzzles]]
+id = "standard-4676c847"
+fen = "2Q3nr/4p3/Bk1r1p1b/p7/5P1P/P4K2/1PP4P/R6R w - - 3 23"
+moves = "c8b7 b6c5 b7b5 c5d4 a1d1"
 rating = 1800
 themes = []
 
 [[puzzles]]
-id = "standard-658db717"
-fen = "r4r2/3kn1b1/1qnpb3/p3p1pP/B1p1P1P1/P1B5/1P1N2K1/R6R b - - 2 24"
-moves = "b6f2 g2h3 e6g4 h3g4 f2g2"
+id = "standard-4796f3f8"
+fen = "2Q5/2n1r2p/2k3pP/2p3P1/P4R2/3PP3/3K4/1R6 w - - 9 59"
+moves = "f4f6 c6d5 c8b7 d5e5 b7e4"
 rating = 1800
 themes = []
 
 [[puzzles]]
-id = "standard-1e00142f"
-fen = "3r4/r6p/4Pkp1/2p5/4P1PP/pq6/4K3/8 b - - 2 43"
-moves = "b3c2 e2e3 c2d2 e3f3 d8d3"
+id = "standard-32f6fa0b"
+fen = "2b1k2r/2p2p2/3q2p1/np1p4/6p1/1nKNP3/1P3PPP/3R3R b k - 9 28"
+moves = "d6c6 c3b4 c6c4 b4a3 c4a4"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-746136b6"
+fen = "2b4r/2p4p/p1pb2p1/1r2p1B1/2Q1N1k1/8/PPP2P1P/R3K2R w KQ - 0 21"
+moves = "h1g1 g4h3 c4c3 h3h2 c3g3"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-953c1c87"
+fen = "3k3r/pB2np2/3b4/6p1/P7/3K4/1PPP1q2/RNB5 b - - 0 23"
+moves = "h8h3 b7f3 f2f3 d3d4 f3f4"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-f9795ac2"
+fen = "4b1n1/1N4kp/p1p5/P7/1P2Q1pP/2P3P1/1K6/5RNR w - - 3 41"
+moves = "e4e5 g8f6 e5f6 g7g8 f6f8"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-3dde25a9"
+fen = "4k3/pq3p1Q/2p1pBr1/2PpP3/3P2P1/PpNb1N2/1P3K1P/R6R w - - 0 24"
+moves = "h7h8 g6g8 h8g8 e8d7 g8d8"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-a7079154"
+fen = "4r3/1pN5/pN5p/P4P2/1k1B2R1/5P2/3K2P1/7R w - - 0 40"
+moves = "d4c3 b4b3 g4b4 b3a3 h1a1"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-71105867"
+fen = "5r2/3n4/bppk3P/p2p4/PP1b1nP1/R1N2PK1/2Pr4/1R6 b - - 0 31"
+moves = "d2g2 g3h4 d4f6 g4g5 f6g5"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-6e126b9f"
+fen = "6r1/pR6/P7/1P3pk1/8/3n4/1r2p1P1/6K1 b - - 1 51"
+moves = "e2e1=queen g1h2 e1e5 h2h3 d3f2"
+rating = 1800
+themes = ["promotion"]
+
+[[puzzles]]
+id = "standard-5d570a06"
+fen = "7r/3NQpp1/1p4k1/pB6/3RP2p/1P3PP1/P2PK2P/7R w - - 1 30"
+moves = "d7e5 g6h7 e7h4 h7g8 d4d8"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-ee320b99"
+fen = "8/2R5/5k2/4b3/1P2Q2P/P3pP2/4K1P1/7R w - - 3 42"
+moves = "e4c6 e5d6 c6d6 f6f5 g2g4"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-310b306e"
+fen = "8/4p3/N1p1Bnk1/8/1r3bp1/8/q3NK2/8 b - - 9 46"
+moves = "f6e4 f2g2 a2e2 g2g1 b4b1"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-f4e30789"
+fen = "r2b4/8/2pk1NQ1/p2b2p1/8/2K3PB/P3P2P/1R6 w - - 4 38"
+moves = "f6e4 d6e7 g6f6 e7e8 e4d6"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-71fe481a"
+fen = "r3k1nr/pb5p/1p2p1p1/2b1P2B/P1p5/6PK/2q4P/6NR b kq - 9 26"
+moves = "b7g2 h3h4 c5e7 h4g4 c2e4"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-c1c88ffe"
+fen = "r3k2r/pp3p1p/2n1b3/5n1Q/1P2q1p1/8/PB4PP/RN3KNR b kq - 3 16"
+moves = "e6c4 g1e2 e4e2 f1g1 e2e1"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-bebc5fa4"
+fen = "r7/2k5/1p2bqnp/p7/2P5/1P3PK1/2B4P/7R b - - 1 38"
+moves = "f6h4 g3g2 e6h3 g2g1 h4d4"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-9fbda7db"
+fen = "r7/3k1ppp/2p5/p1Q5/3P1NPP/5PK1/r1b5/3nRB1R w - - 0 30"
+moves = "e1e7 d7d8 c5d6 d8c8 d6c7"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-52946d42"
+fen = "r7/3p1k2/8/1pP1P2K/3P4/4q1P1/1R6/2r5 b - - 0 54"
+moves = "a8h8 h5g4 h8g8 g4h4 e3h6"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-8bd76e84"
+fen = "r7/5b1R/8/5k2/2Pp2p1/3P4/2Kb3P/4rn2 b - - 0 38"
+moves = "f1e3 c2d2 e1d1 d2e2 a8a2"
+rating = 1800
+themes = []
+
+[[puzzles]]
+id = "standard-b42f6577"
+fen = "3r4/k1p1np2/p5p1/2q4p/5P2/4n1P1/3bBK1P/1R6 b - - 4 32"
+moves = "e3g4 f2g2 c5f2 g2h3 f2h2"
 rating = 1810
 themes = []
 
 [[puzzles]]
-id = "standard-c96c8f91"
-fen = "2r5/p3pk2/1r4p1/3bB1P1/1p1P1pR1/1P1q4/P4K2/R7 b - - 5 41"
-moves = "c8c2 f2g1 d3e3 g1f1 e3f2"
-rating = 1830
+id = "standard-0e64d0ca"
+fen = "4qb2/1p6/1k4Pp/1N3Q2/1p6/4P1P1/1B1P1P2/2R1K3 w - - 5 40"
+moves = "b2d4 f8c5 f5c5 b6a6 c1a1"
+rating = 1810
 themes = []
 
 [[puzzles]]
-id = "standard-a730f306"
-fen = "R2b4/1b3P2/3k4/1ppp1p2/1N1N1P2/2PB3p/4K2P/5R2 w - - 0 41"
-moves = "f7f8=queen d8e7 d4b5 d6e6 d3f5"
-rating = 1850
+id = "standard-eb464959"
+fen = "7r/2pb1k2/5p1p/7R/1bP1PpP1/3P1n2/4BQ2/1KBq4 b - - 1 36"
+moves = "f3d2 b1b2 d1b3 b2a1 b3b1"
+rating = 1810
+themes = []
+
+[[puzzles]]
+id = "standard-89db2019"
+fen = "8/5P2/4P1k1/3Q4/R7/2P1K3/1P1P2p1/1N6 w - - 1 50"
+moves = "a4g4 g6h6 d5g5 h6h7 g4h4"
+rating = 1810
+themes = []
+
+[[puzzles]]
+id = "standard-a0ece848"
+fen = "r6r/ppp2k1p/8/2b1p2p/P2nP3/3P2P1/1q1B1N1R/3K4 b - - 4 23"
+moves = "b2b1 d2c1 b1c2 d1e1 c2e2"
+rating = 1810
+themes = []
+
+[[puzzles]]
+id = "standard-89386d16"
+fen = "3k2r1/pp3R2/4p3/q3N1pp/2QPp2P/2N1P3/P5P1/R5K1 w - - 10 28"
+moves = "f7d7 d8e8 c4c8 a5d8 c8d8"
+rating = 1820
+themes = []
+
+[[puzzles]]
+id = "standard-0afe28b8"
+fen = "5r2/2q1b3/2p1b2k/1p1pN3/3PB3/pQP1K3/R7/6R1 w - - 1 38"
+moves = "a2h2 e6h3 h2h3 e7h4 h3h4"
+rating = 1820
+themes = []
+
+[[puzzles]]
+id = "standard-573add53"
+fen = "5rk1/2p4p/1p4pn/2bPp2P/B1PnN2q/3r4/P4NP1/R3K2R b - - 2 29"
+moves = "c5b4 e4d2 h4f2 e1d1 f2d2"
+rating = 1820
+themes = []
+
+[[puzzles]]
+id = "standard-247f9d54"
+fen = "6r1/p1k1p3/7r/P1pqPb2/2p2PpR/P1P1B1K1/8/2Q5 b - - 0 34"
+moves = "d5f3 g3h2 h6h4 h2g1 h4h1"
+rating = 1820
+themes = []
+
+[[puzzles]]
+id = "standard-30196dd9"
+fen = "7r/1p4p1/k1pp4/5p2/p4n1p/1bK5/4p3/8 b - - 0 57"
+moves = "e2e1=queen c3b2 f4d3 b2a3 e1c1"
+rating = 1820
 themes = ["promotion"]
 
 [[puzzles]]
-id = "standard-69c5fd27"
-fen = "1r6/p5qP/3k4/2pPpR2/P3P3/4K3/1r2N3/7R b - a3 0 46"
-moves = "g7g3 f5f3 b8b3 e2c3 b3c3"
+id = "standard-d6f34639"
+fen = "8/8/1p6/1p1kn2p/7r/2pB4/1r6/2K1N3 b - - 3 52"
+moves = "e5d3 e1d3 h4h1 d3e1 h1e1"
+rating = 1820
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-654a8f85"
+fen = "r1b4r/pp1p1Nbk/6p1/3Q4/7B/P4N2/1PP1PP1P/R3K2R w KQ - 5 25"
+moves = "f3g5 h7g8 f7d8 g8f8 d5f7"
+rating = 1820
+themes = []
+
+[[puzzles]]
+id = "standard-fa7ab325"
+fen = "r1r5/p2k1ppp/8/B1QP4/4P3/1R1K3P/P4PP1/7R w - - 1 40"
+moves = "b3b7 c8c7 c5c7 d7e8 c7e7"
+rating = 1820
+themes = []
+
+[[puzzles]]
+id = "standard-4c816cc5"
+fen = "r3k3/pb2pp1p/1q6/2p1n3/4P3/1P1P4/P5R1/4qBK1 b q - 3 31"
+moves = "e5f3 g1h1 e1f1 g2g1 f1g1"
+rating = 1820
+themes = []
+
+[[puzzles]]
+id = "standard-253e51e1"
+fen = "r1b5/1p1p1k2/2p2B1r/6Rp/p1PNB3/6P1/PP1K3P/5R2 w - - 1 25"
+moves = "f6d8 h6f6 f1f6 f7e8 g5g8"
+rating = 1840
+themes = []
+
+[[puzzles]]
+id = "standard-16d0cd63"
+fen = "r3k2r/pbp2ppp/1p2p3/6q1/1b1nP3/2NK1P1P/PP4P1/R4B1R b kq - 4 19"
+moves = "b7a6 c3b5 g5d2 d3c4 a6b5"
+rating = 1840
+themes = []
+
+[[puzzles]]
+id = "standard-10838e18"
+fen = "r6r/p4k1p/p7/2pPB3/4q3/1P6/P2P1p2/2K5 b - - 1 30"
+moves = "f2f1=queen c1b2 f1b1 b2c3 b1c1"
+rating = 1840
+themes = ["promotion"]
+
+[[puzzles]]
+id = "standard-f4eae997"
+fen = "Q7/3R4/2p2bkB/2P2p2/1P2P3/2N3P1/5P2/4KBN1 w - - 1 26"
+moves = "a8g8 f6g7 d7d6 g6h5 f1e2"
+rating = 1850
+themes = []
+
+[[puzzles]]
+id = "standard-1d187ca4"
+fen = "r1r5/5R2/3kp3/6N1/3P3p/4p3/PBq5/K4R2 b - - 6 41"
+moves = "a8a2 a1a2 c8a8 f7a7 a8a7"
+rating = 1850
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-48a35538"
+fen = "7r/1R6/3k1p2/1p1p4/4p3/1P2q3/1KP4r/8 b - - 0 43"
+moves = "h2c2 b2c2 h8h2 c2b1 e3e1"
+rating = 1870
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-18848081"
+fen = "8/8/6r1/1pBk4/2p5/p2p4/K1nr4/8 b - - 0 54"
+moves = "d5c5 a2b1 d2d1 b1a2 d1a1"
+rating = 1880
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-071018d9"
+fen = "r6r/1p4p1/2p1Qnk1/2P2RBp/p2P4/P1N3P1/1PK2Pb1/R7 w - - 0 29"
+moves = "f5f6 g7f6 e6f6 g6h7 f6f7"
+rating = 1900
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-a819eeee"
+fen = "r7/6R1/1p2Nn2/1b1p1pR1/3P1B1k/4PP1r/1PPK3P/8 w - - 5 29"
+moves = "g5g4 f5g4 f4g5 h4h5 e6f4"
+rating = 1910
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-06bd6568"
+fen = "6n1/1qp5/p3rpk1/P1R3p1/3Bp1p1/8/4PKBr/8 b - - 1 29"
+moves = "e4e3 d4e3 b7g2 f2e1 g2e2"
+rating = 1920
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-d9865cd4"
+fen = "4k2r/r2nbpp1/1pp1p3/p1npP2p/2bKNP1P/P1N1P3/1PPB2P1/R6R b k - 8 21"
+moves = "c5b3 c2b3 c6c5 e4c5 b6c5"
+rating = 1940
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-6c248d0e"
+fen = "r1b1k2r/1pp2p1p/8/p2P2pn/2KP4/8/PPPq3P/R2B2NR b kq - 2 23"
+moves = "b7b5 c4b5 d2b4 b5c6 b4c4"
+rating = 1940
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-df7a1940"
+fen = "5r2/p5p1/4p3/P2kP2p/1P3B1P/3K2P1/8/R7 w - - 1 42"
+moves = "a1c1 f8c8 c1c8 a7a6 c8c5"
+rating = 1950
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-f25eb4ed"
+fen = "r6r/1pQb1p2/4p3/p2p3p/P6b/2P1k2P/1PK3R1/R4B2 w - - 0 32"
+moves = "g2g3 h4g3 c7g3 e3e4 f1d3"
+rating = 1950
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-a8e0a4e3"
+fen = "2k5/8/2B2P2/3NP3/3P4/1P6/P4K2/8 w - - 1 77"
+moves = "f6f7 c8b8 f7f8=queen b8a7 f8a8"
+rating = 1960
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-a5b955d5"
+fen = "b3N3/8/1pk1p3/8/1P1Q1PP1/6RP/2PKP3/8 w - - 3 42"
+moves = "b4b5 c6b5 g3b3 b5a5 d4a1"
 rating = 1960
 themes = ["sacrifice"]
 
 [[puzzles]]
-id = "standard-b3770799"
-fen = "N2b1k2/pQ3Np1/3r4/3n2B1/1P5p/3P4/1P3PPP/4RK1R w - - 2 27"
-moves = "e1e8 f8e8 f7d6 e8f8 b7f7"
+id = "standard-d821b74c"
+fen = "r3k1n1/7r/1p4p1/2b1P1Pp/6b1/PpPp2P1/1P3P1R/2K5 b q - 6 26"
+moves = "d3d2 c1d2 h7d7 d2c1 d7d1"
+rating = 1960
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-ce7bf4e1"
+fen = "r6r/1p2k1p1/3bP1p1/2p3P1/p5R1/Pq1pP3/1P1P4/R1B1K3 b - - 1 26"
+moves = "b3d1 e1d1 h8h1 g4g1 h1g1"
+rating = 1960
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-97ac7554"
+fen = "3r3r/6pp/p2pQnk1/N1p1p3/7P/N2PB1P1/PP3P2/R3K1R1 w Q - 1 22"
+moves = "h4h5 g6h5 e6f5 g7g5 g1h1"
 rating = 1970
 themes = ["sacrifice"]
 
 [[puzzles]]
-id = "standard-1db19354"
-fen = "3r4/1R6/1p2p3/2p5/3k2p1/8/6r1/2K5 b - - 1 42"
-moves = "d4c3 b7d7 g2g1 d7d1 g1d1"
+id = "standard-8537b5f9"
+fen = "3r4/1p2k2p/4br2/pP6/4P1p1/P4P2/5KPP/q4BNR b - e3 0 26"
+moves = "g4g3 h2g3 a1d4 f2e2 d4d2"
 rating = 1980
+themes = ["sacrifice"]
+
+[[puzzles]]
+id = "standard-268eb69e"
+fen = "8/8/1p3p2/2pb4/P5k1/3p4/1p2r3/1K6 b - - 1 54"
+moves = "d3d2 b1b2 d2d1=queen b2c3 d1d2"
+rating = 2000
 themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-cd1469e0"
+fen = "8/1p6/8/3p1k2/2bP4/3r4/1K2p3/8 b - - 3 54"
+moves = "e2e1=queen b2c2 e1e2 c2c1 d3d1"
+rating = 2020
+themes = ["quiet", "promotion"]
+
+[[puzzles]]
+id = "standard-3550fada"
+fen = "2n1k3/R5p1/1R6/3p4/3P4/2P1B1P1/P3K3/8 w - - 5 42"
+moves = "b6b8 e8d8 e3g5 d8e8 b8c8"
+rating = 2030
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-8741e6bc"
+fen = "4b1k1/R7/4p2p/2N1Pp1P/2PR4/1P2PBP1/3K4/8 w - - 3 51"
+moves = "d4d8 g8f8 c5e6 f8g8 d8e8"
+rating = 2060
+themes = ["quiet"]
+
+[[puzzles]]
+id = "standard-4b50dc00"
+fen = "2r1k3/4n3/5n1p/3p1p2/1p1P1P2/1P1KP3/1r1N4/8 b - - 1 31"
+moves = "f6e4 d3e2 b2d2 e2e1 c8c1"
+rating = 2150
+themes = ["sacrifice", "quiet"]

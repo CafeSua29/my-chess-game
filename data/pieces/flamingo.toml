@@ -5,7 +5,8 @@ symbol = "F"
 glyph = "Fl"
 value = 200
 family = "fairy"
-icon = "bird"
+traits = ["avian", "ranger"]
+icon = "flamingo"
 
 [[moves]]
 kind = "leap"

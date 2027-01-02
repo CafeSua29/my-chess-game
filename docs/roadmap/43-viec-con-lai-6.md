@@ -6,9 +6,9 @@ User yêu cầu 24/12/2026: "làm nốt các việc để lại của roadmap 41
 
 | Việc | Kết quả |
 |---|---|
-| Hai luật của cờ Byzantine | Đối thủ chỉ còn Vua thì thua (trừ khi nước ngay sau đó cũng ăn hết quân bên kia: hòa). Hai Tốt của đối thủ chạy ngược chiều và chặn đầu nhau thì bên kia được nhấc cả hai khỏi bàn mà không mất lượt ([game.md](../rules/game.md), mục "Cờ Byzantine") |
+| Hai luật của cờ Byzantine | Đối thủ chỉ còn Vua thì thua (trừ khi nước ngay sau đó cũng ăn hết quân bên kia: hòa). Hai Tốt của đối thủ chạy ngược chiều và chặn đầu nhau thì bên kia được nhấc cả hai khỏi bàn mà không mất lượt ([players.md](../rules/players.md), mục "Cờ Byzantine") |
 | Mọi kiểu nước và kỹ năng trên bàn tròn | `bent`, `path`, `edge`, `jump`, đi hai bước (`again`), dịch chuyển, rút lui, kẹp, áp sát, phối hợp, đẩy lùi chạy được khi đi vòng quanh bàn và khi băng qua tâm. Quân nào cũng ghép được vào bàn tròn; ván lưu cũ giữ túi quân cũ |
-| Người chấm ngoài cho biến thể có sương và bản đồ hay mai phục | Đã làm thử và đo: **không mạnh hơn** `alphabeta`, nên không đưa vào game. Vòng đầu `river-10` 62,5%, `rocks-fog` 57,5% (120 ván); đo lại bằng ván mới còn 51,7% và 48,9% (180 ván, ± 7,3) ([số đo](../rules/bots.md#trong-sương-có-bản-đồ-hay-mai-phục-roadmap-43-không-dùng)) |
+| Người chấm ngoài cho biến thể có sương và bản đồ hay mai phục | Đã làm thử và đo: **không mạnh hơn** `alphabeta`, nên không đưa vào game. Vòng đầu `river-10` 62,5%, `rocks-fog` 57,5% (120 ván); đo lại bằng ván mới còn 51,7% và 48,9% (180 ván, ± 7,3) ([số đo](../rules/bots-measured.md#trong-sương-có-bản-đồ-hay-mai-phục-roadmap-43-không-dùng)) |
 | Thách đấu | Nút cạnh tên một người trên bảng xếp hạng và trong ván cũ: mời riêng người đó một ván tính điểm. Người nhận thấy lời mời ở bất kỳ trang nào, có 60 giây để trả lời, và chọn được ai thách mình lúc nào ([ladder.md](../rules/ladder.md), mục "Thách đấu") |
 | Mùa giải | Mỗi quý một mùa. Bảng xếp hạng xem theo mùa này, mùa trước hay mọi lúc; trang của mình có thành tích từng mùa. Điểm không bị đặt lại ([ladder.md](../rules/ladder.md#mùa-giải)) |
 

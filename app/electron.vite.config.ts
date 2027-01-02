@@ -35,7 +35,10 @@ export default defineConfig({
     plugins: [react(), devContentSecurityPolicy()],
     build: {
       rollupOptions: {
-        input: { index: resolve(__dirname, 'src/renderer/index.html'), net: resolve(__dirname, 'src/renderer/net.html') },
+        input: {
+          index: resolve(__dirname, 'src/renderer/index.html'),
+          net: resolve(__dirname, 'src/renderer/net.html'),
+        },
       },
     },
   },

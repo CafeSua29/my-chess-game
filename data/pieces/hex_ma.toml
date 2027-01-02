@@ -6,6 +6,7 @@ name_en = "Hex Horse of Xiangqi"
 symbol = "M"
 value = 250
 family = "hex_eastern"
+traits = ["eastern", "rider"]
 icon = "horse_moon"
 
 [[moves]]

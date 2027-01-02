@@ -561,7 +561,7 @@ pub fn endgames(variant: &Variant, setup: &PikafishSetup, wanted: &Wanted) -> Re
                 .iter()
                 .filter(|other| (other.theme, other.win) == (theme, win))
                 .count();
-            if have < share(win) {
+            if have < share(win) && found.iter().all(|other| other.fen != ending.fen) {
                 found.push(ending);
             }
         }

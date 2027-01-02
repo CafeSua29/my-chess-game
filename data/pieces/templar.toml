@@ -6,6 +6,7 @@ symbol = "T"
 glyph = "Tp"
 value = 480
 family = "arcane"
+traits = ["human", "guardian"]
 icon = "mitre_cross"
 guards = 1
 

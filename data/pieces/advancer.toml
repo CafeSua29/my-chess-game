@@ -6,6 +6,7 @@ symbol = "A"
 glyph = "Ad"
 value = 450
 family = "legion"
+traits = ["human", "warrior"]
 icon = "spear"
 approaches = true
 

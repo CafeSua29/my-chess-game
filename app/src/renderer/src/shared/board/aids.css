@@ -1,0 +1,132 @@
+/*
+ * Help drawn over the squares (roadmap 64, Aids.tsx). Each is a layer of its own inside the square,
+ * over the fog and under the piece, as the squares coloured with the right mouse button are.
+ */
+
+.aid-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* A square an enemy piece in sight could take on: red stripes, so that the square stays readable. */
+.aid-danger {
+  background-image: repeating-linear-gradient(45deg, rgba(226, 52, 40, 0.5) 0 11%, rgba(226, 52, 40, 0.14) 11% 22%);
+}
+
+/* Where the enemy piece pointed out can go: an orange dot, unlike the dots of one's own moves. */
+.aid-reach {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 138, 0, 0.92) 0 17%,
+    rgba(120, 50, 0, 0.55) 18% 21%,
+    transparent 22%
+  );
+}
+
+/* A square in the fog the move pointed at would show: the fog seems to thin there. */
+.aid-gain {
+  background-color: rgba(255, 240, 170, 0.42);
+  box-shadow: inset 0 0 0 calc(100cqw / var(--files, 8) * 0.04) rgba(255, 246, 200, 0.9);
+}
+
+/* A square in sight that move would give back to the fog. */
+.aid-loss {
+  background-color: rgba(38, 42, 54, 0.5);
+  background-image: repeating-linear-gradient(-45deg, rgba(215, 222, 235, 0.28) 0 8%, transparent 8% 16%);
+}
+
+/* An enemy piece that could take a royal piece after that move. */
+.aid-exposed {
+  box-shadow: inset 0 0 0 calc(100cqw / var(--files, 8) * 0.08) rgba(240, 40, 30, 0.95);
+  animation: aid-exposed-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes aid-exposed-pulse {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* An enemy piece where it was last seen: pale and grey, with the turns gone by since. */
+.aid-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  opacity: 0.45;
+  filter: grayscale(0.7);
+  pointer-events: none;
+}
+
+.aid-ghost-age {
+  position: absolute;
+  top: 4%;
+  right: 6%;
+  z-index: 4;
+  font-size: calc(100cqw / var(--files, 8) * 0.24);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  text-shadow:
+    0 0 2px #000,
+    0 0 4px #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aid-exposed {
+    animation: none;
+  }
+}
+
+/* ---------- beside the board ---------- */
+
+/* The tool that is switched on: as the choice that is made among the helpers above it. */
+.aid-danger-toggle.active,
+.aid-danger-toggle.active:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--green);
+  color: var(--text);
+}
+
+.aid-news {
+  color: var(--text);
+}
+
+.aid-danger-note::before,
+.aid-reach-note::before {
+  content: '';
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  border-radius: 2px;
+  vertical-align: -0.05em;
+}
+
+.aid-danger-note::before {
+  background-image: repeating-linear-gradient(45deg, rgb(226, 52, 40) 0 22%, rgba(226, 52, 40, 0.3) 22% 44%);
+}
+
+.aid-reach-note::before {
+  border-radius: 50%;
+  background-color: rgb(255, 138, 0);
+}
+
+.confirm-move.aid-exposed-ask .notice {
+  border-left: 3px solid rgb(240, 40, 30);
+  padding-left: 8px;
+}
+
+.aid-eyes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 6px 0;
+}

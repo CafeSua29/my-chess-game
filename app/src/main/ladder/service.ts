@@ -42,7 +42,8 @@ export interface LadderOptions {
 export function isLadderCommand(value: unknown): value is LadderCommand {
   if (!isFields(value)) return false;
   const text = (key: string, most: number): boolean => typeof value[key] === 'string' && value[key].length <= most;
-  const list = (key: string): boolean => Array.isArray(value[key]) && value[key].length <= 50 && value[key].every((entry) => typeof entry === 'string');
+  const list = (key: string): boolean =>
+    Array.isArray(value[key]) && value[key].length <= 50 && value[key].every((entry) => typeof entry === 'string');
   switch (value.type) {
     case 'state':
     case 'forget':
@@ -62,11 +63,20 @@ export function isLadderCommand(value: unknown): value is LadderCommand {
     case 'search':
       return list('ladders') && list('tempos') && typeof value.direct === 'boolean';
     case 'board':
-      return (value.ladder === undefined || text('ladder', 60)) && (value.span === undefined || BOARD_SPANS.some((span) => span === value.span));
+      return (
+        (value.ladder === undefined || text('ladder', 60)) &&
+        (value.span === undefined || BOARD_SPANS.some((span) => span === value.span))
+      );
     case 'reach':
       return REACHES.some((reach) => reach === value.reach);
     case 'challenge':
-      return text('player', 100) && text('name', 200) && text('ladder', 60) && text('tempo', 60) && typeof value.direct === 'boolean';
+      return (
+        text('player', 100) &&
+        text('name', 200) &&
+        text('ladder', 60) &&
+        text('tempo', 60) &&
+        typeof value.direct === 'boolean'
+      );
     case 'answer':
       return text('id', 100) && typeof value.accept === 'boolean' && typeof value.direct === 'boolean';
     case 'block':
@@ -181,7 +191,10 @@ export class LadderService {
       offers: this.duels.offered,
       here: this.duels.here,
       seasons: this.book.seasons(),
-      board: ladder === null ? null : { ladder, span: this.board.span, entries: this.board.entries(), brokers: this.brokers },
+      board:
+        ladder === null
+          ? null
+          : { ladder, span: this.board.span, entries: this.board.entries(), brokers: this.brokers },
       playing: this.rated?.playing ?? false,
       left: this.left,
     };
@@ -242,7 +255,8 @@ export class LadderService {
 
   onBusMessage(topic: string, text: string): void {
     try {
-      if (!this.board.onMessage(topic, text) && !this.duels.onMessage(topic, text)) this.matchmaker.onMessage(topic, text);
+      if (!this.board.onMessage(topic, text) && !this.duels.onMessage(topic, text))
+        this.matchmaker.onMessage(topic, text);
     } catch (error) {
       // Anybody can write there: no message may stop the app.
       console.warn(`a message of the brokers was dropped: ${error instanceof Error ? error.message : String(error)}`);
@@ -277,7 +291,11 @@ export class LadderService {
         break;
       case 'list':
         book.list(command.listed);
-        this.runErrand(() => (command.listed ? Object.keys(book.standings()).forEach((ladder) => this.board.announce(ladder)) : this.board.withdraw()));
+        this.runErrand(() =>
+          command.listed
+            ? Object.keys(book.standings()).forEach((ladder) => this.board.announce(ladder))
+            : this.board.withdraw(),
+        );
         break;
       case 'backup':
         return book.backup(command.password);
@@ -404,7 +422,9 @@ export class LadderService {
     const following = this.board.following || (this.watching && account !== null && this.book.friends.length > 0);
     // Who is not on the leaderboard cannot be found there either.
     const reachable =
-      account !== null && account.listed && (account.reach === 'always' || (account.reach === 'page' && (following || this.matchmaker.view(0) !== null)));
+      account !== null &&
+      account.listed &&
+      (account.reach === 'always' || (account.reach === 'page' && (following || this.matchmaker.view(0) !== null)));
     this.duels.set(reachable, !this.matchmaker.pairingUp && !this.rated?.playing, following);
     const challenges = this.duels.topics;
     const needed = this.searchTopics.length > 0 || following || challenges.length > 0 || this.errands.length > 0;

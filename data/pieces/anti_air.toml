@@ -7,6 +7,7 @@ name_en = "Anti-air Gun"
 symbol = "G"
 value = 100
 family = "commander"
+traits = ["construct", "guardian"]
 icon = "anti_air"
 tags = ["land", "heavy"]
 flak = [1, 0]

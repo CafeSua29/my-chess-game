@@ -8,6 +8,7 @@ symbol = "C"
 glyph = "Ck"
 value = 150
 family = "original"
+traits = ["construct", "soldier"]
 icon = "checker"
 promotes_to = ["checker_king"]
 

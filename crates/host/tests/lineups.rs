@@ -126,7 +126,7 @@ fn taking_back_the_first_move_keeps_how_the_pieces_stand() {
     assert_eq!(back.lineups, set_out.lineups);
     // Going over the game starts from there too.
     snapshot(host.handle(play("a4a5")));
-    match host.handle(Request::GetPosition { turn: 0 }) {
+    match host.handle(Request::GetPosition { turn: 0, eyes: None }) {
         Response::Position { view, .. } => assert_eq!(view.cells, set_out.view.cells),
         other => panic!("expected a position, got {other:?}"),
     }

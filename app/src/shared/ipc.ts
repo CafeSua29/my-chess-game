@@ -17,6 +17,9 @@ export const COPY_IMAGE_CHANNEL = 'window:copy-image';
 export const ENGINE_COMMAND_CHANNEL = 'engine:command';
 /** Game window → main: a picture of a part of the window (`PageRect`) as PNG bytes, or null. */
 export const TAKE_IMAGE_CHANNEL = 'window:take-image';
+/** Game window → main: the window itself, its mode, its zoom, closing it (`WindowCommand`); answered with
+ * its `WindowState`. */
+export const WINDOW_COMMAND_CHANNEL = 'window:command';
 /** Main → game window: what happened without a request (`AppEvent`). */
 export const APP_EVENT_CHANNEL = 'app:event';
 
@@ -44,4 +47,9 @@ export function readRect(value: unknown, size: { width: number; height: number }
   const right = Math.min(size.width, Math.ceil((numbers[0] as number) + (numbers[2] as number)));
   const bottom = Math.min(size.height, Math.ceil((numbers[1] as number) + (numbers[3] as number)));
   return right > left && bottom > top ? { x: left, y: top, width: right - left, height: bottom - top } : null;
+}
+
+/** A rectangle of a page drawn `zoom` times as large, in the pixels of its window (of that size). */
+export function scaleRect(rect: PageRect, zoom: number, size: { width: number; height: number }): PageRect | null {
+  return readRect({ x: rect.x * zoom, y: rect.y * zoom, width: rect.width * zoom, height: rect.height * zoom }, size);
 }

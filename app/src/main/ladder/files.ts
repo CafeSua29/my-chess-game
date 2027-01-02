@@ -40,5 +40,6 @@ export const systemBox: SecretBox = {
     if (!(await safeStorage.isAsyncEncryptionAvailable())) return { text, sealed: false };
     return { text: (await safeStorage.encryptStringAsync(text)).toString('base64'), sealed: true };
   },
-  open: async (text, sealed) => (sealed ? (await safeStorage.decryptStringAsync(Buffer.from(text, 'base64'))).result : text),
+  open: async (text, sealed) =>
+    sealed ? (await safeStorage.decryptStringAsync(Buffer.from(text, 'base64'))).result : text,
 };

@@ -6,6 +6,7 @@ symbol = "B"
 glyph = "Sb"
 value = 500
 family = "legion"
+traits = ["beast", "rider"]
 icon = "antlers"
 
 [[moves]]

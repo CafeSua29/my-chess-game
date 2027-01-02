@@ -5,6 +5,7 @@ name_en = "Hex Advancer"
 symbol = "A"
 value = 430
 family = "hex_legion"
+traits = ["human", "warrior"]
 icon = "spear"
 approaches = true
 

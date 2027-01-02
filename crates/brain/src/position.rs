@@ -90,6 +90,7 @@ impl Position {
                 spent,
                 again: continuation.again,
                 duck: continuation.duck,
+                spares_royals: continuation.spares_royals,
             }
         });
         let mut hands = Hands::default();

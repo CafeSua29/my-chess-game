@@ -5,6 +5,7 @@ name_en = "Infantry"
 symbol = "I"
 value = 100
 family = "commander"
+traits = ["human", "soldier"]
 icon = "infantry"
 tags = ["land", "foot"]
 hero = "infantry_hero"

@@ -5,6 +5,7 @@ symbol = "V"
 glyph = "Ve"
 value = 350
 family = "legion"
+traits = ["spirit", "assassin"]
 icon = "mask"
 cloaks = true
 

@@ -4,6 +4,7 @@ name = "Amazon"
 symbol = "Z"
 value = 1150
 family = "fairy"
+traits = ["human", "warrior"]
 icon = "winged_helm"
 warded = true
 

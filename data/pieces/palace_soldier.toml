@@ -7,6 +7,7 @@ symbol = "S"
 glyph = "卒"
 value = 150
 family = "janggi"
+traits = ["eastern", "soldier"]
 
 [[moves]]
 kind = "leap"

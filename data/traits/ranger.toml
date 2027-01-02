@@ -1,0 +1,98 @@
+id = "ranger"
+axis = "class"
+order = 4
+name = "Xạ thủ"
+name_en = "Rangers"
+description = "Cung, nỏ, pháo và kẻ trinh sát."
+description_en = "Bows, guns and scouts."
+icon = "bow"
+
+[[tiers]]
+count = 2
+description = "Xạ thủ nhìn xa thêm hai ô và lùi thẳng được tới hai ô (không ăn)."
+description_en = "Rangers see two squares further and may move up to two squares straight back (without capturing)."
+
+[tiers.boon]
+sight = 2
+value = 15
+
+[[tiers.boon.moves]]
+kind = "slide"
+vectors = [[0, -1]]
+mode = "move"
+max = 2
+
+[[tiers]]
+count = 4
+description = "Xạ thủ ăn được quân cách đúng hai ô theo đường thẳng, kể cả có quân chắn giữa."
+description_en = "Rangers may take a piece exactly two squares away along a file or rank, even over another piece."
+
+[tiers.boon]
+value = 40
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 2]]
+symmetry = "rotate4"
+mode = "capture"
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Xạ thủ nhìn xa thêm hai ô và lùi thẳng được tới hai ô (không ăn)."
+description_en = "Rangers see two cells further and may move up to two cells straight back (without capturing)."
+
+[hexagon.boon]
+sight = 2
+value = 15
+
+[[hexagon.boon.moves]]
+kind = "slide"
+vectors = [[0, -1]]
+mode = "move"
+max = 2
+
+[[hexagon]]
+count = 4
+description = "Xạ thủ ăn được quân cách đúng hai ô theo đường thẳng, kể cả có quân chắn giữa."
+description_en = "Rangers may take a piece exactly two cells away in a straight line, over anything in between."
+
+[hexagon.boon]
+value = 55
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[2, 0], [-2, 0], [0, 2], [0, -2], [2, -2], [-2, 2]]
+mode = "capture"
+
+# On the board of Cờ Tư Lệnh, whose troops take new ways to move and shoot, and no skills.
+[[commander]]
+count = 3
+description = "Xạ thủ giá tới 3 điểm nhìn xa thêm hai ô và bắn được quân ở cách một nước Mã."
+description_en = "Rangers worth up to 3 points see two squares further and may shoot a piece a knight's leap away."
+max_cost = 300
+
+[commander.boon]
+sight = 2
+value = 40
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "capture"
+
+[[commander]]
+count = 5
+description = "Xạ thủ giá tới 3 điểm bắn được quân cách đúng bốn ô theo đường thẳng, kể cả có quân chắn giữa."
+description_en = "Rangers worth up to 3 points may shoot a piece exactly four squares away along files and ranks, over anything in between."
+max_cost = 300
+
+[commander.boon]
+value = 40
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[0, 4]]
+symmetry = "rotate4"
+mode = "capture"

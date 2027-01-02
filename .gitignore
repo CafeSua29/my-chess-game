@@ -6,3 +6,7 @@ app/out/
 app/dist/
 app/e2e/out/
 *.tsbuildinfo
+# Local settings and secrets.
+.env
+.env.*
+.claude/settings.local.json

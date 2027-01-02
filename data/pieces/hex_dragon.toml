@@ -5,6 +5,7 @@ name_en = "Hex Dragon King"
 symbol = "D"
 value = 650
 family = "hex_fairy"
+traits = ["dragon", "warrior"]
 icon = "dragon"
 
 [[moves]]

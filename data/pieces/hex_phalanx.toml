@@ -5,6 +5,7 @@ name_en = "Hex Phalanx"
 symbol = "P"
 value = 300
 family = "hex_legion"
+traits = ["human", "guardian"]
 icon = "helmet_plume"
 approaches = true
 pinches = true

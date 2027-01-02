@@ -4,6 +4,7 @@ name = "War Elephant"
 symbol = "E"
 value = 260
 family = "fairy"
+traits = ["beast", "guardian"]
 icon = "elephant"
 
 [[moves]]

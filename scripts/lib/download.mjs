@@ -40,7 +40,11 @@ export async function fetchVerified(url, expected, target, timeoutMs = 120_000) 
 export function unzip(archive, into) {
   const tar = isWindows ? path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
   fs.mkdirSync(into, { recursive: true });
-  const res = spawnSync(tar, ['-xf', archive, '-C', into], { stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true, timeout: 600_000 });
+  const res = spawnSync(tar, ['-xf', archive, '-C', into], {
+    stdio: ['ignore', 'inherit', 'inherit'],
+    windowsHide: true,
+    timeout: 600_000,
+  });
   if (res.error) throw new Error(`could not run ${tar}: ${res.error.message}`);
   if (res.status !== 0) throw new Error(`could not unpack ${archive} (tar exit code ${res.status})`);
 }

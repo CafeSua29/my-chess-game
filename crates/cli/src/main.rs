@@ -4,6 +4,7 @@ mod appraise;
 mod finds;
 mod puzzles;
 mod render;
+mod tiers;
 
 use std::io::{self, BufRead, Write};
 use std::path::PathBuf;
@@ -79,6 +80,10 @@ enum Command {
         /// Node limit of the alphabeta bot instead of a time limit: games become reproducible.
         #[arg(long)]
         nodes: Option<u64>,
+        /// Node limit of bot B when it is not that of --nodes: shows what so much more or less speed
+        /// is worth.
+        #[arg(long)]
+        nodes_b: Option<u64>,
         /// Node limit of the fsf bot instead of a time limit.
         #[arg(long)]
         fsf_nodes: Option<u64>,
@@ -142,6 +147,10 @@ enum Command {
         /// Games played at the same time.
         #[arg(long, default_value_t = 2)]
         threads: usize,
+        /// Takes the positions from the games shipped with the app (data/games/<variant>) instead of
+        /// playing games; `--seed` is not used then.
+        #[arg(long)]
+        games: bool,
     },
     /// Prints a file of data/puzzles with the named mates of xiangqi written again as themes
     /// (roadmap 49).
@@ -181,6 +190,29 @@ enum Command {
         #[arg(long, default_value_t = 1)]
         seed: u64,
         /// Pieces measured at the same time.
+        #[arg(long, default_value_t = 2)]
+        threads: usize,
+    },
+    /// Measures what the tiers of races and classes are worth (roadmaps 52 and 56): an army plays
+    /// itself, and only one side gets the bonuses. One line per tier.
+    Tiers {
+        /// Races and classes, comma separated (default: all of them).
+        #[arg(long, value_delimiter = ',')]
+        traits: Vec<String>,
+        /// The army and rules, such as `custom+fog` for the pieces that need fog.
+        #[arg(long, default_value = "custom")]
+        mode: String,
+        #[arg(long, default_value = "square-8")]
+        board: String,
+        /// Games per tier.
+        #[arg(long, default_value_t = 48)]
+        games: u32,
+        /// Positions the search looks at for a move.
+        #[arg(long, default_value_t = 1500)]
+        nodes: u64,
+        #[arg(long, default_value_t = 1)]
+        seed: u64,
+        /// Tiers measured at the same time.
         #[arg(long, default_value_t = 2)]
         threads: usize,
     },
@@ -242,6 +274,7 @@ fn run(cli: Cli) -> Result<(), String> {
             verbose,
             movetime,
             nodes,
+            nodes_b,
             fsf_nodes,
             level_a,
             level_b,
@@ -252,11 +285,11 @@ fn run(cli: Cli) -> Result<(), String> {
                     return Err(format!("levels go from 1 to {}", chess_brain::LEVELS));
                 }
             }
-            let limits = match (nodes, movetime) {
+            let limits = [nodes, nodes_b.or(nodes)].map(|nodes| match (nodes, movetime) {
                 (Some(nodes), _) => Some(Limits::nodes(nodes)),
                 (None, Some(ms)) => Some(Limits::time(Duration::from_millis(ms))),
                 (None, None) => None,
-            };
+            });
             let budget = match (fsf_nodes, movetime) {
                 (Some(nodes), _) => Budget::Nodes(nodes),
                 (None, Some(ms)) => Budget::Time(Duration::from_millis(ms)),
@@ -287,6 +320,7 @@ fn run(cli: Cli) -> Result<(), String> {
             seed,
             seconds,
             threads,
+            games,
         } => {
             let wanted = puzzles::Wanted {
                 count,
@@ -295,7 +329,11 @@ fn run(cli: Cli) -> Result<(), String> {
                 time: Duration::from_secs(seconds),
                 threads,
             };
-            print!("{}", puzzles::make(find_variant(&catalog, &variant)?, &wanted));
+            if games {
+                print!("{}", puzzles::mine(catalog, &variant, &wanted)?);
+            } else {
+                print!("{}", puzzles::make(find_variant(&catalog, &variant)?, &wanted));
+            }
         }
         Command::Retag { file } => {
             let text = std::fs::read_to_string(&file).map_err(|error| format!("{}: {error}", file.display()))?;
@@ -339,6 +377,26 @@ fn run(cli: Cli) -> Result<(), String> {
                 threads,
             };
             return appraise::run(&catalog, &wanted);
+        }
+        Command::Tiers {
+            traits,
+            mode,
+            board,
+            games,
+            nodes,
+            seed,
+            threads,
+        } => {
+            let wanted = tiers::Wanted {
+                traits,
+                mode,
+                board,
+                games,
+                nodes,
+                seed,
+                threads,
+            };
+            return tiers::run(&catalog, &wanted);
         }
         Command::Fsf { variant } => return fsf_report(&catalog, variant.as_deref()),
         Command::Perft { variant, depth, fen } => {
@@ -802,7 +860,7 @@ fn selfplay(
     (games, opening): (u32, u32),
     seed: u64,
     verbose: bool,
-    limits: Option<Limits>,
+    [limits_a, limits_b]: [Option<Limits>; 2],
     budget: Budget,
 ) -> Result<(), String> {
     let mut setup = None;
@@ -834,7 +892,7 @@ fn selfplay(
             return Err(format!("unknown bot '{id}' (available: {})", known.join(", ")));
         }
     }
-    let make = |id: &str, level: Option<u32>, seed: u64| -> Box<dyn Brain> {
+    let make = |id: &str, level: Option<u32>, limits: Option<Limits>, seed: u64| -> Box<dyn Brain> {
         match (id, level, limits, &setup) {
             (FSF_ID, Some(level), _, Some(setup)) => Box::new(FsfBrain::with_level(setup.clone(), seed, level)),
             (FSF_ID, None, _, Some(setup)) => Box::new(FsfBrain::with_budget(setup.clone(), seed, budget)),
@@ -853,8 +911,8 @@ fn selfplay(
             _ => chess_brain::create(id, seed).expect("bot ids were checked above"),
         }
     };
-    let make_a = |seed: u64| make(a, level_a, seed);
-    let make_b = |seed: u64| make(b, level_b, seed);
+    let make_a = |seed: u64| make(a, level_a, limits_a, seed);
+    let make_b = |seed: u64| make(b, level_b, limits_b, seed);
     let name = |id: &str, level: Option<u32>| level.map_or_else(|| id.to_string(), |level| format!("{id}@{level}"));
     let (a, b) = (name(a, level_a), name(b, level_b));
     let mut on_game = |record: &GameRecord| {
@@ -1052,6 +1110,9 @@ fn traits(variant: &Variant, kind: &PieceKind) -> String {
     }
     if let Some(left) = kind.leaves {
         out += &format!(", leaves a {} behind", variant.kind(left).id);
+    }
+    if let Some(back) = kind.revives_as {
+        out += &format!(", comes back as a {} when it dies", variant.kind(back).id);
     }
     if kind.prey.iter().any(|&takes| !takes) {
         let prey: Vec<&str> = variant

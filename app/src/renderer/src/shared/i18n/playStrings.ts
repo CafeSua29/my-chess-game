@@ -1,0 +1,501 @@
+// The strings of roadmap 45: clocks of other kinds, a pause, pieces given away, bots that play each
+// other, moves typed and read aloud, lessons, mistakes tried again, piece sets; and of roadmap 46:
+// banqi, bughouse, odds in a room. `strings.ts` puts them into its two dictionaries.
+
+const vi = {
+  // ---------- the variants of roadmap 45 ----------
+  duckRule:
+    'Con vịt: đi quân xong thì phải dời con vịt sang một ô trống khác. Không quân nào đi xuyên qua hay ăn được nó. Không có chiếu: ăn được Vua là thắng, và ai hết nước đi thì thắng.',
+  noChecksRule: 'Không được chiếu: nước nào làm Vua bên nào bị chiếu cũng không hợp lệ.',
+  kinglessRule: (color: string) => `${color} không có Vua: chỉ thua khi mất hết quân.`,
+  stalemateWinsRule: 'Hết nước là thắng: bên tới lượt không còn nước đi nào thì thắng.',
+  goalReplyRule: 'Nếu Trắng tới đích trước, Đen được đi thêm một nước. Đen cũng tới đích thì hòa.',
+  drawByBothGoals: 'Hòa: hai bên cùng tới đích.',
+  statusDuck: 'Đặt con vịt vào một ô trống.',
+
+  // ---------- clocks ----------
+  clockByoyomi: 'Byoyomi (cờ vây, shogi)',
+  clockDelay: 'Chờ trước khi chạy',
+  clockDelayOption: (minutes: number, seconds: number) => `${minutes} phút, mỗi nước chờ ${seconds} giây`,
+  clockByoyomiOption: (minutes: number, seconds: number, periods: number) =>
+    minutes === 0 ? `${periods} × ${seconds} giây` : `${minutes} phút, rồi ${periods} × ${seconds} giây`,
+  clockKind: 'Kiểu tính giờ',
+  clockKindIncrement: 'Cộng giây',
+  clockKindDelay: 'Chờ',
+  clockKindByoyomi: 'Byoyomi',
+  clockKindHint: {
+    increment: 'Mỗi nước đi xong được cộng thêm số giây này.',
+    delay: 'Mỗi nước, đồng hồ đứng yên số giây này rồi mới chạy.',
+    byoyomi:
+      'Hết giờ chính thì còn các lượt byoyomi. Đi kịp trong một lượt thì giữ nguyên lượt đó, quá giờ thì mất lượt.',
+  } as Record<'increment' | 'delay' | 'byoyomi', string>,
+  clockDelaySeconds: 'Giây chờ',
+  clockPeriodSeconds: 'Giây mỗi lượt',
+  clockPeriodCount: 'Số lượt',
+  clockPeriods: (periods: number) => `Còn ${periods} lượt byoyomi`,
+  clockLastPeriod: 'Lượt byoyomi cuối cùng',
+  clockDelayLeft: 'Đồng hồ sắp chạy',
+  oddsLabel: 'Chấp giờ',
+  oddsEven: 'Hai bên bằng nhau',
+  oddsMe: (part: number) => `Bạn còn 1/${part} thời gian`,
+  oddsThem: (part: number) => `Đối thủ còn 1/${part} thời gian`,
+  oddsOf: (name: string, part: number) => `${name} còn 1/${part} thời gian`,
+  pause: 'Tạm dừng',
+  resume: 'Chơi tiếp',
+  pausedTitle: 'Đang tạm dừng',
+  pausedHint: 'Đồng hồ đứng yên. Bàn cờ được che cho tới khi bạn chơi tiếp.',
+
+  // ---------- pieces given away ----------
+  handicapLabel: 'Chấp quân',
+  handicapNone: 'Không chấp',
+  handicapHint: 'Bên mạnh hơn bỏ bớt quân ngay từ đầu. Ván chấp không tính hạng.',
+  handicapBy: 'Ai chấp',
+  handicapByMe: 'Bạn',
+  handicapByThem: 'Đối thủ',
+  handicapPair: (piece: string) => `2 ${piece}`,
+  tempoOdds: (count: number) => `Chấp ${count} nước đi trước`,
+  tempoHint:
+    'Bên yếu hơn đi thêm nước trước khi ván bắt đầu, rồi bên cầm quân tiên đi như thường. Ván chấp không tính hạng.',
+  tempoTitle: 'Đi trước khi vào ván',
+  tempoRule: 'Chỉ đi trên nửa bàn của mình, không ăn quân, không chiếu.',
+  tempoLeft: (side: string, left: number) => (left === 1 ? `${side} đi thêm 1 nước.` : `${side} đi thêm ${left} nước.`),
+  tempoReady: 'Xong. Bấm Bắt đầu để vào ván.',
+  tempoCheck: 'Nước này chiếu vua, không được đi trước khi vào ván.',
+  tempoBack: 'Đi lại',
+  tempoUsual: 'Đi giúp tôi',
+  tempoStart: 'Bắt đầu',
+
+  // ---------- bots that play each other ----------
+  setupWatchBots: 'Xem bot',
+  setupWatchBotsHint: 'Không ai ở máy này chơi: các bot đấu với nhau, bạn ngồi xem.',
+  setupSeatsWatch: (bots: number) => `${bots} bot đấu với nhau, bạn xem.`,
+  startWatching: 'Xem ván đấu',
+  watchPlay: 'Cho đi tiếp',
+  watchPause: 'Dừng lại',
+  watchStep: 'Đi một nước',
+  watchSpeed: 'Tốc độ',
+  helperLabel: 'Máy giúp',
+  helperNames: { none: 'Không', hints: 'Gợi ý mọi nước', plays: 'Đi thay tôi', feedback: 'Nhận xét từng nước' },
+  helperHint: 'Ván có máy giúp không tính hạng.',
+  watchSpeedName: { slow: 'Chậm', normal: 'Vừa', fast: 'Nhanh' } as Record<'slow' | 'normal' | 'fast', string>,
+  watchSide: (name: string) => `Nhìn từ phía ${name}`,
+
+  // ---------- the unfinished game ----------
+  gameTools: 'Công cụ',
+  gameToolsAnalysis: 'Phân tích và trợ giúp',
+  gameToolsKeep: 'Lưu và chia sẻ',
+  menuResume: 'Tiếp tục ván dở',
+  menuResumeHint: (variant: string, ply: number) => `${variant}, đã đi ${ply} nước. Ván đang chơi được tự lưu.`,
+  savesCurrent: 'Ván đang dở',
+  savesCurrentHint: 'Tự lưu sau mỗi nước đi, mất khi ván kết thúc.',
+  saveWatched: (variant: string, ply: number) => `${variant} · xem bot đấu · ${ply} nửa nước`,
+
+  // ---------- typing and hearing moves ----------
+  typeMove: 'Gõ nước đi',
+  typeMovePlaceholder: 'e4, Nf3, e2e4…',
+  typeMoveHint: 'Gõ nước đi rồi bấm Enter. Dùng ký hiệu như trong danh sách nước, hoặc hai ô: e2e4.',
+  typeMoveNone: (text: string) => `Không có nước “${text}” lúc này.`,
+  typeMoveSeveral: (text: string) => `“${text}” có thể là nhiều nước. Gõ cả ô xuất phát, ví dụ e2e4.`,
+  settingTypeMoves: 'Ô gõ nước đi',
+  settingTypeMovesHint: 'Hiện một ô để đi quân bằng bàn phím.',
+  settingSpeakMoves: 'Đọc nước đi',
+  settingSpeakMovesHint: 'Đọc to mỗi nước bằng giọng đọc của máy. Cần máy có giọng của ngôn ngữ đang chọn.',
+  settingConfirmMoves: 'Xác nhận nước đi',
+  settingConfirmMovesHint: 'Hỏi lại trước khi đi, để khỏi đi nhầm.',
+  confirmMoveAsk: (move: string) => `Đi ${move}?`,
+  confirmMove: 'Đi',
+  confirmMoveCancel: 'Chọn lại',
+
+  // ---------- help in the fog (roadmap 64) ----------
+  aidGhostSquare: (piece: string, turns: number) =>
+    turns > 0 ? `lần cuối thấy ${piece} ở đây, ${turns} lượt trước` : `vừa mất dấu ${piece} ở đây`,
+  aidDangerSquare: 'trong tầm ăn của quân địch đang thấy',
+  aidPieceOn: (piece: string, square: string) => `${piece} ${square}`,
+  aidNewsAppeared: (pieces: string) => `Vừa thấy: ${pieces}.`,
+  aidNewsVanished: (pieces: string) => `Khuất vào sương: ${pieces}.`,
+  aidDanger: 'Mối đe dọa đang thấy',
+  aidDangerHint:
+    'Tô các ô mà quân địch bạn đang thấy có thể ăn tới (phím X). Quân trong sương không được tính. Bấm vào một quân địch để xem riêng các ô nó đi tới được.',
+  aidDangerNote: (count: number) =>
+    count === 0
+      ? 'Không ô nào nằm trong tầm ăn của quân địch đang thấy. Quân trong sương không được tính.'
+      : `${count} ô nằm trong tầm ăn của quân địch đang thấy. Quân trong sương không được tính.`,
+  aidDangerUnknown: 'Ván này không tính được các ô bị đe dọa.',
+  aidReachNote: (piece: string, square: string) =>
+    `Các ô ${piece} ở ${square} đi tới được, theo những gì bạn thấy. Bấm lại vào nó để tắt.`,
+  aidExposedAsk: (move: string, attackers: string) => `${move} để Vua của bạn trong tầm ăn của ${attackers}. Vẫn đi?`,
+  settingFogMemory: 'Nhớ quân địch trong sương',
+  settingFogMemoryHint:
+    'Quân địch khuất vào sương để lại bóng mờ ở ô cuối cùng bạn thấy nó, kèm số lượt đã qua, cho tới khi ô đó được thấy lại (nhiều nhất 10 lượt); sau mỗi lượt có một dòng kể quân nào vừa hiện ra, quân nào vừa khuất.',
+  settingForesight: 'Xem trước tầm nhìn',
+  settingForesightHint:
+    'Chọn quân rồi rê chuột lên ô đích: ô sương sẽ thấy thêm sáng lên, ô sẽ mất tầm nhìn tối đi, quân địch sẽ ăn được Vua có viền đỏ.',
+  settingGuardRoyal: 'Cảnh báo hở Vua',
+  settingGuardRoyalHint:
+    'Ở cờ ăn Vua là thắng: hỏi lại trước nước đi để Vua trong tầm ăn của một quân địch bạn đang thấy.',
+  eyesLabel: 'Xem ván qua mắt',
+  eyesTruth: 'Không ai (thấy hết)',
+  eyesHint: 'Ván đã xong: mỗi lượt hiện đúng như người đó đã thấy lúc ấy.',
+  shortcutDanger: 'Bật / tắt các ô trong tầm ăn của quân địch đang thấy',
+  speak: {
+    takes: 'ăn',
+    check: 'chiếu',
+    mate: 'chiếu hết',
+    castleShort: 'nhập thành ngắn',
+    castleLong: 'nhập thành dài',
+    promotes: 'phong',
+    drops: 'thả',
+    duck: 'vịt',
+    pass: 'bỏ lượt',
+    ambush: 'mai phục',
+  },
+
+  // ---------- going over a game ----------
+  autoplay: 'Tự chạy',
+  autoplayStop: 'Dừng',
+  retryMistakes: (count: number) => `Sửa lỗi sai (${count})`,
+  retryTitle: (at: number, total: number) => `Sửa lỗi ${at}/${total}`,
+  retryTask: (played: string) => `Bạn đã đi ${played}. Tìm nước tốt hơn.`,
+  retryTaskOf: (name: string, played: string) => `${name} đã đi ${played}. Tìm nước tốt hơn.`,
+  retryThinking: 'Đang xem nước của bạn…',
+  retryBest: 'Đúng, đó là nước tốt nhất.',
+  retryGood: (best: string) => `Nước này cũng tốt. Máy chọn ${best}.`,
+  retryWrong: 'Chưa phải. Thử nước khác.',
+  retryShown: (best: string) => `Nước tốt nhất là ${best}.`,
+  retryShow: 'Xem đáp án',
+  retryNext: 'Lỗi tiếp theo',
+  retryDone: 'Xong',
+  retryExit: 'Thoát',
+
+  // ---------- lessons ----------
+  lessonsTitle: 'Bài học',
+  lessonsIntro: 'Mỗi bài là vài bàn cờ nhỏ. Làm theo yêu cầu ngay trên bàn.',
+  lessonsDone: (done: number, total: number) => `Xong ${done}/${total}`,
+  lessonGroup: {
+    pieces: 'Cách đi quân',
+    rules: 'Luật cờ vua',
+    mates: 'Chiến thuật',
+    xiangqi: 'Cờ tướng',
+    special: 'Luật riêng của Fog Chess',
+  } as Record<string, string>,
+  lessonStep: (step: number, steps: number) => `Bước ${step}/${steps}`,
+  lessonSteps: (steps: number) => `${steps} bước`,
+  lessonFinished: 'Đã học',
+  lessonMovesLeft: (moves: number) => `Còn ${moves} nước.`,
+  lessonRight: 'Đúng rồi!',
+  lessonWrong: 'Chưa đúng, thử lại.',
+  lessonHint: 'Gợi ý',
+  lessonAgain: 'Làm lại',
+  lessonNextStep: 'Bước tiếp',
+  lessonNext: 'Bài tiếp',
+  lessonList: 'Danh sách bài',
+  lessonPlay: 'Chơi thử một ván',
+
+  // ---------- pieces and pictures ----------
+  settingPieces: 'Bộ quân',
+  pieceSetName: {
+    classic: 'Cổ điển',
+    flat: 'Phẳng',
+    wood: 'Gỗ',
+    shapes: 'Hình khối',
+    letters: 'Chữ cái',
+  } as Record<string, string>,
+  copyImage: 'Chép ảnh bàn cờ',
+  imageCopied: 'Đã chép ảnh bàn cờ. Dán vào tin nhắn hay tài liệu.',
+  imageFailed: 'Không chép được ảnh.',
+
+  // ---------- banqi and bughouse (roadmap 46) ----------
+  coveredPiece: 'Quân chưa lật',
+  coveredMayBe: (names: string) => `Lật lên có thể là: ${names}. Bấm vào quân để lật; lật là hết lượt.`,
+  coveredRule:
+    'Quân của hai bên xáo chung rồi úp hết. Mỗi lượt, bạn lật một quân bất kỳ hoặc đi một quân của mình. Quân lật đầu tiên luôn là của người lật nó. Không ai ăn được quân chưa lật.',
+  quietLimitRule: (moves: number) => `Hòa khi mỗi bên đi ${moves} nước liền mà không ai ăn hay lật quân nào.`,
+  drawByQuietLimit: (moves: number) => `Hòa: ${moves} nước liền không ai ăn hay lật quân nào.`,
+  statusFlip: 'Tới lượt bạn: lật một quân, hoặc đi quân của mình.',
+  traitPrey: (pieces: string) => `chỉ ăn được: ${pieces}`,
+  obstacleNotPrey: (piece: string, target: string) =>
+    `${piece} không ăn được ${target}. Thẻ của quân ghi nó ăn được những quân nào.`,
+  obstacleCovered: 'Quân chưa lật thì không ai ăn được. Hãy lật nó trước.',
+  teamsRule: (teams: string[]) =>
+    `Hai đội: ${teams.join(' đấu với ')}. Mỗi người một bàn; đội nào bắt được một Vua đối thủ trước thì cả đội thắng. Ai hết giờ hay đầu hàng thì cả đội thua.`,
+  dropsRuleTeams:
+    'Thả quân: quân bạn ăn vào tay đồng đội, quân đồng đội ăn vào tay bạn (quân do Tốt phong thì về lại Tốt). Thay cho một nước đi, bấm hoặc kéo một quân trong tay xuống ô trống ở bàn của mình.',
+  teamWon: (how: string) => `Đội bạn thắng: ${how}.`,
+  teamLost: (winners: string, how: string) => `Đội bạn thua. ${winners} thắng: ${how}.`,
+  partnerBadge: 'Đồng đội',
+  partnerPanel: (color: string) => `Đồng đội: ${color}`,
+  partnerAsksNothing: 'Chưa nhờ bạn gì.',
+  partnerWants: 'Cần bạn ăn',
+  partnerKeep: 'Nhờ bạn giữ',
+  callWants: 'Nhờ ăn',
+  callWantsHint: 'Bấm loại quân bạn cần trong tay: đồng đội ăn được quân đó thì nó về tay bạn. Chỉ đồng đội thấy.',
+  callKeep: 'Nhờ giữ',
+  callKeepHint: 'Bấm loại quân đồng đội đừng để mất: mất thì quân đó vào tay đối thủ của bạn. Chỉ đồng đội thấy.',
+  setupTeams: (teams: string[]) => `Hai đội: ${teams.join(' đấu với ')}.`,
+  roomTeams: 'Khách vào đầu tiên là đồng đội của bạn.',
+
+  // ---------- odds in a room (roadmap 46) ----------
+  roomOddsLabel: 'Chấp',
+  roomOddsNone: 'Không ai',
+  roomOddsMe: 'Bạn chấp',
+  roomOddsThem: 'Khách chấp',
+  roomOddsHint: 'Người chấp bỏ bớt quân hoặc bớt giờ, ở mọi ván của phòng, dù đổi màu.',
+  roomOddsPieces: 'Bỏ bớt quân',
+  roomOddsTime: 'Bớt giờ',
+  roomOddsTimeFull: 'Đủ giờ',
+  roomOddsTimePart: (part: number) => `Chỉ có 1/${part} thời gian`,
+  roomOddsGives: (name: string, what: string) => `${name} chấp: ${what}`,
+  roomOddsGivesYou: (what: string) => `Bạn chấp: ${what}`,
+  roomOddsSquares: (squares: string) => `bỏ quân ở ${squares}`,
+  roomOddsStarts: (time: string) => `chỉ có ${time}`,
+};
+
+export type PlayStrings = typeof vi;
+
+const en: PlayStrings = {
+  duckRule:
+    'The duck: after your move you must move the duck to another empty square. No piece passes or captures it. There is no check: taking the king wins, and whoever has no move wins.',
+  noChecksRule: 'No checks: a move that leaves either king in check is not legal.',
+  kinglessRule: (color: string) => `${color} has no king and only loses with its last piece.`,
+  stalemateWinsRule: 'No move wins: a side to move with no move left wins.',
+  goalReplyRule:
+    'If White reaches the goal first, Black gets one more move. If Black gets there too, the game is drawn.',
+  drawByBothGoals: 'Draw: both sides reached the goal.',
+  statusDuck: 'Put the duck on an empty square.',
+
+  clockByoyomi: 'Byoyomi (Go, shogi)',
+  clockDelay: 'Delay',
+  clockDelayOption: (minutes: number, seconds: number) => `${minutes} min, ${seconds} s delay`,
+  clockByoyomiOption: (minutes: number, seconds: number, periods: number) =>
+    minutes === 0 ? `${periods} × ${seconds} s` : `${minutes} min, then ${periods} × ${seconds} s`,
+  clockKind: 'Kind of clock',
+  clockKindIncrement: 'Increment',
+  clockKindDelay: 'Delay',
+  clockKindByoyomi: 'Byoyomi',
+  clockKindHint: {
+    increment: 'These seconds are added after every move.',
+    delay: 'On every move the clock stands still this long before it runs.',
+    byoyomi:
+      'After the main time come the byoyomi periods. A move made within a period keeps it; running over loses it.',
+  },
+  clockDelaySeconds: 'Seconds of delay',
+  clockPeriodSeconds: 'Seconds a period',
+  clockPeriodCount: 'Periods',
+  clockPeriods: (periods: number) => (periods === 1 ? '1 byoyomi period left' : `${periods} byoyomi periods left`),
+  clockLastPeriod: 'Last byoyomi period',
+  clockDelayLeft: 'The clock is about to run',
+  oddsLabel: 'Time odds',
+  oddsEven: 'The same for both',
+  oddsMe: (part: number) => `You get 1/${part} of the time`,
+  oddsThem: (part: number) => `Your opponent gets 1/${part} of the time`,
+  oddsOf: (name: string, part: number) => `${name} gets 1/${part} of the time`,
+  pause: 'Pause',
+  resume: 'Resume',
+  pausedTitle: 'Paused',
+  pausedHint: 'The clock stands still. The board stays covered until you resume.',
+
+  handicapLabel: 'Handicap',
+  handicapNone: 'None',
+  handicapHint: 'The stronger side starts without some pieces. A game with a handicap does not count for the rating.',
+  handicapBy: 'Who gives it',
+  handicapByMe: 'You',
+  handicapByThem: 'Your opponent',
+  handicapPair: (piece: string) => `2 × ${piece}`,
+  tempoOdds: (count: number) => (count === 1 ? '1 move before the game' : `${count} moves before the game`),
+  tempoHint:
+    'The weaker side makes moves before the game; then the first side moves as usual. A game with a handicap does not count for the rating.',
+  tempoTitle: 'Moves before the game',
+  tempoRule: 'Only on your own half of the board, without taking anything or giving check.',
+  tempoLeft: (side: string, left: number) =>
+    left === 1 ? `${side}: 1 move to make.` : `${side}: ${left} moves to make.`,
+  tempoReady: 'Done. Press Start to begin the game.',
+  tempoCheck: 'That move gives check, which is not allowed before the game.',
+  tempoBack: 'Take back',
+  tempoUsual: 'Choose for me',
+  tempoStart: 'Start',
+
+  setupWatchBots: 'Watch',
+  setupWatchBotsHint: 'Nobody at this computer plays: the bots play each other and you watch.',
+  setupSeatsWatch: (bots: number) => `${bots} bots play each other, you watch.`,
+  startWatching: 'Watch the game',
+  watchPlay: 'Go on',
+  watchPause: 'Stop',
+  watchStep: 'One move',
+  watchSpeed: 'Speed',
+  helperLabel: 'Help',
+  helperNames: { none: 'None', hints: 'A hint every turn', plays: 'Play for me', feedback: 'Comment on my moves' },
+  helperHint: 'A game with help does not count for the rating.',
+  watchSpeedName: { slow: 'Slow', normal: 'Normal', fast: 'Fast' },
+  watchSide: (name: string) => `See it from ${name}’s side`,
+
+  gameTools: 'Tools',
+  gameToolsAnalysis: 'Analysis and help',
+  gameToolsKeep: 'Keep and share',
+  menuResume: 'Go on with your game',
+  menuResumeHint: (variant: string, ply: number) =>
+    `${variant}, ${ply} moves played. The game going on is saved by itself.`,
+  savesCurrent: 'Unfinished game',
+  savesCurrentHint: 'Saved after every move, gone when the game ends.',
+  saveWatched: (variant: string, ply: number) => `${variant} · bots playing each other · ${ply} half-moves`,
+
+  typeMove: 'Type a move',
+  typeMovePlaceholder: 'e4, Nf3, e2e4…',
+  typeMoveHint: 'Type a move and press Enter, written as in the move list or as two squares: e2e4.',
+  typeMoveNone: (text: string) => `There is no move “${text}” now.`,
+  typeMoveSeveral: (text: string) => `“${text}” could be more than one move. Add the starting square, as in e2e4.`,
+  settingTypeMoves: 'Box to type moves',
+  settingTypeMovesHint: 'Shows a box for playing with the keyboard.',
+  settingSpeakMoves: 'Read moves aloud',
+  settingSpeakMovesHint: 'Speaks every move with a voice of your computer. It needs one for the language you chose.',
+  settingConfirmMoves: 'Confirm moves',
+  settingConfirmMovesHint: 'Asks before a move is played, against slips of the hand.',
+  confirmMoveAsk: (move: string) => `Play ${move}?`,
+  confirmMove: 'Play',
+  confirmMoveCancel: 'Choose again',
+
+  // ---------- help in the fog (roadmap 64) ----------
+  aidGhostSquare: (piece: string, turns: number) =>
+    turns > 0
+      ? `${piece} last seen here, ${turns} ${turns === 1 ? 'turn' : 'turns'} ago`
+      : `${piece} just lost sight of here`,
+  aidDangerSquare: 'an enemy piece in sight could take here',
+  aidPieceOn: (piece: string, square: string) => `${piece} ${square}`,
+  aidNewsAppeared: (pieces: string) => `Just seen: ${pieces}.`,
+  aidNewsVanished: (pieces: string) => `Gone into the fog: ${pieces}.`,
+  aidDanger: 'Threats in sight',
+  aidDangerHint:
+    'Marks the squares the enemy pieces you see could take on (X key). Pieces in the fog are not counted. Click an enemy piece to see where that one can go.',
+  aidDangerNote: (count: number) =>
+    count === 0
+      ? 'No square is within reach of an enemy piece in sight. Pieces in the fog are not counted.'
+      : `${count} ${count === 1 ? 'square is' : 'squares are'} within reach of the enemy pieces in sight. Pieces in the fog are not counted.`,
+  aidDangerUnknown: 'The squares under attack cannot be worked out in this game.',
+  aidReachNote: (piece: string, square: string) =>
+    `Where the ${piece} on ${square} can go, by what you see. Click it again to put this away.`,
+  aidExposedAsk: (move: string, attackers: string) =>
+    `${move} leaves your king to be taken by ${attackers}. Play it anyway?`,
+  settingFogMemory: 'Remember enemy pieces in the fog',
+  settingFogMemoryHint:
+    'An enemy piece that goes into the fog leaves a pale ghost where you last saw it, with the turns gone by, until that square is seen again (ten turns at most); after each turn a line tells which pieces came into sight and which left it.',
+  settingForesight: 'Preview what a move shows',
+  settingForesightHint:
+    'Pick a piece and rest the pointer on a target: the fog it would clear lights up, the squares it would lose sight of darken, and an enemy piece that could then take your king gets a red frame.',
+  settingGuardRoyal: 'Warn when the king is left to be taken',
+  settingGuardRoyalHint:
+    'Where taking the king wins: asks before a move that leaves your king within reach of an enemy piece you can see.',
+  eyesLabel: 'Through the eyes of',
+  eyesTruth: 'Nobody (everything shown)',
+  eyesHint: 'The game is over: each turn is shown as that player saw it then.',
+  shortcutDanger: 'Show / hide the squares the enemy pieces in sight could take on',
+  speak: {
+    takes: 'takes',
+    check: 'check',
+    mate: 'checkmate',
+    castleShort: 'castles short',
+    castleLong: 'castles long',
+    promotes: 'promotes to',
+    drops: 'dropped on',
+    duck: 'duck',
+    pass: 'passes',
+    ambush: 'ambush',
+  },
+
+  autoplay: 'Play through',
+  autoplayStop: 'Stop',
+  retryMistakes: (count: number) => `Retry mistakes (${count})`,
+  retryTitle: (at: number, total: number) => `Mistake ${at} of ${total}`,
+  retryTask: (played: string) => `You played ${played}. Find a better move.`,
+  retryTaskOf: (name: string, played: string) => `${name} played ${played}. Find a better move.`,
+  retryThinking: 'Looking at your move…',
+  retryBest: 'Right, that is the best move.',
+  retryGood: (best: string) => `That is good too. The engine prefers ${best}.`,
+  retryWrong: 'Not yet. Try another move.',
+  retryShown: (best: string) => `The best move is ${best}.`,
+  retryShow: 'Show the answer',
+  retryNext: 'Next mistake',
+  retryDone: 'Done',
+  retryExit: 'Leave',
+
+  lessonsTitle: 'Lessons',
+  lessonsIntro: 'Every lesson is a few small boards. Do what it says, right on the board.',
+  lessonsDone: (done: number, total: number) => `${done} of ${total} done`,
+  lessonGroup: {
+    pieces: 'How the pieces move',
+    rules: 'The rules of chess',
+    mates: 'Tactics',
+    xiangqi: 'Xiangqi',
+    special: 'Rules of Fog Chess',
+  },
+  lessonStep: (step: number, steps: number) => `Step ${step} of ${steps}`,
+  lessonSteps: (steps: number) => (steps === 1 ? '1 step' : `${steps} steps`),
+  lessonFinished: 'Learned',
+  lessonMovesLeft: (moves: number) => (moves === 1 ? '1 move left.' : `${moves} moves left.`),
+  lessonRight: 'That’s it!',
+  lessonWrong: 'Not quite, try again.',
+  lessonHint: 'Hint',
+  lessonAgain: 'Start over',
+  lessonNextStep: 'Next step',
+  lessonNext: 'Next lesson',
+  lessonList: 'All lessons',
+  lessonPlay: 'Play a game of it',
+
+  settingPieces: 'Pieces',
+  pieceSetName: {
+    classic: 'Classic',
+    flat: 'Flat',
+    wood: 'Wood',
+    shapes: 'Shapes',
+    letters: 'Letters',
+  },
+  copyImage: 'Copy image of the board',
+  imageCopied: 'Copied the board as an image. Paste it into a message or a document.',
+  imageFailed: 'The image could not be copied.',
+
+  coveredPiece: 'Covered piece',
+  coveredMayBe: (names: string) => `It may turn out to be: ${names}. Click it to turn it up; that is your whole turn.`,
+  coveredRule:
+    'The pieces of both sides are shuffled together and all lie covered. A turn turns up any piece, or moves one of yours. The first piece turned up always belongs to whoever turned it. Nobody takes a covered piece.',
+  quietLimitRule: (moves: number) =>
+    `Draw: ${moves} moves in a row by each side without a capture or a piece turned up.`,
+  drawByQuietLimit: (moves: number) => `Draw: ${moves} moves in a row without a capture or a piece turned up.`,
+  statusFlip: 'Your turn: turn up a piece, or move one of yours.',
+  traitPrey: (pieces: string) => `takes only: ${pieces}`,
+  obstacleNotPrey: (piece: string, target: string) =>
+    `${piece} cannot take ${target}. Its card says which pieces it takes.`,
+  obstacleCovered: 'Nobody takes a covered piece. Turn it up first.',
+  teamsRule: (teams: string[]) =>
+    `Two teams: ${teams.join(' against ')}. Everybody has a board; the team that first captures an enemy king wins. Who runs out of time or resigns loses for the team.`,
+  dropsRuleTeams:
+    'Drops: what you take goes to the hand of your partner, what your partner takes comes to yours (a promoted pawn goes over as a pawn). Instead of moving, click or drag a piece from your hand to an empty square of your own board.',
+  teamWon: (how: string) => `Your team won: ${how}.`,
+  teamLost: (winners: string, how: string) => `Your team lost. ${winners} won: ${how}.`,
+  partnerBadge: 'Partner',
+  partnerPanel: (color: string) => `Partner: ${color}`,
+  partnerAsksNothing: 'Asks for nothing yet.',
+  partnerWants: 'Needs you to take',
+  partnerKeep: 'Asks you to keep',
+  callWants: 'Please take',
+  callWantsHint: 'Press the pieces you need in hand: one your partner takes comes to you. Only your partner sees this.',
+  callKeep: 'Please keep',
+  callKeepHint:
+    'Press the pieces your partner should not lose: they would go to the hand of your opponent. Only your partner sees this.',
+  setupTeams: (teams: string[]) => `Two teams: ${teams.join(' against ')}.`,
+  roomTeams: 'The first guest is your partner.',
+
+  roomOddsLabel: 'Odds',
+  roomOddsNone: 'Nobody',
+  roomOddsMe: 'You give odds',
+  roomOddsThem: 'The guest gives odds',
+  roomOddsHint:
+    'Who gives odds starts without some pieces or with less time, in every game of the room, whatever their colour.',
+  roomOddsPieces: 'Pieces left out',
+  roomOddsTime: 'Less time',
+  roomOddsTimeFull: 'All the time',
+  roomOddsTimePart: (part: number) => `Only 1/${part} of the time`,
+  roomOddsGives: (name: string, what: string) => `${name} gives odds: ${what}`,
+  roomOddsGivesYou: (what: string) => `You give odds: ${what}`,
+  roomOddsSquares: (squares: string) => `without the pieces on ${squares}`,
+  roomOddsStarts: (time: string) => `only ${time}`,
+};
+
+export const PLAY_STRINGS: Record<'vi' | 'en', PlayStrings> = { vi, en };

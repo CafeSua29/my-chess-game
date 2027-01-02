@@ -5,6 +5,7 @@ name_en = "Hex Stalker"
 symbol = "K"
 value = 450
 family = "hex_arcane"
+traits = ["spirit", "assassin"]
 icon = "hood"
 stealth = true
 

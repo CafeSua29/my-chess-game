@@ -401,7 +401,7 @@ fn check_sent_view(host: &mut Host, variant: &str, client: Client, turns: usize,
     expected.legal_moves.clear();
     expected.continuation = None;
     let turn = u32::try_from(turns).unwrap();
-    let (shown, _) = host.handle_from(client, Request::GetPosition { turn });
+    let (shown, _) = host.handle_from(client, Request::GetPosition { turn, eyes: None });
     assert_eq!(position(shown), expected, "{variant}: {client:?} after {turns} turns");
 }
 
@@ -442,14 +442,20 @@ fn going_over_a_game_shows_nothing_the_player_was_not_shown() {
             .moves
             .len();
         let too_far = u32::try_from(shown + 1).unwrap();
-        assert!(error_of(host.handle(Request::GetPosition { turn: too_far })).contains("no turn"));
+        assert!(
+            error_of(host.handle(Request::GetPosition {
+                turn: too_far,
+                eyes: None
+            }))
+            .contains("no turn")
+        );
 
         // Once the game is over, nothing is hidden any more.
         if snapshot(host.handle(Request::GetView)).view.outcome.is_none() {
             host.handle(Request::Resign);
         }
         for turn in [0, 1, u32::try_from(shown).unwrap()] {
-            let view = position(host.handle(Request::GetPosition { turn }));
+            let view = position(host.handle(Request::GetPosition { turn, eyes: None }));
             assert!(
                 !view.cells.iter().any(|cell| matches!(cell, ViewCell::Fog)),
                 "{variant}: turn {turn}"
@@ -481,6 +487,7 @@ fn positions_of_a_game_against_a_bot_follow_the_move_list() {
         expected.legal_moves.clear();
         let shown = position(host.handle(Request::GetPosition {
             turn: u32::try_from(turn).unwrap(),
+            eyes: None,
         }));
         assert_eq!(shown, expected, "turn {turn}");
     }
@@ -498,7 +505,7 @@ fn a_long_game_is_gone_over_quickly() {
     let turns = u32::try_from(snapshot(host.handle(Request::GetView)).moves.len()).unwrap();
     let started = std::time::Instant::now();
     for turn in (0..=turns).rev() {
-        position(host.handle(Request::GetPosition { turn }));
+        position(host.handle(Request::GetPosition { turn, eyes: None }));
     }
     let elapsed = started.elapsed();
     assert!(

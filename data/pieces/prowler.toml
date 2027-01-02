@@ -6,6 +6,7 @@ symbol = "X"
 glyph = "Pw"
 value = 400
 family = "rogue"
+traits = ["beast", "assassin"]
 icon = "cat"
 tags = ["breaker"]
 

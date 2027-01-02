@@ -6,6 +6,7 @@ name_en = "Heroic Headquarters"
 symbol = "O"
 value = 150
 family = "commander"
+traits = ["human", "leader"]
 icon = "headquarters_hero"
 tags = ["land", "base"]
 carries = 1

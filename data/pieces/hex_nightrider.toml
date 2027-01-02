@@ -5,6 +5,7 @@ name_en = "Hex Nightrider"
 symbol = "Y"
 value = 600
 family = "hex_fairy"
+traits = ["spirit", "rider"]
 icon = "horse"
 
 [[moves]]

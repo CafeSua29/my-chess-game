@@ -5,6 +5,7 @@ symbol = "S"
 glyph = "Sg"
 value = 130
 family = "fairy"
+traits = ["human", "soldier"]
 icon = "helmet"
 promotes_to = ["queen", "rook", "bishop", "knight"]
 

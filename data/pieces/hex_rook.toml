@@ -5,6 +5,7 @@ name_en = "Hex Rook"
 symbol = "R"
 value = 500
 family = "hex"
+traits = ["construct", "guardian"]
 
 [[moves]]
 kind = "slide"

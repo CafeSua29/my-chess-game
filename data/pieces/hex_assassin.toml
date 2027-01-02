@@ -5,7 +5,8 @@ name_en = "Hex Assassin"
 symbol = "S"
 value = 480
 family = "hex_arcane"
-icon = "mask"
+traits = ["human", "assassin"]
+icon = "ninja"
 stealth = true
 
 [[moves]]

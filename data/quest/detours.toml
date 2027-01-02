@@ -1,0 +1,101 @@
+# Detours: a plain battle may be passed by for one of these. No gold, no spoils and no score of a
+# battle won; the gift is told before the choice.
+
+[[detour]]
+id = "gold_vein"
+icon = "coin"
+name = "Mạch vàng"
+name_en = "Gold Vein"
+description = "Nhận 30 vàng."
+description_en = "30 gold."
+effects = [{ kind = "gold", amount = 30 }]
+
+[[detour]]
+id = "market_lane"
+icon = "shop"
+name = "Lối chợ phiên"
+name_en = "Market Lane"
+description = "Món kế tiếp bạn mua ở cửa hàng không tốn vàng."
+description_en = "The next thing you buy in a shop is free."
+effects = [{ kind = "coupon" }]
+
+[[detour]]
+id = "herb_trail"
+icon = "leaf"
+name = "Lối hái thuốc"
+name_en = "Herb Trail"
+description = "Chọn một trong hai lọ thuốc."
+description_en = "One of two potions to choose."
+effects = [{ kind = "loot", loot = "potion", choices = 2 }]
+
+[[detour]]
+id = "old_forge"
+icon = "anvil"
+name = "Lò rèn cũ"
+name_en = "Old Forge"
+description = "Chọn một trong hai trang bị."
+description_en = "One of two pieces of gear to choose."
+effects = [{ kind = "loot", loot = "gear", choices = 2 }]
+
+[[detour]]
+id = "hermit_engraver"
+icon = "seal"
+name = "Am ẩn sĩ khắc dấu"
+name_en = "Hermit Engraver"
+description = "Chọn một trong hai dấu ấn."
+description_en = "One of two marks to choose."
+effects = [{ kind = "loot", loot = "mark", choices = 2 }]
+
+[[detour]]
+id = "parade_ground"
+icon = "trophy"
+name = "Thao trường"
+name_en = "Parade Ground"
+description = "Chọn một trong hai huân chương."
+description_en = "One of two medals to choose."
+effects = [{ kind = "loot", loot = "medal", choices = 2 }]
+
+[[detour]]
+id = "lenders_road"
+icon = "die"
+name = "Đường chủ nợ"
+name_en = "Lender's Road"
+description = "Số vàng đang có tăng gấp đôi, nhiều nhất thêm 40."
+description_en = "The gold held is doubled, 40 more at most."
+effects = [{ kind = "double_gold", most = 40 }]
+
+[[detour]]
+id = "patrons_road"
+icon = "crown"
+name = "Đường nhà bảo trợ"
+name_en = "Patron's Road"
+description = "Nhận 70 vàng sau khi hạ trùm kế tiếp."
+description_en = "70 gold once the next boss is beaten."
+effects = [{ kind = "pledge", amount = 70 }]
+
+[[detour]]
+id = "deserters_camp"
+icon = "camp"
+name = "Trại lính rã ngũ"
+name_en = "Deserters' Camp"
+description = "Một quân mới gia nhập đội (đội phải còn chỗ)."
+description_en = "A new unit joins the army (which must have room)."
+effects = [{ kind = "recruit" }]
+
+[[detour]]
+id = "healers_hut"
+icon = "cross"
+name = "Lều thầy lang"
+name_en = "Healer's Hut"
+description = "Mọi quân bị thương khỏe lại, và nhận 10 vàng."
+description_en = "Every wounded unit is fit again, and 10 gold."
+effects = [{ kind = "heal" }, { kind = "gold", amount = 10 }]
+
+[[detour]]
+id = "oath_stone"
+icon = "shrine"
+name = "Đá thề"
+name_en = "Oath Stone"
+description = "Thủ lĩnh kết minh với tộc hay hệ đông nhất của đội: từ nay được tính vào đó."
+description_en = "The leader allies with the race or class the army has most of, and counts as one of it from now on."
+effects = [{ kind = "ally" }]

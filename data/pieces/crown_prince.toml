@@ -5,6 +5,7 @@ symbol = "C"
 glyph = "太"
 value = 0
 family = "shogi"
+traits = ["eastern", "leader"]
 royal = true
 
 [[moves]]

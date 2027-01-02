@@ -40,7 +40,10 @@ function covers(filter, topic) {
 
 function publication(topic, payload, retained) {
   const name = Buffer.from(topic, 'utf8');
-  return packet(retained ? 0x31 : 0x30, Buffer.concat([Buffer.from([name.length >> 8, name.length & 0xff]), name, payload]));
+  return packet(
+    retained ? 0x31 : 0x30,
+    Buffer.concat([Buffer.from([name.length >> 8, name.length & 0xff]), name, payload]),
+  );
 }
 
 /**
@@ -50,7 +53,11 @@ function publication(topic, payload, retained) {
  */
 export function startBroker(port = 0, { keeps = false } = {}) {
   return new Promise((resolve, reject) => {
-    const server = new WebSocketServer({ host: '127.0.0.1', port, handleProtocols: (protocols) => (protocols.has('mqtt') ? 'mqtt' : false) });
+    const server = new WebSocketServer({
+      host: '127.0.0.1',
+      port,
+      handleProtocols: (protocols) => (protocols.has('mqtt') ? 'mqtt' : false),
+    });
     /** topic filter -> set of sockets */
     const subscribers = new Map();
     /** topic -> payload */
@@ -105,12 +112,13 @@ export function startBroker(port = 0, { keeps = false } = {}) {
               granted.push(0);
             }
             socket.send(packet(0x90, Buffer.from([id >> 8, id & 0xff, ...granted])));
-            for (const [topic, payload] of retained) if (added.some((filter) => covers(filter, topic))) socket.send(publication(topic, payload, true));
+            for (const [topic, payload] of retained)
+              if (added.some((filter) => covers(filter, topic))) socket.send(publication(topic, payload, true));
             break;
           }
           case UNSUBSCRIBE: {
             const id = body.readUInt16BE(0);
-            for (let offset = 2; offset < body.length; ) {
+            for (let offset = 2; offset < body.length;) {
               const { text, next } = readString(body, offset);
               offset = next;
               topics.delete(text);
@@ -131,7 +139,9 @@ export function startBroker(port = 0, { keeps = false } = {}) {
               else retained.set(text, Buffer.from(payload));
             }
             const out = publication(text, payload, false);
-            const readers = new Set([...subscribers].flatMap(([filter, sockets]) => (covers(filter, text) ? [...sockets] : [])));
+            const readers = new Set(
+              [...subscribers].flatMap(([filter, sockets]) => (covers(filter, text) ? [...sockets] : [])),
+            );
             for (const reader of readers) reader.send(out);
             break;
           }

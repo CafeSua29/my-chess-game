@@ -5,6 +5,7 @@ name_en = "Hex Phantom"
 symbol = "P"
 value = 400
 family = "hex_arcane"
+traits = ["spirit", "assassin"]
 icon = "ghost"
 stealth = true
 

@@ -192,6 +192,81 @@ pub struct Board {
     /// Which of the variant's portal layouts is in force (`[portal_cycle]`); 0 when they stay.
     portal_stop: u8,
     borrowed: [Borrowed; 6],
+    /// Where the pieces of each side stand, by [`Color::index`]: what `cells` says, for those who look
+    /// for the pieces of one side. [`Board::set`] keeps the two together.
+    sides: [Squares; 6],
+}
+
+/// The squares of the largest board.
+pub(crate) const MAX_AREA: usize = MAX_SECTORS as usize * MAX_BOARD_SIZE as usize;
+
+/// A set of squares, by board index: one bit for each.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub(crate) struct Squares([u64; MAX_AREA.div_ceil(64)]);
+
+impl Squares {
+    /// Puts `index` in or takes it out.
+    fn put(&mut self, index: usize, inside: bool) {
+        let bit = 1u64 << (index % 64);
+        if inside {
+            self.0[index / 64] |= bit;
+        } else {
+            self.0[index / 64] &= !bit;
+        }
+    }
+
+    /// Puts `index` in. Whether it was not there yet.
+    pub(crate) fn insert(&mut self, index: usize) -> bool {
+        let (word, bit) = (index / 64, 1u64 << (index % 64));
+        let new = self.0[word] & bit == 0;
+        self.0[word] |= bit;
+        new
+    }
+}
+
+/// The pieces on a set of squares, in index order (see [`Board::standing`]). Written out because the
+/// whole engine goes round in it.
+struct Standing<'a> {
+    cells: &'a [Option<Piece>],
+    width: usize,
+    squares: Squares,
+    /// The word of `squares` at hand and what is left of it.
+    word: usize,
+    bits: u64,
+    /// The rank of the last square, and its first square: cheaper to follow than to divide by.
+    rank: u8,
+    first: usize,
+}
+
+impl<'a> Iterator for Standing<'a> {
+    type Item = (Square, &'a Piece);
+
+    fn next(&mut self) -> Option<(Square, &'a Piece)> {
+        loop {
+            while self.bits == 0 {
+                self.word += 1;
+                if 64 * self.word >= self.cells.len() {
+                    return None;
+                }
+                self.bits = self.squares.0[self.word];
+            }
+            let index = 64 * self.word + self.bits.trailing_zeros() as usize;
+            self.bits &= self.bits - 1;
+            while index >= self.first + self.width {
+                self.first += self.width;
+                self.rank += 1;
+            }
+            // Always a piece there: the sets of a board say what its cells say.
+            if let Some(piece) = &self.cells[index] {
+                let square = Square {
+                    // Less than the width, which is a `u8`.
+                    file: (index - self.first) as u8,
+                    rank: self.rank,
+                };
+                return Some((square, piece));
+            }
+        }
+    }
 }
 
 impl Board {
@@ -209,6 +284,7 @@ impl Board {
             tiles: vec![0; usize::from(width) * usize::from(height)],
             portal_stop: 0,
             borrowed: std::array::from_fn(|_| Borrowed::default()),
+            sides: [Squares::default(); 6],
         }
     }
 
@@ -293,6 +369,15 @@ impl Board {
         }
     }
 
+    /// [`Board::get`] without copying the piece.
+    pub(crate) fn at(&self, square: Square) -> Option<&Piece> {
+        if self.contains(square) {
+            self.cells[self.index(square)].as_ref()
+        } else {
+            None
+        }
+    }
+
     /// Places or removes a piece. The square must be on the board.
     pub fn set(&mut self, square: Square, piece: Option<Piece>) {
         assert!(
@@ -302,6 +387,12 @@ impl Board {
             self.height
         );
         let index = self.index(square);
+        if let Some(before) = &self.cells[index] {
+            self.sides[before.color.index()].put(index, false);
+        }
+        if let Some(piece) = &piece {
+            self.sides[piece.color.index()].put(index, true);
+        }
         self.cells[index] = piece;
     }
 
@@ -313,8 +404,39 @@ impl Board {
 
     /// Every occupied square with its piece, in index order.
     pub fn pieces(&self) -> impl Iterator<Item = (Square, Piece)> + '_ {
-        self.squares()
-            .zip(self.cells.iter())
-            .filter_map(|(square, cell)| cell.map(|piece| (square, piece)))
+        self.standing().map(|(square, piece)| (square, *piece))
+    }
+
+    /// [`Board::pieces`] without copying them.
+    pub(crate) fn standing(&self) -> impl Iterator<Item = (Square, &Piece)> + '_ {
+        let mut all = Squares::default();
+        for side in &self.sides {
+            for (all, side) in all.0.iter_mut().zip(&side.0) {
+                *all |= side;
+            }
+        }
+        self.standing_on(all)
+    }
+
+    /// The pieces of `color` with their squares, in index order.
+    pub fn pieces_of(&self, color: Color) -> impl Iterator<Item = (Square, Piece)> + '_ {
+        self.standing_of(color).map(|(square, piece)| (square, *piece))
+    }
+
+    /// [`Board::pieces_of`] without copying them.
+    pub(crate) fn standing_of(&self, color: Color) -> impl Iterator<Item = (Square, &Piece)> + '_ {
+        self.standing_on(self.sides[color.index()])
+    }
+
+    fn standing_on(&self, squares: Squares) -> Standing<'_> {
+        Standing {
+            cells: &self.cells,
+            width: usize::from(self.width),
+            squares,
+            word: 0,
+            bits: squares.0[0],
+            rank: 0,
+            first: 0,
+        }
     }
 }

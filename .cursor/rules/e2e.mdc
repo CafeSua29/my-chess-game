@@ -1,0 +1,7 @@
+---
+description: "Quy tắc khi viết và chạy e2e"
+globs: app/e2e/**,scripts/e2e.mjs
+alwaysApply: false
+---
+
+Trước khi sửa các file này, đọc `.claude/rules/e2e.md` và làm theo: đó là quy tắc và bẫy của vùng code này.

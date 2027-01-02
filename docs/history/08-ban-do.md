@@ -49,3 +49,10 @@ Luật đã cài: `docs/rules/map.md` (bản đồ), `docs/rules/pieces.md` (80 
 - `clippy::incompatible_msrv` với `u32::is_multiple_of` (MSRV 1.85) → dùng `%`.
 - `xiangqi-fog.toml` xếp trước `xiangqi.toml` khi sắp theo đường dẫn → sắp theo tên không tính đuôi.
 - Test dùng `"wizard"` làm quân không tồn tại, nay đã có quân đó → đổi sang `"unicorn"`.
+
+## Chuyển từ `docs/progress.md` (27/12/2026)
+
+### Cách hiểu của Claude (đổi được)
+
+- **Roadmap 08, những cách hiểu của Claude** (đổi được bằng dữ liệu, xem `docs/roadmap/08-ban-do.md`): Mage xuyên đá nhưng không đậu, Scout không vượt được vật cản; quân bị đẩy lùi về phía nhà khi có nhiều ô gần bằng nhau; bố cục và tên các biến thể mới; giá trị (`value`) của quân nhập là ước lượng.
+- **Khác luật gốc của các hệ cờ nhập về** (xem "Chưa cài" ở `docs/rules/pieces.md`): `shogi-lite` không thả quân (shogi đủ luật là `shogi`, từ roadmap 22); Lion và Pháo janggi đã đúng luật từ roadmap 24; `janggi` chưa tính điểm khi hòa; hết nước ở cờ tướng, shogi, shatranj là thua từ roadmap 20 (`stalemate_loses`).

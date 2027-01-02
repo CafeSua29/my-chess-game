@@ -1,0 +1,456 @@
+# Potions (roadmap 51): used once, in a battle, as the whole turn. Each is an item of the game
+# (`docs/rules/quest.md`): `effect.kind` is `summon`, `strike`, `tile`, `transform`, `charm`, and from
+# roadmap 63 `haste`, `blast`, `hex` or `swap`.
+
+# --- common ---
+
+[[potion]]
+id = "rally"
+icon = "flag"
+name = "Hiệu triệu"
+name_en = "Rally"
+description = "Một Tốt xuất hiện ở một ô trống cạnh thủ lĩnh của bạn."
+description_en = "A pawn appears on an empty square next to your leader."
+rarity = "common"
+effect = { kind = "summon", piece = "pawn" }
+
+[[potion]]
+id = "rock_wall"
+icon = "rock"
+name = "Tường đá"
+name_en = "Rock Wall"
+description = "Một ô trống bạn thấy biến thành đá: không quân nào vào hay đi qua được, trừ quân bay."
+description_en = "An empty square you see turns to rock: nothing enters or crosses it, flying pieces aside."
+rarity = "common"
+effect = { kind = "tile", tile = "rock" }
+
+[[potion]]
+id = "mire"
+icon = "mud"
+name = "Vũng lầy"
+name_en = "Mire"
+description = "Một ô trống bạn thấy biến thành bùn: quân đứng trong bùn chỉ đi được sang ô kề."
+description_en = "An empty square you see turns to mud: a piece standing in it only moves to the squares next to it."
+rarity = "common"
+effect = { kind = "tile", tile = "mud" }
+
+[[potion]]
+id = "spark"
+icon = "spark"
+name = "Tia lửa"
+name_en = "Spark"
+description = "Tiêu diệt một quân địch bạn thấy, không phải thủ lĩnh, trị giá tối đa 1,5 Tốt."
+description_en = "Destroys an enemy piece you see, not the leader, worth at most 1.5 pawns."
+rarity = "common"
+effect = { kind = "strike", max_value = 150 }
+
+[[potion]]
+id = "watch_post"
+icon = "tower"
+name = "Chòi canh"
+name_en = "Watch Post"
+description = "Một ô trống bạn thấy thành tháp canh: trong sương, quân đứng đó nhìn xa ba ô."
+description_en = "An empty square you see becomes a watchtower: under fog a piece standing there sees three squares around."
+rarity = "common"
+effect = { kind = "tile", tile = "watchtower" }
+
+# --- uncommon ---
+
+[[potion]]
+id = "lightning"
+icon = "bolt"
+name = "Sét đánh"
+name_en = "Lightning"
+description = "Tiêu diệt một quân địch bạn thấy, không phải thủ lĩnh, trị giá tối đa 3,5 Tốt."
+description_en = "Destroys an enemy piece you see, not the leader, worth at most 3.5 pawns."
+rarity = "uncommon"
+effect = { kind = "strike", max_value = 350 }
+
+[[potion]]
+id = "snare"
+icon = "trap"
+name = "Bẫy sập"
+name_en = "Snare"
+description = "Một ô trống bạn thấy thành bẫy: quân đầu tiên dừng ở đó sẽ chết (thủ lĩnh thì không rơi xuống bẫy)."
+description_en = "An empty square you see becomes a trap: the first piece that stops there dies (a leader does not fall in)."
+rarity = "uncommon"
+effect = { kind = "tile", tile = "trap" }
+
+[[potion]]
+id = "powder_keg"
+icon = "bomb"
+name = "Thùng thuốc nổ"
+name_en = "Powder Keg"
+description = "Đặt một quả bom lên một ô trống bạn thấy: quân dừng ở đó làm nó nổ, giết mọi quân quanh nó."
+description_en = "Puts a bomb on an empty square you see: a piece that stops there sets it off, killing every piece around."
+rarity = "uncommon"
+effect = { kind = "tile", tile = "bomb" }
+
+[[potion]]
+id = "thicket"
+icon = "forest"
+name = "Bụi rậm"
+name_en = "Thicket"
+description = "Một ô trống bạn thấy mọc thành rừng: trong sương, quân đứng đó không ai thấy."
+description_en = "An empty square you see grows into forest: under fog a piece standing there is seen by nobody."
+rarity = "uncommon"
+effect = { kind = "tile", tile = "forest" }
+
+[[potion]]
+id = "drill"
+icon = "sword"
+name = "Huấn luyện cấp tốc"
+name_en = "Crash Course"
+description = "Một quân của bạn trị giá tối đa 1,5 Tốt biến thành Mã cho tới hết trận."
+description_en = "One of your pieces worth at most 1.5 pawns becomes a knight for the rest of the battle."
+rarity = "uncommon"
+effect = { kind = "transform", piece = "knight", max_value = 150 }
+
+[[potion]]
+id = "call_knight"
+icon = "knight"
+name = "Triệu hồi kỵ sĩ"
+name_en = "Summon Knight"
+description = "Một Mã xuất hiện ở một ô trống cạnh thủ lĩnh của bạn."
+description_en = "A knight appears on an empty square next to your leader."
+rarity = "uncommon"
+effect = { kind = "summon", piece = "knight" }
+
+# --- rare ---
+
+[[potion]]
+id = "meteor"
+icon = "meteor"
+name = "Thiên thạch"
+name_en = "Meteor"
+description = "Tiêu diệt một quân địch bạn thấy, không phải thủ lĩnh, trị giá tối đa 6 Tốt."
+description_en = "Destroys an enemy piece you see, not the leader, worth at most 6 pawns."
+rarity = "rare"
+effect = { kind = "strike", max_value = 600 }
+
+[[potion]]
+id = "charm"
+icon = "heart"
+name = "Bùa mê"
+name_en = "Charm"
+description = "Một quân địch bạn thấy, không phải thủ lĩnh, trị giá tối đa 3,5 Tốt đổi sang phe bạn cho tới hết trận."
+description_en = "An enemy piece you see, not the leader, worth at most 3.5 pawns joins your side for the rest of the battle."
+rarity = "rare"
+effect = { kind = "charm", max_value = 350 }
+
+[[potion]]
+id = "coronation"
+icon = "crown"
+name = "Lễ phong tước"
+name_en = "Coronation"
+description = "Một quân của bạn trị giá tối đa 3,5 Tốt biến thành Hậu cho tới hết trận."
+description_en = "One of your pieces worth at most 3.5 pawns becomes a queen for the rest of the battle."
+rarity = "rare"
+effect = { kind = "transform", piece = "queen", max_value = 350 }
+
+[[potion]]
+id = "sanctum"
+icon = "shrine"
+name = "Thánh địa"
+name_en = "Sanctum"
+description = "Một ô trống bạn thấy thành thánh địa: quân đứng đó không bị ăn."
+description_en = "An empty square you see becomes a sanctuary: a piece standing there cannot be taken."
+rarity = "rare"
+effect = { kind = "tile", tile = "sanctuary" }
+
+[[potion]]
+id = "call_rook"
+icon = "rook"
+name = "Viện binh"
+name_en = "Reinforcements"
+description = "Một Xe xuất hiện ở một ô trống cạnh thủ lĩnh của bạn."
+description_en = "A rook appears on an empty square next to your leader."
+rarity = "rare"
+effect = { kind = "summon", piece = "rook" }
+
+# --- roadmap 63: moves in a row, blasts, hexes, changed places ---
+
+[[potion]]
+id = "fire_flask"
+icon = "flask"
+name = "Bình lửa"
+name_en = "Fire Flask"
+description = "Nổ quanh một ô bạn thấy: mọi quân trong vòng một ô trị giá tối đa 1,5 Tốt đều chết, kể cả quân của bạn. Thủ lĩnh không hề gì."
+description_en = "Bursts around a square you see: every piece within one square worth at most 1.5 pawns dies, yours too. Leaders are unharmed."
+rarity = "common"
+effect = { kind = "blast", radius = 1, max_value = 150 }
+
+[[potion]]
+id = "moat"
+icon = "wave"
+name = "Hào nước"
+name_en = "Moat"
+description = "Một ô trống bạn thấy ngập nước: quân nào cũng lội vào được, nhưng nước đi thẳng phải dừng ở đó, trừ quân bay và quân bơi."
+description_en = "An empty square you see floods: any piece may wade in, but a slide ends there, flying and swimming pieces aside."
+rarity = "common"
+effect = { kind = "tile", tile = "water" }
+
+[[potion]]
+id = "body_double"
+icon = "swap"
+name = "Thế thân"
+name_en = "Body Double"
+description = "Một quân của bạn đổi chỗ với thủ lĩnh của bạn, dù hai quân ở đâu trên bàn."
+description_en = "One of your pieces changes places with your leader, wherever the two stand."
+rarity = "common"
+effect = { kind = "swap" }
+
+[[potion]]
+id = "second_wind"
+icon = "wind"
+name = "Thần tốc"
+name_en = "Second Wind"
+description = "Dùng lên thủ lĩnh của bạn: ngay sau đó bạn đi hai nước liền, bằng quân nào cũng được. Trong lượt này không ăn được thủ lĩnh địch."
+description_en = "Used on your leader: you then make two moves in a row, with any of your pieces. No enemy leader is taken in this turn."
+rarity = "uncommon"
+effect = { kind = "haste", moves = 2 }
+
+[[potion]]
+id = "fireball"
+icon = "burst"
+name = "Cầu lửa"
+name_en = "Fireball"
+description = "Nổ quanh một ô bạn thấy: mọi quân trong vòng một ô trị giá tối đa 3,5 Tốt đều chết, kể cả quân của bạn. Thủ lĩnh không hề gì."
+description_en = "Bursts around a square you see: every piece within one square worth at most 3.5 pawns dies, yours too. Leaders are unharmed."
+rarity = "uncommon"
+effect = { kind = "blast", radius = 1, max_value = 350 }
+
+[[potion]]
+id = "hex"
+icon = "wisp"
+name = "Yểm bùa"
+name_en = "Hex"
+description = "Một quân địch bạn thấy, không phải thủ lĩnh, trị giá tối đa 3,5 Tốt biến thành Wazir (chỉ đi một ô ngang dọc) cho tới hết trận."
+description_en = "An enemy piece you see, not the leader, worth at most 3.5 pawns becomes a wazir (one step along a rank or file) for the rest of the battle."
+rarity = "uncommon"
+effect = { kind = "hex", piece = "wazir", max_value = 350 }
+
+[[potion]]
+id = "bribe"
+icon = "coin"
+name = "Hối lộ"
+name_en = "Bribe"
+description = "Một quân địch bạn thấy, không phải thủ lĩnh, trị giá tối đa 1,5 Tốt đổi sang phe bạn cho tới hết trận."
+description_en = "An enemy piece you see, not the leader, worth at most 1.5 pawns joins your side for the rest of the battle."
+rarity = "uncommon"
+effect = { kind = "charm", max_value = 150 }
+
+[[potion]]
+id = "sinkhole"
+icon = "pit"
+name = "Hố sụt"
+name_en = "Sinkhole"
+description = "Một ô trống bạn thấy sụp thành vực: không quân nào đứng được ở đó, nhưng nước đi thẳng vẫn lướt qua."
+description_en = "An empty square you see caves in: no piece can stand there, but a slide still crosses it."
+rarity = "uncommon"
+effect = { kind = "tile", tile = "chasm" }
+
+[[potion]]
+id = "war_drums"
+icon = "horn"
+name = "Trống trận"
+name_en = "War Drums"
+description = "Dùng lên thủ lĩnh của bạn: ngay sau đó bạn đi ba nước liền, bằng quân nào cũng được. Trong lượt này không ăn được thủ lĩnh địch."
+description_en = "Used on your leader: you then make three moves in a row, with any of your pieces. No enemy leader is taken in this turn."
+rarity = "rare"
+effect = { kind = "haste", moves = 3 }
+
+[[potion]]
+id = "earthquake"
+icon = "ruins"
+name = "Địa chấn"
+name_en = "Earthquake"
+description = "Nổ quanh một ô bạn thấy: mọi quân trong vòng hai ô trị giá tối đa 3,5 Tốt đều chết, kể cả quân của bạn. Thủ lĩnh không hề gì."
+description_en = "Bursts around a square you see: every piece within two squares worth at most 3.5 pawns dies, yours too. Leaders are unharmed."
+rarity = "rare"
+effect = { kind = "blast", radius = 2, max_value = 350 }
+
+[[potion]]
+id = "grand_hex"
+icon = "skull"
+name = "Đại yểm bùa"
+name_en = "Grand Hex"
+description = "Một quân địch bạn thấy, không phải thủ lĩnh, trị giá tối đa 6 Tốt biến thành Wazir (chỉ đi một ô ngang dọc) cho tới hết trận."
+description_en = "An enemy piece you see, not the leader, worth at most 6 pawns becomes a wazir (one step along a rank or file) for the rest of the battle."
+rarity = "rare"
+effect = { kind = "hex", piece = "wazir", max_value = 600 }
+
+[[potion]]
+id = "raise_shrine"
+icon = "pagoda"
+name = "Dựng đền"
+name_en = "Raise a Shrine"
+description = "Một ô trống bạn thấy thành đền thiêng: quân đầu tiên không phải thủ lĩnh dừng ở đó hóa Hậu, của bên nào cũng vậy."
+description_en = "An empty square you see becomes a shrine: the first piece that is no leader to stop there becomes a queen, whichever side it is on."
+rarity = "rare"
+effect = { kind = "tile", tile = "shrine" }
+
+[[potion]]
+id = "call_cannon"
+icon = "cannon"
+name = "Pháo tiếp viện"
+name_en = "Cannon Support"
+description = "Một Pháo (đi như Xe, ăn bằng cách nhảy qua đúng một quân) xuất hiện ở một ô trống cạnh thủ lĩnh của bạn."
+description_en = "A cannon (moves like a rook, takes by jumping over exactly one piece) appears on an empty square next to your leader."
+rarity = "rare"
+effect = { kind = "summon", piece = "cannon" }
+
+# --- roadmap 63: tonics. Drunk on the way between two battles (`drink`, the effects of an event but
+# `loot`), where they work at once; they are not taken into battle. ---
+
+[[potion]]
+id = "healing_draught"
+icon = "cross"
+name = "Thuốc hồi phục"
+name_en = "Healing Draught"
+description = "Uống trên đường đi: hồi 1 mạng."
+description_en = "Drunk on the way: restores 1 life."
+rarity = "common"
+drink = [{ kind = "life", amount = 1 }]
+
+[[potion]]
+id = "field_dressing"
+icon = "leaf"
+name = "Thuốc đắp vết thương"
+name_en = "Field Dressing"
+description = "Uống trên đường đi: mọi quân bị thương khỏe lại."
+description_en = "Drunk on the way: every wounded unit is fit again."
+rarity = "common"
+drink = [{ kind = "heal" }]
+
+[[potion]]
+id = "liquid_gold"
+icon = "chest"
+name = "Vàng lỏng"
+name_en = "Liquid Gold"
+description = "Uống trên đường đi: nhận 40 vàng."
+description_en = "Drunk on the way: 40 gold."
+rarity = "common"
+drink = [{ kind = "gold", amount = 40 }]
+
+[[potion]]
+id = "recruiting_ale"
+icon = "banner"
+name = "Rượu chiêu binh"
+name_en = "Recruiting Ale"
+description = "Uống trên đường đi: một quân bất kỳ gia nhập đội quân. Đội phải còn chỗ."
+description_en = "Drunk on the way: a unit of any kind joins the army, which must have room for it."
+rarity = "uncommon"
+drink = [{ kind = "recruit" }]
+
+[[potion]]
+id = "blood_pact"
+icon = "dagger"
+name = "Khế ước máu"
+name_en = "Blood Pact"
+description = "Uống trên đường đi: mất 1 mạng (không mất mạng cuối cùng), đổi lại một quân hiếm hơn thường lệ gia nhập đội quân. Đội phải còn chỗ."
+description_en = "Drunk on the way: costs 1 life (never the last one), and a unit rarer than usual joins the army, which must have room for it."
+rarity = "uncommon"
+drink = [{ kind = "hurt", lives = 1 }, { kind = "recruit", lift = 2 }]
+
+[[potion]]
+id = "elixir_of_mastery"
+icon = "crystal"
+name = "Thuốc tinh luyện"
+name_en = "Elixir of Mastery"
+description = "Uống trên đường đi: một quân ngẫu nhiên của bạn thành quân mạnh hơn."
+description_en = "Drunk on the way: one of your units, drawn at random, becomes a stronger piece."
+rarity = "rare"
+drink = [{ kind = "upgrade" }]
+
+[[potion]]
+id = "heros_toast"
+icon = "trophy"
+name = "Rượu mừng anh hùng"
+name_en = "Hero's Toast"
+description = "Uống trên đường đi: một quân hiếm hơn thường lệ gia nhập đội quân. Đội phải còn chỗ."
+description_en = "Drunk on the way: a unit rarer than usual joins the army, which must have room for it."
+rarity = "rare"
+drink = [{ kind = "recruit", lift = 2 }]
+
+[[potion]]
+id = "phoenix_tear"
+icon = "feather"
+name = "Nước mắt phượng hoàng"
+name_en = "Phoenix Tear"
+description = "Uống trên đường đi: hồi 2 mạng và mọi quân bị thương khỏe lại."
+description_en = "Drunk on the way: restores 2 lives, and every wounded unit is fit again."
+rarity = "rare"
+drink = [{ kind = "life", amount = 2 }, { kind = "heal" }]
+
+# --- roadmap 67: more tonics ---
+
+[[potion]]
+id = "offering_wine"
+icon = "flask"
+name = "Rượu tế"
+name_en = "Offering Wine"
+description = "Uống trên đường đi: quân rẻ nhất rời đội, nhận 60 vàng."
+description_en = "Drunk on the way: the cheapest unit leaves the army, 60 gold."
+rarity = "common"
+drink = [{ kind = "lose" }, { kind = "gold", amount = 60 }]
+
+[[potion]]
+id = "hosts_toast"
+icon = "shop"
+name = "Rượu mời chủ quán"
+name_en = "Host's Toast"
+description = "Uống trên đường đi: món kế tiếp bạn mua ở cửa hàng không tốn vàng."
+description_en = "Drunk on the way: the next thing you buy in a shop is free."
+rarity = "common"
+drink = [{ kind = "coupon" }]
+
+[[potion]]
+id = "alliance_wine"
+icon = "banner"
+name = "Rượu kết minh"
+name_en = "Alliance Wine"
+description = "Uống trên đường đi: thủ lĩnh kết minh với tộc hay hệ đông nhất của đội, từ nay được tính vào đó."
+description_en = "Drunk on the way: the leader allies with the race or class the army has most of, and counts as one of it from now on."
+rarity = "uncommon"
+drink = [{ kind = "ally" }]
+
+[[potion]]
+id = "misers_draught"
+icon = "coin"
+name = "Thuốc sinh lời"
+name_en = "Miser's Draught"
+description = "Uống trên đường đi: số vàng đang có tăng gấp đôi, nhiều nhất thêm 40."
+description_en = "Drunk on the way: the gold held is doubled, 40 more at most."
+rarity = "uncommon"
+drink = [{ kind = "double_gold", most = 40 }]
+
+[[potion]]
+id = "engraving_ink"
+icon = "seal"
+name = "Mực khắc"
+name_en = "Engraving Ink"
+description = "Uống trên đường đi: một quân chưa có dấu ấn nhận một dấu ấn bốc ngẫu nhiên."
+description_en = "Drunk on the way: a unit without a mark gets one, drawn at random."
+rarity = "uncommon"
+drink = [{ kind = "engrave" }]
+
+[[potion]]
+id = "toast_of_honour"
+icon = "trophy"
+name = "Rượu phong thưởng"
+name_en = "Toast of Honour"
+description = "Uống trên đường đi: một quân chưa có huân chương nhận một huân chương bốc ngẫu nhiên."
+description_en = "Drunk on the way: a unit without a medal gets one, drawn at random."
+rarity = "uncommon"
+drink = [{ kind = "decorate" }]
+
+[[potion]]
+id = "mirror_water"
+icon = "mirror"
+name = "Nước gương"
+name_en = "Mirror Water"
+description = "Uống trên đường đi: quân đắt nhất của đội (trừ thủ lĩnh) có thêm một bản sao, không trang bị, không dấu ấn. Đội phải còn chỗ."
+description_en = "Drunk on the way: a copy of the dearest unit of the army, the leader aside, joins it, with no gear and no mark. The army must have room."
+rarity = "rare"
+drink = [{ kind = "clone" }]

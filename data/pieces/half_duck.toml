@@ -5,7 +5,8 @@ symbol = "D"
 glyph = "Hd"
 value = 480
 family = "fairy"
-icon = "bird"
+traits = ["avian", "warrior"]
+icon = "duck"
 
 [[moves]]
 kind = "leap"

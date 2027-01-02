@@ -124,6 +124,7 @@ fn every_mode_that_fits_composes_turned_alike_for_every_seat() {
         variants: &[],
         guests: Guests::All,
         old_rounds: false,
+        traits: &[],
     };
     let before = Choices {
         legacy_maps: true,

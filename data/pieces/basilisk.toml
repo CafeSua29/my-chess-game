@@ -6,7 +6,8 @@ symbol = "S"
 glyph = "Bs"
 value = 600
 family = "rogue"
-icon = "snake"
+traits = ["dragon", "guardian"]
+icon = "cobra"
 freezes = true
 
 [[moves]]

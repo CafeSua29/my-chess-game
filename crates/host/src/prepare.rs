@@ -4,8 +4,8 @@
 //! and stays what it was even when the pieces or their costs change later.
 
 use chess_core::{
-    ARMY_BUDGETS, ArmySlot, COLORS, Choices, DEFAULT_BUDGET, FRONT_COST, GameState, MapChoices, Muster, Rng, Variant,
-    check_start, copy_limit, piece_cost, position_start,
+    ARMY_BUDGETS, ArmySlot, COLORS, Choices, DEFAULT_BUDGET, FRONT_COST, GameState, Ground, MapChoices, Muster, Rng,
+    Variant, check_start, copy_limit, piece_cost, position_start,
 };
 use chess_data::Catalog;
 
@@ -24,7 +24,8 @@ const ATTEMPTS: u64 = 16;
 /// The rules for building an army of `mode` on `board`, as the UI needs them.
 pub fn rules(catalog: &Catalog, mode: &str, board: &str, budget: Option<u32>) -> Result<ArmyRules, String> {
     let muster = muster(catalog, mode, board, budget)?;
-    let builds = catalog.mode(mode)?.takes_armies();
+    let def = catalog.mode(mode)?;
+    let builds = def.takes_armies();
     let size = |count: usize| u32::try_from(count).unwrap_or(u32::MAX);
     Ok(ArmyRules {
         budget: muster.budget,
@@ -52,6 +53,14 @@ pub fn rules(catalog: &Catalog, mode: &str, board: &str, budget: Option<u32>) ->
         builds,
         placeable: if builds {
             catalog.placeable(mode, board).unwrap_or_default()
+        } else {
+            Vec::new()
+        },
+        traits: if def.synergy {
+            let ground = catalog
+                .board(board)
+                .map_or(Ground::Square, |board| catalog.sources().ground(board));
+            catalog.traits().iter().map(|def| def.info_on(ground)).collect()
         } else {
             Vec::new()
         },

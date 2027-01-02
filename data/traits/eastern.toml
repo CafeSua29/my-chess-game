@@ -1,0 +1,78 @@
+id = "eastern"
+axis = "race"
+order = 2
+name = "Đông triều"
+name_en = "Eastern Court"
+description = "Quân của cờ tướng, janggi, shogi và makruk."
+description_en = "The pieces of xiangqi, janggi, shogi and makruk."
+icon = "pagoda"
+
+[[tiers]]
+count = 2
+description = "Quân Đông triều tiến chéo được một ô (không ăn)."
+description_en = "Eastern pieces may step one square diagonally forward (without capturing)."
+
+[tiers.boon]
+value = 20
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "move"
+
+[[tiers]]
+count = 4
+description = "Quân Đông triều giá tới 2 điểm ăn được bằng bước chéo đó."
+description_en = "Eastern pieces worth up to 2 points capture with that step as well."
+max_cost = 200
+
+[tiers.boon]
+value = 30
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "mirror"
+mode = "capture"
+
+[[tiers]]
+count = 6
+description = "Quân Đông triều giá tới 2 điểm ăn được một quân thì từ đó đi thêm như Kim tướng."
+description_en = "Once an Eastern piece worth up to 2 points has taken a piece, it also moves like a gold general."
+max_cost = 200
+
+[tiers.boon]
+value = 10
+
+[tiers.boon.after_capture]
+moves_of = "gold"
+value = 120
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Quân Đông triều nhảy qua một ô để tiến đúng hai ô theo ba hướng trước mặt (không ăn)."
+description_en = "Eastern pieces may jump two cells ahead in the three forward directions (without capturing)."
+
+[hexagon.boon]
+value = 20
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[0, 2], [2, 0], [-2, 2]]
+mode = "move"
+
+[[hexagon]]
+count = 4
+description = "Quân Đông triều giá tới 3 điểm ăn được bằng cú nhảy đó."
+description_en = "Eastern pieces worth up to 3 points capture with that jump as well."
+max_cost = 300
+
+[hexagon.boon]
+value = 40
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[0, 2], [2, 0], [-2, 2]]
+mode = "capture"

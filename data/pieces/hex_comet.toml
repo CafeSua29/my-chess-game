@@ -5,7 +5,8 @@ name_en = "Hex Comet"
 symbol = "T"
 value = 420
 family = "hex_arcane"
-icon = "star"
+traits = ["spirit", "ranger"]
+icon = "comet"
 
 [[moves]]
 kind = "slide"

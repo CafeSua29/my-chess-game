@@ -22,6 +22,7 @@ fn wanted(system: System) -> [(&'static str, &'static str); 5] {
         System::Windows => ("Pikafish-Windows-x86-64-universal.exe", "pikafish.exe"),
         System::MacOs => ("Pikafish-MacOS-universal", "pikafish"),
         System::Linux => ("Pikafish-Linux-x86-64-universal", "pikafish"),
+        System::Android => ("Pikafish-Android-arm64-universal", "pikafish"),
     };
     [
         program,

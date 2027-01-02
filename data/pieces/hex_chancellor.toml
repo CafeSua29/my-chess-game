@@ -5,6 +5,7 @@ name_en = "Hex Chancellor"
 symbol = "C"
 value = 850
 family = "hex_fairy"
+traits = ["human", "leader"]
 icon = "tower"
 
 [[moves]]

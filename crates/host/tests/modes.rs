@@ -115,6 +115,8 @@ fn the_modes_and_boards_are_listed_in_order() {
             ("facedown", ModeLayer::Rule),
             // Roadmap 45.
             ("duck", ModeLayer::Rule),
+            // Roadmap 52: races and classes.
+            ("synergy", ModeLayer::Rule),
         ]
     );
     let forest = &modes[7];

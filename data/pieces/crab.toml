@@ -5,6 +5,7 @@ symbol = "C"
 glyph = "Cr"
 value = 150
 family = "fairy"
+traits = ["beast", "guardian"]
 icon = "crab"
 
 [[moves]]

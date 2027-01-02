@@ -92,6 +92,8 @@ fn is_plain(variant: &Variant) -> bool {
         && variant.progressive <= 1
         && variant.events().is_empty()
         && !variant.portals_move()
+        // An item kills or turns a piece without a capture.
+        && !variant.has_items()
 }
 
 /// When to stop thinking. The search stops at whichever limit comes first. Without a time limit
@@ -515,9 +517,9 @@ impl<'a> Searcher<'a> {
         depth: u32,
     ) -> i32 {
         if self.allies(child.to_move, parent.to_move) {
-            self.quiescence(child, alpha, beta, ply, depth)
+            self.quiescence(child, alpha, beta, ply, depth, None)
         } else {
-            -self.quiescence(child, -beta, -alpha, ply, depth)
+            -self.quiescence(child, -beta, -alpha, ply, depth, None)
         }
     }
 
@@ -540,7 +542,7 @@ impl<'a> Searcher<'a> {
         // the duck has had its say.
         let ducking = state.moves_duck();
         if depth == 0 && !ducking {
-            return self.quiescence(state, alpha, beta, ply, 0);
+            return self.quiescence(state, alpha, beta, ply, 0, self.plain.then_some(in_check));
         }
         if self.tick() {
             return 0;
@@ -582,7 +584,7 @@ impl<'a> Searcher<'a> {
             }
             // Far below it with one ply left: only a capture could bring it back.
             if depth == 1 && stand + RAZOR_MARGIN <= alpha {
-                return self.quiescence(state, alpha, beta, ply, 0);
+                return self.quiescence(state, alpha, beta, ply, 0, Some(in_check));
             }
             if !after_pass && depth >= NULL_DEPTH && stand >= beta && self.has_pieces(state) {
                 // Passing the turn: when even that holds, a move will.
@@ -735,8 +737,17 @@ impl<'a> Searcher<'a> {
             && !child.in_check(self.variant)
     }
 
-    /// Plays out captures (and every move when in check) until the position is quiet.
-    fn quiescence(&mut self, state: &GameState, mut alpha: i32, beta: i32, ply: u32, depth: u32) -> i32 {
+    /// Plays out captures (and every move when in check) until the position is quiet. `in_check`: whether
+    /// the side to move is in check, when the caller knows.
+    fn quiescence(
+        &mut self,
+        state: &GameState,
+        mut alpha: i32,
+        beta: i32,
+        ply: u32,
+        depth: u32,
+        in_check: Option<bool>,
+    ) -> i32 {
         if let Some(outcome) = state.outcome {
             return self.terminal(outcome, state, ply);
         }
@@ -753,7 +764,7 @@ impl<'a> Searcher<'a> {
                 return self.quiet_child(state, &child, alpha, beta, ply + 1, depth + 1);
             }
         }
-        let in_check = state.in_check(self.variant);
+        let in_check = in_check.unwrap_or_else(|| state.in_check(self.variant));
         let mut best = -INFINITY;
         let mut moves = if in_check {
             if depth >= QUIESCENCE_DEPTH {

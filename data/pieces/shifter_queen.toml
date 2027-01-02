@@ -5,6 +5,7 @@ symbol = "J"
 glyph = "S*"
 value = 600
 family = "rogue"
+traits = ["fae", "mage"]
 icon = "swirl"
 becomes = "shifter_knight"
 

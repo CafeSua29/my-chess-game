@@ -4,6 +4,7 @@ name = "Nightrider"
 symbol = "N"
 value = 480
 family = "fairy"
+traits = ["spirit", "rider"]
 icon = "horse_moon"
 
 [[moves]]

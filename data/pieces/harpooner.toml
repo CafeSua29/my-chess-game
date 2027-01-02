@@ -6,7 +6,8 @@ symbol = "P"
 glyph = "Hp"
 value = 350
 family = "legion"
-icon = "crosshair"
+traits = ["human", "ranger"]
+icon = "harpoon"
 approaches = true
 
 [[moves]]

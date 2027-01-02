@@ -5,7 +5,8 @@ symbol = "N"
 glyph = "Nb"
 value = 360
 family = "arcane"
-icon = "mask"
+traits = ["human", "assassin"]
+icon = "ninja"
 stealth = true
 
 [[moves]]

@@ -1,11 +1,74 @@
-# Made by `chess-cli puzzles --variant banqi --count 36 --moves 3 --seed 4801`: positions with one
+# Made by `chess-cli puzzles --variant banqi --count 100 --moves 3 --seed 4801`: positions with one
 # way to win in the fewest moves. Not written by hand.
 variant = "banqi"
+
+[[puzzles]]
+id = "banqi-98e549cc"
+fen = "1E6/1g3a2/8/8 b - - 13 62"
+moves = "b3b4"
+rating = 430
+themes = []
+
+[[puzzles]]
+id = "banqi-6541777c"
+fen = "4S3/2e1a3/8/8 b - - 15 99"
+moves = "e3e4"
+rating = 430
+themes = []
+
+[[puzzles]]
+id = "banqi-92d12cef"
+fen = "8/1R4Aa/8/8 w - - 8 69"
+moves = "g3h3"
+rating = 430
+themes = []
+
+[[puzzles]]
+id = "banqi-a59bde14"
+fen = "8/8/1g6/1A1ra3 b - - 11 89"
+moves = "b2b1"
+rating = 430
+themes = []
+
+[[puzzles]]
+id = "banqi-e76c6b5f"
+fen = "1a3A2/1A6/4C3/8 w - - 23 98"
+moves = "b3b4"
+rating = 440
+themes = []
+
+[[puzzles]]
+id = "banqi-37897c04"
+fen = "1s6/1E1C4/5A2/8 w - - 14 51"
+moves = "b3b4"
+rating = 440
+themes = []
 
 [[puzzles]]
 id = "banqi-5c4202bb"
 fen = "2R5/a1a4r/8/8 b - - 1 66"
 moves = "c3c4"
+rating = 440
+themes = []
+
+[[puzzles]]
+id = "banqi-f52a9822"
+fen = "5s2/8/3s2aA/8 b - - 28 77"
+moves = "g2h2"
+rating = 440
+themes = []
+
+[[puzzles]]
+id = "banqi-3bceed9c"
+fen = "8/4A3/gG6/2C5 w - - 19 69"
+moves = "b2a2"
+rating = 440
+themes = []
+
+[[puzzles]]
+id = "banqi-98b61038"
+fen = "8/5r2/1g2a3/1E6 b - - 10 66"
+moves = "b2b1"
 rating = 440
 themes = []
 
@@ -24,6 +87,13 @@ rating = 450
 themes = []
 
 [[puzzles]]
+id = "banqi-031e0976"
+fen = "4r1s1/8/1e1g4/3E4 b - - 4 69"
+moves = "d2d1"
+rating = 450
+themes = []
+
+[[puzzles]]
 id = "banqi-bb889091"
 fen = "1A1H4/6Ar/3R4/2S5 w - - 9 62"
 moves = "g3h3"
@@ -38,9 +108,44 @@ rating = 460
 themes = []
 
 [[puzzles]]
+id = "banqi-a7c99d84"
+fen = "1r1c2es/7S/c7/5s1h b - - 0 35"
+moves = "h4h3"
+rating = 460
+themes = []
+
+[[puzzles]]
+id = "banqi-a766bb69"
+fen = "2A5/A5R1/2Ss4/6C1 w - - 7 60"
+moves = "c2d2"
+rating = 460
+themes = []
+
+[[puzzles]]
 id = "banqi-d95e3c66"
 fen = "2C2E2/4E3/2C1H3/4c3 w - - 15 48"
 moves = "e2e1"
+rating = 460
+themes = []
+
+[[puzzles]]
+id = "banqi-5be2e0d3"
+fen = "2E5/1A6/3H2G1/6a1 w - - 16 97"
+moves = "g2g1"
+rating = 460
+themes = []
+
+[[puzzles]]
+id = "banqi-4d65a20c"
+fen = "5S2/2E5/1E1Ga3/8 w - - 9 71"
+moves = "d2e2"
+rating = 460
+themes = []
+
+[[puzzles]]
+id = "banqi-092ee501"
+fen = "5s2/5HG1/2C4A/3A4 w - - 8 45"
+moves = "f3f4"
 rating = 460
 themes = []
 
@@ -73,10 +178,59 @@ rating = 470
 themes = []
 
 [[puzzles]]
+id = "banqi-aa1e0ea0"
+fen = "4E3/1S1S4/2A3G1/6g1 w - - 6 69"
+moves = "g2g1"
+rating = 470
+themes = []
+
+[[puzzles]]
+id = "banqi-0c5b612c"
+fen = "8/1S1G2Sg/2A5/5H2 w - - 10 49"
+moves = "g3h3"
+rating = 470
+themes = []
+
+[[puzzles]]
+id = "banqi-b9a61e80"
+fen = "8/6E1/C1A1S3/5gG1 w - - 0 47"
+moves = "g1f1"
+rating = 470
+themes = []
+
+[[puzzles]]
+id = "banqi-336d5b53"
+fen = "geh2a2/6h1/6a1/1er1Arcs b - - 0 32"
+moves = "g1e1"
+rating = 470
+themes = []
+
+[[puzzles]]
+id = "banqi-feee7d7f"
+fen = "3g2c1/a3a2h/1r5S/8 b - - 2 43"
+moves = "h3h2"
+rating = 480
+themes = []
+
+[[puzzles]]
 id = "banqi-e01c3bb3"
 fen = "5e2/c7/1r4gA/2r2a2 b - - 1 51"
 moves = "g2h2"
 rating = 480
+themes = []
+
+[[puzzles]]
+id = "banqi-a7c422ca"
+fen = "2RS4/S1SS2SG/5E2/R1AC1r2 w - - 5 36"
+moves = "f2f1"
+rating = 490
+themes = []
+
+[[puzzles]]
+id = "banqi-a9a6121f"
+fen = "2a4R/r2s3g/hc1s2a1/e1h2c2 b - - 0 30"
+moves = "h3h4"
+rating = 510
 themes = []
 
 [[puzzles]]
@@ -108,6 +262,34 @@ rating = 1030
 themes = []
 
 [[puzzles]]
+id = "banqi-b6f401ea"
+fen = "A7/8/1a6/2e5 b - - 11 97"
+moves = "b2b3 a4b4 b3b4"
+rating = 1070
+themes = []
+
+[[puzzles]]
+id = "banqi-02563d34"
+fen = "7a/1R3A2/8/8 w - - 6 68"
+moves = "f3g3 h4h3 g3h3"
+rating = 1080
+themes = []
+
+[[puzzles]]
+id = "banqi-f0d02c65"
+fen = "7a/8/3E2A1/8 w - - 15 57"
+moves = "g2g3 h4h3 g3h3"
+rating = 1080
+themes = []
+
+[[puzzles]]
+id = "banqi-2abe02b0"
+fen = "8/6S1/2A5/a7 w - - 0 72"
+moves = "c2b2 a1b1 b2b1"
+rating = 1080
+themes = []
+
+[[puzzles]]
 id = "banqi-944aec40"
 fen = "8/8/2g5/A2ra3 b - - 9 88"
 moves = "c2b2 a1b1 b2b1"
@@ -115,9 +297,51 @@ rating = 1080
 themes = []
 
 [[puzzles]]
+id = "banqi-0aa27da9"
+fen = "E7/5a2/1g6/8 b - - 11 61"
+moves = "b2b3 a4b4 b3b4"
+rating = 1080
+themes = []
+
+[[puzzles]]
+id = "banqi-dc099033"
+fen = "S7/2e1a3/8/8 b - - 7 95"
+moves = "c3b3 a4b4 b3b4"
+rating = 1080
+themes = []
+
+[[puzzles]]
+id = "banqi-4d68365f"
+fen = "5s2/6a1/3s4/7A b - - 26 76"
+moves = "g3g2 h1h2 g2h2"
+rating = 1090
+themes = []
+
+[[puzzles]]
 id = "banqi-4da0d39f"
 fen = "7a/3S4/6G1/5S2 w - - 16 100"
 moves = "g2g3 h4h3 g3h3"
+rating = 1090
+themes = []
+
+[[puzzles]]
+id = "banqi-c822c0be"
+fen = "8/5r2/2g1a3/E7 b - - 8 65"
+moves = "c2b2 a1b1 b2b1"
+rating = 1090
+themes = []
+
+[[puzzles]]
+id = "banqi-25770364"
+fen = "a4A2/2A5/4C3/8 w - - 21 97"
+moves = "c3b3 a4b4 b3b4"
+rating = 1090
+themes = []
+
+[[puzzles]]
+id = "banqi-cfd23563"
+fen = "s7/2EC4/5A2/8 w - - 12 50"
+moves = "c3b3 a4b4 b3b4"
 rating = 1090
 themes = []
 
@@ -136,9 +360,37 @@ rating = 1110
 themes = []
 
 [[puzzles]]
+id = "banqi-26acbd20"
+fen = "2E5/1A6/3H1G2/7a w - - 14 96"
+moves = "f2g2 h1g1 g2g1"
+rating = 1110
+themes = []
+
+[[puzzles]]
 id = "banqi-0db3b31e"
 fen = "7A/2e5/3h2g1/2h5 b - - 6 64"
 moves = "g2g3 h4g4 g3g4"
+rating = 1110
+themes = []
+
+[[puzzles]]
+id = "banqi-cd87719d"
+fen = "7S/3e1r2/1c2a3/8 b - - 19 57"
+moves = "f3g3 h4g4 g3g4"
+rating = 1110
+themes = []
+
+[[puzzles]]
+id = "banqi-107475b3"
+fen = "8/3A1E2/2C2S2/3C3g w - - 3 65"
+moves = "f2g2 h1g1 g2g1"
+rating = 1110
+themes = []
+
+[[puzzles]]
+id = "banqi-6e781fad"
+fen = "G7/a1s1r3/2e5/3g4 b - - 1 67"
+moves = "c3b3 a4a3 b3a3"
 rating = 1110
 themes = []
 
@@ -150,9 +402,37 @@ rating = 1110
 themes = []
 
 [[puzzles]]
+id = "banqi-a43460f6"
+fen = "e7/2GC1H2/4A3/3E4 w - - 19 68"
+moves = "c3b3 a4b4 b3b4"
+rating = 1110
+themes = []
+
+[[puzzles]]
+id = "banqi-4bcba46a"
+fen = "1h3r2/1cC1s2a/8/3a3g b - - 3 45"
+moves = "d1d2 c3h3 b3h3"
+rating = 1120
+themes = []
+
+[[puzzles]]
+id = "banqi-390a84ea"
+fen = "1s6/3g4/se4a1/2e1E3 b - - 1 41"
+moves = "g2f2 e1f1 f2f1"
+rating = 1120
+themes = []
+
+[[puzzles]]
 id = "banqi-067acc3d"
 fen = "2h4E/3r4/2a3g1/3e4 b - - 5 71"
 moves = "g2g3 h4g4 g3g4"
+rating = 1120
+themes = []
+
+[[puzzles]]
+id = "banqi-ae57e7e1"
+fen = "4E3/1S1S2G1/2A5/7g w - - 4 68"
+moves = "g3g2 h1g1 g2g1"
 rating = 1120
 themes = []
 
@@ -171,9 +451,121 @@ rating = 1120
 themes = []
 
 [[puzzles]]
+id = "banqi-3a654cf3"
+fen = "3a2h1/e6r/3r1g2/5e1A b - - 2 39"
+moves = "f2g2 h1h2 g2h2"
+rating = 1130
+themes = []
+
+[[puzzles]]
+id = "banqi-52d31691"
+fen = "2RS4/S1SS2SG/5E2/RA1Cr3 w - - 3 35"
+moves = "b1c1 e1d1 c1d1"
+rating = 1140
+themes = []
+
+[[puzzles]]
+id = "banqi-3191278d"
+fen = "5A2/1R1H4/2A1GS2/E6g w - - 1 81"
+moves = "f2g2 h1g1 g2g1"
+rating = 1140
+themes = []
+
+[[puzzles]]
+id = "banqi-237093c9"
+fen = "8/2g3a1/1s1h1s2/h1s1s2R b - - 21 52"
+moves = "g3g2 h1h2 g2h2"
+rating = 1160
+themes = []
+
+[[puzzles]]
+id = "banqi-b1164e88"
+fen = "3E4/2Ha1e2/5s2/8 b - - 1 75"
+moves = "d3c3 d4e4 c3d3 e4f4 f3f4"
+rating = 1540
+themes = []
+
+[[puzzles]]
+id = "banqi-7655408c"
+fen = "1G6/E1s1r3/a1e5/3g4 b - - 5 66"
+moves = "a2a3 b4a4 c3b3 a4a3 b3a3"
+rating = 1560
+themes = []
+
+[[puzzles]]
+id = "banqi-7ae21408"
+fen = "1s6/3g2a1/se2E1A1/2e5 b - - 0 40"
+moves = "g3g2 e2e1 g2f2 e1f1 f2f1"
+rating = 1570
+themes = []
+
+[[puzzles]]
+id = "banqi-9a99831d"
+fen = "4E1g1/1S1S1G1r/2A4R/8 w - - 17 64"
+moves = "h2h3 g4h4 f3g3 h4h3 g3h3"
+rating = 1580
+themes = []
+
+[[puzzles]]
+id = "banqi-d53f16e0"
+fen = "5A2/1R1H4/1Aa1GS2/E5g1 w - - 3 80"
+moves = "b2c2 g1h1 f2g2 h1g1 g2g1"
+rating = 1580
+themes = []
+
+[[puzzles]]
+id = "banqi-dd040c58"
+fen = "1S6/3ea3/8/8 b - - 5 94"
+moves = "d3c3 b4a4 c3b3 a4b4 b3b4"
+rating = 1620
+themes = []
+
+[[puzzles]]
+id = "banqi-ea3098d6"
+fen = "5s2/5a2/3s3A/8 b - - 24 75"
+moves = "f3g3 h2h1 g3g2 h1h2 g2h2"
+rating = 1630
+themes = []
+
+[[puzzles]]
+id = "banqi-96ae5019"
+fen = "6a1/1R2A3/8/8 w - - 4 67"
+moves = "e3f3 g4h4 f3g3 h4h3 g3h3"
+rating = 1630
+themes = []
+
+[[puzzles]]
+id = "banqi-3802d25f"
+fen = "8/2a2e2/7R/8 b - - 7 61"
+moves = "f3g3 h2h1 g3g2 h1h2 g2h2"
+rating = 1630
+themes = []
+
+[[puzzles]]
 id = "banqi-173286f6"
 fen = "8/3S3a/5G2/5S2 w - - 14 99"
 moves = "f2g2 h3h4 g2g3 h4h3 g3h3"
+rating = 1630
+themes = []
+
+[[puzzles]]
+id = "banqi-2ed52b73"
+fen = "8/6S1/3A4/Ra6 w - - 1 71"
+moves = "d2c2 b1a1 c2b2 a1b1 b2b1"
+rating = 1630
+themes = []
+
+[[puzzles]]
+id = "banqi-42c9112a"
+fen = "8/7a/3E1A2/8 w - - 13 56"
+moves = "f2g2 h3h4 g2g3 h4h3 g3h3"
+rating = 1630
+themes = []
+
+[[puzzles]]
+id = "banqi-cf0289d1"
+fen = "8/E4a2/2g5/8 b - - 9 60"
+moves = "c2b2 a3a4 b2b3 a4b4 b3b4"
 rating = 1630
 themes = []
 
@@ -192,10 +584,59 @@ rating = 1640
 themes = []
 
 [[puzzles]]
+id = "banqi-ec6f739a"
+fen = "1a3A2/3A4/4C3/8 w - - 19 96"
+moves = "d3c3 b4a4 c3b3 a4b4 b3b4"
+rating = 1640
+themes = []
+
+[[puzzles]]
+id = "banqi-087cd423"
+fen = "1s6/3C4/2E2A2/8 w - - 10 49"
+moves = "c2c3 b4a4 c3b3 a4b4 b3b4"
+rating = 1640
+themes = []
+
+[[puzzles]]
 id = "banqi-a67f0938"
 fen = "4r1s1/4g3/1e6/3E4 b - - 0 67"
 moves = "e3e2 d1c1 e2e1 c1d1 e1d1"
 rating = 1640
+themes = []
+
+[[puzzles]]
+id = "banqi-e3d78d6c"
+fen = "6e1/8/4s3/1g4G1 b - - 2 55"
+moves = "e2f2 g1h1 f2g2 h1h2 g2h2"
+rating = 1640
+themes = []
+
+[[puzzles]]
+id = "banqi-449638db"
+fen = "8/2g2r2/4a3/1E6 b - - 6 64"
+moves = "c3c2 b1a1 c2b2 a1b1 b2b1"
+rating = 1640
+themes = []
+
+[[puzzles]]
+id = "banqi-015a2eb3"
+fen = "8/3r3A/1a3g2/8 b - - 14 90"
+moves = "f2g2 h3h4 g2g3 h4g4 g3g4"
+rating = 1640
+themes = []
+
+[[puzzles]]
+id = "banqi-62e05165"
+fen = "2E5/1A6/3HG3/6a1 w - - 12 95"
+moves = "e2f2 g1h1 f2g2 h1g1 g2g1"
+rating = 1650
+themes = []
+
+[[puzzles]]
+id = "banqi-4b61eca7"
+fen = "8/3S3g/1A2RS2/8 w - - 24 72"
+moves = "f2g2 h3h4 g2g3 h4h3 g3h3"
+rating = 1650
 themes = []
 
 [[puzzles]]
@@ -216,6 +657,13 @@ themes = []
 id = "banqi-9dc85959"
 fen = "8/1S1G3g/2A2S2/5H2 w - - 6 47"
 moves = "f2g2 h3h4 g2g3 h4h3 g3h3"
+rating = 1660
+themes = []
+
+[[puzzles]]
+id = "banqi-3c0b2e3e"
+fen = "8/1h3a2/3e3A/2g5 b - - 26 56"
+moves = "f3g3 h2h1 g3g2 h1h2 g2h2"
 rating = 1660
 themes = []
 
@@ -241,9 +689,23 @@ rating = 1670
 themes = []
 
 [[puzzles]]
+id = "banqi-640a14b4"
+fen = "8/3A1E2/2C1S3/3C2g1 w - - 1 64"
+moves = "e2f2 g1h1 f2g2 h1g1 g2g1"
+rating = 1670
+themes = []
+
+[[puzzles]]
 id = "banqi-44687101"
 fen = "2A3R1/1E1C4/1R3G2/2rh4 w - - 8 42"
 moves = "f2e2 c1b1 b2b1 d1e1 e2e1"
+rating = 1680
+themes = []
+
+[[puzzles]]
+id = "banqi-2c68b476"
+fen = "3a2h1/e6r/3rg3/5eA1 b - - 0 38"
+moves = "e2f2 g1h1 f2g2 h1h2 g2h2"
 rating = 1680
 themes = []
 

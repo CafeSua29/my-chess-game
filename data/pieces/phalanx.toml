@@ -6,6 +6,7 @@ symbol = "X"
 glyph = "Ph"
 value = 300
 family = "legion"
+traits = ["human", "guardian"]
 icon = "shield"
 approaches = true
 pinches = true

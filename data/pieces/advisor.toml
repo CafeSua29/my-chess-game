@@ -6,6 +6,7 @@ symbol = "A"
 glyph = "仕"
 value = 200
 family = "xiangqi"
+traits = ["eastern", "guardian"]
 
 [[moves]]
 kind = "leap"

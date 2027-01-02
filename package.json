@@ -9,14 +9,21 @@
   "scripts": {
     "doctor": "node scripts/doctor.mjs",
     "check": "node scripts/check.mjs",
+    "lint": "node scripts/lint.mjs",
+    "format": "node scripts/lint.mjs --fix",
+    "docs:check": "node scripts/check-docs.mjs",
     "setup": "node scripts/setup.mjs",
     "setup:pikafish": "node scripts/setup-pikafish.mjs",
     "setup:stockfish": "node scripts/setup-stockfish.mjs",
     "dev": "node scripts/dev.mjs",
     "gen:types": "node scripts/gen-types.mjs",
+    "gen:rules": "node scripts/gen-rules.mjs",
+    "gen:art": "node scripts/gen-piece-art.mjs",
     "build:engine": "node scripts/build-engine.mjs",
     "host:smoke": "node scripts/host-smoke.mjs --build",
     "e2e": "node scripts/e2e.mjs",
+    "e2e:android": "node scripts/e2e-android.mjs",
+    "e2e:ios": "node scripts/e2e-ios.mjs",
     "dist": "node scripts/dist.mjs"
   }
 }

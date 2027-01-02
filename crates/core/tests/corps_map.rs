@@ -770,7 +770,6 @@ fn random_ambush_games_never_show_a_concealed_stack() {
             }
         }
     }
-    eprintln!("hidden {hidden}, collisions {collisions}");
     assert!(hidden > 200, "only {hidden} hidden pieces");
     assert!(collisions > 0, "no move ran into a concealed piece");
 }

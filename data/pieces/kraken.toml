@@ -7,6 +7,7 @@ symbol = "K"
 glyph = "Kr"
 value = 550
 family = "original"
+traits = ["giant", "warrior"]
 icon = "kraken"
 tags = ["swimming"]
 

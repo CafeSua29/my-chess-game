@@ -43,7 +43,12 @@ function fromHex(text: string): Uint8Array<ArrayBuffer> {
  * The keys of the relay between the room and the guest `guest`, from this side's pair and the
  * other side's public key. Both sides get the same two keys, swapped.
  */
-export async function relayKeys(own: CryptoKeyPair, theirPublicKey: string, guest: string, side: 'host' | 'guest'): Promise<RelayKeys> {
+export async function relayKeys(
+  own: CryptoKeyPair,
+  theirPublicKey: string,
+  guest: string,
+  side: 'host' | 'guest',
+): Promise<RelayKeys> {
   const raw = fromHex(theirPublicKey);
   if (raw.length !== PUBLIC_KEY_BYTES) throw new Error('a relay key has the wrong size');
   const theirs = await crypto.subtle.importKey('raw', raw, CURVE, false, []);
@@ -51,7 +56,12 @@ export async function relayKeys(own: CryptoKeyPair, theirPublicKey: string, gues
   const base = await crypto.subtle.importKey('raw', shared, 'HKDF', false, ['deriveKey']);
   const derive = (direction: 'up' | 'down'): Promise<CryptoKey> =>
     crypto.subtle.deriveKey(
-      { name: 'HKDF', hash: 'SHA-256', salt: encoder.encode('fog-chess relay v1'), info: encoder.encode(`${guest}/${direction}`) },
+      {
+        name: 'HKDF',
+        hash: 'SHA-256',
+        salt: encoder.encode('fog-chess relay v1'),
+        info: encoder.encode(`${guest}/${direction}`),
+      },
       base,
       { name: 'AES-GCM', length: 256 },
       false,
@@ -102,7 +112,14 @@ export interface RelayTiming {
 /** A tick this many times later than planned means that this app stood still. */
 const STALL_TICKS = 4;
 
-export const RELAY_TIMING: RelayTiming = { tickMs: 500, knockMs: 1000, resendMs: 2500, pingMs: 4000, silenceMs: 20_000, ackDelayMs: 150 };
+export const RELAY_TIMING: RelayTiming = {
+  tickMs: 500,
+  knockMs: 1000,
+  resendMs: 2500,
+  pingMs: 4000,
+  silenceMs: 20_000,
+  ackDelayMs: 150,
+};
 
 /**
  * Lines over the relay. The guest creates one and calls `start` to knock; the room creates one when
@@ -239,7 +256,8 @@ export class RelayChannel implements PeerChannel {
       entry.sentAt = now;
       this.post({ a: this.delivered, s, f: entry.frame });
     }
-    if (now - this.lastSent >= (this.heard ? this.timing.pingMs : this.timing.knockMs)) this.post({ a: this.delivered });
+    if (now - this.lastSent >= (this.heard ? this.timing.pingMs : this.timing.knockMs))
+      this.post({ a: this.delivered });
   }
 
   private ackSoon(): void {

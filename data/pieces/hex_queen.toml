@@ -5,6 +5,7 @@ name_en = "Hex Queen"
 symbol = "Q"
 value = 900
 family = "hex"
+traits = ["human", "leader"]
 
 [[moves]]
 kind = "slide"

@@ -5,6 +5,7 @@ symbol = "S"
 glyph = "Kh"
 value = 250
 family = "makruk"
+traits = ["eastern", "guardian"]
 icon = "stupa"
 
 [[moves]]

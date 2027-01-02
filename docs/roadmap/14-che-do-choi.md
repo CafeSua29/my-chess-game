@@ -7,7 +7,7 @@ User yêu cầu (16/12/2026), không cần chốt:
 
 ## Đã làm (16–17/12/2026)
 
-- **Chế độ chơi là dữ liệu** (`data/modes/*.toml`, 7 file), **bàn cờ là dữ liệu** (`data/boards/*.toml`, 5 file: vuông 8x8, 10x10, 12x12, 14x14, 16x16, mỗi bàn khai báo hàng quân cổ điển cho cỡ đó). Định dạng: `docs/rules/game.md`, mục "Chế độ chơi và bàn".
+- **Chế độ chơi là dữ liệu** (`data/modes/*.toml`, 7 file), **bàn cờ là dữ liệu** (`data/boards/*.toml`, 5 file: vuông 8x8, 10x10, 12x12, 14x14, 16x16, mỗi bàn khai báo hàng quân cổ điển cho cỡ đó). Định dạng: `docs/rules/modes.md`, mục "Chế độ chơi và bàn".
 - **Ván mới = chế độ × bàn × seed**: hàm thuần `chess_core::compose::compose(mode, board, pieces, tiles, seed) -> VariantDef`, rồi `Variant::build` kiểm như mọi biến thể khác. Cùng seed thì cùng bàn. `chess-data` ghép thử mọi chế độ × bàn (seed 0) ngay khi nạp, nên dữ liệu sai bị bắt sớm.
 - 7 chế độ: **Cổ điển**, **Quân tùy biến**, **Sương mù**, **Địa hình** (đá, nước, bùn, 25% ô trống giữa bàn), **Vật thể** (bom, kho báu, thánh địa, tháp canh, một cặp cổng), **Mai phục** (tối đa 2 quân ẩn), **Hỗn loạn** (tất cả, thêm rừng). Cộng thêm **Biến thể có sẵn** (37 biến thể viết tay) trong giao diện.
 - **Bot nhìn xuyên sương**: trait riêng `chess_brain::seer::Seer` nhận `GameState` (không phải `Brain`); `SeeingSearch` chạy tìm kiếm alpha-beta trên thế thật, chỉ trong danh sách nước bên nó được phép. Chỉ host tạo, chỉ cho ván offline.

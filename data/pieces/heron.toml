@@ -6,7 +6,8 @@ symbol = "E"
 glyph = "He"
 value = 450
 family = "legion"
-icon = "bird"
+traits = ["avian", "ranger"]
+icon = "heron"
 
 [[moves]]
 kind = "slide"

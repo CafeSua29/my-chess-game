@@ -5,6 +5,7 @@ symbol = "R"
 glyph = "Rc"
 value = 1200
 family = "rogue"
+traits = ["avian", "warrior"]
 icon = "bird"
 
 [[moves]]

@@ -4,6 +4,7 @@ name = "Okapi"
 symbol = "O"
 value = 480
 family = "fairy"
+traits = ["beast", "rider"]
 icon = "zebra"
 
 [[moves]]

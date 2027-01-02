@@ -3,7 +3,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { type EngineStatus, PIKAFISH, STOCKFISH, engineStanding, isEngineCommand, stockfishBuild } from '../shared/engine';
+import {
+  type EngineStatus,
+  PIKAFISH,
+  STOCKFISH,
+  engineStanding,
+  isEngineCommand,
+  stockfishBuild,
+} from '../shared/engine';
 import { EngineInstaller, type InstallerOptions } from './pikafish';
 
 const ARCHIVE = Buffer.from('the release, as its makers packed it');
@@ -20,7 +27,12 @@ afterEach(() => {
 function installer(over: Partial<InstallerOptions> = {}): { engine: EngineInstaller; told: EngineStatus[] } {
   const told: EngineStatus[] = [];
   const engine = new EngineInstaller({
-    release: { url: 'https://example.test/p.7z', size: ARCHIVE.length, sha256: crypto.createHash('sha256').update(ARCHIVE).digest('hex'), notice: ['Where it is from', ''] },
+    release: {
+      url: 'https://example.test/p.7z',
+      size: ARCHIVE.length,
+      sha256: crypto.createHash('sha256').update(ARCHIVE).digest('hex'),
+      notice: ['Where it is from', ''],
+    },
     folder,
     binary: 'pikafish.exe',
     elsewhere: [],
@@ -150,7 +162,10 @@ describe('getting an engine', () => {
     expect(engine.status()).toEqual({ state: 'ready', size, bundled: true });
     // A package without the engine: the path is known, nothing is there, and it can be got.
     fs.rmSync(folder, { recursive: true, force: true });
-    const without = installer({ elsewhere: [path.join(path.dirname(folder), 'nowhere.exe')], bundled: path.join(path.dirname(folder), 'nowhere.exe') });
+    const without = installer({
+      elsewhere: [path.join(path.dirname(folder), 'nowhere.exe')],
+      bundled: path.join(path.dirname(folder), 'nowhere.exe'),
+    });
     expect(without.engine.status()).toEqual({ state: 'absent', size });
     await without.engine.install();
     expect(without.engine.status()).toEqual({ state: 'ready', size });
@@ -175,20 +190,34 @@ describe('getting an engine', () => {
 
   it('knows one release of Stockfish for each kind of computer, from its makers', () => {
     const builds = Object.entries(STOCKFISH.builds);
-    expect(builds.map(([computer]) => computer).sort()).toEqual(['linux-x64', 'win32-x64']);
+    expect(builds.map(([computer]) => computer).sort()).toEqual([
+      'android-arm64',
+      'darwin-arm64',
+      'darwin-x64',
+      'linux-x64',
+      'win32-x64',
+    ]);
+    const names: Record<string, string> = {
+      'android-arm64': 'android-arm64-universal',
+      'darwin-arm64': 'macos-universal',
+      'darwin-x64': 'macos-universal',
+      'linux-x64': 'linux-x86-64-universal',
+      'win32-x64': 'windows-x86-64-universal',
+    };
     for (const [computer, build] of builds) {
       expect(build.url).toMatch(/^https:\/\/github\.com\/official-stockfish\/Stockfish\/releases\/download\//);
       expect(build.url).toContain(`/${STOCKFISH.version}/`);
       // The build that runs on every processor of the kind: the app does not ask which one it is on.
-      expect(build.url).toContain(`${computer === 'win32-x64' ? 'windows' : 'linux'}-x86-64-universal`);
+      expect(build.url).toContain(names[computer]);
       expect(build.sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(build.size).toBeGreaterThan(50_000_000);
       const [platform, arch] = computer.split('-');
       expect(stockfishBuild(platform, arch)).toEqual(build);
     }
-    expect(new Set(builds.map(([, build]) => build.sha256)).size).toBe(builds.length);
+    // One archive for each system: the program for macOS holds both kinds of Mac.
+    expect(STOCKFISH.builds['darwin-arm64']).toEqual(STOCKFISH.builds['darwin-x64']);
+    expect(new Set(builds.map(([, build]) => build.sha256)).size).toBe(builds.length - 1);
     // Where there is no official build the app offers nothing, and does not guess one.
-    expect(stockfishBuild('darwin', 'arm64')).toBeUndefined();
     expect(stockfishBuild('win32', 'arm64')).toBeUndefined();
     expect(STOCKFISH.notice.join(' ')).toContain('General Public License, version 3');
   });
@@ -197,6 +226,14 @@ describe('getting an engine', () => {
     expect(isEngineCommand({ type: 'install' })).toBe(true);
     expect(isEngineCommand({ type: 'install', engine: 'stockfish' })).toBe(true);
     expect(isEngineCommand({ type: 'status', engine: 'pikafish' })).toBe(true);
-    for (const value of [null, 'install', { type: 'run' }, {}, { type: 'install', engine: 'other' }, { type: 'remove', engine: 7 }]) expect(isEngineCommand(value)).toBe(false);
+    for (const value of [
+      null,
+      'install',
+      { type: 'run' },
+      {},
+      { type: 'install', engine: 'other' },
+      { type: 'remove', engine: 7 },
+    ])
+      expect(isEngineCommand(value)).toBe(false);
   });
 });

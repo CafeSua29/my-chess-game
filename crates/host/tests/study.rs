@@ -314,6 +314,47 @@ fn moves_are_weighed_with_and_without_an_engine() {
 }
 
 #[test]
+fn the_files_are_counted_where_every_move_is_written_by_them() {
+    let mut host = host();
+    for (variant, counted) in [
+        ("xiangqi", true),
+        ("janggi", true),
+        // Where something is hidden no move is written by its file.
+        ("xiangqi-fog", false),
+        ("xiangqi-facedown", false),
+        ("standard", false),
+    ] {
+        let Response::Game { info, mut game } = host.handle(new_game(variant, Color::White, "random", 1)) else {
+            panic!("expected a game of {variant}")
+        };
+        assert_eq!(info.counted_files, counted, "{variant}");
+        let mut play = |mv: &Move, hold_bots: bool| match host.handle(Request::MakeMove {
+            mv: mv.clone(),
+            hold_bots,
+        }) {
+            Response::View { game } => game,
+            other => panic!("expected the game of {variant}, got {other:?}"),
+        };
+        // Janggi has its horses and elephants set out first.
+        while game.view.legal_moves.iter().all(|mv| mv.action.is_some()) {
+            game = play(&game.view.legal_moves[0], false);
+        }
+        let step = game.view.legal_moves.iter().find(|mv| mv.action.is_none()).unwrap();
+        let written = play(step, true).moves.pop().unwrap();
+        assert_eq!(written.traditional.is_some(), counted, "{variant}");
+    }
+    // A position of no game and a puzzle are told as a game is.
+    let Response::Study { info, .. } = host.handle(Request::Study { at: at("xiangqi", "") }) else {
+        panic!("expected a study")
+    };
+    assert!(info.counted_files);
+    let Response::Puzzle { info, .. } = host.handle(gain(None, 1)) else {
+        panic!("expected a puzzle")
+    };
+    assert!(info.counted_files);
+}
+
+#[test]
 fn every_named_opening_is_legal_and_told_on_both_wings() {
     let mut host = host();
     let openings = openings(&mut host);

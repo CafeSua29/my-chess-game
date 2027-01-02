@@ -6,6 +6,7 @@ symbol = "C"
 glyph = "Cq"
 value = 600
 family = "arcane"
+traits = ["construct", "ranger"]
 icon = "siege"
 
 [[moves]]

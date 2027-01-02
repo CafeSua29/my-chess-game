@@ -5,6 +5,7 @@ symbol = "R"
 glyph = "反"
 value = 300
 family = "shogi"
+traits = ["construct", "rider"]
 
 [[moves]]
 kind = "slide"

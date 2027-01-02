@@ -5,7 +5,8 @@ symbol = "J"
 glyph = "Jl"
 value = 650
 family = "arcane"
-icon = "tower"
+traits = ["construct", "guardian"]
+icon = "cage"
 pinches = true
 
 [[moves]]

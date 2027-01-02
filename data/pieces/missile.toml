@@ -8,6 +8,7 @@ name_en = "Missile"
 symbol = "S"
 value = 200
 family = "commander"
+traits = ["construct", "ranger"]
 icon = "missile"
 tags = ["land", "heavy"]
 flak = [2, 1]

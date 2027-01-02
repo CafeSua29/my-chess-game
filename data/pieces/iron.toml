@@ -5,6 +5,7 @@ symbol = "I"
 glyph = "鉄"
 value = 150
 family = "shogi"
+traits = ["eastern", "soldier"]
 
 [[moves]]
 kind = "leap"

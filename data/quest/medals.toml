@@ -1,0 +1,212 @@
+# Medals (roadmap 67): pinned on one unit for good, beside what it wears and the mark it bears. A
+# unit has one medal, and a new one takes the place of the old. A mark changes what the unit is in a
+# battle; a medal is about what comes of the battles it fights in: `gold` after every battle won
+# (`grows` adds to it each time), `bounty` for every enemy piece taken in such a battle, `lasting`
+# brings the unit back at once when it is taken, `takebacks` are moves to take back in its battles,
+# `escort` is a piece that fights beside it, `lends` a potion every battle of its starts with,
+# `saves` breaks the medal in place of a life when a battle it fought in is lost, `trains_after`
+# makes the unit a stronger piece after so many battles won, and `[medal.feat]` is what happens
+# `when` the unit `falls` in a battle won, the battle is won `flawless`, or is a `triumph` (an
+# elite or a boss) or a `boss`; `spent` takes the medal off once it has paid.
+
+# --- common ---
+
+[[medal]]
+id = "gilded"
+icon = "coin"
+name = "Mạ vàng"
+name_en = "Gilded"
+description = "Sau mỗi trận thắng mà quân này ra trận: thêm 6 vàng."
+description_en = "6 more gold after every battle won the unit fought in."
+rarity = "common"
+gold = 6
+
+[[medal]]
+id = "scavenger"
+icon = "chest"
+name = "Nhặt chiến lợi phẩm"
+name_en = "Scavenger"
+description = "Trận thắng mà quân này ra trận: thêm 1 vàng cho mỗi quân địch bị ăn."
+description_en = "In a battle won the unit fought in: 1 more gold for every enemy piece taken."
+rarity = "common"
+bounty = 1
+
+[[medal]]
+id = "pension"
+icon = "heart"
+name = "Tiền tuất"
+name_en = "Widow's Pension"
+description = "Quân này bị ăn trong một trận thắng: nhận 20 vàng."
+description_en = "When the unit is taken in a battle won: 20 gold."
+rarity = "common"
+
+[medal.feat]
+when = "falls"
+effects = [{ kind = "gold", amount = 20 }]
+
+[[medal]]
+id = "flag_bearer"
+icon = "flag"
+name = "Cầm cờ"
+name_en = "Flag Bearer"
+description = "Mỗi trận quân này ra trận, một Tốt theo nó vào trận (nếu còn ô trống)."
+description_en = "In every battle the unit fights, a pawn comes along (where a square is free)."
+rarity = "common"
+escort = "pawn"
+
+[[medal]]
+id = "sapper"
+icon = "rock"
+name = "Công binh"
+name_en = "Sapper"
+description = "Mỗi trận quân này ra trận có sẵn một lọ Tường đá."
+description_en = "Every battle the unit fights starts with a Rock Wall."
+rarity = "common"
+lends = "rock_wall"
+
+# --- uncommon ---
+
+[[medal]]
+id = "golden"
+icon = "chest"
+name = "Vàng ròng"
+name_en = "Solid Gold"
+description = "Sau mỗi trận thắng mà quân này ra trận: thêm 14 vàng."
+description_en = "14 more gold after every battle won the unit fought in."
+rarity = "uncommon"
+gold = 14
+
+[[medal]]
+id = "compound"
+icon = "hourglass"
+name = "Lãi kép"
+name_en = "Compound Interest"
+description = "Sau mỗi trận thắng mà quân này ra trận: thêm 3 vàng, và mỗi trận như vậy số vàng đó tăng thêm 2."
+description_en = "3 more gold after every battle won the unit fought in, and 2 more than that with each such battle."
+rarity = "uncommon"
+gold = 3
+grows = 2
+
+[[medal]]
+id = "tactician"
+icon = "book"
+name = "Quân sư"
+name_en = "Tactician"
+description = "Trận nào quân này ra trận, bạn được đi lại thêm một nước."
+description_en = "In every battle the unit fights, one more move may be taken back."
+rarity = "uncommon"
+takebacks = 1
+
+[[medal]]
+id = "apothecary"
+icon = "flask"
+name = "Dược sư"
+name_en = "Apothecary"
+description = "Mỗi trận quân này ra trận có sẵn một lọ Tia lửa."
+description_en = "Every battle the unit fights starts with a Spark."
+rarity = "uncommon"
+lends = "spark"
+
+[[medal]]
+id = "last_will"
+icon = "cards"
+name = "Di chúc"
+name_en = "Last Will"
+description = "Quân này bị ăn trong một trận thắng: chọn một trong hai lọ thuốc."
+description_en = "When the unit is taken in a battle won: one of two potions to choose."
+rarity = "uncommon"
+
+[medal.feat]
+when = "falls"
+effects = [{ kind = "loot", loot = "potion", choices = 2 }]
+
+[[medal]]
+id = "spotless"
+icon = "shield"
+name = "Toàn thắng"
+name_en = "Spotless"
+description = "Thắng một trận quân này ra trận mà không quân nào bị ăn: thêm 18 vàng."
+description_en = "A battle the unit fought in won without a unit taken: 18 more gold."
+rarity = "uncommon"
+
+[medal.feat]
+when = "flawless"
+effects = [{ kind = "gold", amount = 18 }]
+
+[[medal]]
+id = "seasoned"
+icon = "spur"
+name = "Dày dạn"
+name_en = "Seasoned"
+description = "Sau ba trận thắng quân này ra trận, nó thành một quân mạnh hơn; huân chương dùng xong thì mất."
+description_en = "After three battles won that it fought in, the unit becomes a stronger piece; the medal is spent."
+rarity = "uncommon"
+trains_after = 3
+
+# --- rare ---
+
+[[medal]]
+id = "veteran"
+icon = "shield"
+name = "Kỳ cựu"
+name_en = "Veteran"
+description = "Bị ăn trong một trận thắng, quân này vẫn trở về ngay: không bị thương, không mất."
+description_en = "Taken in a battle won, the unit is back at once: neither wounded nor lost."
+rarity = "rare"
+lasting = true
+
+[[medal]]
+id = "lifeguard"
+icon = "cross"
+name = "Hộ mệnh"
+name_en = "Lifeguard"
+description = "Thua một trận quân này ra trận: huân chương vỡ thay cho một mạng."
+description_en = "When a battle the unit fought in is lost, the medal breaks in place of a life."
+rarity = "rare"
+saves = true
+
+[[medal]]
+id = "headhunter"
+icon = "target"
+name = "Săn đầu người"
+name_en = "Headhunter"
+description = "Trận thắng mà quân này ra trận: thêm 3 vàng cho mỗi quân địch bị ăn."
+description_en = "In a battle won the unit fought in: 3 more gold for every enemy piece taken."
+rarity = "rare"
+bounty = 3
+
+[[medal]]
+id = "herald"
+icon = "horn"
+name = "Sứ giả"
+name_en = "Herald"
+description = "Mỗi trận quân này ra trận, một Mã theo nó vào trận (nếu còn ô trống)."
+description_en = "In every battle the unit fights, a knight comes along (where a square is free)."
+rarity = "rare"
+escort = "knight"
+
+[[medal]]
+id = "laurels"
+icon = "trophy"
+name = "Vòng nguyệt quế"
+name_en = "Laurels"
+description = "Hạ một trùm khi quân này ra trận: hồi một mạng."
+description_en = "When a boss is beaten with the unit in the battle: a life comes back."
+rarity = "rare"
+
+[medal.feat]
+when = "boss"
+effects = [{ kind = "life", amount = 1 }]
+
+[[medal]]
+id = "recruiter"
+icon = "banner"
+name = "Chiêu binh"
+name_en = "Recruiter"
+description = "Thắng một trận tinh nhuệ hay trùm khi quân này ra trận: một quân mới gia nhập đội (đội phải còn chỗ)."
+description_en = "When an elite or a boss is beaten with the unit in the battle, a new unit joins the army (which must have room)."
+rarity = "rare"
+
+[medal.feat]
+when = "triumph"
+effects = [{ kind = "recruit", lift = 1 }]

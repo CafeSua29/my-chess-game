@@ -5,8 +5,9 @@
 // (the relay; see docs/protocol.md, "Chơi online"). A player who has a TURN server can enter it.
 import type { EngineId, EngineStatus } from './engine';
 import type { LadderEvent } from './ladder';
-import type { Event } from './protocol';
+import type { Event } from './protocol/index';
 import type { TurnServer } from './turn';
+import type { WindowEvent } from './window';
 
 /** Game window → main. */
 export type OnlineCommand =
@@ -41,7 +42,9 @@ export type AppEvent =
   /** Accounts, matchmaking and rated games (roadmap 42). */
   | { type: 'ladder'; event: LadderEvent }
   /** The download of an engine, Pikafish (roadmap 47) or Stockfish, goes on or is over. */
-  | { type: 'engine'; engine: EngineId; status: EngineStatus };
+  | { type: 'engine'; engine: EngineId; status: EngineStatus }
+  /** The game window changed, or the player closes it (roadmap 53). */
+  | { type: 'window'; event: WindowEvent };
 
 /** Where the signalling and the WebRTC connection go, set by main. */
 export interface NetConfig {

@@ -5,6 +5,7 @@ symbol = "L"
 glyph = "Le"
 value = 320
 family = "historic"
+traits = ["beast", "warrior"]
 icon = "lion"
 
 [[moves]]

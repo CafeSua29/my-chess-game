@@ -6,6 +6,7 @@ symbol = "H"
 glyph = "Hl"
 value = 430
 family = "arcane"
+traits = ["human", "leader"]
 icon = "flag"
 sight = 1
 

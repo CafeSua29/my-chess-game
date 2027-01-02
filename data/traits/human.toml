@@ -1,0 +1,127 @@
+id = "human"
+axis = "race"
+order = 1
+name = "Vương quốc"
+name_en = "Kingdom"
+description = "Quân lính, hiệp sĩ và giáo sĩ của các vương quốc phương Tây."
+description_en = "Soldiers, knights and clergy of the western kingdoms."
+icon = "castle"
+
+[[tiers]]
+count = 3
+description = "Quân Vương quốc giá tới 2 điểm bước ngang được một ô (không ăn)."
+description_en = "Kingdom pieces worth up to 2 points may step one square sideways (without capturing)."
+max_cost = 200
+
+[tiers.boon]
+value = 15
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, 0]]
+symmetry = "mirror"
+mode = "move"
+
+[[tiers]]
+count = 5
+description = "Mọi quân Vương quốc lùi thẳng được một ô (không ăn)."
+description_en = "Every Kingdom piece may step one square straight back (without capturing)."
+
+[tiers.boon]
+value = 10
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, -1]]
+mode = "move"
+
+[[tiers]]
+count = 7
+description = "Quân Vương quốc giá tới 2 điểm ăn được một quân thì từ đó đi và ăn thêm được một ô theo tám hướng."
+description_en = "Once a Kingdom piece worth up to 2 points has taken a piece, it may also step one square in any direction, capturing as well."
+max_cost = 200
+
+[tiers.boon]
+value = 15
+
+[tiers.boon.after_capture]
+value = 150
+
+[[tiers.boon.after_capture.moves]]
+kind = "leap"
+vectors = [[0, 1], [1, 1]]
+symmetry = "rotate4"
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 3
+description = "Quân Vương quốc giá tới 2 điểm bước ngang qua góc được một ô (không ăn)."
+description_en = "Kingdom pieces worth up to 2 points may step sideways across a corner (without capturing)."
+max_cost = 200
+
+[hexagon.boon]
+value = 15
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[2, -1], [-2, 1]]
+mode = "move"
+
+[[hexagon]]
+count = 5
+description = "Mọi quân Vương quốc lùi thẳng được một ô (không ăn)."
+description_en = "Every Kingdom piece may step one cell straight back (without capturing)."
+
+[hexagon.boon]
+value = 10
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[0, -1]]
+mode = "move"
+
+[[hexagon]]
+count = 7
+description = "Quân Vương quốc giá tới 2 điểm ăn được một quân thì từ đó đi và ăn thêm được một ô, qua cạnh hay qua góc."
+description_en = "Once a Kingdom piece worth up to 2 points has taken a piece, it may also step one cell over an edge or a corner, capturing as well."
+max_cost = 200
+
+[hexagon.boon]
+value = 15
+
+[hexagon.boon.after_capture]
+value = 130
+
+[[hexagon.boon.after_capture.moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+
+# On the board of Cờ Tư Lệnh, whose troops take new ways to move and shoot, and no skills.
+[[commander]]
+count = 4
+description = "Quân Vương quốc giá tới 2 điểm đi và ăn được một ô theo đường chéo."
+description_en = "Kingdom pieces worth up to 2 points may step one square diagonally, capturing as well."
+max_cost = 200
+
+[commander.boon]
+value = 25
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+
+[[commander]]
+count = 6
+description = "Quân Vương quốc giá tới 2 điểm bắn được quân cách đúng hai ô theo tám hướng, kể cả có quân chắn giữa."
+description_en = "Kingdom pieces worth up to 2 points may shoot a piece exactly two squares away in any direction, over anything in between."
+max_cost = 200
+
+[commander.boon]
+value = 50
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[0, 2], [2, 2]]
+symmetry = "rotate4"
+mode = "capture"

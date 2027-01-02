@@ -6,6 +6,7 @@ symbol = "E"
 glyph = "Se"
 value = 400
 family = "rogue"
+traits = ["human", "rider"]
 icon = "helmet_plume"
 promotes_on_capture = "queen"
 

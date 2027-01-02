@@ -1,0 +1,91 @@
+id = "warrior"
+axis = "class"
+order = 2
+name = "Chiến binh"
+name_en = "Warriors"
+description = "Quân cận chiến, càng đánh càng mạnh."
+description_en = "Fighters who grow stronger as they fight."
+icon = "axe"
+
+[[tiers]]
+count = 2
+description = "Chiến binh ăn được một quân thì từ đó đi thêm như Vua."
+description_en = "Once a Warrior has taken a piece, it also moves like a king."
+
+[tiers.boon]
+value = 10
+
+[tiers.boon.after_capture]
+value = 90
+
+[[tiers.boon.after_capture.moves]]
+kind = "leap"
+vectors = [[0, 1], [1, 1]]
+symmetry = "rotate4"
+
+[[tiers]]
+count = 4
+description = "Chiến binh đã ăn quân còn nhảy được như Mã (không ăn)."
+description_en = "Such a Warrior may leap like a knight as well (without capturing)."
+
+[tiers.boon]
+value = 10
+
+[tiers.boon.after_capture]
+value = 50
+
+[[tiers.boon.after_capture.moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "move"
+
+[[tiers]]
+count = 6
+description = "Cú nhảy như Mã đó cũng ăn được."
+description_en = "That leap captures as well."
+
+[tiers.boon]
+value = 10
+
+[tiers.boon.after_capture]
+value = 130
+
+[[tiers.boon.after_capture.moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "capture"
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Chiến binh ăn được một quân thì từ đó nhảy được như Mã (không ăn)."
+description_en = "Once a Warrior has taken a piece, it may leap like a knight (without capturing)."
+
+[hexagon.boon]
+value = 10
+
+[hexagon.boon.after_capture]
+value = 50
+
+[[hexagon.boon.after_capture.moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]
+mode = "move"
+
+[[hexagon]]
+count = 4
+description = "Cú nhảy như Mã đó cũng ăn được."
+description_en = "That knight's leap captures as well."
+
+[hexagon.boon]
+value = 10
+
+[hexagon.boon.after_capture]
+value = 150
+
+[[hexagon.boon.after_capture.moves]]
+kind = "leap"
+vectors = [[1, 2], [2, 1], [3, -1], [3, -2], [2, -3], [1, -3], [-1, -2], [-2, -1], [-3, 1], [-3, 2], [-2, 3], [-1, 3]]
+mode = "capture"

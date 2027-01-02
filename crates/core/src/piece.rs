@@ -288,6 +288,11 @@ pub struct PieceDef {
     /// Free-form marks that map tiles refer to (`flying` pieces cross rocks).
     #[serde(default)]
     pub tags: Vec<String>,
+    /// The race and the class it belongs to (ids of `data/traits/`, roadmap 52): an army with enough
+    /// different pieces of one gets its bonuses where [`crate::synergy`] is played. The game itself
+    /// never asks for them.
+    #[serde(default)]
+    pub traits: Vec<String>,
     /// Centipawns; a pawn is 100.
     pub value: u32,
     /// What it costs in an army a player builds (roadmap 28), in hundredths of a pawn, where games
@@ -348,6 +353,10 @@ pub struct PieceDef {
     /// When it dies it comes back on the first free square of its side's corner.
     #[serde(default)]
     pub respawns: bool,
+    /// When it dies it comes back in its side's corner as this kind, which is not itself: once for
+    /// every kind on the way (roadmap 52).
+    #[serde(default)]
+    pub revives_as: String,
     /// After a move that captures, it turns into the kind it took (never a royal kind).
     #[serde(default)]
     pub mirrors: bool,
@@ -462,6 +471,9 @@ pub struct PieceDef {
     pub moves: Vec<MoveRule>,
 }
 
+/// `abilities` is the one field whose type has no total equality, and no valid piece has any.
+impl Eq for PieceDef {}
+
 fn default_detect() -> u8 {
     1
 }
@@ -491,6 +503,7 @@ impl PieceDef {
             (self.moves_again, "moves_again"),
             (self.copies.is_some(), "copies"),
             (self.respawns, "respawns"),
+            (!self.revives_as.is_empty(), "revives_as"),
             (self.kills_captor, "kills_captor"),
             (self.explodes > 0, "explodes"),
             (self.withdraws, "withdraws"),
@@ -547,6 +560,7 @@ impl PieceDef {
             (self.copies.is_some(), "copies"),
             (self.spares_royal, "spares_royal"),
             (self.respawns, "respawns"),
+            (!self.revives_as.is_empty(), "revives_as"),
             (self.mirrors, "mirrors"),
             (self.returns, "returns"),
             (!self.leaves.is_empty(), "leaves"),
@@ -667,7 +681,7 @@ impl PieceDef {
 
     /// Whether the moves of the piece are steps on a hexagonal board: its family is `hex` or one of
     /// the `hex_…` ones.
-    fn is_hexagonal(&self) -> bool {
+    pub(crate) fn is_hexagonal(&self) -> bool {
         self.family.split('_').next() == Some("hex")
     }
 
@@ -729,6 +743,7 @@ impl PieceDef {
         }
         let tag_lists = [
             ("tag", &self.tags),
+            ("trait", &self.traits),
             ("carries_tags entry", &self.carries_tags),
             ("prey entry", &self.prey),
         ];
@@ -789,7 +804,7 @@ impl PieceDef {
         }
         if !self.abilities.is_empty() {
             return fail(
-                "abilities (spells with a target and a cooldown) are not implemented; use becomes, promotes_on_capture, only_royal_captures, infects, moves_again, steps, copies, respawns, mirrors, returns, leaves, leaves_tile, kills_captor, explodes, grants, freezes, shields, stealth, withdraws, pinches, paralyzes, guards, converts, perishes, approaches, coordinates, pushes, cloaks, prey, carries, flak, hero or a teleport, path, edge, swap or jump rule (docs/rules/pieces.md)".to_string(),
+                "abilities (spells with a target and a cooldown) are not implemented; use becomes, promotes_on_capture, only_royal_captures, infects, moves_again, steps, copies, respawns, revives_as, mirrors, returns, leaves, leaves_tile, kills_captor, explodes, grants, freezes, shields, stealth, withdraws, pinches, paralyzes, guards, converts, perishes, approaches, coordinates, pushes, cloaks, prey, carries, flak, hero or a teleport, path, edge, swap or jump rule (docs/rules/pieces.md)".to_string(),
             );
         }
         for (label, target) in [
@@ -798,6 +813,7 @@ impl PieceDef {
             ("leaves", &self.leaves),
             ("grants", &self.grants),
             ("hero", &self.hero),
+            ("revives_as", &self.revives_as),
         ] {
             if !target.is_empty() && !is_piece_id(target) {
                 return fail(format!("{label} '{target}' is not a valid piece id"));
@@ -811,7 +827,11 @@ impl PieceDef {
                 return fail("leaves and leaves_tile both say what the piece leaves behind: pick one".to_string());
             }
         }
-        for (label, target) in [("becomes", &self.becomes), ("hero", &self.hero)] {
+        for (label, target) in [
+            ("becomes", &self.becomes),
+            ("hero", &self.hero),
+            ("revives_as", &self.revives_as),
+        ] {
             if *target == self.id {
                 return fail(format!("{label} names the piece itself"));
             }
@@ -827,6 +847,11 @@ impl PieceDef {
         }
         if self.royal && self.respawns {
             return fail("a royal piece cannot respawn: a side must be able to lose its royal pieces".to_string());
+        }
+        if !self.revives_as.is_empty() && (self.royal || self.respawns) {
+            return fail(
+                "revives_as is for pieces that are not royal, and respawns already brings a piece back".to_string(),
+            );
         }
         if self.returns && (self.steps > 1 || self.moves_again) {
             return fail("a piece that returns after capturing cannot also set steps or moves_again".to_string());

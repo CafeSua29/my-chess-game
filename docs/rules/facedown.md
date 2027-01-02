@@ -43,6 +43,8 @@ Không có gì để xáo thì biến thể bị từ chối kèm lý do.
 
 **Cờ úp nửa bàn** (banqi: 32 quân úp trên nửa bàn cờ tướng, lật quân là một nước) là trò khác, có luật riêng từ roadmap 46: [bên dưới](#cờ-nửa-bàn-banqi).
 
+Với cách chơi "Tộc hệ" (roadmap 52, [synergy.md](synergy.md)): mốc tính trên đội quân trước khi xáo, vốn công khai. Quân thật nằm dưới quân bìa có sức mạnh của mốc từ lúc lật; khi còn úp nó đi như quân bìa.
+
 ## Ai biết gì
 
 Cách xáo là **bí mật với tất cả mọi người**, kể cả chủ của quân. Nó nằm trong `GameState` (`Piece.face`), không bao giờ nằm trong `Variant`, vì `Variant` được đưa cho bot và giao diện.
@@ -76,7 +78,7 @@ Test giữ các điều này: `what_lies_under_a_piece_shows_nowhere` (`crates/c
 
 ## Bot
 
-Xem mục "Cờ úp" của [bots.md](bots.md#cờ-úp-roadmap-44). Mức "Bất công" biết hết mọi quân úp, như nó nhìn xuyên sương. Fairy-Stockfish từ chối mọi ván cờ úp.
+Xem mục "Cờ úp" của [bots.md](bots-fog.md#cờ-úp-roadmap-44). Mức "Bất công" biết hết mọi quân úp, như nó nhìn xuyên sương. Fairy-Stockfish từ chối mọi ván cờ úp.
 
 ## Cờ nửa bàn (`banqi`)
 
@@ -91,6 +93,6 @@ Roadmap 46, `covered = "banqi_covered"` trong file biến thể. Luật đi, ăn
 - Hết ván thì `facedown.real` cho biết từng quân. Trước đó không có gì: test `what_is_covered_shows_nowhere` đổi chỗ hai quân úp rồi đòi mọi view giống hệt nhau.
 - Vì hai người biết như nhau nên ván một máy không cần màn che, và người xem phòng thấy như người chơi (`Variant::shows_all_the_same`). Phân tích và chép FEN vẫn chỉ mở khi hết ván.
 
-**Bot** chia ngẫu nhiên các quân còn úp rồi tìm như ở cờ úp ([bots.md](bots.md#cờ-nửa-bàn-hai-bàn-roadmap-46)). Fairy-Stockfish không chơi.
+**Bot** chia ngẫu nhiên các quân còn úp rồi tìm như ở cờ úp ([bots.md](bots-fog.md#cờ-nửa-bàn-hai-bàn-roadmap-46)). Fairy-Stockfish không chơi.
 
 Trên giao diện: bấm quân úp là lật (có hỏi lại nếu bật "Xác nhận nước đi"); bảng bên cạnh đếm quân còn úp của mỗi phe.

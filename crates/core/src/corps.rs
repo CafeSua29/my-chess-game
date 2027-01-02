@@ -71,7 +71,8 @@ impl Variant {
 
     /// Whether `piece` is royal or carries a royal piece.
     pub fn holds_royal(&self, piece: Piece) -> bool {
-        self.kind(piece.kind).royal || piece.cargo.iter().any(|kind| self.kind(kind).royal)
+        self.quick(piece.kind).royal
+            || (!piece.cargo.is_empty() && piece.cargo.iter().any(|kind| self.quick(kind).royal))
     }
 
     /// The pieces of `kinds`, of one side, together on one square: one of them carries all the
@@ -918,7 +919,7 @@ impl GameState {
         let victims: Vec<(Square, Piece)> = captured.iter().map(|&victim| (candidate.landing, victim)).collect();
         let settles = |piece: Piece| {
             let kind = variant.kind(piece.kind);
-            kind.kills_captor || kind.explodes > 0 || kind.respawns
+            kind.kills_captor || kind.explodes > 0 || kind.comes_back()
         };
         if trapped || !blasts.is_empty() || captured.is_some_and(settles) {
             let captor_at = if stays { candidate.landing } else { landed };
@@ -1089,6 +1090,7 @@ impl GameState {
             spent,
             again: None,
             duck: false,
+            spares_royals: false,
         })
     }
 

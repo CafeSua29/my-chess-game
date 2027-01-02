@@ -5,6 +5,7 @@ symbol = "A"
 glyph = "Ar"
 value = 750
 family = "rogue"
+traits = ["human", "ranger"]
 icon = "bow"
 
 [[moves]]

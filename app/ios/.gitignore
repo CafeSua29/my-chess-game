@@ -1,0 +1,11 @@
+App/build/
+App/output/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+# Written by "cap sync" (scripts/lib/ios.mjs).
+capacitor-cordova-ios-plugins/
+App/App/public/
+App/App/capacitor.config.json
+App/App/config.xml
+App/CapApp-SPM/symlinks/

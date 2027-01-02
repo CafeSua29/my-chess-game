@@ -19,17 +19,18 @@ type Wanted = [(&'static str, &'static str)];
 
 /// What is taken out of the archive of `system`: the one program of the release that runs there (it
 /// picks the instructions of the processor itself), and the licence, which stays with the program.
-fn wanted(system: System) -> Result<[(&'static str, &'static str); 3], String> {
+fn wanted(system: System) -> [(&'static str, &'static str); 3] {
     let program = match system {
         System::Windows => ("stockfish/stockfish-windows-x86-64-universal.exe", "stockfish.exe"),
         System::Linux => ("stockfish/stockfish-linux-x86-64-universal", "stockfish"),
-        System::MacOs => return Err("no release of Stockfish for macOS is known here".to_string()),
+        System::MacOs => ("stockfish/stockfish-macos-universal", "stockfish"),
+        System::Android => ("stockfish/stockfish-android-arm64-universal", "stockfish"),
     };
-    Ok([
+    [
         program,
         ("stockfish/Copying.txt", "Copying.txt"),
         ("stockfish/AUTHORS", "AUTHORS"),
-    ])
+    ]
 }
 
 /// No file we take is larger than this: the program with its network is some 100 MB.
@@ -46,7 +47,7 @@ pub fn install(archive: &Path, into: &Path) -> Result<PathBuf, String> {
 /// system cannot be started here: it is only put in place.
 pub fn install_for(archive: &Path, into: &Path, system: System) -> Result<PathBuf, String> {
     let shown = |path: &Path, error: &dyn std::fmt::Display| format!("{}: {error}", path.display());
-    let wanted = wanted(system)?;
+    let wanted = wanted(system);
     let program = wanted[0].1;
     let half = into.join("unpacking");
     if half.exists() {
@@ -371,13 +372,13 @@ mod tests {
             System::Linux
         };
         let dir = folder("other-system");
-        let wanted = wanted(other).unwrap();
+        let wanted = wanted(other);
         let mut tar = Vec::new();
         for (released, _) in wanted {
             tar.extend(tar_entry(released, released.as_bytes()));
         }
         // The program of this system is in the archive too, and stays there.
-        tar.extend(tar_entry(super::wanted(System::HERE).unwrap()[0].0, b"not asked for"));
+        tar.extend(tar_entry(super::wanted(System::HERE)[0].0, b"not asked for"));
         tar.extend([0u8; 1024]);
         let mut packed = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
         packed.write_all(&tar).unwrap();
@@ -399,10 +400,11 @@ mod tests {
         let here = dir.join("here");
         assert!(install(&archive, &here).is_err());
         assert_eq!(fs::read_dir(&here).unwrap().count(), 0, "nothing is left behind");
+        // Nor does it hold the program of a third system.
         assert!(
             install_for(&archive, &here, System::MacOs)
                 .unwrap_err()
-                .contains("macOS")
+                .contains("there is no stockfish/stockfish-macos-universal in it")
         );
     }
 }

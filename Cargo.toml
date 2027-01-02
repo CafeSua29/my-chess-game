@@ -25,6 +25,7 @@ chess-fsf = { path = "crates/fsf" }
 chess-pikafish = { path = "crates/pikafish" }
 chess-stockfish = { path = "crates/stockfish" }
 chess-host = { path = "crates/host" }
+chess-quest = { path = "crates/quest" }
 
 # Tests and bots are too slow without any optimisation.
 [profile.dev]

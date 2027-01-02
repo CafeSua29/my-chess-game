@@ -4,6 +4,7 @@ symbol = "V"
 glyph = "竪"
 value = 350
 family = "shogi"
+traits = ["construct", "soldier"]
 
 [[moves]]
 kind = "slide"

@@ -5,6 +5,7 @@ symbol = "Q"
 glyph = "Mq"
 value = 480
 family = "fairy"
+traits = ["human", "rider"]
 icon = "horse"
 
 [[moves]]

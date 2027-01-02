@@ -5,7 +5,16 @@
 // cannot be made, over the relay through the brokers (relay.ts).
 import type { NetCommand, NetConfig, NetMessage, Via } from '../../shared/online';
 import { Bus } from './bus';
-import { LineChannel, type PeerChannel, acceptAnswer, answerOffer, checkTurn, makeOffer, opened, throughTurn } from './peer';
+import {
+  LineChannel,
+  type PeerChannel,
+  acceptAnswer,
+  answerOffer,
+  checkTurn,
+  makeOffer,
+  opened,
+  throughTurn,
+} from './peer';
 import { RelayChannel, relayKeyPair, relayKeys } from './relay';
 import { type Signal, SignalLink, randomHex, roomKeys } from './signal';
 
@@ -134,10 +143,17 @@ async function host(code: string, config: NetConfig): Promise<void> {
  * Hosting: the relay offered to a guest. It listens before the answer goes out, so the guest's
  * first knock is heard; it opens only if the guest's direct connection fails.
  */
-async function offerRelay(hosting: Hosting, guest: string, theirKey: string, mine: number): Promise<string | undefined> {
+async function offerRelay(
+  hosting: Hosting,
+  guest: string,
+  theirKey: string,
+  mine: number,
+): Promise<string | undefined> {
   try {
     const own = await relayKeyPair();
-    const relay = new RelayChannel(await relayKeys(own.pair, theirKey, guest, 'host'), (payload) => hosting.link.publish(`r/${guest}/g`, payload));
+    const relay = new RelayChannel(await relayKeys(own.pair, theirKey, guest, 'host'), (payload) =>
+      hosting.link.publish(`r/${guest}/g`, payload),
+    );
     relay.onOpen = () => {
       hosting.relays.delete(guest);
       if (mine !== generation) return;
@@ -178,13 +194,21 @@ async function accept(hosting: Hosting, offer: Signal, config: NetConfig, mine: 
       return;
     }
     hosting.pending.set(guest, pc);
-    const answer: Signal = { t: 'answer', g: guest, n: randomHex(8), sdp: answered.sdp, ...(relayKey ? { k: relayKey } : {}) };
+    const answer: Signal = {
+      t: 'answer',
+      g: guest,
+      n: randomHex(8),
+      sdp: answered.sdp,
+      ...(relayKey ? { k: relayKey } : {}),
+    };
     hosting.answers.set(guest, answer);
     hosting.answering.delete(guest);
     await hosting.link.send(`g/${guest}`, answer);
     const channel = await Promise.race([
       answered.channel,
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('the guest did not open a channel')), OPEN_TIMEOUT_MS)),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('the guest did not open a channel')), OPEN_TIMEOUT_MS),
+      ),
     ]);
     await opened(channel, OPEN_TIMEOUT_MS, pc);
     if (mine !== generation || hosting.pending.get(guest) !== pc) {
@@ -230,7 +254,10 @@ async function join(code: string, config: NetConfig): Promise<void> {
     }
     const answer = new Promise<Signal>((resolve, reject) => {
       const timer = setTimeout(
-        () => reject(new Error('the room did not answer: check the code and that the other player still has the room open')),
+        () =>
+          reject(
+            new Error('the room did not answer: check the code and that the other player still has the room open'),
+          ),
         ANSWER_TIMEOUT_MS,
       );
       link.onSignal = (signal) => {
@@ -240,7 +267,8 @@ async function join(code: string, config: NetConfig): Promise<void> {
         resolve(signal);
       };
     });
-    const offer = (): Promise<void> => link.send('h', { t: 'offer', g: guest, n: randomHex(8), sdp: direct?.sdp ?? '', k: own.publicKey });
+    const offer = (): Promise<void> =>
+      link.send('h', { t: 'offer', g: guest, n: randomHex(8), sdp: direct?.sdp ?? '', k: own.publicKey });
     await offer();
     resend = setInterval(() => void offer(), RESEND_EVERY_MS);
     const answered = await answer;
@@ -275,7 +303,9 @@ async function join(code: string, config: NetConfig): Promise<void> {
     direct?.pc.close();
     joining.pc = undefined;
     if (answered.k === undefined) throw new Error('no direct connection could be made between the two computers');
-    const relay = new RelayChannel(await relayKeys(own.pair, answered.k, guest, 'guest'), (payload) => link.publish(`r/${guest}/h`, payload));
+    const relay = new RelayChannel(await relayKeys(own.pair, answered.k, guest, 'guest'), (payload) =>
+      link.publish(`r/${guest}/h`, payload),
+    );
     joining.channel = relay;
     relay.onLine = (text) => post({ type: 'line', line: text });
     relay.onClose = () => {

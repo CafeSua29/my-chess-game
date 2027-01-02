@@ -5,6 +5,7 @@ symbol = "P"
 glyph = "Pe"
 value = 480
 family = "arcane"
+traits = ["avian", "rider"]
 icon = "bird"
 
 [[moves]]

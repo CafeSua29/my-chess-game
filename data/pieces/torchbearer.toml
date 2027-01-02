@@ -6,7 +6,8 @@ symbol = "T"
 glyph = "Tc"
 value = 120
 family = "original"
-icon = "flame"
+traits = ["human", "soldier"]
+icon = "torch"
 promotes_to = ["queen"]
 sight = 2
 

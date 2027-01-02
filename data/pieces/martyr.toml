@@ -7,6 +7,7 @@ symbol = "M"
 glyph = "Mt"
 value = 160
 family = "original"
+traits = ["human", "guardian"]
 icon = "halo"
 promotes_to = ["queen"]
 kills_captor = true

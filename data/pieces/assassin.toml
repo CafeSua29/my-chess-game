@@ -6,6 +6,7 @@ symbol = "A"
 glyph = "As"
 value = 550
 family = "arcane"
+traits = ["human", "assassin"]
 icon = "hood"
 stealth = true
 

@@ -34,7 +34,17 @@ import {
   sideOf,
 } from '../../shared/ladder';
 import { type Account, exportKey, importKey, newAccount, openBackup, sealBackup, tagOf } from './keys';
-import { cardHolds, contractSigned, resultSigned, sameStanding, signCard, signResult, standingAfter, standingFrom, standingIn } from './proof';
+import {
+  cardHolds,
+  contractSigned,
+  resultSigned,
+  sameStanding,
+  signCard,
+  signResult,
+  standingAfter,
+  standingFrom,
+  standingIn,
+} from './proof';
 
 export interface Store {
   /** Undefined when there is nothing to read. */
@@ -87,7 +97,10 @@ const MAX_SEASONS = 40;
 /** The players of a list in a file. */
 const readList = (value: unknown, most: number): { player: string; name: string }[] =>
   (Array.isArray(value) ? value : [])
-    .filter((entry): entry is { player: string; name: string } => isFields(entry) && isBytes(entry.player, KEY_BYTES) && typeof entry.name === 'string')
+    .filter(
+      (entry): entry is { player: string; name: string } =>
+        isFields(entry) && isBytes(entry.player, KEY_BYTES) && typeof entry.name === 'string',
+    )
     .map(({ player, name }) => ({ player, name: cleanName(name) }))
     .slice(-most);
 
@@ -100,7 +113,16 @@ function withGame(records: readonly SeasonRecord[], player: string, { contract, 
   const season = seasonOf(contract.at);
   const before = contract[side].standing.rating;
   const after = standingAfter(contract, side, result).rating;
-  const known = records.find((record) => record.season === season) ?? { season, games: 0, wins: 0, draws: 0, losses: 0, from: before, to: before, best: 0 };
+  const known = records.find((record) => record.season === season) ?? {
+    season,
+    games: 0,
+    wins: 0,
+    draws: 0,
+    losses: 0,
+    from: before,
+    to: before,
+    best: 0,
+  };
   const record = {
     ...known,
     games: known.games + 1,
@@ -120,7 +142,8 @@ const seasonsIn = (player: string, games: readonly LadderGame[]): SeasonRecord[]
 /** Of two accounts of the same seasons, for each the one that knows more games. */
 function mergeSeasons(a: readonly SeasonRecord[], b: readonly SeasonRecord[]): SeasonRecord[] {
   const merged = new Map(a.map((record) => [record.season, record]));
-  for (const record of b) if (record.games >= (merged.get(record.season)?.games ?? 0)) merged.set(record.season, record);
+  for (const record of b)
+    if (record.games >= (merged.get(record.season)?.games ?? 0)) merged.set(record.season, record);
   return [...merged.values()].sort((x, y) => (x.season < y.season ? -1 : 1)).slice(-MAX_SEASONS);
 }
 
@@ -131,7 +154,13 @@ function readProfile(value: unknown, player: string): Profile | null {
   const saved = isFields(value.chains) ? value.chains : {};
   for (const { id } of LADDERS) {
     const chain = saved[id];
-    if (!isFields(chain) || !isStanding(chain.standing) || !Array.isArray(chain.games) || !chain.games.every(isLadderGame)) continue;
+    if (
+      !isFields(chain) ||
+      !isStanding(chain.standing) ||
+      !Array.isArray(chain.games) ||
+      !chain.games.every(isLadderGame)
+    )
+      continue;
     const proven = standingFrom(player, id, chain.games.slice(-TAIL));
     if (!proven || !sameStanding(proven, chain.standing)) continue;
     const kept = Array.isArray(chain.seasons) ? chain.seasons.filter(isSeasonRecord) : [];
@@ -139,7 +168,8 @@ function readProfile(value: unknown, player: string): Profile | null {
     chains[id] = { standing: chain.standing, games, seasons: mergeSeasons(kept, seasonsIn(player, games)) };
   }
   const open = value.open;
-  const usable = isFields(open) && isContract(open.contract) && sideOf(open.contract, player) !== null && isFields(open.start);
+  const usable =
+    isFields(open) && isContract(open.contract) && sideOf(open.contract, player) !== null && isFields(open.start);
   return {
     name: cleanName(value.name),
     created: typeof value.created === 'number' ? value.created : 0,
@@ -209,7 +239,15 @@ export class Book {
     if (this.account || this.locked) throw new Error('there is an account already');
     const cleaned = cleanName(name);
     if (cleaned === '') throw new Error('a name is needed');
-    await this.settle(newAccount(), { name: cleaned, created: this.now(), listed: true, reach: 'page', chains: {}, blocked: [], friends: [] });
+    await this.settle(newAccount(), {
+      name: cleaned,
+      created: this.now(),
+      listed: true,
+      reach: 'page',
+      chains: {},
+      blocked: [],
+      friends: [],
+    });
   }
 
   rename(name: string): void {
@@ -242,7 +280,9 @@ export class Book {
   async backup(password: string): Promise<string> {
     const profile = this.needed();
     if (password.length < MIN_PASSWORD) throw new Error('the password is too short');
-    const chains = Object.fromEntries(Object.entries(profile.chains).map(([id, chain]) => [id, { ...chain, games: chain.games.slice(-TAIL) }]));
+    const chains = Object.fromEntries(
+      Object.entries(profile.chains).map(([id, chain]) => [id, { ...chain, games: chain.games.slice(-TAIL) }]),
+    );
     return sealBackup(password, { v: 1, key: exportKey(this.account as Account), ...profile, open: undefined, chains });
   }
 
@@ -256,7 +296,8 @@ export class Book {
     if (this.account && this.profile) {
       if (this.account.player !== account.player) throw new Error('there is an account already');
       for (const [id, chain] of Object.entries(profile.chains)) this.takeChain(id, chain);
-      for (const { player, name } of profile.friends) if (!this.isFriend(player) && !this.isBlocked(player)) this.befriend(player, name, true);
+      for (const { player, name } of profile.friends)
+        if (!this.isFriend(player) && !this.isBlocked(player)) this.befriend(player, name, true);
       this.save();
       return;
     }
@@ -319,7 +360,8 @@ export class Book {
   begin(game: OpenGame): void {
     const profile = this.needed();
     const side = sideOf(game.contract, (this.account as Account).player);
-    if (side === null || !sameStanding(game.contract[side].standing, this.standing(game.contract.ladder))) throw new Error('the contract is not about this account as it stands');
+    if (side === null || !sameStanding(game.contract[side].standing, this.standing(game.contract.ladder)))
+      throw new Error('the contract is not about this account as it stands');
     profile.open = game;
     this.save();
   }
@@ -377,7 +419,9 @@ export class Book {
     const open = this.profile?.open;
     if (!open || !this.account) return null;
     const side = sideOf(open.contract, this.account.player);
-    const signed = contractSigned(open.contract, 'white', open.start.white) && contractSigned(open.contract, 'black', open.start.black);
+    const signed =
+      contractSigned(open.contract, 'white', open.start.white) &&
+      contractSigned(open.contract, 'black', open.start.black);
     if (side === null || !signed || !sameStanding(open.contract[side].standing, this.standing(open.contract.ladder))) {
       this.drop();
       return null;
@@ -465,7 +509,8 @@ export class Book {
   }
 
   savePlayers(): void {
-    const all = (kept: Map<string, Map<string, Card>>): Card[] => [...kept.values()].flatMap((cards) => [...cards.values()]);
+    const all = (kept: Map<string, Map<string, Card>>): Card[] =>
+      [...kept.values()].flatMap((cards) => [...cards.values()]);
     this.players.save({ v: 1, seen: Object.fromEntries(this.seen), cards: all(this.cards), finals: all(this.finals) });
   }
 
@@ -473,7 +518,15 @@ export class Book {
    * back from an old backup. Returns whether anything was learned. */
   adopt(card: Card): boolean {
     if (!this.account || card.player !== this.account.player || this.profile?.open) return false;
-    if (!cardHolds(card) || !this.takeChain(card.ladder, { standing: card.standing, games: card.tail, seasons: seasonsIn(card.player, card.tail) })) return false;
+    if (
+      !cardHolds(card) ||
+      !this.takeChain(card.ladder, {
+        standing: card.standing,
+        games: card.tail,
+        seasons: seasonsIn(card.player, card.tail),
+      })
+    )
+      return false;
     this.save();
     return true;
   }
@@ -498,7 +551,9 @@ export class Book {
 
   /** The friends of the player, by name (roadmap 46). */
   get friends(): PlayerRef[] {
-    return (this.profile?.friends ?? []).map((entry) => playerRef(entry.player, entry.name)).sort((a, b) => a.name.localeCompare(b.name) || (a.player < b.player ? -1 : 1));
+    return (this.profile?.friends ?? [])
+      .map((entry) => playerRef(entry.player, entry.name))
+      .sort((a, b) => a.name.localeCompare(b.name) || (a.player < b.player ? -1 : 1));
   }
 
   isFriend(player: string): boolean {
@@ -529,7 +584,10 @@ export class Book {
     const first = chain.games[0]?.contract.id;
     const overlap = known.findIndex((game) => game.contract.id === first);
     const games = overlap < 0 ? chain.games : [...known.slice(0, overlap), ...chain.games];
-    const seasons = mergeSeasons(mergeSeasons(profile.chains[ladder]?.seasons ?? [], chain.seasons), seasonsIn((this.account as Account).player, games));
+    const seasons = mergeSeasons(
+      mergeSeasons(profile.chains[ladder]?.seasons ?? [], chain.seasons),
+      seasonsIn((this.account as Account).player, games),
+    );
     profile.chains[ladder] = { standing: chain.standing, games, seasons };
     return true;
   }

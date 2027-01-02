@@ -5,6 +5,7 @@ symbol = "P"
 glyph = "Pr"
 value = 450
 family = "fairy"
+traits = ["human", "mage"]
 icon = "mitre_cross"
 
 [[moves]]

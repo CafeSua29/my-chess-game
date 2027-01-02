@@ -107,6 +107,25 @@ fn puzzles_are_picked_by_variant_and_rating() {
     assert!(error_of(host.handle(get(Some("fog"), None, &[], 1))).contains("no such puzzles"));
 }
 
+/// Roadmap 61: a position of a shipped game is asked for by its theme and says which game it is of.
+#[test]
+fn a_puzzle_of_a_shipped_game_tells_the_game() {
+    let mut host = host();
+    for seed in 0..10 {
+        let found = puzzle(host.handle(Request::GetPuzzle {
+            variant: Some("xiangqi".to_string()),
+            rating: None,
+            skip: Vec::new(),
+            seed,
+            gain: None,
+            theme: Some("master".to_string()),
+        }));
+        assert!(found.themes.iter().any(|theme| theme == "master"), "{found:?}");
+        assert!(found.source.is_some_and(|source| source.contains(" – ")));
+    }
+    assert_eq!(puzzle(host.handle(get(Some("standard"), None, &[], 1))).source, None);
+}
+
 /// The hints lead through every kind of puzzle, with an answer of the other side after each move.
 #[test]
 fn a_puzzle_is_solved_move_by_move() {
@@ -270,8 +289,8 @@ fn a_wrong_move_is_explained() {
     assert!(error_of(host.handle(Request::PuzzleTry { mv: mv("e2e4") })).contains("puzzle"));
     // The side to move is behind in both, so that any other move loses.
     for (variant, id, rating, wrong) in [
-        ("standard", "standard-25f34e15", 620, "c1b2"),
-        ("xiangqi", "xiangqi-84e9fadc", 650, "d7d5"),
+        ("standard", "standard-a35639d0", 560, "h2h3"),
+        ("xiangqi", "xiangqi-3a95eba3", 660, "a7a6"),
     ] {
         let drawn = |seed| puzzle(host.handle(get(Some(variant), Some(rating), &[], seed)));
         assert!((0..500).map(drawn).any(|puzzle| puzzle.id == id), "{id} is not drawn");
@@ -305,9 +324,29 @@ fn a_puzzle_leaves_the_game_alone_and_is_not_for_guests() {
     assert_eq!(before.view.cells, after.view.cells);
     assert_eq!(before.moves.len(), after.moves.len());
 
-    for request in [Request::ListPuzzles, get(None, None, &[], 1), Request::PuzzleHint] {
+    let by_id = Request::OpenPuzzle { id: "x".to_string() };
+    for request in [
+        Request::ListPuzzles,
+        get(None, None, &[], 1),
+        by_id,
+        Request::PuzzleHint,
+    ] {
         assert!(error_of(host.handle_from(Client::Peer(1), request).0).contains("not allowed"));
     }
+}
+
+/// Roadmap 65: a puzzle that went wrong is solved again, whatever the seed would draw.
+#[test]
+fn a_puzzle_is_opened_again_by_its_id() {
+    let mut host = host();
+    let first = puzzle(host.handle(get(None, None, &[], 7)));
+    let other = puzzle(host.handle(get(None, None, std::slice::from_ref(&first.id), 7)));
+    assert_ne!(other.id, first.id);
+    let again = puzzle(host.handle(Request::OpenPuzzle { id: first.id.clone() }));
+    assert_eq!(again, first);
+    let solution = hint(&mut host);
+    assert!(error_of(host.handle(Request::OpenPuzzle { id: "nothing".into() })).contains("no puzzle 'nothing'"));
+    assert_eq!(hint(&mut host), solution, "the one on the board stays");
 }
 
 /// A position in FEN tells everything on the board, so it is told only where the analysis is open:
@@ -354,9 +393,18 @@ fn app_source(name: &str) -> String {
     std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()))
 }
 
-/// The text of every string literal of `line` in single quotes, up to the first other argument.
-fn literals(line: &str) -> Vec<&str> {
-    line.split('\'').skip(1).step_by(2).collect()
+/// The arguments of every `drill('…')` of the source. Prettier may spread one call over several lines.
+fn drill_calls(source: &str) -> Vec<&str> {
+    source
+        .split("\n  drill(")
+        .skip(1)
+        .map(|rest| rest.split("\n];").next().unwrap_or(rest))
+        .collect()
+}
+
+/// The text of every string literal of `call` in single quotes.
+fn literals(call: &str) -> Vec<&str> {
+    call.split('\'').skip(1).step_by(2).collect()
 }
 
 fn pieces(color: Color, text: &str) -> Vec<chess_core::PlacedPiece> {
@@ -375,20 +423,16 @@ fn pieces(color: Color, text: &str) -> Vec<chess_core::PlacedPiece> {
 #[test]
 fn the_endings_of_the_app_can_be_played() {
     let mut host = host();
-    let source = app_source("drills.ts");
-    let lines: Vec<&str> = source
-        .lines()
-        .map(str::trim)
-        .filter(|line| line.starts_with("drill('"))
-        .collect();
-    assert!(lines.len() >= 10, "only {} endings were read", lines.len());
-    for line in lines {
-        let words = literals(line);
+    let source = app_source("features/club/drills.ts");
+    let calls = drill_calls(&source);
+    assert!(calls.len() >= 10, "only {} endings were read", calls.len());
+    for call in calls {
+        let words = literals(call);
         let [id, game, white, black] = words[..4] else {
-            panic!("cannot read {line}")
+            panic!("cannot read {call}")
         };
         let color = |field: &str| {
-            if line.contains(&format!("{field}: 'Black'")) {
+            if call.contains(&format!("{field}: 'Black'")) {
                 Color::Black
             } else {
                 Color::White

@@ -5,6 +5,7 @@ symbol = "V"
 glyph = "Fi"
 value = 300
 family = "fairy"
+traits = ["spirit", "rider"]
 icon = "star"
 
 [[moves]]

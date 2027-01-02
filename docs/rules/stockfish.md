@@ -2,7 +2,7 @@
 
 Thêm ngày 27/12/2026 theo yêu cầu của user. [Stockfish](https://stockfishchess.org) là engine cờ vua mạnh nhất hiện nay; bản dùng là **Stockfish 19** chính thức (tag `sf_19`, phát hành 05/09/2026). Trong game nó là **một bot riêng**, đứng cạnh `fsf` (Fairy-Stockfish, engine của các biến thể), và là máy chấm cho cờ vua: phân tích ván, phòng học.
 
-Khác `fsf` ở chỗ nào: Fairy-Stockfish là một nhánh của Stockfish cũ, chơi được hàng chục biến thể nhưng ở cờ vua thường yếu hơn Stockfish chính thức nhiều (số đo ở [bots.md](bots.md#stockfish-đấu-các-bot-khác)). Stockfish chính thức chỉ biết cờ vua và Chess960.
+Khác `fsf` ở chỗ nào: Fairy-Stockfish là một nhánh của Stockfish cũ, chơi được hàng chục biến thể nhưng ở cờ vua thường yếu hơn Stockfish chính thức nhiều (số đo ở [bots.md](bots-measured.md#stockfish-đấu-các-bot-khác)). Stockfish chính thức chỉ biết cờ vua và Chess960.
 
 ## Giấy phép, và việc kèm theo app
 
@@ -11,7 +11,7 @@ Khác `fsf` ở chỗ nào: Fairy-Stockfish là một nhánh của Stockfish cũ
 
 Bản app không có sẵn engine (chạy từ repo chưa `setup:stockfish`) thì người chơi bấm "Đồng ý và tải về" trên thẻ Stockfish ở trang Cài đặt, hoặc ở bước Đối thủ khi chơi cờ vua. App tải thẳng từ trang phát hành của tác giả (GitHub của `official-stockfish`), đúng một phiên bản, và chỉ dùng khi SHA-256 khớp.
 
-Phiên bản, địa chỉ, dung lượng, SHA-256 và lời ghi nguồn nằm ở **một chỗ**: `app/src/shared/stockfish.json` (app và script cùng đọc), mỗi hệ điều hành một gói (`builds`, khóa `win32-x64`, `linux-x64`). Gói được chọn là bản **`x86-64-universal`**: một file chạy trên mọi CPU x86-64 và tự chọn đường nhanh nhất lúc chạy, nên app không phải hỏi CPU. Máy không có gói nào khớp (ví dụ ARM) thì thẻ không hiện và bot không có. Đổi phiên bản thì sửa file đó rồi chạy lại `npm run setup:stockfish` và test của crate.
+Phiên bản, địa chỉ, dung lượng, SHA-256 và lời ghi nguồn nằm ở **một chỗ**: `app/src/shared/stockfish.json` (app và script cùng đọc), mỗi hệ điều hành một gói (`builds`, khóa `win32-x64`, `linux-x64`, `darwin-x64`, `darwin-arm64`, `android-arm64`; macOS dùng chung một gói cho hai loại chip). Gói được chọn là bản **`universal`** của hệ đó: một file chạy trên mọi CPU cùng loại và tự chọn đường nhanh nhất lúc chạy, nên app không phải hỏi CPU. Máy không có gói nào khớp (ví dụ Linux ARM) thì thẻ không hiện và bot không có. Đổi phiên bản thì sửa file đó rồi chạy lại `npm run setup:stockfish` và test của crate.
 
 **Muốn bỏ khỏi bản đóng gói** (gói nhẹ đi khoảng 75–80 MB, người chơi tự tải khi cần): xóa mục `engines/stockfish` trong `app/electron-builder.yml`, dòng `stageStockfish` trong `scripts/dist.mjs`, các dòng của nó trong `scripts/lib/appimage.mjs` (`must`) và `app/e2e/packaged.mjs`.
 
@@ -20,12 +20,12 @@ Phiên bản, địa chỉ, dung lượng, SHA-256 và lời ghi nguồn nằm �
 | Ai | Làm gì |
 |---|---|
 | Người chơi | Thẻ Stockfish (`StockfishCard` trong `PikafishCard.tsx`) → `engine:command` với `engine: 'stockfish'` → bộ cài dùng chung `app/src/main/pikafish.ts` (`EngineInstaller`): tải (hủy được), kiểm SHA-256, gọi `chess-host --install-stockfish <file> --into <thư mục>` để giải nén, đặt vào `<userData>/engines/stockfish/` |
-| Bản đóng gói | `scripts/dist.mjs` → `stageStockfish(target, …)`: gói của **hệ điều hành đích** tải một lần vào `target/downloads/` (kiểm SHA-256 mỗi lần dùng), `chess-host --install-stockfish <file> --into <dir> --for <win32|linux>` giải nén, rồi electron-builder chép vào `resources/engines/stockfish/` |
+| Bản đóng gói | `scripts/dist.mjs` → `stageStockfish(target, …)`: gói của **hệ điều hành đích** tải một lần vào `target/downloads/` (kiểm SHA-256 mỗi lần dùng), `chess-host --install-stockfish <file> --into <dir> --for <win32|linux|darwin|android>` giải nén, rồi electron-builder chép vào `resources/engines/stockfish/` |
 | Người phát triển | `npm run setup:stockfish` (thêm `-- --archive <file .zip hoặc .tar.gz>` nếu đã tải sẵn) → `engines/stockfish/`, đã gitignore |
 
 - `chess_stockfish::install` tự đọc `.zip` (Windows) và `.tar.gz` (Linux): bộ đọc zip viết tay trong `crates/stockfish/src/install.rs` (nén bằng `flate2`, kiểm CRC-32), không gọi chương trình ngoài. Nó chỉ lấy đúng ba file theo tên: chương trình của hệ điều hành đang chạy, `Copying.txt`, `AUTHORS`. Tên khác trong gói bị bỏ qua, nên gói hỏng không ghi được ra ngoài thư mục. Nó chạy thử engine rồi mới đổi tên file vào chỗ; chương trình được lưu dưới tên `stockfish.exe` / `stockfish`.
 - Host tìm ở các đường dẫn `--stockfish <file>` (nhận nhiều lần; app truyền vào: bản kèm trong gói trước, rồi bản người chơi tự tải). Không có tham số nào thì tìm ở `FOG_CHESS_STOCKFISH`, rồi `engines/stockfish/` của repo. Như Pikafish, nó **tìm lại mỗi lần được hỏi** cho tới khi thấy (`crates/host/src/engines.rs`, `Installed`), nên cài xong là dùng được, không phải mở lại app.
-- `chess_stockfish::install_for(archive, into, System)` lấy chương trình của hệ điều hành khác mà không chạy thử; `install` là bản cho máy đang chạy, có chạy thử. macOS: chưa có gói nào được ghi, nên báo lỗi rõ.
+- `chess_stockfish::install_for(archive, into, System)` lấy chương trình của hệ điều hành khác mà không chạy thử; `install` là bản cho máy đang chạy, có chạy thử. `System` có `Windows`, `Linux`, `MacOs` (một file chạy trên cả hai loại chip) và `Android`; iOS không chạy được engine nào.
 - **Bản Linux cần glibc 2.35 trở lên** (Ubuntu 22.04; đọc từ file ELF của bản phát hành, 27/12/2026). Trên máy cũ hơn chương trình không khởi động: host bỏ bot `stockfish` khỏi danh sách (cờ vua vẫn có `fsf`, `alphabeta`), và thẻ ở Cài đặt ghi "có sẵn trong app, nhưng không chạy được trên máy này" (`engineStanding` trả `idle`).
 - `FOG_CHESS_STOCKFISH_DIR` đổi thư mục cài của app (e2e dùng).
 
@@ -63,7 +63,7 @@ Stockfish có sẵn tùy chọn giảm sức `UCI_LimitStrength` + `UCI_Elo` (13
 | 4 | không giới hạn | 0,5 giây | thắng `fsf` mức 4 95,8% | > 2850 |
 | 5 | không giới hạn | 1,5 giây | | > 2850 |
 
-Mức 1 của `stockfish` vì thế đã mạnh hơn người mới chơi nhiều (ngang `alphabeta` mức 3); người mới nên chọn `alphabeta` mức 1–2. Thẻ mức lấy số từ `LEVEL_ELO.stockfish` (`app/src/renderer/src/logic.ts`). Cách đo ở [bots.md](bots.md#elo-của-các-mức) và [bots.md](bots.md#stockfish-đấu-các-bot-khác).
+Mức 1 của `stockfish` vì thế đã mạnh hơn người mới chơi nhiều (gần bằng `alphabeta` mức 3); người mới nên chọn `alphabeta` mức 1–2. Thẻ mức lấy số từ `LEVEL_ELO.stockfish` (`app/src/renderer/src/shared/lib/logic.ts`). Cách đo ở [bots.md](bots.md#elo-của-các-mức) và [bots.md](bots-measured.md#stockfish-đấu-các-bot-khác).
 
 Mức 6 "Bất công" ở cờ vua không sương dùng `stockfish` mức 5 khi đã cài (trước `fsf`).
 
@@ -73,4 +73,4 @@ Mức 6 "Bất công" ở cờ vua không sương dùng `stockfish` mức 5 khi 
 
 ## Test
 
-`crates/stockfish/tests/engine.rs` và `crates/host/tests/stockfish.rs` cần engine; thiếu thì in lời báo và qua, trừ khi `FOG_CHESS_STOCKFISH_REQUIRED` được đặt (`npm run check` đặt nó khi đã cài bằng `npm run setup:stockfish`). Test quan trọng nhất: `the_engine_and_the_core_agree_on_legal_moves` so tập nước của engine (`go perft 1`) với core trên 1 200 thế của cờ vua và Chess960. Danh sách ở [testing.md](../dev/testing.md#stockfish-cratesstockfishtests).
+`crates/stockfish/tests/engine.rs` và `crates/host/tests/stockfish.rs` cần engine; thiếu thì in lời báo và qua, trừ khi `FOG_CHESS_STOCKFISH_REQUIRED` được đặt (`npm run check` đặt nó khi đã cài bằng `npm run setup:stockfish`). Test quan trọng nhất: `the_engine_and_the_core_agree_on_legal_moves` so tập nước của engine (`go perft 1`) với core trên 1 200 thế của cờ vua và Chess960. Danh sách ở [testing.md](../dev/testing-brain.md#stockfish-cratesstockfishtests).

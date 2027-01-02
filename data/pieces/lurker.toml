@@ -5,6 +5,7 @@ symbol = "L"
 glyph = "Lk"
 value = 250
 family = "arcane"
+traits = ["undead", "assassin"]
 icon = "eye"
 stealth = true
 

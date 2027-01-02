@@ -1,0 +1,272 @@
+/* The window, its title bar and the menu over the game (roadmap 53). */
+
+:root {
+  /* The room the title bar takes from the page: none where the system draws it, or in the modes that
+   * cover the screen; on a phone what the system draws over the upper edge. What is measured by the
+   * height of the window (100vh) has to leave it out. */
+  --window-bar: env(safe-area-inset-top, 0px);
+}
+
+:root[data-window-bar] {
+  --window-bar: 32px;
+}
+
+body {
+  padding-top: var(--window-bar);
+  /* A game is no document: only what may be worth copying can be selected. */
+  user-select: none;
+}
+
+:is(input, textarea, pre, code, .error, .notice, .chat-lines) {
+  user-select: text;
+}
+
+.window-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  /* Over every dialog and the cover between two people: the window can always be moved and closed. */
+  z-index: 300;
+  display: flex;
+  align-items: stretch;
+  height: var(--window-bar);
+  background-color: var(--panel-deep);
+  color: var(--muted);
+  -webkit-app-region: drag;
+}
+
+.window-bar-title {
+  flex: 1;
+  align-self: center;
+  padding-left: 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+button.window-bar-button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  -webkit-app-region: no-drag;
+}
+
+button.window-bar-button:hover:not(:disabled) {
+  background-color: var(--button-hover);
+  color: var(--text);
+}
+
+button.window-bar-button.bar-close:hover:not(:disabled) {
+  background-color: #c42b1c;
+}
+
+button.window-bar-button:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+.window-bar-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+
+/* ---------- the menu of the Esc key ---------- */
+
+.modal.game-menu {
+  width: min(380px, 100%);
+}
+
+.game-menu h2,
+.quit-dialog h2,
+.quit-dialog p {
+  margin: 0;
+}
+
+.menu-window {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+}
+
+.menu-window .segmented {
+  width: 100%;
+}
+
+.modal.quit-dialog {
+  width: min(460px, 100%);
+}
+
+.quit-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ---------- the rail and the main menu ---------- */
+
+button.rail-window {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 4px;
+  box-shadow: none;
+  font-size: 13px;
+}
+
+.rail-window svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+/* A low window, or a page drawn large: the whole rail stays in sight. */
+.rail {
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+@media (max-height: 880px) {
+  .nav-item {
+    padding-block: 6px;
+  }
+
+  .logo {
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-height: 740px) {
+  .rail {
+    gap: 0;
+    padding-block: 6px;
+  }
+
+  .nav-item {
+    padding-block: 3px;
+    font-size: 14px;
+  }
+
+  .nav-sub {
+    font-size: 13px;
+  }
+
+  .rail-bottom {
+    gap: 4px;
+    padding-block: 4px 0;
+  }
+
+  .rail-bottom .lang-switch {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rail-bottom button {
+    padding: 4px 0;
+  }
+}
+
+.menu-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- the settings ---------- */
+
+.zoom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+
+.zoom-row button {
+  padding: 8px 4px;
+  box-shadow: none;
+  font-size: 14px;
+}
+
+/* ---------- the list of keys (roadmap 65) ---------- */
+
+.modal.shortcuts-dialog {
+  width: min(560px, 100%);
+}
+
+.shortcuts-dialog h2 {
+  margin: 0;
+}
+
+/* ---------- focus mode (roadmap 65): the board, the players and the clocks ---------- */
+
+.app[data-focus] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app[data-focus] .rail {
+  display: none;
+}
+
+/* Of the panel only what asks the player for an answer stays, in a corner over the page. */
+.app[data-focus] .panel {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 30;
+  width: min(340px, calc(100vw - 24px));
+  padding: 0;
+  overflow: visible;
+  background: none;
+  pointer-events: none;
+}
+
+.app[data-focus]
+  .panel
+  :not(:has(.draw-offer, .pass-action, .error), .draw-offer, .draw-offer *, .pass-action, .error) {
+  display: none;
+}
+
+.app[data-focus] .panel :is(.draw-offer, .pass-action, .error) {
+  pointer-events: auto;
+}
+
+.app[data-focus] .panel .draw-offer {
+  padding: 12px;
+  border-radius: 8px;
+  background-color: var(--panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.focus-exit {
+  position: fixed;
+  top: calc(var(--window-bar) + 8px);
+  right: 8px;
+  z-index: 30;
+  opacity: 0.6;
+}
+
+.focus-exit:hover {
+  opacity: 1;
+}
+
+/* Upright on a phone the board reaches the upper corners: the way out goes below it, where the bar was. */
+@media (max-width: 600px), (max-width: 900px) and (orientation: portrait) {
+  .focus-exit {
+    top: auto;
+    right: auto;
+    bottom: calc(var(--edge-bottom) + 8px);
+    left: 8px;
+  }
+
+  .app[data-focus] .panel {
+    bottom: calc(var(--edge-bottom) + 56px);
+  }
+}

@@ -4,6 +4,7 @@ name = "Berolina Pawn"
 symbol = "P"
 value = 100
 family = "fairy"
+traits = ["human", "soldier"]
 icon = "helmet"
 promotes_to = ["queen", "rook", "bishop", "knight"]
 

@@ -7,6 +7,7 @@ symbol = "G"
 glyph = "楚"
 value = 0
 family = "janggi"
+traits = ["eastern", "leader"]
 royal = true
 
 [[moves]]

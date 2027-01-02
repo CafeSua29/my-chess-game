@@ -6,6 +6,7 @@ symbol = "M"
 glyph = "Ms"
 value = 400
 family = "legion"
+traits = ["human", "leader"]
 icon = "coronet"
 coordinates = true
 

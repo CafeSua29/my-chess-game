@@ -6,7 +6,8 @@ symbol = "D"
 glyph = "Dk"
 value = 1100
 family = "rogue"
-icon = "dragon"
+traits = ["dragon", "rider"]
+icon = "drake"
 
 [[moves]]
 kind = "path"

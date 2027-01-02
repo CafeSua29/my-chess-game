@@ -6,6 +6,7 @@ glyph = "象"
 value = 300
 cost = 170
 family = "janggi"
+traits = ["beast", "guardian"]
 
 [[moves]]
 kind = "leap"

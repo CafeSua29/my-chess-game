@@ -5,7 +5,8 @@ symbol = "T"
 glyph = "Ti"
 value = 560
 family = "arcane"
-icon = "cat"
+traits = ["beast", "warrior"]
+icon = "tiger"
 
 [[moves]]
 kind = "leap"

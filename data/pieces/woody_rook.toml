@@ -4,6 +4,7 @@ name = "Woody Rook"
 symbol = "W"
 value = 280
 family = "fairy"
+traits = ["construct", "guardian"]
 icon = "tower"
 
 [[moves]]

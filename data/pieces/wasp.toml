@@ -5,7 +5,8 @@ symbol = "W"
 glyph = "Ws"
 value = 220
 family = "arcane"
-icon = "bat"
+traits = ["beast", "assassin"]
+icon = "wasp"
 perishes = true
 
 [[moves]]

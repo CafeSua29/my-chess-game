@@ -188,3 +188,60 @@ fn an_older_game_keeps_its_guests_on_the_board_of_commander_chess() {
     assert_eq!(guests(host.handle(import(&copied("[Edition \"39\"]\n")))), DRAWN);
     assert_eq!(guests(host.handle(import(&copied("[Edition \"40\"]\n")))), today);
 }
+
+/// The game of `mode` on the usual board, in the headers of a copied game of `edition` (0: none).
+fn copied_ambush(mode: &str, edition: u32, moves: &str) -> Request {
+    let edition = if edition == 0 {
+        String::new()
+    } else {
+        format!("[Edition \"{edition}\"]\n")
+    };
+    import(&format!(
+        "[Mode \"{mode}\"]\n[Board \"square-8\"]\n[Seed \"4\"]\n{edition}\n{moves} *\n"
+    ))
+}
+
+/// Before roadmap 50 a game with ambush was won by taking the king, and nobody had to answer a check.
+#[test]
+fn a_game_with_ambush_keeps_the_way_it_is_won() {
+    let dir = save_dir("ambush");
+    let mut host = Host::new(catalog()).with_saves(dir.clone());
+    for mode in ["ambush", "classic+ambush", "classic+ambush+terrain"] {
+        let game_of = format!(r#""variant":"","mode":"{mode}","board":"square-8""#);
+        let (before, _) = game(load(&mut host, &dir, 14, &game_of, ""));
+        assert_eq!(before.win, WinCondition::CaptureRoyal, "{mode}");
+        let (today, _) = game(load(&mut host, &dir, 15, &game_of, ""));
+        assert_eq!(today.win, WinCondition::Checkmate, "{mode}");
+        assert_eq!(before.tiles, today.tiles, "{mode}: the same map");
+    }
+    let game_of = r#""variant":"","mode":"classic+ambush","board":"square-8""#;
+    // White gives a check with the bishop, and Black does something else.
+    let moves = r#""e2e4","d7d6","f1b5","a7a6""#;
+    let (_, unanswered) = game(load(&mut host, &dir, 14, game_of, moves));
+    assert!(unanswered.view.legal_moves.iter().any(|mv| mv.to_string() == "b5e8"));
+    match load(&mut host, &dir, 15, game_of, moves) {
+        Response::Error { message } => assert!(message.contains("move 4"), "{message}"),
+        other => panic!("today the check has to be answered: {other:?}"),
+    }
+
+    let won = |response: Response| game(response).0.win;
+    for edition in [40, 43] {
+        assert_eq!(
+            won(host.handle(copied_ambush("classic+ambush", edition, "1. e4 d6"))),
+            WinCondition::CaptureRoyal
+        );
+    }
+    assert_eq!(
+        won(host.handle(copied_ambush("classic+ambush", 50, "1. e4 d6"))),
+        WinCondition::Checkmate
+    );
+    // Without a header the moves decide, as far as they can.
+    assert_eq!(
+        won(host.handle(copied_ambush("classic+ambush", 0, "1. e4 d6 2. Bb5+ c6"))),
+        WinCondition::Checkmate
+    );
+    assert_eq!(
+        won(host.handle(copied_ambush("classic+ambush", 0, "1. e4 d6 2. Bb5 a6"))),
+        WinCondition::CaptureRoyal
+    );
+}

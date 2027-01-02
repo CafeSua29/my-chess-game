@@ -5,7 +5,8 @@ symbol = "M"
 glyph = "Mm"
 value = 500
 family = "fairy"
-icon = "elephant"
+traits = ["giant", "warrior"]
+icon = "mammoth"
 
 [[moves]]
 kind = "leap"

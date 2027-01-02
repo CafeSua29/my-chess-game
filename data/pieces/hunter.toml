@@ -6,6 +6,7 @@ symbol = "H"
 glyph = "Hu"
 value = 600
 family = "original"
+traits = ["human", "ranger"]
 icon = "antlers"
 steps = 2
 

@@ -6,6 +6,7 @@ symbol = "P"
 glyph = "Pa"
 value = 550
 family = "original"
+traits = ["human", "assassin"]
 icon = "pirate"
 tags = ["swimming"]
 

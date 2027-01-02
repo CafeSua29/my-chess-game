@@ -394,16 +394,6 @@ fn ambush_data_is_validated() {
         "unexpected message: {error}"
     );
 
-    def.ambush = Some(chess_core::AmbushRules { max_hidden: 1 });
-    def.win = "checkmate".to_string();
-    let error = Variant::build(&def, &pieces, &common::tile_defs())
-        .unwrap_err()
-        .to_string();
-    assert!(
-        error.contains("[ambush] cannot be combined"),
-        "unexpected message: {error}"
-    );
-
     let text = r#"
 id = "x"
 name = "X"

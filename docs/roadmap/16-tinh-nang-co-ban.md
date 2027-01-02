@@ -4,7 +4,7 @@ User yêu cầu (17/12/2026), không cần chốt:
 
 > xem game hiện tại chưa có tính năng j mà 1 game cờ bình thường có/nên có thì làm luôn cho tôi
 
-**XONG** 17/12/2026. Luật: [docs/rules/game.md](../rules/game.md), mục "Đề nghị hòa, đi lại, xem lại ván". Bot: [docs/rules/bots.md](../rules/bots.md), mục "Đề nghị hòa" và "Gợi ý". Sương khi xem lại: [docs/rules/fog.md](../rules/fog.md), mục "Xem lại ván". Giao thức v13: [docs/protocol.md](../protocol.md). Giao diện: [docs/architecture.md](../architecture.md), mục "App Electron".
+**XONG** 17/12/2026. Luật: [docs/rules/match.md](../rules/match.md), mục "Đề nghị hòa, đi lại, xem lại ván". Bot: [docs/rules/bots.md](../rules/bots.md), mục "Đề nghị hòa" và "Gợi ý". Sương khi xem lại: [docs/rules/fog.md](../rules/fog.md), mục "Xem lại ván". Giao thức v13: [docs/protocol.md](../protocol.md). Giao diện: [docs/app.md](../app.md), mục "App Electron".
 
 ## Chọn việc
 

@@ -1,0 +1,26 @@
+# The rules are pure (AGENTS.md, invariant 2): the same input and seed always give the same game.
+# Clippy refuses what would reach outside. Tests may read files and use threads: they say so on top.
+disallowed-methods = [
+    { path = "std::fs::read", reason = "chess-core reads no files: chess-data does" },
+    { path = "std::fs::read_to_string", reason = "chess-core reads no files: chess-data does" },
+    { path = "std::fs::read_dir", reason = "chess-core reads no files: chess-data does" },
+    { path = "std::fs::write", reason = "chess-core writes no files" },
+    { path = "std::env::var", reason = "the environment must not change the rules" },
+    { path = "std::env::args", reason = "the environment must not change the rules" },
+    { path = "std::thread::spawn", reason = "threads belong to chess-brain" },
+    { path = "std::thread::scope", reason = "threads belong to chess-brain" },
+    { path = "std::thread::sleep", reason = "chess-core has no clock: the host keeps it" },
+    { path = "std::time::Instant::now", reason = "chess-core has no clock: the host keeps it" },
+    { path = "std::time::SystemTime::now", reason = "chess-core has no clock: the host keeps it" },
+]
+disallowed-types = [
+    { path = "std::fs::File", reason = "chess-core reads no files: chess-data does" },
+    { path = "std::collections::hash_map::RandomState", reason = "chance comes from Rng and its seed" },
+]
+disallowed-macros = [
+    { path = "std::print", reason = "stdout belongs to the protocol of the host" },
+    { path = "std::println", reason = "stdout belongs to the protocol of the host" },
+    { path = "std::eprint", reason = "chess-core tells what is wrong with a CoreError" },
+    { path = "std::eprintln", reason = "chess-core tells what is wrong with a CoreError" },
+    { path = "std::dbg", reason = "left from debugging" },
+]

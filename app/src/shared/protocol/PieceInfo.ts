@@ -9,7 +9,11 @@ export type PieceInfo = { id: string, name: string,
 /**
  * English name; empty when `name` serves both languages.
  */
-name_en: string, symbol: string, value: number, royal: boolean, 
+name_en: string, symbol: string, 
+/**
+ * The letter its moves are written with, when it is not `symbol`.
+ */
+letter?: string, value: number, royal: boolean, 
 /**
  * Distance at which this piece notices enemy pieces in ambush.
  */
@@ -74,6 +78,10 @@ warded: boolean,
  * When it dies it comes back in its side's corner.
  */
 respawns: boolean, 
+/**
+ * Id of the kind it comes back as in its side's corner when it dies; empty when it does not.
+ */
+revives_as?: string, 
 /**
  * After a capture it turns into the kind it took.
  */
@@ -182,4 +190,13 @@ airborne: boolean,
 /**
  * Id of the kind it becomes as a hero; empty when none.
  */
-hero: string, };
+hero: string, 
+/**
+ * Ids of its race and its class; empty for the pieces of boards without them.
+ */
+traits?: Array<string>, 
+/**
+ * Id of the piece this one was made from for this game, with what its army gives it (roadmap
+ * 52); empty for a piece of a file.
+ */
+made_of?: string, };

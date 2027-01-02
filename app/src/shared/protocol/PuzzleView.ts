@@ -28,6 +28,10 @@ solver: Color,
  */
 themes: Array<string>, 
 /**
+ * Roadmap 61: the game the position was found in, who played and where.
+ */
+source?: string, 
+/**
  * How many of the solver's moves have been found.
  */
 found: number, state: PuzzleState, 

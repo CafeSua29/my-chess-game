@@ -1,0 +1,14 @@
+target
+engines
+node_modules
+app/out
+app/dist
+app/e2e/out
+app/package-lock.json
+# Generated from Rust by "npm run gen:types".
+app/src/shared/protocol
+# Generated from app/art by "npm run gen:art".
+app/src/renderer/src/shared/board/glyphs.ts
+# Written by hand, with tables and long lines that must stay as they are.
+*.md
+data

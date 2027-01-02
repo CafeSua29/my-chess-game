@@ -1,0 +1,91 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run check)",
+      "Bash(npm run check *)",
+      "Bash(npm run doctor)",
+      "Bash(npm run gen:types)",
+      "Bash(npm run build:engine)",
+      "Bash(npm run host:smoke)",
+      "Bash(npm run e2e)",
+      "Bash(npm run e2e *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run format)",
+      "Bash(npm run docs:check)",
+      "Bash(node scripts/host-smoke.mjs *)",
+      "Bash(cargo fmt *)",
+      "Bash(cargo clippy *)",
+      "Bash(cargo check *)",
+      "Bash(cargo test *)",
+      "Bash(cargo run --release -p chess-cli -- list *)",
+      "Bash(cargo run --release -p chess-cli -- show *)",
+      "Bash(cargo run --release -p chess-cli -- perft *)",
+      "Bash(cargo run --release -p chess-cli -- selfplay *)",
+      "Bash(cargo run --release -p chess-cli -- elo *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "PowerShell(npm run check)",
+      "PowerShell(npm run check *)",
+      "PowerShell(npm run doctor)",
+      "PowerShell(npm run gen:types)",
+      "PowerShell(npm run build:engine)",
+      "PowerShell(npm run host:smoke)",
+      "PowerShell(npm run e2e)",
+      "PowerShell(npm run e2e *)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint *)",
+      "PowerShell(npm run format)",
+      "PowerShell(npm run docs:check)",
+      "PowerShell(node scripts/host-smoke.mjs *)",
+      "PowerShell(cargo fmt *)",
+      "PowerShell(cargo clippy *)",
+      "PowerShell(cargo check *)",
+      "PowerShell(cargo test *)",
+      "PowerShell(cargo run --release -p chess-cli -- list *)",
+      "PowerShell(cargo run --release -p chess-cli -- show *)",
+      "PowerShell(cargo run --release -p chess-cli -- perft *)",
+      "PowerShell(cargo run --release -p chess-cli -- selfplay *)",
+      "PowerShell(cargo run --release -p chess-cli -- elo *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git push *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-edited.mjs\"",
+            "timeout": 30,
+            "statusMessage": "Format..."
+          }
+        ]
+      }
+    ]
+  }
+}

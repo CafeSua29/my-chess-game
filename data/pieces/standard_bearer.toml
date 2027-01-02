@@ -6,7 +6,8 @@ symbol = "F"
 glyph = "Sb"
 value = 400
 family = "rogue"
-icon = "flag"
+traits = ["human", "leader"]
+icon = "banner"
 grants = "queen"
 
 [[moves]]

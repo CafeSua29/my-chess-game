@@ -734,6 +734,7 @@ fn a_chain_of_jumps_goes_on_with_the_same_piece() {
             deploy: false,
             again: None,
             duck: false,
+            spares_royals: false,
             spent: Vec::new(),
         })
     );

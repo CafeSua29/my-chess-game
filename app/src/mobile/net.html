@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The network page (renderer/net.html), in a hidden frame: only it may open connections. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; connect-src wss: ws://127.0.0.1:* ws://localhost:*; base-uri 'none'"
+    />
+    <title>Fog Chess network</title>
+  </head>
+  <body>
+    <script type="module" src="/net.ts"></script>
+  </body>
+</html>

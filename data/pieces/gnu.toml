@@ -4,7 +4,8 @@ name = "Gnu"
 symbol = "G"
 value = 520
 family = "fairy"
-icon = "bull"
+traits = ["beast", "rider"]
+icon = "bison"
 
 [[moves]]
 kind = "leap"

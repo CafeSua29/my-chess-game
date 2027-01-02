@@ -5,6 +5,7 @@ symbol = "H"
 glyph = "S+"
 value = 420
 family = "rogue"
+traits = ["fae", "mage"]
 icon = "swirl"
 becomes = "shifter_bishop"
 

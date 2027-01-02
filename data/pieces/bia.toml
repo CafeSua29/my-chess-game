@@ -5,6 +5,7 @@ symbol = "P"
 glyph = "Bi"
 value = 90
 family = "makruk"
+traits = ["eastern", "soldier"]
 icon = "shell"
 promotes_to = ["ferz"]
 promotes_in = "promotion_zone"

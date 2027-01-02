@@ -5,7 +5,8 @@ name_en = "Hex Chameleon"
 symbol = "H"
 value = 500
 family = "hex_legion"
-icon = "jester"
+traits = ["beast", "mage"]
+icon = "chameleon"
 copies = "victims"
 
 [[moves]]

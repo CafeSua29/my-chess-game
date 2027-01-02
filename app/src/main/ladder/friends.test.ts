@@ -20,8 +20,10 @@ const say = async (app: App, command: Parameters<App['service']['command']>[0]) 
   const reply = await app.service.command(command);
   return reply.ok ? 'ok' : reply.message;
 };
-const befriend = (app: App, other: App, friend = true) => say(app, { type: 'friend', player: other.key, name: other.name, friend });
-const invite = (app: App, other: App, code = ROOM, variant = 'duck') => say(app, { type: 'invite', player: other.key, name: other.name, code, variant });
+const befriend = (app: App, other: App, friend = true) =>
+  say(app, { type: 'friend', player: other.key, name: other.name, friend });
+const invite = (app: App, other: App, code = ROOM, variant = 'duck') =>
+  say(app, { type: 'invite', player: other.key, name: other.name, code, variant });
 const step = (app: App): string | undefined => app.service.state().invited[0]?.step;
 const names = (list: { name: string }[]): string[] => list.map((entry) => entry.name);
 
@@ -42,7 +44,8 @@ describe('the code of a friend', () => {
     const ann = await new App(new World(), 'An @ nhà').create();
     const code = friendCode(ann.service.state().account!);
     expect(readFriendCode(`  ${code}\n`)).toEqual({ player: ann.key, name: 'An @ nhà' });
-    for (const wrong of ['', 'An', '@', `An@${ann.key.slice(1)}`, `An@${ann.key}x`, ann.key]) expect(readFriendCode(wrong)).toBeNull();
+    for (const wrong of ['', 'An', '@', `An@${ann.key.slice(1)}`, `An@${ann.key}x`, ann.key])
+      expect(readFriendCode(wrong)).toBeNull();
   });
 });
 
@@ -116,14 +119,14 @@ describe('an invitation into a room', () => {
     await until(() => step(ann) === 'shown');
     const [asked] = bob.service.state().invites;
     expect(asked).toMatchObject({ from: { player: ann.key, name: 'An' }, code: ROOM, variant: 'duck' });
-    expect(await bob.service.command({ type: 'invite-answer', id: asked.id, accept: true })).toMatchObject({ ok: true, text: ROOM });
+    expect(await bob.service.command({ type: 'invite-answer', id: asked.id, accept: true })).toMatchObject({
+      ok: true,
+      text: ROOM,
+    });
     expect(bob.service.state().invites).toEqual([]);
     await until(() => step(ann) === 'coming');
     // Nobody at the brokers can read the way into the room, nor who asked whom.
-    for (const { topic, text } of world.traffic) {
-      if (topic.includes('/card/')) continue;
-      for (const secret of [ROOM, 'An', 'Bình', 'duck']) expect(text.includes(`"${secret}`)).toBe(false);
-    }
+    expect(world.overheard([ROOM, 'An', 'Bình', 'duck'])).toEqual([]);
   });
 
   it('works though the brokers lose and repeat messages', async () => {
@@ -140,7 +143,9 @@ describe('an invitation into a room', () => {
     await invite(ann, bob);
     await until(() => step(ann) === 'shown');
     const [asked] = bob.service.state().invites;
-    expect(await bob.service.command({ type: 'invite-answer', id: asked.id, accept: false })).toMatchObject({ ok: true });
+    expect(await bob.service.command({ type: 'invite-answer', id: asked.id, accept: false })).toMatchObject({
+      ok: true,
+    });
     await until(() => step(ann) === 'declined');
 
     await invite(ann, bob);
@@ -192,11 +197,24 @@ describe('an invitation into a room', () => {
     // Bob knows Eve too: she may ask him in, but not in the name of Ann.
     await befriend(bob, eve);
     const door = (app: App): string =>
-      (JSON.parse(world.traffic.findLast(({ topic, text }) => topic === HERE && text.includes(app.key))!.text) as { k: string }).k;
+      (
+        JSON.parse(world.traffic.findLast(({ topic, text }) => topic === HERE && text.includes(app.key))!.text) as {
+          k: string;
+        }
+      ).k;
     const to = door(bob);
     const knock = (change: Record<string, unknown>, signer = eve, extra: Record<string, unknown> = {}): void => {
       const meeting = newMeeting();
-      const note = { t: 'invite', player: eve.key, m: newMatchId(), code: ROOM, variant: '', name: 'Eve', to, ...change };
+      const note = {
+        t: 'invite',
+        player: eve.key,
+        m: newMatchId(),
+        code: ROOM,
+        variant: '',
+        name: 'Eve',
+        to,
+        ...change,
+      };
       const sealed = sealFor(meeting, to, { ...note, sig: sign(signer.service.book.me!, 'invite', note), ...extra });
       world.publish(`fogchess/ladder/v1/to/${to}`, JSON.stringify({ f: meeting.publicKey, b: sealed }), false);
     };

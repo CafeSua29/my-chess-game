@@ -7,6 +7,7 @@ symbol = "M"
 glyph = "Đ"
 value = 100
 family = "draughts"
+traits = ["construct", "soldier"]
 icon = "checker"
 promotes_to = ["english_king"]
 

@@ -6,6 +6,7 @@ name_en = "Heroic Infantry"
 symbol = "J"
 value = 200
 family = "commander"
+traits = ["human", "soldier"]
 icon = "infantry_hero"
 tags = ["land", "foot"]
 

@@ -1,0 +1,122 @@
+id = "rider"
+axis = "class"
+order = 3
+name = "Kỵ binh"
+name_en = "Riders"
+description = "Quân cưỡi và quân đi đường dài."
+description_en = "Mounted troops and long-distance runners."
+icon = "horse"
+
+[[tiers]]
+count = 2
+description = "Kỵ binh bước thẳng được một ô theo bốn hướng (không ăn)."
+description_en = "Riders may step one square along files and ranks (without capturing)."
+
+[tiers.boon]
+value = 25
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 4
+description = "Kỵ binh bước chéo được một ô (không ăn)."
+description_en = "Riders may step one square diagonally (without capturing)."
+
+[tiers.boon]
+value = 15
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[1, 1]]
+symmetry = "rotate4"
+mode = "move"
+
+[[tiers]]
+count = 6
+description = "Kỵ binh giá tới 4 điểm ăn được quân đứng sát mình theo hàng ngang, hàng dọc."
+description_en = "Riders worth up to 4 points may take a piece right next to them along files and ranks."
+max_cost = 400
+
+[tiers.boon]
+value = 35
+
+[[tiers.boon.moves]]
+kind = "leap"
+vectors = [[0, 1]]
+symmetry = "rotate4"
+mode = "capture"
+
+# On boards of hexagons, in axial steps: over an edge (0, 1), over a corner (1, 1).
+[[hexagon]]
+count = 2
+description = "Kỵ binh bước được sang một ô kề (không ăn)."
+description_en = "Riders may step to a cell next to them (without capturing)."
+
+[hexagon.boon]
+value = 25
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+mode = "move"
+
+[[hexagon]]
+count = 4
+description = "Kỵ binh bước chéo qua góc được một ô (không ăn)."
+description_en = "Riders may step across a corner (without capturing)."
+
+[hexagon.boon]
+value = 15
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[1, 1], [-1, -1], [2, -1], [-2, 1], [1, -2], [-1, 2]]
+mode = "move"
+
+[[hexagon]]
+count = 6
+description = "Kỵ binh giá tới 4 điểm ăn được quân ở ô kề."
+description_en = "Riders worth up to 4 points may take a piece on a cell next to them."
+max_cost = 400
+
+[hexagon.boon]
+value = 45
+
+[[hexagon.boon.moves]]
+kind = "leap"
+vectors = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]]
+mode = "capture"
+
+# On the board of Cờ Tư Lệnh, whose troops take new ways to move and shoot, and no skills.
+[[commander]]
+count = 2
+description = "Kỵ binh nhảy được như Mã (không ăn)."
+description_en = "Riders may leap like a knight (without capturing)."
+
+[commander.boon]
+value = 25
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "move"
+
+[[commander]]
+count = 4
+description = "Kỵ binh giá tới 4 điểm ăn được bằng cú nhảy đó."
+description_en = "Riders worth up to 4 points capture with that leap as well."
+max_cost = 400
+
+[commander.boon]
+value = 70
+
+[[commander.boon.moves]]
+kind = "leap"
+vectors = [[1, 2]]
+symmetry = "all8"
+mode = "capture"

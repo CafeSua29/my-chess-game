@@ -1,12 +1,12 @@
 # 04 — Kỹ năng/phép của quân
 
-**XONG 15/12/2026** (kỹ năng thụ động K1–K10). Việc đã làm, quyết định và cách hiểu của Claude: [history/04-ky-nang.md](../history/04-ky-nang.md). Luật: [rules/pieces.md](../rules/pieces.md#kỹ-năng) (kỹ năng), [rules/map.md](../rules/map.md) (ô bom). User chốt Q6 là không có hồi chiêu, nên **phép có mục tiêu và hồi chiêu** (`Cast`, `[[abilities]]` của đặc tả gốc) chưa làm: field `abilities` vẫn bị từ chối với thông báo rõ ràng. Đặc tả gốc và đề xuất giữ nguyên dưới đây.
+**XONG 15/12/2026** (kỹ năng thụ động K1–K10). Việc đã làm, quyết định và cách hiểu của Claude: [history/04-ky-nang.md](../history/04-ky-nang.md). Luật: [rules/pieces.md](../rules/abilities.md#kỹ-năng) (kỹ năng), [rules/map.md](../rules/map.md) (ô bom). User chốt Q6 là không có hồi chiêu, nên **phép có mục tiêu và hồi chiêu** (`Cast`, `[[abilities]]` của đặc tả gốc) chưa làm: field `abilities` vẫn bị từ chối với thông báo rõ ràng. Đặc tả gốc và đề xuất giữ nguyên dưới đây.
 
 **04 — Kỹ năng/phép của quân.** **CẦN CHỐT VỚI USER trước khi code**: danh sách kỹ năng và luật cụ thể (tầm, mục tiêu, hiệu ứng, hồi chiêu); dùng kỹ năng có thay cho nước đi không; dùng phép có làm lộ vị trí không, có mở tầm nhìn không. Thiết kế đề xuất: `Action = Move{…} | Cast{from, ability, target}` (tăng `PROTOCOL_VERSION`), `[[abilities]] kind/range/target/duration/cooldown` trong TOML, trạng thái và cooldown trong GameState, movegen sinh luôn cả `Cast` để bot ở 02/03 tự xét được. Fairy-Stockfish không hỗ trợ phần này.
 
 ## Đề xuất: quân cần kỹ năng từ các game cờ roguelike (14/12/2026)
 
-User muốn thêm toàn bộ quân của các game cờ có quân tùy biến (có nhắc The Ouroboros King). Các quân chỉ khác ở **cách đi** đã được thêm như dữ liệu (họ `rogue`, `historic`, `fairy`; xem [pieces.md](../rules/pieces.md), mục "Quân lấy từ game khác"). Các quân dưới đây cần **trạng thái hoặc luật riêng**, tức là kỹ năng, nên đang chờ user chốt. Tên quân đề xuất là tên riêng của Fog Chess, không lấy tên nhân vật của game khác.
+User muốn thêm toàn bộ quân của các game cờ có quân tùy biến (có nhắc The Ouroboros King). Các quân chỉ khác ở **cách đi** đã được thêm như dữ liệu (họ `rogue`, `historic`, `fairy`; xem [pieces-sources.md](../rules/pieces-sources.md), mục "Quân lấy từ game khác"). Các quân dưới đây cần **trạng thái hoặc luật riêng**, tức là kỹ năng, nên đang chờ user chốt. Tên quân đề xuất là tên riêng của Fog Chess, không lấy tên nhân vật của game khác.
 
 | # | Cơ chế | Quân đề xuất | Dạng dữ liệu đề xuất | Đụng tới sương, mai phục |
 |---|---|---|---|---|

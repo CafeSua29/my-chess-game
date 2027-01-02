@@ -1,0 +1,131 @@
+# Trials and puzzles of the way (roadmap 63, docs/rules/quest-trials.md).
+#
+# A trial is a short battle against an enemy of a plain battle, with a goal of its own and `turns`
+# turns for each side. It costs neither a life nor a unit and is not fought again: the goal is met
+# (gold, and one thing of `loot` to choose) or it is not. `budget`: percent of the strength an enemy
+# has on that floor. `goal`: `take` (so many pieces), `worth` (pieces that cost so much, a pawn is
+# 100), `hunt` (the dearest piece that is not the leader), `hold` (no more than so many units lost
+# when the turns run out), `slay` (the leader).
+
+[[trial]]
+id = "first_blood"
+icon = "dagger"
+name = "Ra đòn trước"
+name_en = "First Blood"
+description = "Ăn một quân địch trong 5 lượt."
+description_en = "Take an enemy piece within 5 turns."
+goal = { kind = "take", count = 1 }
+turns = 5
+gold = 15
+
+[[trial]]
+id = "skirmish"
+icon = "sword"
+name = "Giao tranh chớp nhoáng"
+name_en = "Skirmish"
+description = "Ăn ba quân địch trong 12 lượt."
+description_en = "Take three enemy pieces within 12 turns."
+goal = { kind = "take", count = 3 }
+turns = 12
+gold = 25
+loot = "potion"
+
+[[trial]]
+id = "harvest"
+icon = "axe"
+name = "Quét sạch tiền tuyến"
+name_en = "Clear the Front"
+description = "Ăn năm quân địch trong 18 lượt."
+description_en = "Take five enemy pieces within 18 turns."
+goal = { kind = "take", count = 5 }
+turns = 18
+gold = 35
+loot = "mark"
+
+[[trial]]
+id = "plunder"
+icon = "chest"
+name = "Cướp đoàn xe"
+name_en = "Raid the Convoy"
+description = "Ăn số quân địch đáng giá tám Tốt trong 14 lượt."
+description_en = "Take enemy pieces worth eight pawns within 14 turns."
+goal = { kind = "worth", value = 800 }
+turns = 14
+gold = 30
+loot = "gear"
+
+[[trial]]
+id = "ransom"
+icon = "coin"
+name = "Bắt tù binh"
+name_en = "Prisoners of War"
+description = "Ăn số quân địch đáng giá mười bốn Tốt trong 20 lượt, trước một đội quân đông hơn thường lệ."
+description_en = "Take enemy pieces worth fourteen pawns within 20 turns, from an army larger than usual."
+goal = { kind = "worth", value = 1400 }
+turns = 20
+budget = 120
+gold = 45
+loot = "unit"
+
+[[trial]]
+id = "headhunt"
+icon = "bow"
+name = "Săn đầu"
+name_en = "Headhunt"
+description = "Ăn quân đắt giá nhất của địch (không tính thủ lĩnh) trong 14 lượt."
+description_en = "Take the enemy's dearest piece (its leader aside) within 14 turns."
+goal = { kind = "hunt" }
+turns = 14
+gold = 35
+loot = "unit"
+
+[[trial]]
+id = "untouched"
+icon = "shield"
+name = "Không mất một quân"
+name_en = "Not a Scratch"
+description = "Qua 8 lượt mà không mất quân nào."
+description_en = "Get through 8 turns without losing a unit."
+goal = { kind = "hold", losses = 0 }
+turns = 8
+gold = 25
+loot = "potion"
+
+[[trial]]
+id = "hold_line"
+icon = "castle"
+name = "Giữ phòng tuyến"
+name_en = "Hold the Line"
+description = "Trụ 12 lượt trước một đội quân đông gấp rưỡi mà mất không quá một quân."
+description_en = "Last 12 turns against an army half again as large, losing one unit at most."
+goal = { kind = "hold", losses = 1 }
+turns = 12
+budget = 150
+gold = 40
+loot = "mark"
+
+[[trial]]
+id = "regicide"
+icon = "crown"
+name = "Trảm tướng"
+name_en = "Regicide"
+description = "Ăn thủ lĩnh của một toán quân nhỏ trong 16 lượt."
+description_en = "Take the leader of a small band within 16 turns."
+goal = { kind = "slay" }
+turns = 16
+budget = 60
+gold = 45
+loot = "relic"
+
+# Puzzles: the host draws one of `variants` near the rating the step asks for (`rating` on the first
+# step of a run, `per_step` more on each further step, `most` at the end). `tries` wrong moves are
+# forgiven; the next one closes the puzzle. Solving it is worth `gold` and one thing of `loot`.
+
+[puzzles]
+variants = ["standard", "xiangqi"]
+rating = 600
+per_step = 45
+most = 1900
+tries = 1
+gold = 25
+loot = "potion"

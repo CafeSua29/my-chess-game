@@ -5,5 +5,5 @@ name_en = "Ambush"
 description = "Thay cho một nước đi, bạn được giấu một quân (tối đa hai quân cùng lúc): đối thủ không thấy nó cho tới khi nó ăn quân hay bị đụng phải."
 description_en = "Instead of a move, you may hide a piece (two at most at a time): the opponent does not see it until it takes a piece or is run into."
 order = 5
-win = "capture_royal"
+win = "checkmate"
 ambush = 2

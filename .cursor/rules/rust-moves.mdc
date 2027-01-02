@@ -1,0 +1,7 @@
+---
+description: "Quy tắc khi sửa sinh nước, thực hiện nước, kỹ năng, ô"
+globs: crates/core/src/movegen.rs,crates/core/src/quick.rs,crates/core/src/game.rs,crates/core/src/board.rs,crates/core/src/piece.rs,crates/core/src/variant.rs,crates/core/src/ambush.rs,crates/core/src/terrain.rs,crates/core/src/tile.rs,crates/core/src/explain.rs,crates/core/src/view.rs,crates/core/src/fen.rs,crates/core/src/repetition.rs,crates/core/src/sheet.rs,crates/core/tests/**,data/pieces/**,data/tiles/**
+alwaysApply: false
+---
+
+Trước khi sửa các file này, đọc `.claude/rules/rust-moves.md` và làm theo: đó là quy tắc và bẫy của vùng code này.

@@ -5,6 +5,7 @@ name_en = "Hex Umbra"
 symbol = "U"
 value = 1050
 family = "hex_arcane"
+traits = ["spirit", "mage"]
 icon = "witch"
 stealth = true
 

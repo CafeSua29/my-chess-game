@@ -5,6 +5,7 @@ symbol = "P"
 glyph = "Ph"
 value = 330
 family = "arcane"
+traits = ["undead", "assassin"]
 icon = "ghost"
 stealth = true
 

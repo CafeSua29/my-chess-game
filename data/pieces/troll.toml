@@ -5,7 +5,8 @@ symbol = "T"
 glyph = "Tl"
 value = 380
 family = "arcane"
-icon = "club"
+traits = ["giant", "warrior"]
+icon = "troll"
 tags = ["breaker"]
 
 [[moves]]

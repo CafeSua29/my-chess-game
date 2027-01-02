@@ -6,6 +6,7 @@ symbol = "I"
 glyph = "Wi"
 value = 300
 family = "legion"
+traits = ["spirit", "mage"]
 icon = "flame"
 cloaks = true
 stealth = true

@@ -7,6 +7,7 @@ name_en = "Hex King"
 symbol = "K"
 value = 0
 family = "hex"
+traits = ["human", "leader"]
 royal = true
 
 [[moves]]

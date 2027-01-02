@@ -6,6 +6,7 @@ symbol = "R"
 glyph = "車"
 value = 500
 family = "xiangqi"
+traits = ["construct", "rider"]
 
 [[moves]]
 kind = "slide"

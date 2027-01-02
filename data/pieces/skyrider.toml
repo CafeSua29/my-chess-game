@@ -5,6 +5,7 @@ symbol = "Y"
 glyph = "Sk"
 value = 450
 family = "rogue"
+traits = ["avian", "rider"]
 icon = "pegasus"
 
 [[moves]]

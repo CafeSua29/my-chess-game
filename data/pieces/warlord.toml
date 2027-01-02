@@ -5,6 +5,7 @@ symbol = "W"
 glyph = "Wl"
 value = 0
 family = "rogue"
+traits = ["human", "leader"]
 icon = "horned_helm"
 royal = true
 

@@ -6,6 +6,7 @@ name_en = "Hex Knight"
 symbol = "N"
 value = 300
 family = "hex"
+traits = ["human", "rider"]
 
 [[moves]]
 kind = "leap"

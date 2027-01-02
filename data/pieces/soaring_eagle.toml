@@ -7,6 +7,7 @@ symbol = "E"
 glyph = "鷲"
 value = 1050
 family = "shogi"
+traits = ["avian", "leader"]
 
 [[moves]]
 kind = "slide"

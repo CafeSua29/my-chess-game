@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { LADDERS, NEW_STANDING, TEMPOS, canonical, cleanName, expected, isStanding, parseWant, rated, readJson, wantId, isSeasonRecord, seasonBefore, seasonOf, seasonSpan } from './ladder';
+import {
+  LADDERS,
+  NEW_STANDING,
+  TEMPOS,
+  canonical,
+  cleanName,
+  expected,
+  isStanding,
+  parseWant,
+  rated,
+  readJson,
+  wantId,
+  isSeasonRecord,
+  seasonBefore,
+  seasonOf,
+  seasonSpan,
+} from './ladder';
 
 const player = (rating: number, rd: number) => ({ ...NEW_STANDING, rating, rd });
 
@@ -27,7 +43,11 @@ describe('ratings', () => {
   it('gives standings that pass its own check', () => {
     let standing = NEW_STANDING;
     for (let game = 0; game < 200; game += 1) {
-      standing = { ...rated(standing, player(1200 + (game % 7) * 90, 60 + (game % 5) * 50), game % 3 === 0 ? 0 : 1), games: game + 1, last: 'a'.repeat(64) };
+      standing = {
+        ...rated(standing, player(1200 + (game % 7) * 90, 60 + (game % 5) * 50), game % 3 === 0 ? 0 : 1),
+        games: game + 1,
+        last: 'a'.repeat(64),
+      };
       expect(isStanding(standing)).toBe(true);
     }
     expect(isStanding({ ...standing, rating: 1500.5 })).toBe(false);
@@ -37,7 +57,8 @@ describe('ratings', () => {
 
 describe('what is looked for', () => {
   it('names a ladder and a tempo, and nothing else', () => {
-    for (const ladder of LADDERS) for (const tempo of TEMPOS) expect(parseWant(wantId(ladder.id, tempo.id))).toEqual({ ladder, tempo });
+    for (const ladder of LADDERS)
+      for (const tempo of TEMPOS) expect(parseWant(wantId(ladder.id, tempo.id))).toEqual({ ladder, tempo });
     for (const want of ['', 'fog', 'fog:', 'fog:1+0', 'chess:10+5', 'fog:10+5:x']) expect(parseWant(want)).toBeNull();
   });
 });
@@ -88,7 +109,15 @@ describe('seasons', () => {
   it('are read only when the numbers agree', () => {
     const record = { season: '2026-4', games: 3, wins: 1, draws: 1, losses: 1, from: 1200, to: 1210, best: 1290 };
     expect(isSeasonRecord(record)).toBe(true);
-    for (const change of [{ season: '2026-9' }, { games: 4 }, { games: 0, wins: 0, draws: 0, losses: 0 }, { wins: -1, losses: 3 }, { best: 9999 }, { to: 1210.5 }, { from: '1200' }]) {
+    for (const change of [
+      { season: '2026-9' },
+      { games: 4 },
+      { games: 0, wins: 0, draws: 0, losses: 0 },
+      { wins: -1, losses: 3 },
+      { best: 9999 },
+      { to: 1210.5 },
+      { from: '1200' },
+    ]) {
       expect(isSeasonRecord({ ...record, ...change })).toBe(false);
     }
     expect(isSeasonRecord(null)).toBe(false);

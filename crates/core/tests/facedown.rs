@@ -1,5 +1,8 @@
 //! Pieces that start shuffled and face down (`facedown`, cờ úp, roadmap 44).
 
+// Only src/ has to be pure (crates/core/clippy.toml): these tests use threads.
+#![allow(clippy::disallowed_methods)]
+
 mod common;
 
 use chess_core::{

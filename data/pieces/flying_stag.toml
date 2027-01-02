@@ -5,6 +5,7 @@ symbol = "Y"
 glyph = "鹿"
 value = 450
 family = "shogi"
+traits = ["beast", "rider"]
 
 [[moves]]
 kind = "slide"

@@ -4,7 +4,8 @@ name = "Dabbaba"
 symbol = "D"
 value = 120
 family = "fairy"
-icon = "siege"
+traits = ["construct", "soldier"]
+icon = "siege_tower"
 
 [[moves]]
 kind = "leap"

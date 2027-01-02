@@ -1,6 +1,6 @@
 # Chuẩn bị ván: bộ quân theo điểm, cấm quân, thế cờ
 
-Roadmap 28. Mọi thứ người chơi chọn **trước** ván ghép (`mode` + `board`), ngoài loại cờ, cách chơi và bàn. Code: `crates/core/src/choices.rs` (luật thuần), `crates/core/src/compose.rs` (`compose_with`), `crates/host/src/prepare.rs` (biến lời yêu cầu thành quân cụ thể), `app/src/renderer/src/prepare.ts` (đếm điểm trong lúc xếp; host luôn kiểm lại).
+Roadmap 28. Mọi thứ người chơi chọn **trước** ván ghép (`mode` + `board`), ngoài loại cờ, cách chơi và bàn. Code: `crates/core/src/choices.rs` (luật thuần), `crates/core/src/compose.rs` (`compose_with`), `crates/host/src/prepare.rs` (biến lời yêu cầu thành quân cụ thể), `app/src/renderer/src/shared/lib/prepare.ts` (đếm điểm trong lúc xếp; host luôn kiểm lại).
 
 Giao diện gửi `Preparation` trong `NewGame.prepare`, `OpenRoom.prepare`, `PreviewGame.prepare`:
 
@@ -29,7 +29,8 @@ Host biến nó thành `Choices` (đúng quân, đúng ô, đã bốc xong). Vá
 - Với `ranks3` … `ranks7` bộ thường là đội quân đã thêm hàng, nên có thêm ô xuất phát và mức điểm tăng theo (từ roadmap 36 cả trên bàn chữ thập và bàn của cờ khác).
 - **Lượng địa hình** (`Preparation.map`, roadmap 36, [map.md](map.md#chỉnh-lượng-từng-thứ)) đi cùng được với mọi lựa chọn ở trang này: bộ quân, cấm quân, thế cờ, hay một mình. Chọn ở bước cách chơi, không ở bước chuẩn bị.
 - Cấm quân vẫn dùng được với các cách chơi đó.
-- **Bàn tròn** (roadmap 41): bộ quân riêng, cấm quân và thế cờ dùng được như trên bàn vuông; từ roadmap 43 mọi quân của bàn vuông đều đi vòng được, trừ quân nhập thành kiểu Chess960 ([game.md](game.md#bàn-tròn)).
+- **Tộc hệ** (`synergy`, roadmap 52, [synergy.md](synergy.md)): mốc tính trên bộ quân cuối cùng, kể cả bộ tự xếp và quân thế chỗ quân bị cấm. `ArmyRules.traits` cho màn xếp quân đếm mốc ngay khi xếp, theo bảng mốc của bàn đang chọn. Mốc không tốn điểm.
+- **Bàn tròn** (roadmap 41): bộ quân riêng, cấm quân và thế cờ dùng được như trên bàn vuông; từ roadmap 43 mọi quân của bàn vuông đều đi vòng được, trừ quân nhập thành kiểu Chess960 ([game.md](players.md#bàn-tròn)).
 - **Bàn lục giác** (roadmap 39): mang bộ quân riêng và cấm quân như mọi bàn. Ô xuất phát là các ô bộ thường đứng; "hàng đầu" ở đó là các ô của Tốt (`Muster.front`), vì đội quân không xếp thành hàng. Quân mang được là quân lục giác hợp với bàn. Ván ba, năm, sáu người: mỗi người một bộ, viết theo phía Trắng rồi quay sang góc của người đó.
 - Ô quân xuất phát có loại ô của bàn cờ khác (biển, đất liền của Cờ Tư Lệnh) thì chỉ quân đứng được ở đó mới đặt vào được (`Muster.barred`, roadmap 33): lỗi nói quân nào không đứng được ở ô nào; bộ bốc ngẫu nhiên và quân thế chỗ quân bị cấm cũng tránh các ô đó.
 
@@ -71,7 +72,7 @@ Roadmap 46 (`OpenRoom.odds`, `RoomOdds`). Trong phòng hai người đổi màu 
 
 ## Trong phòng online
 
-Roadmap 31. Chủ phòng chọn thêm hai thứ khi mở phòng (`OpenRoom.own_armies`, `OpenRoom.ban_turns`); có một trong hai thì trước **mỗi trận** phòng vào phần chuẩn bị, ván chưa bắt đầu ngay khi đủ người. Code: `crates/host/src/room_draft.rs`, `app/src/renderer/src/RoomDraft.tsx`.
+Roadmap 31. Chủ phòng chọn thêm hai thứ khi mở phòng (`OpenRoom.own_armies`, `OpenRoom.ban_turns`); có một trong hai thì trước **mỗi trận** phòng vào phần chuẩn bị, ván chưa bắt đầu ngay khi đủ người. Code: `crates/host/src/room_draft.rs`, `app/src/renderer/src/features/online/RoomDraft.tsx`.
 
 1. **Cấm quân** (`ban_turns` = 1, 2, 3 hay 5 mỗi người): lần lượt theo thứ tự màu của ván, Trắng trước, mỗi lượt một quân (`RoomBan`) hoặc bỏ lượt. Ghế bot cấm ngay khi tới lượt, như bot trong ván đấu bot. Luật cấm như ở trên; số người × `ban_turns` không quá `max_bans`.
 2. **Chốt bộ quân** (`BringArmy`), khi đã cấm xong. Mỗi người chốt lại ở mỗi trận, kể cả chủ phòng, để danh sách "sẵn sàng" không cho biết ai có quân vừa bị cấm. Ai không tự mang (gửi bộ rỗng) thì chơi bộ của chủ phòng; chủ phòng cũng không mang thì chơi quân thường của bàn (quân bị cấm được thay như ở trên). Không có `own_armies` thì chỉ chủ phòng chốt; bộ đó là bộ của cả phòng.
@@ -84,7 +85,7 @@ Roadmap 31. Chủ phòng chọn thêm hai thứ khi mở phòng (`OpenRoom.own_a
 - Mọi ván của phòng dùng cùng một seed (bản đồ, bộ quân bốc), như trước.
 - Thế cờ xếp tay không đi cùng cấm quân hay bộ quân riêng.
 - Bàn `kingdoms` (Cờ Tam Quốc) có phần chuẩn bị từ roadmap 35, cho ba nước (mục "Bàn Tam Quốc"); bàn `commander` từ roadmap 33, thêm quân của cờ khác từ roadmap 37 (mục "Bàn Cờ Tư Lệnh"). Bàn lục giác có từ roadmap 39.
-- Ván của phòng lưu được (roadmap 35, [game.md](game.md#lưu-ván)): mở lại thì không chuẩn bị lại, ván chạy tiếp với đúng bộ quân và quân cấm lúc lưu.
+- Ván của phòng lưu được (roadmap 35, [game.md](match.md#lưu-ván)): mở lại thì không chuẩn bị lại, ván chạy tiếp với đúng bộ quân và quân cấm lúc lưu.
 
 ## Thế cờ xếp tay
 
@@ -96,7 +97,7 @@ Roadmap 31. Chủ phòng chọn thêm hai thứ khi mở phòng (`OpenRoom.own_a
 - Hơn hai người: `to_move` là ai cũng được; người sau đi theo thứ tự lượt thường.
 - Trên bàn Tam Quốc màn xếp quân gọi các bên là Thục, Ngụy, Ngô. Vào bằng Tùy chỉnh → 3 người → bàn Cờ Tam Quốc; thẻ "Cờ Tam Quốc" vẫn vào thẳng ván, không có bước chuẩn bị.
 - Ván cờ úp (roadmap 44) không nhận thế xếp tay: nó chỉ bắt đầu từ cách xáo của chính nó ([facedown.md](facedown.md)). Bộ quân tự chọn và cấm quân thì vẫn được; bộ quân đó được xáo và đặt úp.
-- `Drill` của trang Luyện tập (`app/src/renderer/src/drills.ts`) cũng là các thế này.
+- `Drill` của trang Luyện tập (`app/src/renderer/src/features/club/drills.ts`) cũng là các thế này.
 
 ## Hai bên khác quân (`uneven`)
 
@@ -121,11 +122,11 @@ Roadmap 35 (bàn `kingdoms`, ba người):
 - **Cấm quân**: như mọi bàn. Quân bị cấm thì quân gần điểm nhất thế chỗ.
 - **Không ai ăn được Chúa công ở nước đầu tiên**; các bộ vướng nhau thì bị báo, bộ bốc ngẫu nhiên thì bốc lại.
 - **Thế cờ xếp tay** từ roadmap 39: mỗi nước đúng một Chúa công, quân đặt được ở cả ba nửa bàn.
-- Cách chơi đi được: [game.md](game.md#cờ-tam-quốc).
+- Cách chơi đi được: [game.md](players.md#cờ-tam-quốc).
 
 ### Bàn Cờ Tư Lệnh
 
-Roadmap 30 ghép bàn `commander` với cách chơi khác nhưng giữ nguyên quân. Roadmap 33 (user yêu cầu "bàn Cờ Tư Lệnh với bộ quân, cấm quân, thế cờ") mở cả ba với quân của Cờ Tư Lệnh. Roadmap 37, 40 cho **quân của cờ khác** đánh chung, theo luật hiệp đồng ở [game.md](game.md#quân-của-cờ-khác-trên-bàn-cờ-tư-lệnh).
+Roadmap 30 ghép bàn `commander` với cách chơi khác nhưng giữ nguyên quân. Roadmap 33 (user yêu cầu "bàn Cờ Tư Lệnh với bộ quân, cấm quân, thế cờ") mở cả ba với quân của Cờ Tư Lệnh. Roadmap 37, 40 cho **quân của cờ khác** đánh chung, theo luật hiệp đồng ở [game.md](commander.md#quân-của-cờ-khác-trên-bàn-cờ-tư-lệnh).
 
 - **Loại cờ**: `classic`, `custom`, `arcane`, `legion` (roadmap 40), `eastern`, trộn chúng, và `uneven`. Quân bốc ra chỉ thế chỗ các quân bàn nêu trong `stand_ins` (Bộ binh, Dân quân, Xe tăng, Pháo binh: 7 quân mỗi bên); tàu, máy bay, phòng không, công binh, sở chỉ huy và Tư lệnh ở lại. Không bên nào ăn được gì ngay nước đầu: quân nào làm được thế bị loại và bốc lại. `shuffle`, `front`, `ranks` vẫn bị từ chối. Quân mà một quân bốc được sẽ biến thành hay để lại (Tốt thành Hậu…) được thêm vào danh sách quân của ván, không đứng trên bàn lúc đầu.
 - **Bộ quân theo điểm**: túi quân là các quân của bộ Cờ Tư Lệnh (trừ Tư lệnh) và mọi quân cờ khác đánh chung được (roadmap 40: cả Pháo cờ tướng, Tốt, quân có kỹ năng; hơn 200 quân), cùng luật điểm, số con, hàng đầu như mọi bàn. Ô xuất phát trên biển chỉ nhận tàu, ô đất liền không nhận tàu (`Muster.barred`). Quân không đánh chung được (royal, lục giác, nhập thành, truyền bản chất như tắc kè) bị từ chối kèm lý do ("'chameleon' does not go here: … fight with combined arms"). Quân cần sương (ẩn thân, tung khói) chỉ có trong ván có sương.
@@ -136,7 +137,7 @@ Roadmap 30 ghép bàn `commander` với cách chơi khác nhưng giữ nguyên q
 
 ## Vì sao nước này không đi được (`Explain`)
 
-`chess_core::explain` nói quy tắc nào chặn quân ở `from` không tới được `to`, và quân nào gây ra: tê liệt (`frozen`), bùn (`slowed`), hộ vệ (`guarded`), che vua (`shielded`), thánh địa (`sanctuary`), chỉ vua được ăn (`royal_only`), không ăn được vua (`spares_royal`), không ăn được quân bậc đó (`not_prey`, banqi), quân chưa lật (`covered`), hở vua (`check`), bắt buộc ăn (`must_capture`), quân khác đang đi dở (`go_on`), đổi Lion (`trade`), không có ô nào (`no_move`).
+`chess_core::explain` nói quy tắc nào chặn quân ở `from` không tới được `to`, và quân nào gây ra: tê liệt (`frozen`), bùn (`slowed`), hộ vệ (`guarded`), che vua (`shielded`), thánh địa (`sanctuary`), chỉ vua được ăn (`royal_only`), không ăn được vua (`spares_royal`), không ăn được quân bậc đó (`not_prey`, banqi), quân chưa lật (`covered`), hở vua (`check`), bắt buộc ăn (`must_capture`), quân khác đang đi dở (`go_on`), đổi Lion (`trade`), lượt dài thêm nhờ vật phẩm không ăn quân royal (`turn_spares_royals`, roadmap 63), không có ô nào (`no_move`).
 
 Tính trên bàn người hỏi tin, và không bao giờ nêu tên thứ họ không thấy: câu trả lời suy ra được từ view (test `answers_follow_from_the_view`, `in_the_fog_nothing_unseen_is_named`). Giao diện hỏi khi người chơi bấm vào một ô mà quân đang chọn trông như tới được, rồi viện dẫn câu đó và viền ô của quân gây ra.
 

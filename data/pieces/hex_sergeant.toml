@@ -6,6 +6,7 @@ name_en = "Hex Sergeant"
 symbol = "S"
 value = 150
 family = "hex_light"
+traits = ["human", "soldier"]
 icon = "helmet_plume"
 promotes_to = ["hex_queen", "hex_rook", "hex_bishop", "hex_knight"]
 

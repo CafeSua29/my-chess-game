@@ -6,7 +6,8 @@ symbol = "C"
 glyph = "Cc"
 value = 340
 family = "arcane"
-icon = "eye"
+traits = ["giant", "ranger"]
+icon = "cyclops"
 sight = 2
 
 [[moves]]

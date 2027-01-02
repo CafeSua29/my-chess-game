@@ -86,7 +86,8 @@ export class Bus {
         return;
       }
       // Changed while the subscriptions were on their way.
-      for (const topic of this.topics) if (!topics.includes(topic)) void client.subscribe(topic).catch(() => client.close());
+      for (const topic of this.topics)
+        if (!topics.includes(topic)) void client.subscribe(topic).catch(() => client.close());
       for (const topic of topics) if (!this.topics.has(topic)) client.unsubscribe(topic);
       this.clients.set(url, client);
       this.report();

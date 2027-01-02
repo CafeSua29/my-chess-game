@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The green around the horse in the icon. -->
+    <color name="icon_ground">#1C6B50</color>
+    <!-- The page before anything is drawn on it: backgroundColor in capacitor.config.json. -->
+    <color name="page">#302E2B</color>
+</resources>

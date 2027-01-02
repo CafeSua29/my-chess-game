@@ -4,6 +4,7 @@ name = "Short Rook"
 symbol = "R"
 value = 400
 family = "fairy"
+traits = ["construct", "guardian"]
 icon = "tower"
 
 [[moves]]

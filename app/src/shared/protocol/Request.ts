@@ -4,6 +4,7 @@ import type { BotSeat } from "./BotSeat";
 import type { Color } from "./Color";
 import type { Move } from "./Move";
 import type { Preparation } from "./Preparation";
+import type { QuestAction } from "./QuestAction";
 import type { RoomOdds } from "./RoomOdds";
 import type { Square } from "./Square";
 import type { StudyAt } from "./StudyAt";
@@ -50,7 +51,7 @@ series?: boolean,
 /**
  * Roadmap 28: what was chosen before the game: bans, armies, a position. Needs a mode.
  */
-prepare?: Preparation, } | { "type": "GetArmyRules", mode: string, board: string, budget?: number, } | { "type": "DrawArmy", mode: string, board: string, budget?: number, bans: Array<string>, seed: number, } | { "type": "DraftBan", mode: string, board: string, budget?: number, bans: Array<string>, seed: number, } | { "type": "Explain", from: Square, to?: Square, } | { "type": "GameStart" } | { "type": "TakeSeat", color: Color, } | { "type": "MakeMove", mv: Move, hold_bots?: boolean, } | { "type": "PlayBots" } | { "type": "Pause", paused: boolean, } | { "type": "Resign" } | { "type": "GetView" } | { "type": "OfferDraw" } | { "type": "DeclineDraw" } | { "type": "Takeback" } | { "type": "DeclineTakeback" } | { "type": "CallPartner", 
+prepare?: Preparation, } | { "type": "GetArmyRules", mode: string, board: string, budget?: number, } | { "type": "DrawArmy", mode: string, board: string, budget?: number, bans: Array<string>, seed: number, } | { "type": "DraftBan", mode: string, board: string, budget?: number, bans: Array<string>, seed: number, } | { "type": "Explain", from: Square, to?: Square, } | { "type": "Threats", of?: Square, } | { "type": "Foresee", mv: Move, } | { "type": "GameStart" } | { "type": "TakeSeat", color: Color, } | { "type": "MakeMove", mv: Move, hold_bots?: boolean, } | { "type": "PlayBots" } | { "type": "Pause", paused: boolean, } | { "type": "Resign" } | { "type": "GetView" } | { "type": "OfferDraw" } | { "type": "DeclineDraw" } | { "type": "Takeback" } | { "type": "DeclineTakeback" } | { "type": "CallPartner", 
 /**
  * Pieces the sender needs in hand.
  */
@@ -58,7 +59,7 @@ wants: Array<string>,
 /**
  * Pieces the partner had better not lose: they would go to the sender's opponent.
  */
-keep: Array<string>, } | { "type": "Hint" } | { "type": "GetPosition", turn: number, } | { "type": "AnalyzeGame", from: number, count: number, } | { "type": "AnalysisStart", turn: number, } | { "type": "AnalysisMove", mv: Move, } | { "type": "AnalysisUndo" } | { "type": "AnalysisBest" } | { "type": "AnalysisStop" } | { "type": "ListPuzzles" } | { "type": "GetPuzzle", variant?: string, rating?: number, 
+keep: Array<string>, } | { "type": "Hint" } | { "type": "GetPosition", turn: number, eyes?: Color, } | { "type": "AnalyzeGame", from: number, count: number, } | { "type": "AnalysisStart", turn: number, } | { "type": "AnalysisMove", mv: Move, } | { "type": "AnalysisUndo" } | { "type": "AnalysisBest" } | { "type": "AnalysisStop" } | { "type": "ListPuzzles" } | { "type": "GetPuzzle", variant?: string, rating?: number, 
 /**
  * Roadmap 47: only the puzzles that win something without ending the game, or none of them.
  */
@@ -66,7 +67,7 @@ gain?: boolean,
 /**
  * Only puzzles about this (`PuzzleView.themes`).
  */
-theme?: string, skip?: Array<string>, seed: number, } | { "type": "PuzzleMove", mv: Move, } | { "type": "PuzzleHint" } | { "type": "PuzzleTry", mv: Move, } | { "type": "ListLessons" } | { "type": "StartLesson", id: string, step: number, } | { "type": "LessonMove", mv: Move, } | { "type": "LessonHint" } | { "type": "ListOpenings" } | { "type": "ListEndgames" } | { "type": "Study", at: StudyAt, } | { "type": "StudyLines", at: StudyAt, count: number, } | { "type": "StudyTry", at: StudyAt, mv: Move, } | { "type": "ReadRecords", text: string, variant: string, } | { "type": "GetFen", turn?: number, } | { "type": "ImportGame", text: string, human?: Color, bot: string, seed: number, level: number, } | { "type": "SaveGame", name: string, } | { "type": "ListSaves" } | { "type": "LoadGame", file: string, } | { "type": "ResumeRoom", file: string, 
+theme?: string, skip?: Array<string>, seed: number, } | { "type": "OpenPuzzle", id: string, } | { "type": "PuzzleMove", mv: Move, } | { "type": "PuzzleHint" } | { "type": "PuzzleTry", mv: Move, } | { "type": "ListLessons" } | { "type": "StartLesson", id: string, step: number, } | { "type": "LessonMove", mv: Move, } | { "type": "LessonHint" } | { "type": "ListOpenings" } | { "type": "ListEndgames" } | { "type": "Study", at: StudyAt, } | { "type": "StudyLines", at: StudyAt, count: number, } | { "type": "StudyTry", at: StudyAt, mv: Move, } | { "type": "ReadRecords", text: string, variant: string, } | { "type": "Library", variant: string, } | { "type": "LibraryGame", variant: string, index: number, } | { "type": "GetFen", turn?: number, } | { "type": "ImportGame", text: string, human?: Color, bot: string, seed: number, level: number, } | { "type": "QuestCodex" } | { "type": "QuestState" } | { "type": "QuestBegin", mode: string, warband: string, seed: number, endless?: boolean, level?: number, perks?: Array<string>, } | { "type": "QuestAct", action: QuestAction, } | { "type": "QuestFight" } | { "type": "QuestPuzzle" } | { "type": "QuestAbandon" } | { "type": "SaveGame", name: string, } | { "type": "ListSaves" } | { "type": "LoadGame", file: string, } | { "type": "ResumeRoom", file: string, 
 /**
  * The creator's name.
  */

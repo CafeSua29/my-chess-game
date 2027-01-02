@@ -5,6 +5,7 @@ name_en = "Hex Cricket"
 symbol = "K"
 value = 300
 family = "hex_legion"
+traits = ["beast", "assassin"]
 icon = "grasshopper"
 
 [[moves]]

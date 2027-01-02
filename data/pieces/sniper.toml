@@ -7,6 +7,7 @@ symbol = "S"
 glyph = "Sn"
 value = 700
 family = "original"
+traits = ["human", "ranger"]
 icon = "crosshair"
 returns = true
 

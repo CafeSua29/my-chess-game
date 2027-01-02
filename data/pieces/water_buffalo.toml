@@ -5,6 +5,7 @@ symbol = "B"
 glyph = "水"
 value = 750
 family = "shogi"
+traits = ["beast", "warrior"]
 
 [[moves]]
 kind = "slide"

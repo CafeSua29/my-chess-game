@@ -1,5 +1,5 @@
 // Shared process helpers for the repo scripts. Cross-platform: no shell syntax, no string-built paths.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -70,9 +70,7 @@ export function run(cmd, args = [], options = {}) {
     ...rest,
   };
   const viaShell = isWindows && (cmd === 'npm' || cmd === 'npx');
-  const res = viaShell
-    ? spawnSync([cmd, ...args].join(' '), { ...base, shell: true })
-    : spawnSync(cmd, args, base);
+  const res = viaShell ? spawnSync([cmd, ...args].join(' '), { ...base, shell: true }) : spawnSync(cmd, args, base);
   const timedOut = res.error?.code === 'ETIMEDOUT';
   return {
     ok: !res.error && res.status === 0,
@@ -83,4 +81,29 @@ export function run(cmd, args = [], options = {}) {
     timedOut,
     error: res.error,
   };
+}
+
+/**
+ * Runs several commands at once, none through a shell, and prints the output of each in one piece
+ * when it ends. `jobs` are [name, command, args]. Returns the names of those that failed.
+ * Only for steps without time limits of their own: tests that watch the clock run alone.
+ */
+export async function runTogether(jobs, cwd = repoRoot) {
+  const run = ([name, command, args]) =>
+    new Promise((resolve) => {
+      const started = Date.now();
+      const child = spawn(command, args, { cwd, env: toolEnv(), windowsHide: true });
+      let output = '';
+      const keep = (chunk) => (output += chunk);
+      child.stdout.on('data', keep);
+      child.stderr.on('data', keep);
+      const end = (failure) => {
+        console.log(`--- ${name}: ${failure ?? 'ok'} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
+        if (output.trim()) console.log(output.trimEnd());
+        resolve(failure ? name : null);
+      };
+      child.on('error', (error) => end(`could not run: ${error.message}`));
+      child.on('close', (code) => end(code === 0 ? null : `exit code ${code}`));
+    });
+  return (await Promise.all(jobs.map(run))).filter(Boolean);
 }

@@ -7,25 +7,12 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { ensureSquashfsTools } from './cross.mjs';
+import { appIcons, desktopEntry, modeOf } from './linux.mjs';
 import { repoRoot } from './proc.mjs';
 
 const appDir = path.join(repoRoot, 'app');
 // The modules of electron-builder, as the app has them installed.
 const builder = createRequire(path.join(appDir, 'package.json'));
-
-const ELF = Buffer.from([0x7f, 0x45, 0x4c, 0x46]);
-
-/** 0755 for programs, libraries and scripts, 0644 for everything else. */
-function modeOf(file) {
-  const head = Buffer.alloc(4);
-  const fd = fs.openSync(file, 'r');
-  try {
-    fs.readSync(fd, head, 0, 4, 0);
-  } finally {
-    fs.closeSync(fd);
-  }
-  return head.equals(ELF) || head.toString('latin1', 0, 2) === '#!' ? '0755' : '0644';
-}
 
 /** A path inside the image, the way a pack file of gensquashfs wants it. */
 function quoted(inside) {
@@ -45,14 +32,20 @@ function linesFor(from, inside, packDir, lines) {
     } else {
       const location = path.relative(packDir, source).replaceAll('\\', '/');
       // The location is the rest of the line as it stands; a line break in it would start another entry.
-      if (/[\r\n]/.test(location) || location !== location.trim()) throw new Error(`cannot pack a file with this name: ${source}`);
-      lines.push(`file ${quoted(target)} ${modeOf(source)} 0 0 ${location}`);
+      if (/[\r\n]/.test(location) || location !== location.trim())
+        throw new Error(`cannot pack a file with this name: ${source}`);
+      lines.push(`file ${quoted(target)} 0${modeOf(source).toString(8)} 0 0 ${location}`);
     }
   }
 }
 
 function tool(command, args) {
-  const res = spawnSync(command, args, { encoding: 'utf8', windowsHide: true, timeout: 900_000, maxBuffer: 64 * 1024 * 1024 });
+  const res = spawnSync(command, args, {
+    encoding: 'utf8',
+    windowsHide: true,
+    timeout: 900_000,
+    maxBuffer: 64 * 1024 * 1024,
+  });
   if (res.error) throw new Error(`could not run ${command}: ${res.error.message}`);
   if (res.status !== 0) throw new Error(`${path.basename(command)} failed with exit code ${res.status}: ${res.stderr}`);
   return res.stdout;
@@ -70,7 +63,8 @@ export async function buildAppImage({ unpacked, output, config, meta }) {
   const executable = config.linux?.executableName;
   const toolset = config.toolsets?.appimage;
   if (!executable) throw new Error('electron-builder.yml must name linux.executableName');
-  if (!toolset || toolset === '0.0.0') throw new Error('electron-builder.yml must name toolsets.appimage (the runtime that needs no libfuse2)');
+  if (!toolset || toolset === '0.0.0')
+    throw new Error('electron-builder.yml must name toolsets.appimage (the runtime that needs no libfuse2)');
   if (!fs.existsSync(path.join(unpacked, executable))) throw new Error(`${unpacked} has no program "${executable}"`);
 
   // Generated files go next to the unpacked app; the pack file names both by paths relative to here.
@@ -88,42 +82,39 @@ export async function buildAppImage({ unpacked, output, config, meta }) {
   };
 
   const desktopFile = `${executable}.desktop`;
-  add('AppRun', '0755', generateAppRunScript({
-    DesktopFileName: desktopFile,
-    ExecutableName: executable,
-    ProductName: config.productName,
-    ProductFilename: config.productName,
-    ResourceName: `appimagekit-${executable}`,
-  }));
-  add(desktopFile, '0644', [
-    '[Desktop Entry]',
-    `Name=${config.productName}`,
-    'Exec=AppRun %U',
-    'Terminal=false',
-    'Type=Application',
-    `Icon=${executable}`,
-    `StartupWMClass=${config.productName}`,
-    `X-AppImage-Version=${meta.version}`,
-    `Comment=${meta.description}`,
-    `Categories=${config.linux?.category ?? 'Utility'};`,
-    '',
-  ].join('\n'));
+  add(
+    'AppRun',
+    '0755',
+    generateAppRunScript({
+      DesktopFileName: desktopFile,
+      ExecutableName: executable,
+      ProductName: config.productName,
+      ProductFilename: config.productName,
+      ResourceName: `appimagekit-${executable}`,
+    }),
+  );
+  add(
+    desktopFile,
+    '0644',
+    desktopEntry({ config, meta, exec: 'AppRun %U', more: [`X-AppImage-Version=${meta.version}`] }),
+  );
 
-  // electron-builder's own icons, as it uses them when the app brings none.
-  const iconDir = path.join(path.dirname(builder.resolve('app-builder-lib/package.json')), 'templates', 'icons', 'electron-linux');
-  const sizes = fs.readdirSync(iconDir).map((name) => /^(\d+)x\1\.png$/.exec(name)).filter(Boolean).map((found) => Number(found[1])).sort((a, b) => a - b);
-  if (sizes.length === 0) throw new Error(`no icons in ${iconDir}`);
   const iconAt = (size) => `usr/share/icons/hicolor/${size}x${size}/apps/${executable}.png`;
-  for (const size of sizes) add(iconAt(size), '0644', fs.readFileSync(path.join(iconDir, `${size}x${size}.png`)));
-  const largest = iconAt(sizes[sizes.length - 1]);
-  lines.push(`slink ${quoted(`${executable}.png`)} 0777 0 0 ${largest}`, `slink ${quoted('.DirIcon')} 0777 0 0 ${largest}`);
+  const icons = appIcons();
+  for (const icon of icons) add(iconAt(icon.size), '0644', fs.readFileSync(icon.file));
+  const largest = iconAt(icons[icons.length - 1].size);
+  lines.push(
+    `slink ${quoted(`${executable}.png`)} 0777 0 0 ${largest}`,
+    `slink ${quoted('.DirIcon')} 0777 0 0 ${largest}`,
+  );
 
   const { runtime, runtimeLibraries } = await getAppImageTools(toolset, Arch.x64);
   for (const name of fs.readdirSync(runtimeLibraries).sort()) {
     const source = path.join(runtimeLibraries, name);
     // "libX.so.1" is a link to "libX.so.1.0.0": kept as one, also where Windows unpacked it as a copy.
     const full = fs.readdirSync(runtimeLibraries).find((other) => other !== name && other.startsWith(`${name}.`));
-    if (fs.lstatSync(source).isSymbolicLink() || full) lines.push(`slink ${quoted(`usr/lib/${name}`)} 0777 0 0 ${full ?? fs.readlinkSync(source)}`);
+    if (fs.lstatSync(source).isSymbolicLink() || full)
+      lines.push(`slink ${quoted(`usr/lib/${name}`)} 0777 0 0 ${full ?? fs.readlinkSync(source)}`);
     else add(`usr/lib/${name}`, '0755', fs.readFileSync(source));
   }
 
@@ -137,11 +128,30 @@ export async function buildAppImage({ unpacked, output, config, meta }) {
   const image = path.join(stage, 'image.squashfs');
   const now = Math.floor(Date.now() / 1000);
   console.log(`> gensquashfs (${lines.length} entries)`);
-  tool(gensquashfs, ['--pack-file', packFile, '--pack-dir', packDir, '--compressor', 'zstd', '--defaults', `mtime=${now}`, '--all-root', '--force', '--quiet', image]);
+  tool(gensquashfs, [
+    '--pack-file',
+    packFile,
+    '--pack-dir',
+    packDir,
+    '--compressor',
+    'zstd',
+    '--defaults',
+    `mtime=${now}`,
+    '--all-root',
+    '--force',
+    '--quiet',
+    image,
+  ]);
 
   // Read it back with the other program: what must be there, with the modes Linux needs to start it.
   const listing = tool(rdsquashfs, ['--describe', image]);
-  const packed = new Map(listing.split(/\r?\n/).map((line) => /^(\w+) "?\/?(.*?)"? (0\d{3}) \d+ \d+/.exec(line)).filter(Boolean).map((found) => [found[2], { kind: found[1], mode: found[3] }]));
+  const packed = new Map(
+    listing
+      .split(/\r?\n/)
+      .map((line) => /^(\w+) "?\/?(.*?)"? (0\d{3}) \d+ \d+/.exec(line))
+      .filter(Boolean)
+      .map((found) => [found[2], { kind: found[1], mode: found[3] }]),
+  );
   const must = [
     ['AppRun', '0755'],
     [executable, '0755'],
@@ -158,7 +168,8 @@ export async function buildAppImage({ unpacked, output, config, meta }) {
   ];
   for (const [inside, mode] of must) {
     const found = packed.get(inside);
-    if (!found || found.kind !== 'file' || found.mode !== mode) throw new Error(`the image has ${inside} as ${JSON.stringify(found)}, expected a file with mode ${mode}`);
+    if (!found || found.kind !== 'file' || found.mode !== mode)
+      throw new Error(`the image has ${inside} as ${JSON.stringify(found)}, expected a file with mode ${mode}`);
   }
   if (packed.get('.DirIcon')?.kind !== 'slink') throw new Error('the image has no .DirIcon link');
 
@@ -169,7 +180,8 @@ export async function buildAppImage({ unpacked, output, config, meta }) {
     const input = fs.openSync(image, 'r');
     try {
       const chunk = Buffer.alloc(8 * 1024 * 1024);
-      for (let read = fs.readSync(input, chunk); read > 0; read = fs.readSync(input, chunk)) fs.writeSync(out, chunk, 0, read);
+      for (let read = fs.readSync(input, chunk); read > 0; read = fs.readSync(input, chunk))
+        fs.writeSync(out, chunk, 0, read);
     } finally {
       fs.closeSync(input);
     }

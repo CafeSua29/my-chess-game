@@ -7,6 +7,7 @@ symbol = "H"
 glyph = "Hy"
 value = 500
 family = "original"
+traits = ["dragon", "warrior"]
 icon = "hydra"
 respawns = true
 

@@ -7,6 +7,7 @@ symbol = "K"
 glyph = "CK"
 value = 450
 family = "original"
+traits = ["construct", "leader"]
 icon = "checker_king"
 
 [[moves]]

@@ -6,7 +6,8 @@ symbol = "H"
 glyph = "Ch"
 value = 500
 family = "legion"
-icon = "swirl"
+traits = ["beast", "mage"]
+icon = "chameleon"
 copies = "victims"
 
 [[moves]]

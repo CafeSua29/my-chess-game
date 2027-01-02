@@ -70,6 +70,10 @@ pub struct Continuation {
     #[serde(default, skip_serializing_if = "is_false")]
     #[cfg_attr(feature = "ts", ts(as = "Option<bool>", optional))]
     pub duck: bool,
+    /// An item made the turn longer (roadmap 63): no royal piece you see is taken in it.
+    #[serde(default, skip_serializing_if = "is_false")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<bool>", optional))]
+    pub spares_royals: bool,
 }
 
 /// The pieces on board of a carrier in `cells` (roadmap 23). Whoever sees the carrier sees them.
@@ -208,6 +212,11 @@ pub struct PlayerView {
     /// Under `[drops]` (roadmap 22): the pieces you may drop, in the order of the variant's piece
     /// list. Empty otherwise.
     pub hand: Vec<HandPiece>,
+    /// The ids of the items you carry (roadmap 51), in the order you got them; `Variant::items` says
+    /// what each does. Nobody is told what the opponent carries, not even once the game is over.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<Vec<String>>", optional))]
+    pub items: Vec<String>,
     /// Under `[drops]`: the pieces the opponent may drop. Absent while something may be hidden
     /// from you (fog, ambush, cover): what they dropped out of your sight would show in it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -369,6 +378,10 @@ pub fn watched_view(variant: &Variant, state: &GameState, perspective: Color, sh
         let mut view = build(variant, state, perspective, false);
         view.legal_moves.clear();
         view.continuation = None;
+        // What a player carries is theirs to know: the other player is never told.
+        if !shown {
+            view.items.clear();
+        }
         // What a player took face down is theirs to know.
         if variant.facedown && !shown && !game_over {
             let everywhere = vec![true; state.board.area()];
@@ -425,6 +438,7 @@ pub fn watched_view(variant: &Variant, state: &GameState, perspective: Color, sh
         out: players_out(variant, state),
         checks: Vec::new(),
         hand: Vec::new(),
+        items: Vec::new(),
         opponent_hand: None,
         promoted: Vec::new(),
         count: None,
@@ -584,7 +598,7 @@ fn build(variant: &Variant, state: &GameState, perspective: Color, reveal: bool)
         to_move: state.to_move,
         ply: state.ply,
         cells,
-        in_check: !game_over && state.in_check(variant),
+        in_check: !game_over && state.check_seen_by(variant, perspective),
         legal_moves,
         tiles: state.board.tiles().to_vec(),
         portals: moving_portals(variant, state),
@@ -626,6 +640,7 @@ fn build(variant: &Variant, state: &GameState, perspective: Color, reveal: bool)
                     .collect(),
                 again: pending.again,
                 duck: pending.duck,
+                spares_royals: pending.spares_royals,
             }),
         lost: losses(state, perspective),
         copying: variant.has_copiers().then(|| {
@@ -646,6 +661,7 @@ fn build(variant: &Variant, state: &GameState, perspective: Color, reveal: bool)
             Vec::new()
         },
         hand: hand(perspective),
+        items: state.satchel(variant, perspective),
         opponent_hand: (variant.drops.is_some() && !variant.teams && (plain || reveal)).then(|| hand(opponent)),
         promoted,
         count: state.count,

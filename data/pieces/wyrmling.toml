@@ -5,7 +5,8 @@ symbol = "W"
 glyph = "Wy"
 value = 500
 family = "rogue"
-icon = "dragon"
+traits = ["dragon", "soldier"]
+icon = "wyvern"
 
 [[moves]]
 kind = "path"
